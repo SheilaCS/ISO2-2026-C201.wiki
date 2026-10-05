@@ -1,0 +1,1 @@
+RF, actores, casos de uso y diagramas
