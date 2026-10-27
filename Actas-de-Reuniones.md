@@ -27,7 +27,7 @@ La reunión dio comienzo a las 13.00 horas, dirigida por Miriam Gómez Palomares
   - Se comentó la actualización de la sección **Equipo y roles**, donde se añadió información sobre las responsabilidades de los integrantes.
   - Se incorporaron las dependencias entre los diferentes casos de uso en el apartado **Requisitos y casos de uso**, con el objetivo de facilitar la planificación y el desarrollo del proyecto.
 
-- **Conclusiones:**
+- **📌Conclusiones:**
   - Se estableció que la Wiki continuará actualizándose de forma colaborativa, por todos los integrantes del grupo
 
 ### Tarea 2: Organización del equipo y distribución del trabajo
@@ -40,7 +40,7 @@ La reunión dio comienzo a las 13.00 horas, dirigida por Miriam Gómez Palomares
     - **Iteración 2:** Solicitud de pruebas (RF6).
     - **Iteración 3:** Gestión de citas (RF13).
 
-- **Conclusiones:**
+- **📌Conclusiones:**
   - Se propuso organizar el trabajo en tres subgrupos, asignando una funcionalidad diferente a cada uno para permitir el desarrollo paralelo de las iteraciones.
 
 ### Tarea 3: Desarrollo de las funcionalidades del proyecto
@@ -51,7 +51,7 @@ La reunión dio comienzo a las 13.00 horas, dirigida por Miriam Gómez Palomares
   - Los otros dos grupos formados por Sheila, Celia, Miriam y Yasmine se encargarían de las funcionalidades de solicitud de pruebas y gestión de citas.
   - Se comentó que cada grupo deberá elaborar los diseños correspondientes en Visual Paradigm, desarrollar la estructura inicial de su funcionalidad y documentar el trabajo en GitHub.
 
-- **Conclusiones:**
+- **📌Conclusiones:**
   - Se planteó comenzar el desarrollo de las funcionalidades prioritarias, elaborando sus correspondientes interfaces, diseños y documentación. La distribución concreta del equipo deberá reflejar los acuerdos finalmente alcanzados.
 
 ### Tarea 4: Uso de herramientas de inteligencia artificial
@@ -60,7 +60,7 @@ La reunión dio comienzo a las 13.00 horas, dirigida por Miriam Gómez Palomares
   - Se trató el uso de herramientas de inteligencia artificial como apoyo durante el desarrollo del proyecto.
   - El equipo habló sobre la conveniencia de utilizar una misma herramienta para mantener un criterio común de trabajo.
 
-- **Conclusiones:**
+- **📌Conclusiones:**
   - Se acordó utilizar **Google Gemini** como herramienta de inteligencia artificial de referencia para todos los integrantes del equipo.
 
 
