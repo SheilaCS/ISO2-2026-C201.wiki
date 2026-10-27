@@ -37,4 +37,9 @@ El proyecto consiste en el análisis, diseño, desarrollo y verificación de un 
 
 ## 💻 Tecnologías usadas
 
-Poner :)
+| Tecnología | Versión |
+|---|---|
+| Visual Paradigm | x |
+| Excel | x | 
+
+
