@@ -13,11 +13,11 @@
 - MATEO BRETAÑO VILLAMOR
 - TOMÁS RODRÍGUEZ BORDALLO
 
-## 🕑 1. Inicio de la reunión
+# 🕑 1. Inicio de la reunión
 
 La reunión dio comienzo a las 13:00 horas, dirigida por Miriam Gómez Palomares.
 
-## 📑 2. Temas tratados
+# 📑 2. Temas tratados
 
 ### Tarea 1: Revisión y actualización de la Wiki de GitHub
 
