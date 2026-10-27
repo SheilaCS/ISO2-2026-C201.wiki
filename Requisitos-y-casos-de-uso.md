@@ -92,3 +92,26 @@ Aplicamos la simplificación del enunciado: **1 RF = 1 CU = 1 iteración**.
 - It1..It21 = a estimar por el equipo (RADIT).
 
 >  **Trazabilidad:** cada CU tendrá su rama `feature/CUxx-nombre` y su issue correspondiente, según el modelo Git Flow acordado (ver `DECISIONS.md`).
+
+
+## 🎯 Criterios de calidad
+
+Al realizar un análisis del proyectos, hemos decidido elegir aplicar aquellos criterios de calidad más adecuados en base al contexto médico relacionado con pacientes. 
+
+### 🛡️ Seguridad: 
+
+Es el concepto de calidad más crítico con nuestro contexto ya que debemos manejar datos clínicos e imágenes médicas personales, por lo que debemos asegurar que se cumplan con una serie de normas y procedimientos para salvaguardar el historial clínico de los pacientes.
+
+Nuestros principios a cumplir son **CID** (basándonos en ISO 27001):
+* Confidencialidad.
+* Integridad.
+* Disponibilidad
+
+### ⚒️ Mantenibilidad: 
+
+Debemos buscar el menor acoplamiento posible y garantizar los principios SOLID, apoyándonos en el uso de Maven.
+
+Debemos priorizar:
+* Modularidad.
+* Reusabilidad.
+* Testabilidad.
