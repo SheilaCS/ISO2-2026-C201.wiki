@@ -3,7 +3,7 @@
 
 [Informe de asistencia - 27/10/2026.csv](https://github.com/user-attachments/files/34022467/Meeting.-.Informe.de.asistencia.10-27-26.csv)
 
-### 👥 Participantes (7)
+**👥 Participantes (7)**
 
 - SHEILA CALZADO SALCEDO
 - CELIA BARBA GARCÍA
@@ -13,13 +13,17 @@
 - MATEO BRETAÑO VILLAMOR
 - TOMÁS RODRÍGUEZ BORDALLO
 
-## 🕑 1. Inicio de la reunión
+---
+
+**🕑 1. Inicio de la reunión**
 
 La reunión dio comienzo a las 13:00 horas, dirigida por Miriam Gómez Palomares.
 
-## 📑 2. Temas tratados
+---
 
-### Tarea 1: Revisión y actualización de la Wiki de GitHub
+**📑 2. Temas tratados**
+
+**Tarea 1: Revisión y actualización de la Wiki de GitHub**
 
 **💬 Discusión:**
 
@@ -31,7 +35,7 @@ La reunión dio comienzo a las 13:00 horas, dirigida por Miriam Gómez Palomares
 
 - La Wiki continuará actualizándose de forma colaborativa entre todos los integrantes del grupo.
 
-### Tarea 2: Organización del equipo y distribución del trabajo
+**Tarea 2: Organización del equipo y distribución del trabajo**
 
 **💬 Discusión:**
 
@@ -39,19 +43,17 @@ La reunión dio comienzo a las 13:00 horas, dirigida por Miriam Gómez Palomares
 - Se propuso formar un grupo de tres personas y dos grupos de dos, teniendo en cuenta la complejidad y las prioridades de los requisitos.
 - Se identificaron tres funcionalidades prioritarias:
 
-
 **Funcionalidades prioritarias:**
 
 - **Iteración 1:** Inicio de sesión (RF1).
 - **Iteración 2:** Solicitud de pruebas (RF6).
 - **Iteración 3:** Gestión de citas (RF13).
 
-
 **📌 Conclusiones:**
 
 - Se propuso organizar el trabajo en tres subgrupos, asignando una funcionalidad diferente a cada uno para permitir el desarrollo paralelo de las iteraciones.
 
-### Tarea 3: Desarrollo de las funcionalidades del proyecto
+**Tarea 3: Desarrollo de las funcionalidades del proyecto**
 
 **💬 Discusión:**
 
@@ -64,7 +66,7 @@ La reunión dio comienzo a las 13:00 horas, dirigida por Miriam Gómez Palomares
 
 - Se planteó comenzar el desarrollo de las funcionalidades prioritarias, elaborando sus correspondientes interfaces, diseños y documentación. La distribución definitiva del equipo quedará sujeta a los acuerdos alcanzados entre sus integrantes.
 
-### Tarea 4: Uso de herramientas de inteligencia artificial
+**Tarea 4: Uso de herramientas de inteligencia artificial**
 
 **💬 Discusión:**
 
