@@ -3,7 +3,7 @@
 
 [Informe de asistencia - 27/10/2026.csv](https://github.com/user-attachments/files/34022467/Meeting.-.Informe.de.asistencia.10-27-26.csv)
 
-**👥 Participantes (7)**
+<font size="4"><strong>👥 Participantes (7)</strong></font>
 
 - SHEILA CALZADO SALCEDO
 - CELIA BARBA GARCÍA
@@ -15,15 +15,15 @@
 
 ---
 
-**🕑 1. Inicio de la reunión**
+<font size="5"><strong>🕑 1. Inicio de la reunión</strong></font>
 
 La reunión dio comienzo a las 13:00 horas, dirigida por Miriam Gómez Palomares.
 
 ---
 
-**📑 2. Temas tratados**
+<font size="5"><strong>📑 2. Temas tratados</strong></font>
 
-**Tarea 1: Revisión y actualización de la Wiki de GitHub**
+<font size="4"><strong>Tarea 1: Revisión y actualización de la Wiki de GitHub</strong></font>
 
 **💬 Discusión:**
 
@@ -35,7 +35,7 @@ La reunión dio comienzo a las 13:00 horas, dirigida por Miriam Gómez Palomares
 
 - La Wiki continuará actualizándose de forma colaborativa entre todos los integrantes del grupo.
 
-**Tarea 2: Organización del equipo y distribución del trabajo**
+<font size="4"><strong>Tarea 2: Organización del equipo y distribución del trabajo</strong></font>
 
 **💬 Discusión:**
 
@@ -53,7 +53,7 @@ La reunión dio comienzo a las 13:00 horas, dirigida por Miriam Gómez Palomares
 
 - Se propuso organizar el trabajo en tres subgrupos, asignando una funcionalidad diferente a cada uno para permitir el desarrollo paralelo de las iteraciones.
 
-**Tarea 3: Desarrollo de las funcionalidades del proyecto**
+<font size="4"><strong>Tarea 3: Desarrollo de las funcionalidades del proyecto</strong></font>
 
 **💬 Discusión:**
 
@@ -66,7 +66,7 @@ La reunión dio comienzo a las 13:00 horas, dirigida por Miriam Gómez Palomares
 
 - Se planteó comenzar el desarrollo de las funcionalidades prioritarias, elaborando sus correspondientes interfaces, diseños y documentación. La distribución definitiva del equipo quedará sujeta a los acuerdos alcanzados entre sus integrantes.
 
-**Tarea 4: Uso de herramientas de inteligencia artificial**
+<font size="4"><strong>Tarea 4: Uso de herramientas de inteligencia artificial</strong></font>
 
 **💬 Discusión:**
 
