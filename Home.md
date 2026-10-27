@@ -9,20 +9,18 @@
 - **Repositorio:** [URL del repositorio]
 - **Coordinador:** Sheila Calzado Salcedo
 - **Integrantes:** 
-Celia Barba Garcia
 
-Tomás Rodriguez Bordallo
+* Celia Barba Garcia
 
-Miriam Gómez Palomares
+* Tomás Rodriguez Bordallo
 
+* Miriam Gómez Palomares
 
-Mateo Bretaño Villamor
+* Mateo Bretaño Villamor
 
+* Juan Manuel Ferrero Martin
 
-Juan Manuel Ferrero Martin
-
-
-Yasmine Hamzat Adrou-Bakkali
+* Yasmine Hamzat Adrou-Bakkali
 - **Profesor de prácticas:** Carmen Ormeño 
 
 ## 2. Descripción
