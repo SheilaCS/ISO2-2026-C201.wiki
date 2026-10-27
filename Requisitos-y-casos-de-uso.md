@@ -54,7 +54,7 @@ RF, actores, casos de uso y diagramas
 
 ## 3. Diagrama general de casos de uso
 
-Ver `docs/diagramas/casos-de-uso.puml` (docs/diagramas/casos-de-uso.puml).
+Ver `docs/diagramas/casos-de-uso.puml`.
 
 ## 📋 4. Casos de uso priorizados por fases del PUD
 
