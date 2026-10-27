@@ -12,9 +12,11 @@
 2. [Autoevalución y experiencia](enlace)
 3. [Decisiones](enlace)
 4. [Equipos y roles](enlace)
-5. [Organización del proyecto](enlace)
-6. [Planificación](enlace)
-7. [Requisitos y Casos de Uso](enlace)
+5. [Gestión de Calidad](enlace)
+6. [Gestión de Configuración](enlace)
+7. [Organización del proyecto](enlace)
+8. [Planificación](enlace)
+9. [Requisitos y Casos de Uso](enlace)
 
 
 ## 🎯 Objetivos
