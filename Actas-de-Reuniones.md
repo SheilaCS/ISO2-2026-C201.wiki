@@ -17,7 +17,7 @@
 
 La reunión dio comienzo a las 13:00 horas, dirigida por Miriam Gómez Palomares.
 
-📑 **2. Temas tratados**
+<big><strong>📑 2. Temas tratados</strong></big>
 
 Tarea 1: Revisión y actualización de la Wiki de GitHub
 
