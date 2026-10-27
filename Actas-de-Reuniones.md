@@ -13,7 +13,9 @@
 - MATEO BRETAÑO VILLAMOR
 - TOMÁS RODRÍGUEZ BORDALLO
 
-## 🕑 1. Inicio de la reunión
+<table>
+<tr><td><big><strong>🕑 1. Inicio de la reunión</strong></big></td></tr>
+</table>
 
 La reunión dio comienzo a las 13:00 horas, dirigida por Miriam Gómez Palomares.
 
