@@ -53,7 +53,8 @@ El proyecto consiste en el análisis, diseño, desarrollo y verificación de un 
 | Tecnología | Versión |
 |---|---|
 | Visual Paradigm | x |
-| Excel | x | 
+| Excel | x |
+| Cladue | x | 
 
 ## 🚦 Estado actual
 * **Iteración actual**: It0
