@@ -19,7 +19,7 @@
 
 ## ❓ ¿Qué puedes encontrar?
 
-* ** Introducción:** Objetivos y alcance del proyecto.
-* ** Metodologia:** Fases de nuestro proyecto.
-* ** Procedimientos:** Llevados a cabo a lo largo del proyecto.
+* **Introducción:** Objetivos y alcance del proyecto.
+* **Metodologia:** Fases de nuestro proyecto.
+* **Procedimientos:** Llevados a cabo a lo largo del proyecto.
 
