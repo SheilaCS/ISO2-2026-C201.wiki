@@ -1,14 +1,13 @@
 RF, actores, casos de uso y diagramas
-# Requisitos y casos de uso — SESCAM Radiodiagnóstico
+# 📑 Requisitos y casos de uso — SESCAM Radiodiagnóstico
 
 > Documentación de la fase de Inicio (Iteración 0, PUD).
-> Enlace a la wiki: página "Requisitos y casos de uso".
 
-## 1. Actores del sistema
+## 👤 1. Actores del sistema
 
 ### 1.1 Actores humanos
 
-| Actor | Descripción |
+| Actor 👩‍💼👨‍💼| Descripción 📝|
 |-------|-------------|
 | Paciente | Usuario básico que consulta y gestiona sus citas, notificaciones e informes |
 | Médico | Profesional sanitario que prescribe pruebas, gestiona seguimientos y consulta informes |
@@ -17,7 +16,7 @@ RF, actores, casos de uso y diagramas
 
 ### 1.2 Actores de tipo sistema
 
-| Actor | Descripción |
+| Actor 💻 | Descripción 📝|
 |-------|-------------|
 | SSO corporativo | Servicio central de inicio de sesión único |
 | Historia Clínica Electrónica (HCE) | Sistema externo con datos clínicos del paciente |
@@ -25,9 +24,9 @@ RF, actores, casos de uso y diagramas
 | Plataforma RIS/PACS | Sistema de imágenes médicas (DICOM, HL7, FHIR) |
 | Temporizador | Actor de tipo sistema que dispara recordatorios y seguimientos |
 
-## 2. Requisitos funcionales
+## ✅ 2. Requisitos funcionales
 
-| RF | Descripción | Actor |
+| RF ✅| Descripción 📝| Actor 👤|
 |----|-------------|-------|
 | RF01 | Iniciar sesión mediante SSO corporativo | Todos |
 | RF02 | Consultar y gestionar citas programadas (confirmar, cambiar, cancelar) | Paciente |
@@ -55,9 +54,9 @@ RF, actores, casos de uso y diagramas
 
 ## 3. Diagrama general de casos de uso
 
-Ver `docs/diagramas/casos-de-uso.puml`.
+Ver `docs/diagramas/casos-de-uso.puml` (docs/diagramas/casos-de-uso.puml).
 
-## 4. Casos de uso priorizados por fases del PUD
+## 📋 4. Casos de uso priorizados por fases del PUD
 
 Aplicamos la simplificación del enunciado: **1 RF = 1 CU = 1 iteración**.
 
