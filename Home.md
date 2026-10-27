@@ -5,11 +5,16 @@
 - **Asignatura:** Ingeniería del Software II
 - **Curso académico:** 2026/2027
 - **Cliente de referencia:** Servicio de Radiodiagnóstico e Imagen Médica del SESCAM
-- **Grupo:** [Identificador del grupo]
+- **Grupo:** C201
 - **Repositorio:** [URL del repositorio]
-- **Coordinador:** [Nombre]
-- **Integrantes:** [Nombres de los integrantes]
-- **Profesor de prácticas:** [Nombre]
+- **Coordinador:** Sheila Calzado Salcedo
+- **Integrantes:** Celia Barba Garcia
+** Tomás Rodriguez Bordallo
+** Miriam Gómez Palomares
+** Mateo Bretaño Villamor
+** Juan Manuel Ferrero Martin
+** Yasmine Hamzat Adrou-Bakkali
+- **Profesor de prácticas:** Carmen Ormeño 
 
 ## 2. Descripción
 
