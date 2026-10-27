@@ -1,21 +1,4 @@
-# 📕 Bienvenido a nuestra Wiki de Ingeniería del Software II- Grupo 
-
-## 👤 Composición del equipo
-
-* Sheila Calzado Salcedo: Coordinadora
-
-* Celia Barba García: Secretaria
-
-* Miriam Gómez Palomares: Experta en Git
-
-* Yasmine Hamzat Adrou-Bakkali: Experta en Maven 
-
-* Juan Manuel Ferrero Martin: Experto en Maven
-
-* Mateo Bretaño Villamor: Experto en Git
-
-* Tomás Rodriguez Bordallo: Experto en Git
-
+# 📕 Bienvenido/a a nuestra Wiki de Ingeniería del Software II- Grupo C201
 
 ## ❓ ¿Qué puedes encontrar?
 
@@ -34,3 +17,19 @@
 
 ## 📖 Descripción
 El proyecto consiste en el análisis, diseño, desarrollo y verificación de un sistema integral de gestión de pruebas radiológicas e imagen médica. La aplicación permitirá gestionar pacientes, solicitudes de pruebas diagnósticas, citas, agendas, informes, recursos y usuarios.
+
+## 👤 Composición del equipo
+
+* Sheila Calzado Salcedo: Coordinadora
+
+* Celia Barba García: Secretaria
+
+* Miriam Gómez Palomares: Experta en Git
+
+* Yasmine Hamzat Adrou-Bakkali: Experta en Maven 
+
+* Juan Manuel Ferrero Martin: Experto en Maven
+
+* Mateo Bretaño Villamor: Experto en Git
+
+* Tomás Rodriguez Bordallo: Experto en Git
