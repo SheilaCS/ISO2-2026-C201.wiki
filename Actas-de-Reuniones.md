@@ -39,11 +39,13 @@ La reunión dio comienzo a las 13:00 horas, dirigida por Miriam Gómez Palomares
 - Se propuso formar un grupo de tres personas y dos grupos de dos, teniendo en cuenta la complejidad y las prioridades de los requisitos.
 - Se identificaron tres funcionalidades prioritarias:
 
-| Iteración | Funcionalidad | Requisito |
-|---|---|---|
-| 1 | Inicio de sesión | RF1 |
-| 2 | Solicitud de pruebas | RF6 |
-| 3 | Gestión de citas | RF13 |
+
+**Funcionalidades prioritarias:**
+
+- **Iteración 1:** Inicio de sesión (RF1).
+- **Iteración 2:** Solicitud de pruebas (RF6).
+- **Iteración 3:** Gestión de citas (RF13).
+
 
 **📌 Conclusiones:**
 
