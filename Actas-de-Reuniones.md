@@ -16,9 +16,9 @@
 
 ## 1. Inicio de la reunión
 
-La reunión se celebró el 27 de octubre de 2026 mediante videollamada.
+La reunión dio comienzo a las 13.00 horas, dirigida por Miriam Gómez Palomares.
 
-## 2. Orden del día
+## 2. Temas tratados 
 
 
 
