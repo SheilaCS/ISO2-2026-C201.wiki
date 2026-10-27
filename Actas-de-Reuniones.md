@@ -56,17 +56,7 @@ La reunión dio comienzo a las 13.00 horas, dirigida por Miriam Gómez Palomares
 - **Conclusiones:**
   - Se planteó comenzar el desarrollo de las funcionalidades prioritarias, elaborando sus correspondientes interfaces, diseños y documentación. La distribución concreta del equipo deberá reflejar los acuerdos finalmente alcanzados.
 
-### Tarea 4: Organización del repositorio y control de versiones
-
-- **💬 Discusión:**
-  - Se debatió cómo organizar las ramas de GitHub para evitar conflictos entre las funcionalidades desarrolladas por los diferentes grupos.
-  - Se propuso mantener inicialmente el trabajo de inicio de sesión en la rama correspondiente, sin incorporarlo directamente a `develop`, hasta que se puedan coordinar las dependencias con el resto de las funcionalidades.
-  - Se recordó la importancia de comunicar los cambios realizados en el código y solicitar la revisión de las *pull requests* por otro integrante del equipo.
-
-- **Conclusiones:**
-  - Se acordó mantener una comunicación constante sobre las modificaciones del repositorio y coordinar la integración de las diferentes funcionalidades para reducir los posibles conflictos.
-
-### Tarea 5: Uso de herramientas de inteligencia artificial
+### Tarea 4: Uso de herramientas de inteligencia artificial
 
 - **💬 Discusión:**
   - Se trató el uso de herramientas de inteligencia artificial como apoyo durante el desarrollo del proyecto.
