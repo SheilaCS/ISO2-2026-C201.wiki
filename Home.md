@@ -6,6 +6,18 @@
 * **Metodologia:** Fases de nuestro proyecto.
 * **Procedimientos:** Llevados a cabo a lo largo del proyecto.
 
+## ℹ️ Índice de la Wiki
+
+1. [Organización del proyecto](enlace)
+2. [Requisitos funcionales](enlace)
+3. [Requisitos dependientes](enlace)
+4. [Planificación](enlace)
+5. [Actas de reuniones](enlace)
+6. [Gestión de configuración](enlace)
+7. [Gestión de calidad](enlace)
+8. [Decisiones y suposiciones (DECISIONS.md)](enlace)
+9. [Autoevaluación y Experiencia](enlace)
+
 ## 🎯 Objetivos
 * Analizar y documentar los requisitos del sistema.
 * Diseñar una arquitectura modular y mantenible.
@@ -41,5 +53,9 @@ El proyecto consiste en el análisis, diseño, desarrollo y verificación de un 
 |---|---|
 | Visual Paradigm | x |
 | Excel | x | 
+
+## 🚦 Estado actual
+* **Iteración actual**: It0
+* **Próximo hito**: 13 de noviembre
 
 
