@@ -29,7 +29,7 @@ La reunión dio comienzo a las 13.00 horas, dirigida por Miriam Gómez Palomares
   - Se comentó la actualización de la sección **Equipo y roles**, donde se añadió información sobre las responsabilidades de los integrantes.
   - Se incorporaron las dependencias entre los diferentes casos de uso en el apartado **Requisitos y casos de uso**, con el objetivo de facilitar la planificación y el desarrollo del proyecto.
 
-- ** Conclusiones:**
+- **Conclusiones:**
   - Se estableció que la Wiki continuará actualizándose de forma colaborativa, por todos los integrantes del grupo
 
 ### Tarea 2: Organización del equipo y distribución del trabajo
