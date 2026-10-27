@@ -13,13 +13,13 @@
 - MATEO BRETAÑO VILLAMOR
 - TOMÁS RODRÍGUEZ BORDALLO
 
-# 🕑 1. Inicio de la reunión
+🕑 1. Inicio de la reunión
 
 La reunión dio comienzo a las 13:00 horas, dirigida por Miriam Gómez Palomares.
 
-# 📑 2. Temas tratados
+📑 2. Temas tratados
 
-### Tarea 1: Revisión y actualización de la Wiki de GitHub
+Tarea 1: Revisión y actualización de la Wiki de GitHub
 
 **💬 Discusión:**
 
@@ -31,7 +31,7 @@ La reunión dio comienzo a las 13:00 horas, dirigida por Miriam Gómez Palomares
 
 - La Wiki continuará actualizándose de forma colaborativa entre todos los integrantes del grupo.
 
-### Tarea 2: Organización del equipo y distribución del trabajo
+Tarea 2: Organización del equipo y distribución del trabajo
 
 **💬 Discusión:**
 
@@ -49,7 +49,7 @@ La reunión dio comienzo a las 13:00 horas, dirigida por Miriam Gómez Palomares
 
 - Se propuso organizar el trabajo en tres subgrupos, asignando una funcionalidad diferente a cada uno para permitir el desarrollo paralelo de las iteraciones.
 
-### Tarea 3: Desarrollo de las funcionalidades del proyecto
+Tarea 3: Desarrollo de las funcionalidades del proyecto
 
 **💬 Discusión:**
 
@@ -62,7 +62,7 @@ La reunión dio comienzo a las 13:00 horas, dirigida por Miriam Gómez Palomares
 
 - Se planteó comenzar el desarrollo de las funcionalidades prioritarias, elaborando sus correspondientes interfaces, diseños y documentación. La distribución definitiva del equipo quedará sujeta a los acuerdos alcanzados entre sus integrantes.
 
-### Tarea 4: Uso de herramientas de inteligencia artificial
+Tarea 4: Uso de herramientas de inteligencia artificial
 
 **💬 Discusión:**
 
