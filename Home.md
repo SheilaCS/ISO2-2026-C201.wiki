@@ -33,3 +33,8 @@ El proyecto consiste en el análisis, diseño, desarrollo y verificación de un 
 * Mateo Bretaño Villamor: Experto en Git
 
 * Tomás Rodriguez Bordallo: Experto en Git
+
+
+## 💻 Tecnologías usadas
+
+Poner :)
