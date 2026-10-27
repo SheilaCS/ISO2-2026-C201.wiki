@@ -3,7 +3,7 @@
 
 [Informe de asistencia - 27/10/2026.csv](https://github.com/user-attachments/files/34022467/Meeting.-.Informe.de.asistencia.10-27-26.csv)
 
-<font size="4"><strong>👥 Participantes (7)</strong></font>
+### 👥 Participantes (7)
 
 - SHEILA CALZADO SALCEDO
 - CELIA BARBA GARCÍA
@@ -13,17 +13,13 @@
 - MATEO BRETAÑO VILLAMOR
 - TOMÁS RODRÍGUEZ BORDALLO
 
----
-
-<font size="5"><strong>🕑 1. Inicio de la reunión</strong></font>
+## 🕑 1. Inicio de la reunión
 
 La reunión dio comienzo a las 13:00 horas, dirigida por Miriam Gómez Palomares.
 
----
+## 📑 2. Temas tratados
 
-<font size="5"><strong>📑 2. Temas tratados</strong></font>
-
-<font size="4"><strong>Tarea 1: Revisión y actualización de la Wiki de GitHub</strong></font>
+### Tarea 1: Revisión y actualización de la Wiki de GitHub
 
 **💬 Discusión:**
 
@@ -35,7 +31,7 @@ La reunión dio comienzo a las 13:00 horas, dirigida por Miriam Gómez Palomares
 
 - La Wiki continuará actualizándose de forma colaborativa entre todos los integrantes del grupo.
 
-<font size="4"><strong>Tarea 2: Organización del equipo y distribución del trabajo</strong></font>
+### Tarea 2: Organización del equipo y distribución del trabajo
 
 **💬 Discusión:**
 
@@ -53,7 +49,7 @@ La reunión dio comienzo a las 13:00 horas, dirigida por Miriam Gómez Palomares
 
 - Se propuso organizar el trabajo en tres subgrupos, asignando una funcionalidad diferente a cada uno para permitir el desarrollo paralelo de las iteraciones.
 
-<font size="4"><strong>Tarea 3: Desarrollo de las funcionalidades del proyecto</strong></font>
+### Tarea 3: Desarrollo de las funcionalidades del proyecto
 
 **💬 Discusión:**
 
@@ -66,7 +62,7 @@ La reunión dio comienzo a las 13:00 horas, dirigida por Miriam Gómez Palomares
 
 - Se planteó comenzar el desarrollo de las funcionalidades prioritarias, elaborando sus correspondientes interfaces, diseños y documentación. La distribución definitiva del equipo quedará sujeta a los acuerdos alcanzados entre sus integrantes.
 
-<font size="4"><strong>Tarea 4: Uso de herramientas de inteligencia artificial</strong></font>
+### Tarea 4: Uso de herramientas de inteligencia artificial
 
 **💬 Discusión:**
 
