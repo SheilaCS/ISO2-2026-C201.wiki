@@ -8,15 +8,14 @@
 
 ## ℹ️ Índice de la Wiki
 
-1. [Organización del proyecto](enlace)
-2. [Requisitos funcionales](enlace)
-3. [Requisitos dependientes](enlace)
-4. [Planificación](enlace)
-5. [Actas de reuniones](enlace)
-6. [Gestión de configuración](enlace)
-7. [Gestión de calidad](enlace)
-8. [Decisiones y suposiciones (DECISIONS.md)](enlace)
-9. [Autoevaluación y Experiencia](enlace)
+1. [Actas de reuniones](enlace)
+2. [Autoevalución y experiencia](enlace)
+3. [Decisiones](enlace)
+4. [Equipos y roles](enlace)
+5. [Organización del proyecto](enlace)
+6. [Planificación](enlace)
+7. [Requisitos y Casos de Uso](enlace)
+
 
 ## 🎯 Objetivos
 * Analizar y documentar los requisitos del sistema.
