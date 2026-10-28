@@ -3,7 +3,7 @@
 
 [Informe de asistencia - 27/10/2026.csv](https://github.com/user-attachments/files/34022467/Meeting.-.Informe.de.asistencia.10-27-26.csv)
 
-👥 **Participantes (7)**
+👥 ##**Participantes (7)**
 
 - SHEILA CALZADO SALCEDO
 - CELIA BARBA GARCÍA
@@ -13,13 +13,13 @@
 - MATEO BRETAÑO VILLAMOR
 - TOMÁS RODRÍGUEZ BORDALLO
 
-🕑 **1. Inicio de la reunión**
+🕑 ##**1. Inicio de la reunión**
 
 La reunión dio comienzo a las 13:00 horas, dirigida por Miriam Gómez Palomares.
 
-📑 **2. Temas tratados**
+📑 ##**2. Temas tratados**
 
-Tarea 1: Revisión y actualización de la Wiki de GitHub
+**Tarea 1: Revisión y actualización de la Wiki de GitHub**
 
 **💬 Discusión:**
 
@@ -31,7 +31,7 @@ Tarea 1: Revisión y actualización de la Wiki de GitHub
 
 - La Wiki continuará actualizándose de forma colaborativa entre todos los integrantes del grupo.
 
-Tarea 2: Organización del equipo y distribución del trabajo
+**Tarea 2: Organización del equipo y distribución del trabajo**
 
 **💬 Discusión:**
 
@@ -62,7 +62,7 @@ Tarea 3: Desarrollo de las funcionalidades del proyecto
 
 - Se planteó comenzar el desarrollo de las funcionalidades prioritarias, elaborando sus correspondientes interfaces, diseños y documentación. La distribución definitiva del equipo quedará sujeta a los acuerdos alcanzados entre sus integrantes.
 
-Tarea 4: Uso de herramientas de inteligencia artificial
+**Tarea 4: Uso de herramientas de inteligencia artificial**
 
 **💬 Discusión:**
 
