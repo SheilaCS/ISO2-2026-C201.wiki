@@ -63,3 +63,42 @@ La construcción termina el día 33 y la iteración final ocupa los días 34 a 3
   <img src="https://github.com/user-attachments/assets/bf91aa16-15a9-4cb6-86ae-c091f7ab138d" alt="Tabla 26: Resumen de la planificación por fases" width="400">
 </p>
 
+### 3.4.2. Calendario
+
+La **Tabla 27** muestra el calendario del proyecto, indicando las iteraciones de cada grupo (**T: trío, B: pareja B y C: pareja C**).
+
+La **iteración 0** se realiza del 2 al 6 de noviembre y las **iteraciones 1 a 22** comienzan el 9 de noviembre. Los tres grupos trabajan en paralelo, iniciando cada nueva iteración al finalizar la anterior. Las parejas terminan el 17 de diciembre, mientras que el trío continúa hasta el 24. La iteración final se realiza del 28 al 31 de diciembre.
+
+No se trabaja los fines de semana ni los festivos del 8 y 25 de diciembre y 1 de enero. Las estrellas (⋆) del calendario indican la entrega de cada versión.
+
+**⚠️ Justificación de la planificación**
+
+Según el calendario, con la dedicación prevista de **15 horas semanales por persona, no será posible terminar los 22 casos de uso antes de la entrega del 15 de diciembre**. Lo señalamos con claridad porque **preferimos presentar un plan sincero a uno que cuadre solo sobre el papel**.
+
+**📅 Calendario de versiones:**
+
+- **Versión 1.0.0 (MVP):** 26 de noviembre. Incluye los CDU1 a CDU9 y permite completar el flujo clínico principal: iniciar sesión, solicitar una prueba, citarla, realizarla y consultar el resultado.
+- **Versión 1.1.0:** 9 de diciembre. Incluye los CDU10 a CDU15.
+- **Versión 1.2.0:** 24 de diciembre. Completa los 22 casos de uso.
+- **Cierre del proyecto:** 31 de diciembre, tras la integración, las pruebas de integración, el despliegue y el manual de usuario.
+
+**📌 Situación en la entrega del 15 de diciembre:**
+
+Para esa fecha, las **versiones 1.0.0 y 1.1.0 estarán completas**, junto con los CDU16, CDU17 y CDU18. Los CDU19, CDU20 y CDU21 estarán en desarrollo, mientras que el CDU22 todavía no habrá comenzado.
+
+**⚠️ Riesgos y posibles soluciones:**
+
+El desarrollo finalizará **7 días laborables después de la entrega**, mientras que el cierre del proyecto se retrasará unas dos semanas.
+
+El principal cuello de botella es el **trío**, que tiene 8 casos de uso frente a los 7 de cada pareja. Otros riesgos son la entrega del documento el 13 de noviembre y las estimaciones optimistas de la IA.
+
+Por ello, se mantiene una **reserva de contingencia del 20 %** (aproximadamente 118 horas y 2.960 €), no incluida en el presupuesto.
+
+Para reducir el retraso, se propone aumentar la dedicación de **15 a 20 horas semanales por persona (4 horas diarias)**. Redistribuir el último caso de uso del trío no sería eficaz, ya que las parejas no quedan libres hasta el 18 de diciembre.
+
+El avance y los posibles cambios se revisarán en las reuniones del equipo y se registrarán en las actas correspondientes.
+
+<p align="center">
+  <img src="https://github.com/user-attachments/assets/53bae77e-075f-455e-8752-b4a7e4cfa8e4" alt="Tabla 27: Calendario del proyecto" width="700">
+</p>
+
