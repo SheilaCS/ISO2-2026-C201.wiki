@@ -1,6 +1,6 @@
 📋 **Requisitos de la Iteración #2**
 
-<img width="800" height="42" alt="image" src="https://github.com/user-attachments/assets/f9c2d57a-38d8-44d4-96af-7949e0183e5e" />
+<img width="800" height="60" alt="image" src="https://github.com/user-attachments/assets/f9c2d57a-38d8-44d4-96af-7949e0183e5e" />
 
 **Realizado por:** Yasmine Hamzat Adrou-Bakkali
 
