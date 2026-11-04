@@ -6,6 +6,8 @@ El requisito funcional RF06 se realiza mediante el caso de uso **Solicitar Prueb
 
 **RF06:** Solicitar/prescribir pruebas diagnósticas con indicación clínica y prioridad. Actor: médico. Forma parte de la fase de elaboración: define el punto de entrada de las pruebas al sistema.
 
+**Dependencias:** depende de la gestión de pacientes (RF12) y de la configuración de parámetros del sistema (RF17). Entendemos por parámetros los tipos de pruebas que hay dentro del catálogo, los protocolos, horarios, etc. Estos requisitos funcionales de los que dependemos se desarrollarán en otras iteraciones del proyecto. 
+
 ## ℹ️ Índice
 
 1. [Requisitos](#requisitos)
