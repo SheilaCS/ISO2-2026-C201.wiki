@@ -20,7 +20,7 @@ Forma parte de la fase de elaboración: convierte las solicitudes de prueba en c
 * * *
 
 ## Requisitos
-**👤 Realizado por:** [Sheila y Celia]
+**👤 Realizado por:** Sheila y Celia
 
 ### Análisis textual del caso de uso
 
@@ -29,53 +29,57 @@ Forma parte de la fase de elaboración: convierte las solicitudes de prueba en c
 * * *
 
 ## Análisis
-**👤 Realizado por:** [Sheila y Celia]
+**👤 Realizado por:** Sheila y Celia
 
 ### Vista estática – Diagrama de clases de análisis
 #### Aplicación Servidor
+[Diagrama RF13 servidor (al reves) Análisis.pdf](https://github.com/user-attachments/files/34394906/Diagrama.RF13.servidor.al.reves.Analisis.pdf)
 
-<img width="421" height="403" alt="Captura de pantalla 2026-11-04 a las 18 04 34" src="https://github.com/user-attachments/assets/06b9b496-3afc-4bb3-ab95-73c738165197" />
+
 
 #### Aplicación Cliente
-<img width="320" height="241" alt="Captura de pantalla 2026-11-04 a las 18 05 20" src="https://github.com/user-attachments/assets/e8e483de-d428-4ae9-a12d-43523636d33d" />
+[Diagrama RF13 Cliente Análisis.pdf](https://github.com/user-attachments/files/34394913/Diagrama.RF13.Cliente.Analisis.pdf)
+
 
 * * *
 
 ## Diseño
-**👤 Realizado por:** [Sheila y Celia]
+**👤 Realizado por:** Sheila y Celia
 
 ### Vista estática – Diagrama de clases de diseño
 #### Aplicación Servidor
+[CDU3- Diseño- Servidor.pdf](https://github.com/user-attachments/files/34394926/CDU3-.Diseno-.Servidor.pdf)
 
 
 #### Aplicación Cliente
+[CDU3 - Diseño- Cliente.pdf](https://github.com/user-attachments/files/34394927/CDU3.-.Diseno-.Cliente.pdf)
 
 
 
 ### Vista dinámica – Diagrama de secuencia de diseño
 #### Aplicación Servidor
+[RF13AsignarCitaServerESTESIDEFINITIVO.pdf](https://github.com/user-attachments/files/34394929/RF13AsignarCitaServerESTESIDEFINITIVO.pdf)
 
 
 
 #### Aplicación Cliente
+[RF13AsignarCitaClientESTESIDEFINITIVO.pdf](https://github.com/user-attachments/files/34394934/RF13AsignarCitaClientESTESIDEFINITIVO.pdf)
 
 * * *
 
 ## Implementación
-**👤 Realizado por:** [p6 (servidor) y p7 (cliente)]
+**👤 Realizado por:** Sheila y Celia 
 
-Se generó el código a partir de los diagramas con ingeniería directa de Visual Paradigm y/o con agente de IA, y lo revisó una persona antes de integrarlo.
-
+Se generó el código a partir de los diagramas con ingeniería directa de Visual Paradigm.
 ### Código generado
-- Servidor: rama [`feature/cdu03-citas`](enlace), módulo `cdu03-citas`
-- Cliente: rama [`feature/cdu03-citas-cliente`](enlace), paquete `cliente.citas`
+
 
 
 
 * * *
 
 ## Pruebas
-**👤 Realizado por:** [p7 (servidor) y p6 (cliente)]
+**👤 Realizado por:** Sheila y Celia
 
 Quien implementa una parte no la prueba. Pruebas unitarias con JUnit.
 
@@ -92,16 +96,16 @@ Quien implementa una parte no la prueba. Pruebas unitarias con JUnit.
 
 | Fase | Responsables | Estado | Observaciones |
 |------|--------------|--------|---------------|
-| Requisitos | [Sheila, Celia] | [ ] | Análisis textual |
-| Análisis |[Sheila, Celia] [ ] | Clases de análisis servidor y cliente |
-| Diseño | [Sheila, Celia]  | [ ] | Clases y secuencia de diseño |
-| Implementación | [Sheila, Celia]  | [ ] | Código generado y revisado |
-| Pruebas | [Sheila, Celia]  | [ ] | JUnit |
+| Requisitos | Sheila, Celia | Hecho | Análisis textual |
+| Análisis |Sheila, Celia | Hecho | Clases de análisis servidor y cliente |
+| Diseño | Sheila, Celia  | Hecho | Clases y secuencia de diseño |
+| Implementación | Sheila, Celia  | Hecho | Código generado y revisado |
+| Pruebas | Sheila, Celia  | Hecho | JUnit |
 
 **⏱️ Horas previstas:** 25 h (requisitos 2, análisis 4, diseño 5, implementación 9, pruebas 5)
 **💰 Coste previsto:** 625 €
 **📅 Duración prevista:** 5 días laborables (9–13 nov)
-**Horas reales:** [rellenar al terminar]
+**Horas reales:** 12 horas aproximadamente
 **Duración real:** 4 días laborales (3-6 nov)
 
 Planificación completa: [[Planificación]]
