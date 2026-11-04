@@ -33,12 +33,12 @@ Forma parte de la fase de elaboración: convierte las solicitudes de prueba en c
 
 ### Vista estática – Diagrama de clases de análisis
 #### Aplicación Servidor
-[Diagrama RF13 servidor (al reves) Análisis.pdf](https://github.com/user-attachments/files/34394906/Diagrama.RF13.servidor.al.reves.Analisis.pdf)
-
+<img width="969" height="429" alt="Captura de pantalla 2026-11-04 a las 22 46 47" src="https://github.com/user-attachments/assets/ce9c9de5-e966-4915-97a1-a5cd993de3b4" />
 
 
 #### Aplicación Cliente
-[Diagrama RF13 Cliente Análisis.pdf](https://github.com/user-attachments/files/34394913/Diagrama.RF13.Cliente.Analisis.pdf)
+<img width="604" height="649" alt="Captura de pantalla 2026-11-04 a las 22 45 52" src="https://github.com/user-attachments/assets/cdbb067b-0e69-4a5d-81db-c49b064bf955" />
+
 
 
 * * *
@@ -48,22 +48,24 @@ Forma parte de la fase de elaboración: convierte las solicitudes de prueba en c
 
 ### Vista estática – Diagrama de clases de diseño
 #### Aplicación Servidor
-[CDU3- Diseño- Servidor.pdf](https://github.com/user-attachments/files/34394926/CDU3-.Diseno-.Servidor.pdf)
+<img width="952" height="125" alt="Captura de pantalla 2026-11-04 a las 22 47 08" src="https://github.com/user-attachments/assets/878cb390-0ed6-4e5d-95e4-51958bf177b4" />
+
 
 
 #### Aplicación Cliente
-[CDU3 - Diseño- Cliente.pdf](https://github.com/user-attachments/files/34394927/CDU3.-.Diseno-.Cliente.pdf)
+<img width="954" height="102" alt="Captura de pantalla 2026-11-04 a las 22 47 31" src="https://github.com/user-attachments/assets/4ea6a349-cfb1-4b91-9c1e-cd3887263698" />
 
 
 
 ### Vista dinámica – Diagrama de secuencia de diseño
 #### Aplicación Servidor
-[RF13AsignarCitaServerESTESIDEFINITIVO.pdf](https://github.com/user-attachments/files/34394929/RF13AsignarCitaServerESTESIDEFINITIVO.pdf)
+<img width="962" height="340" alt="Captura de pantalla 2026-11-04 a las 22 48 05" src="https://github.com/user-attachments/assets/dd8cc2b4-7642-4004-b4ac-2d48eea47f84" />
 
 
+#### Aplicación
+<img width="954" height="502" alt="Captura de pantalla 2026-11-04 a las 22 48 29" src="https://github.com/user-attachments/assets/dc0bf000-4bbe-4a74-9601-1cd0645eff60" />
+ Cliente
 
-#### Aplicación Cliente
-[RF13AsignarCitaClientESTESIDEFINITIVO.pdf](https://github.com/user-attachments/files/34394934/RF13AsignarCitaClientESTESIDEFINITIVO.pdf)
 
 * * *
 
@@ -71,9 +73,11 @@ Forma parte de la fase de elaboración: convierte las solicitudes de prueba en c
 **👤 Realizado por:** Sheila y Celia 
 
 Se generó el código a partir de los diagramas con ingeniería directa de Visual Paradigm.
-### Código generado
+#### Aplicación Servidor
+<img width="200" height="233" alt="Captura de pantalla 2026-11-04 a las 22 50 12" src="https://github.com/user-attachments/assets/925fe510-d872-423b-a5c3-dd7064ea13e5" />
 
-
+#### Aplicación Cliente
+<img width="191" height="267" alt="Captura de pantalla 2026-11-04 a las 22 49 40" src="https://github.com/user-attachments/assets/a1a6aa85-d879-4989-9acf-52691e75d3cb" />
 
 
 * * *
@@ -83,12 +87,7 @@ Se generó el código a partir de los diagramas con ingeniería directa de Visua
 
 Quien implementa una parte no la prueba. Pruebas unitarias con JUnit.
 
-#### Aplicación Servidor
-
-
-#### Aplicación Cliente
-
-
+<img width="185" height="163" alt="Captura de pantalla 2026-11-04 a las 22 51 38" src="https://github.com/user-attachments/assets/0fea158f-024e-45c0-b0b0-e0d5bea2e02f" />
 
 * * *
 
