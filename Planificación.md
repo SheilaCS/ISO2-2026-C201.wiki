@@ -102,3 +102,28 @@ El avance y los posibles cambios se revisarán en las reuniones del equipo y se 
   <img src="https://github.com/user-attachments/assets/53bae77e-075f-455e-8752-b4a7e4cfa8e4" alt="Tabla 27: Calendario del proyecto" width="700">
 </p>
 
+### 3.4.3. Calendario de versiones
+
+La versión 1.0.0 (MVP, CDU1 a CDU9) termina el 26 de noviembre, con la iteración 8. La versión 1.1.0 (CDU10 a CDU15) termina el 9 de diciembre, con la iteración 14, y la versión 1.2.0 (CDU16 a CDU22) el 24 de diciembre, con la iteración 22.
+
+La iteración final cierra el proyecto el 31 de diciembre.
+
+### 3.4.4. Comparación de escenarios
+
+Asimismo, comparamos el plan con otros dos escenarios. La Tabla 28 contrapone el plan solapado, en el que los tres grupos trabajan a la vez, con un escenario secuencial en el que solo se realiza una iteración cada vez.
+
+El esfuerzo y el coste son los mismos, pero la duración cambia mucho: la suma de las duraciones de las 22 iteraciones es de 89 días, a los que se añaden los 4 de la iteración final.
+
+La opción solapada es claramente más razonable, porque acorta el proyecto a menos de la mitad sin aumentar el coste, a cambio de gestionar dependencias entre iteraciones simultáneas mediante interfaces y componentes simulados.
+
+<p align="center">
+  <img src="https://github.com/user-attachments/assets/db1be918-a4bf-4c70-870d-e6e200d5da7a" alt="Tabla 28: Comparación entre el plan solapado y el secuencial" width="700">
+</p>
+
+La Tabla 29 compara el resultado con y sin agente de IA. Las 167 horas de implementación que hemos estimado con agente serían unas 239 horas sin él (167 entre 0,7), es decir, unas 72 horas más y unos 1.800 € adicionales.La reducción afecta solo a la implementación, por lo que el ahorro total es de en torno al 11 % del presupuesto. No hemos recalculado las duraciones sin agente, que serían algo mayores.
+
+<p align="center">
+  <img src="https://github.com/user-attachments/assets/39b02298-f851-4a5d-9e9b-301fff9867ef" alt="Tabla 29: Comparación entre el desarrollo con y sin agente de IA" width="500">
+</p>
+
+
