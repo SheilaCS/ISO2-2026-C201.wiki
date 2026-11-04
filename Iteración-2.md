@@ -23,7 +23,6 @@ El requisito funcional RF06 se realiza mediante el caso de uso **Solicitar Prueb
 
 **Análisis textual del caso de uso**
 
-[AQUÍ IRÍA LA IMAGEN DEL ANÁLISIS TEXTUAL (el texto subrayado de Visual Paradigm)]
 
 ---
 
@@ -34,10 +33,8 @@ El requisito funcional RF06 se realiza mediante el caso de uso **Solicitar Prueb
 **Vista estática – Diagrama de clases de análisis**
 
 ### Aplicación Servidor
-[AQUÍ IRÍA LA IMAGEN DEL DIAGRAMA DE CLASES DE ANÁLISIS - SERVIDOR]
 
 ### Aplicación Cliente
-[AQUÍ IRÍA LA IMAGEN DEL DIAGRAMA DE CLASES DE ANÁLISIS - CLIENTE]
 
 ---
 
@@ -48,18 +45,14 @@ El requisito funcional RF06 se realiza mediante el caso de uso **Solicitar Prueb
 **Vista estática – Diagrama de clases de diseño**
 
 ### Aplicación Servidor
-[AQUÍ IRÍA LA IMAGEN DEL DIAGRAMA DE CLASES DE DISEÑO - SERVIDOR]
 
 ### Aplicación Cliente
-[AQUÍ IRÍA LA IMAGEN DEL DIAGRAMA DE CLASES DE DISEÑO - CLIENTE]
 
 **Vista dinámica – Diagrama de secuencia de diseño**
 
 ### Aplicación Servidor
-[AQUÍ IRÍA LA IMAGEN DEL DIAGRAMA DE SECUENCIA - SERVIDOR]
 
 ### Aplicación Cliente
-[AQUÍ IRÍA LA IMAGEN DEL DIAGRAMA DE SECUENCIA - CLIENTE]
 
 ---
 
@@ -82,10 +75,8 @@ Se generó el código a partir de los diagramas con ingeniería directa de Visua
 Quien implementa una parte no la prueba. Pruebas unitarias con JUnit.
 
 ### Aplicación Servidor
-[AQUÍ IRÍA LA IMAGEN DE LA TERMINAL CON EL BUILD SUCCESS]
 
 ### Aplicación Cliente
-[AQUÍ IRÍA LA IMAGEN DE PRUEBAS DE LA INTERFAZ (si las hubiera)]
 
 ---
 
