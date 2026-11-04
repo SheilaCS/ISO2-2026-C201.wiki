@@ -1,4 +1,4 @@
-# 3. Planificación del Proyecto
+# 📘3. Planificación del Proyecto
 
 Una vez presentados los requisitos, los casos de uso y las dependencias que existen entre ellos, el siguiente paso es decidir cómo, cuándo y con qué recursos se va a construir el sistema.Esta sección recoge esa planificación. Antes de llegar a las tablas de horas, costes y fechas, explicamos los supuestos de los que partimos y las decisiones de organización que hemos tomado, porque de ellas dependen todos los cálculos posteriores.
 
@@ -27,7 +27,7 @@ Aunque se han planificado **22 casos de uso**, no todos estarán terminados ante
 
 El proyecto se divide en **tres versiones**:
 
-- **🚀 Versión 1.0.0 (MVP) – 26 de noviembre:** incluye 9 casos de uso: inicio de sesión (RF01), gestión de pacientes (RF12), configuración de parámetros (RF17), gestión de agendas (RF14), solicitud de pruebas (RF06), gestión de citas (RF13), realización de pruebas (RF10), informes e imágenes (RF09) y gestión de citas del paciente (RF02).
+- **🔄 Versión 1.0.0 (MVP) – 26 de noviembre:** incluye 9 casos de uso: inicio de sesión (RF01), gestión de pacientes (RF12), configuración de parámetros (RF17), gestión de agendas (RF14), solicitud de pruebas (RF06), gestión de citas (RF13), realización de pruebas (RF10), informes e imágenes (RF09) y gestión de citas del paciente (RF02).
 
 - **⚙️ Versión 1.1.0 – 9 de diciembre:** incorpora roles y permisos (RF18), auditoría (RF19), historial de pruebas (RF04), notificaciones (RF03), consulta del estado de solicitudes (RF08) y listas de espera (RF15).
 
