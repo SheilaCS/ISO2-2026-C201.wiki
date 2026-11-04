@@ -33,26 +33,31 @@ Forma parte de la fase de elaboración: convierte las solicitudes de prueba en c
 
 ### Vista estática – Diagrama de clases de análisis
 #### Aplicación Servidor
-![Clases de análisis servidor](imagen)
+
+<img width="421" height="403" alt="Captura de pantalla 2026-11-04 a las 18 04 34" src="https://github.com/user-attachments/assets/06b9b496-3afc-4bb3-ab95-73c738165197" />
+
 #### Aplicación Cliente
-![Clases de análisis cliente](imagen)
+<img width="320" height="241" alt="Captura de pantalla 2026-11-04 a las 18 05 20" src="https://github.com/user-attachments/assets/e8e483de-d428-4ae9-a12d-43523636d33d" />
 
 * * *
 
 ## Diseño
-**👤 Realizado por:** [p6 y p7]
+**👤 Realizado por:** [Sheila y Celia]
 
 ### Vista estática – Diagrama de clases de diseño
 #### Aplicación Servidor
-![Clases de diseño servidor](imagen)
+
+
 #### Aplicación Cliente
-![Clases de diseño cliente](imagen)
+
+
 
 ### Vista dinámica – Diagrama de secuencia de diseño
 #### Aplicación Servidor
-![Secuencia servidor](imagen)
+
+
+
 #### Aplicación Cliente
-![Secuencia cliente](imagen)
 
 * * *
 
@@ -65,7 +70,7 @@ Se generó el código a partir de los diagramas con ingeniería directa de Visua
 - Servidor: rama [`feature/cdu03-citas`](enlace), módulo `cdu03-citas`
 - Cliente: rama [`feature/cdu03-citas-cliente`](enlace), paquete `cliente.citas`
 
-![Captura del código](imagen)
+
 
 * * *
 
@@ -75,9 +80,11 @@ Se generó el código a partir de los diagramas con ingeniería directa de Visua
 Quien implementa una parte no la prueba. Pruebas unitarias con JUnit.
 
 #### Aplicación Servidor
-![Resultado JUnit servidor](imagen)
+
+
 #### Aplicación Cliente
-![Resultado JUnit cliente](imagen)
+
+
 
 * * *
 
@@ -85,15 +92,16 @@ Quien implementa una parte no la prueba. Pruebas unitarias con JUnit.
 
 | Fase | Responsables | Estado | Observaciones |
 |------|--------------|--------|---------------|
-| Requisitos | [p6, p7] | [ ] | Análisis textual |
-| Análisis | [p6, p7] | [ ] | Clases de análisis servidor y cliente |
-| Diseño | [p6, p7] | [ ] | Clases y secuencia de diseño |
-| Implementación | [p6 / p7] | [ ] | Código generado y revisado |
-| Pruebas | [p7 / p6] | [ ] | JUnit |
+| Requisitos | [Sheila, Celia] | [ ] | Análisis textual |
+| Análisis |[Sheila, Celia] [ ] | Clases de análisis servidor y cliente |
+| Diseño | [Sheila, Celia]  | [ ] | Clases y secuencia de diseño |
+| Implementación | [Sheila, Celia]  | [ ] | Código generado y revisado |
+| Pruebas | [Sheila, Celia]  | [ ] | JUnit |
 
 **⏱️ Horas previstas:** 25 h (requisitos 2, análisis 4, diseño 5, implementación 9, pruebas 5)
 **💰 Coste previsto:** 625 €
 **📅 Duración prevista:** 5 días laborables (9–13 nov)
 **Horas reales:** [rellenar al terminar]
+**Duración real:** 4 días laborales (3-6 nov)
 
 Planificación completa: [[Planificación]]
