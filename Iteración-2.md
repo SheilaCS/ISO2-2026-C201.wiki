@@ -73,6 +73,9 @@ Se generó el código a partir de los diagramas con ingeniería directa de Visua
 
 **Código generado**
 *   Servidor: rama `feature/cdu02-solicitudes-iteracion2`, paquete `cdu02_solicitudes`
+
+<img width="305" height="463" alt="image" src="https://github.com/user-attachments/assets/5895b428-c649-407a-af43-d80bf943e2ef" />
+
 *   Cliente: rama `feature/cdu02-solicitudes-iteracion2`, paquete `cliente.cdu02_solicitudes`
 
 <img width="353" height="600" alt="image" src="https://github.com/user-attachments/assets/51d7ebd1-4a03-48bb-aa71-e6b53ead1cf8" />
@@ -85,9 +88,8 @@ Se generó el código a partir de los diagramas con ingeniería directa de Visua
 
 Quien implementa una parte no la prueba. Pruebas unitarias con JUnit.
 
-### Aplicación Servidor
+<img width="922" height="313" alt="image" src="https://github.com/user-attachments/assets/f723ed07-805a-40a6-bb98-c07bc0b780e1" />
 
-### Aplicación Cliente
 
 ---
 
