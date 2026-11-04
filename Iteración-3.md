@@ -2,12 +2,13 @@
 
 ## 📌 ¿Qué se ha realizado en la iteración 3?
 
-El requisito funcional **RF13** se realiza mediante el casi de uso **Gestionar citas**, desarrollado por la **pareja C** (Sheila Calzado y Celia Barba). Tiene parte de **servidor** y parte de **cliente**. 
+El requisito funcional **RF13** se realiza mediante el caso de uso **CDU3 – Gestionar citas**, desarrollado por la **pareja C** (Sheila Calzado y Celia Barba). Tiene parte de servidor y parte de cliente, y ambas se han implementado en esta iteración.
 
-**RF13:** Gestionar citas (asignar, reprogramar, cancelar) a partir de las solicitudes médicas. Actor: personal administrativo. 
-Forma parte de la fase de elaboración: convierte las solicitudes de prueba en citas reales y fija el flujo de la citación del sistema. 
-**Dependencias:** necesita solicitudes (RF06, CDU2), pacientes (RF12, CDU4) y agendas (RF14, CDU6), que se desarrollan en otras iteraciones. Por eso trabaja contra interfaces acordadas y componentes simulados (*mocks*): `ServicioSolicitudes`, `ServicioPacientes` y `ServicioAgendas`. Esta iteración publica la interfaz `ServicioCitas`.
+**RF13:** Gestionar citas (asignar, reprogramar, cancelar) a partir de las solicitudes médicas. Actor: personal administrativo. Forma parte de la fase de Elaboración: convierte las solicitudes de prueba en citas reales y fija el flujo de citación del sistema.
 
+**Implementación:** el servidor expone la interfaz `IGestionCitasService`, implementada por `GestionCitasServiceImpl`, y recibe las peticiones por HTTP a través de `GestionCitasHttpServer`. El cliente es una ventana Swing (`GestionCitasGUI`) que usa `CitasHttpClient`. Las citas se guardan en memoria.
+
+**Dependencias:** necesita solicitudes (RF06, CDU2), pacientes (RF12, CDU4) y agendas (RF14, CDU6), que se desarrollan en otras iteraciones. Por eso, de momento, la solicitud y el paciente se reciben como identificadores sin comprobar que existan, y el horario ocupado se detecta comparando con otras citas. Cuando esas iteraciones estén integradas se sustituirá por sus interfaces.
 
 ## ℹ️ Índice
 1. [Requisitos](#requisitos)
