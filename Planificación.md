@@ -2,13 +2,13 @@
 
 Una vez presentados los requisitos, los casos de uso y las dependencias que existen entre ellos, el siguiente paso es decidir cómo, cuándo y con qué recursos se va a construir el sistema.Esta sección recoge esa planificación. Antes de llegar a las tablas de horas, costes y fechas, explicamos los supuestos de los que partimos y las decisiones de organización que hemos tomado, porque de ellas dependen todos los cálculos posteriores.
 
-## 3.1. Punto de partida y supuestos de la planificación
+🎯## 3.1. Punto de partida y supuestos de la planificación
 
-El objetivo de la planificación es determinar el **coste, calendario, fecha de finalización y versiones del proyecto**. Las estimaciones son aproximadas y podrán revisarse durante el desarrollo.
+El objetivo de la planificación es determinar el coste, calendario, fecha de finalización y versiones del proyecto. Las estimaciones son aproximadas y podrán revisarse durante el desarrollo.
 
-El equipo está formado por **7 personas**, sin especialidades fijas, con una dedicación de **15 horas semanales (3 horas diarias)** y un coste teórico de **25€/hora**. Todos pueden participar en las distintas disciplinas, pero quien implementa una parte del sistema no la prueba.
+El equipo está formado por 7 personas, sin especialidades fijas, con una dedicación de 15 horas semanales (3 horas diarias) y un coste teórico de 25€/hora. Todos pueden participar en las distintas disciplinas, pero quien implementa una parte del sistema no la prueba.
 
-Se utilizará **inteligencia artificial** como apoyo, con revisión humana, estimando una reducción del **30 % en el esfuerzo de implementación**. Además, se establece una **reserva de contingencia del 20 %** (118 horas y unos 2.960 €),  no incluida en el presupuesto.
+Se utilizará **inteligencia artificial** como apoyo, con revisión humana, estimando una reducción del 30 % en el esfuerzo de implementación. Además, se establece una reserva de contingencia del 20 % (118 horas y unos 2.960 €),  no incluida en el presupuesto.
 
 Los costes corresponden únicamente a recursos humanos, ya que las herramientas y modelos de IA utilizados son gratuitos o cuentan con licencias académicas.
 
@@ -17,13 +17,13 @@ Se establecen dos iteraciones especiales:
 - **Iteración 0 (inicio):** del 2 al 6 de noviembre, con un coste de 1.000 €.
 - **Iteración final (transición):** 4 días, 80 horas de esfuerzo y un coste de 2.000€.
 
-Las iteraciones de distintos grupos pueden realizarse **en paralelo**, pero las de un mismo grupo no. La construcción puede comenzar el mismo día que finaliza la elaboración. No se trabaja los fines de semana ni los festivos del 8 y 25 de diciembre y 1 de enero.
+Las iteraciones de distintos grupos pueden realizarse en paralelo, pero las de un mismo grupo no. La construcción puede comenzar el mismo día que finaliza la elaboración. No se trabaja los fines de semana ni los festivos del 8 y 25 de diciembre y 1 de enero.
 
-Las **iteraciones 1 a 22 comienzan el 9 de noviembre de 2026**.
+Las iteraciones 1 a 22 comienzan el 9 de noviembre de 2026.
 
-## 3.2. Alcance de la primera versión (MVP)
+🚀## 3.2. Alcance de la primera versión (MVP)
 
-Aunque se han planificado **22 casos de uso**, no todos estarán terminados antes de la entrega del **15 de diciembre**. Por ello, se establece una primera versión denominada **Producto Mínimo Viable (MVP)**, que permite completar el flujo clínico principal: iniciar sesión, solicitar una prueba, asignar una cita, realizarla y consultar los resultados.
+Aunque se han planificado **22 casos de uso**, no todos estarán terminados antes de la entrega del 15 de diciembre. Por ello, se establece una primera versión denominada Producto Mínimo Viable (MVP), que permite completar el flujo clínico principal: iniciar sesión, solicitar una prueba, asignar una cita, realizarla y consultar los resultados.
 
 El proyecto se divide en **tres versiones**:
 
@@ -33,11 +33,11 @@ El proyecto se divide en **tres versiones**:
 
 - **📊 Versión 1.2.0 – 24 de diciembre:** añade seguimientos periódicos (RF07 y RF22), incidencias y encuestas (RF05), estadísticas e informes (RF11, RF16 y RF21) y configuración de integraciones (RF20).
 
-Aunque la **seguridad es una prioridad**, la gestión de roles y permisos y la auditoría no se incluyen en el MVP. Como solución temporal, se utilizan **cuatro roles predefinidos** (paciente, médico, administrativo y administrador), incorporando estas funcionalidades al inicio de la segunda versión.
+Aunque la **seguridad es una prioridad**, la gestión de roles y permisos y la auditoría no se incluyen en el MVP. Como solución temporal, se utilizan cuatro roles predefinidos (paciente, médico, administrativo y administrador), incorporando estas funcionalidades al inicio de la segunda versión.
 
-Si el equipo dispone de más tiempo del previsto, **RF18 y RF19 serán los primeros casos de uso en añadirse al MVP**.
+Si el equipo dispone de más tiempo del previsto, RF18 y RF19 serán los primeros casos de uso en añadirse al MVP.
 
-## 3.3. Esfuerzo por caso de uso
+⏱️## 3.3. Esfuerzo por caso de uso
 
 Para estimar el esfuerzo, cada caso de uso se desglosa por disciplinas (r: requisitos, a: análisis, d: diseño, i: implementación y p: pruebas), separando la parte de servidor y la de cliente, y se reparte entre las personas del grupo que lo desarrolla. La suma de cada tabla es el esfuerzo de la iteración, que alimenta la Tabla ??. Las horas de implementación ya incluyen la reducción del 30 % por el uso de agentes de IA, que no se aplica al resto de disciplinas.
 
@@ -47,9 +47,9 @@ Por ejemplo, si en diseño dos personas dedican 1 hora cada una, el esfuerzo es 
 
 En el CDU2, los máximos por disciplina son 1, 2, 3, 6 y 3 horas, que suman 15 horas, es decir, 5 días. El coste es el esfuerzo total multiplicado por la tasa de 25€/hora.
 
-## 3.4. Calendario y costes
+💰## 3.4. Calendario y costes
 
-### 3.4.1. Resumen de fases
+📊### 3.4.1. Resumen de fases
 
 La Tabla 26 agrupa las iteraciones por fases del PUD, con el coste, el esfuerzo y la duración de cada una. El coste y el esfuerzo de cada fase son la suma de los de sus iteraciones.
 
@@ -63,7 +63,7 @@ La construcción termina el día 33 y la iteración final ocupa los días 34 a 3
   <img src="https://github.com/user-attachments/assets/bf91aa16-15a9-4cb6-86ae-c091f7ab138d" alt="Tabla 26: Resumen de la planificación por fases" width="400">
 </p>
 
-### 3.4.2. Calendario
+📅### 3.4.2. Calendario
 
 La **Tabla 27** muestra el calendario del proyecto, indicando las iteraciones de cada grupo (**T: trío, B: pareja B y C: pareja C**).
 
@@ -102,13 +102,13 @@ El avance y los posibles cambios se revisarán en las reuniones del equipo y se 
   <img src="https://github.com/user-attachments/assets/53bae77e-075f-455e-8752-b4a7e4cfa8e4" alt="Tabla 27: Calendario del proyecto" width="700">
 </p>
 
-### 3.4.3. Calendario de versiones
+🏷️### 3.4.3. Calendario de versiones
 
 La versión 1.0.0 (MVP, CDU1 a CDU9) termina el 26 de noviembre, con la iteración 8. La versión 1.1.0 (CDU10 a CDU15) termina el 9 de diciembre, con la iteración 14, y la versión 1.2.0 (CDU16 a CDU22) el 24 de diciembre, con la iteración 22.
 
 La iteración final cierra el proyecto el 31 de diciembre.
 
-### 3.4.4. Comparación de escenarios
+⚖️### 3.4.4. Comparación de escenarios
 
 Asimismo, comparamos el plan con otros dos escenarios. La Tabla 28 contrapone el plan solapado, en el que los tres grupos trabajan a la vez, con un escenario secuencial en el que solo se realiza una iteración cada vez.
 
