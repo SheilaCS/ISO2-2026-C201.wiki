@@ -6,9 +6,9 @@ Una vez presentados los requisitos, los casos de uso y las dependencias que exis
 
 El objetivo de la planificación es determinar el **coste, calendario, fecha de finalización y versiones del proyecto**. Las estimaciones son aproximadas y podrán revisarse durante el desarrollo.
 
-El equipo está formado por **7 personas**, sin especialidades fijas, con una dedicación de **15 horas semanales (3 horas diarias)** y un coste teórico de **25 €/hora**. Todos pueden participar en las distintas disciplinas, pero quien implementa una parte del sistema no la prueba.
+El equipo está formado por **7 personas**, sin especialidades fijas, con una dedicación de **15 horas semanales (3 horas diarias)** y un coste teórico de **25€/hora**. Todos pueden participar en las distintas disciplinas, pero quien implementa una parte del sistema no la prueba.
 
-Se utilizará **inteligencia artificial** como apoyo, con revisión humana, estimando una reducción del **30 % en el esfuerzo de implementación**. Además, se establece una **reserva de contingencia del 20 %** (118 horas y unos 2.960 €), no incluida en el presupuesto.
+Se utilizará **inteligencia artificial** como apoyo, con revisión humana, estimando una reducción del **30 % en el esfuerzo de implementación**. Además, se establece una **reserva de contingencia del 20 %** (118 horas y unos 2.960€), no incluida en el presupuesto.
 
 Los costes corresponden únicamente a recursos humanos, ya que las herramientas y modelos de IA utilizados son gratuitos o cuentan con licencias académicas.
 
