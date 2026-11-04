@@ -45,7 +45,19 @@ En cada tabla, la fila Total suma las horas de todas las personas y representa e
 
 Por ejemplo, si en diseño dos personas dedican 1 hora cada una, el esfuerzo es de 2 horas pero la disciplina dura 1. El total de horas se convierte en días laborables a razón de 3 horas diarias por persona (15 horas semanales repartidas en cinco días), redondeando hacia arriba.
 
-En el CDU2, los máximos por disciplina son 1, 2, 3, 6 y 3 horas, que suman 15 horas, es decir, 5 días. El coste es el esfuerzo total multiplicado por la tasa de 25 €/hora.
+En el CDU2, los máximos por disciplina son 1, 2, 3, 6 y 3 horas, que suman 15 horas, es decir, 5 días. El coste es el esfuerzo total multiplicado por la tasa de  25 €/hora.
+
+## 3.4. Calendario y costes
+
+### 3.4.1. Resumen de fases
+
+La Tabla 26 agrupa las iteraciones por fases del PUD, con el coste, el esfuerzo y la duración de cada una. El coste y el esfuerzo de cada fase son la suma de los de sus iteraciones.
+
+Los días, en cambio, no se pueden sumar sin más, porque los tres grupos trabajan a la vez y sus iteraciones se solapan en el tiempo. Cada grupo empieza su siguiente iteración el día después de terminar la suya, sin esperar a los demás.
+
+Por eso la elaboración ocupa los días 1 a 5, y la construcción empieza el día 5, cuando el trío inicia la iteración 4 mientras las parejas B y C terminan las iteraciones 2 y 3. Es la única ocasión en que una fase empieza el mismo día en que termina la anterior, y la aceptamos para no dejar a un grupo parado.
+
+La construcción termina el día 33 y la iteración final ocupa los días 34 a 37. Como consecuencia, las duraciones de las fases suman 43 días, pero el proyecto dura **42 días laborables**: 5 de la iteración 0, que se realiza la semana anterior, y 37 desde el 9 de noviembre.
 
 <p align="center">
   <img src="https://github.com/user-attachments/assets/bf91aa16-15a9-4cb6-86ae-c091f7ab138d" alt="Tabla 26: Resumen de la planificación por fases" width="400">
