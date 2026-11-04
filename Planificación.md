@@ -48,6 +48,6 @@ Por ejemplo, si en diseño dos personas dedican 1 hora cada una, el esfuerzo es 
 En el CDU2, los máximos por disciplina son 1, 2, 3, 6 y 3 horas, que suman 15 horas, es decir, 5 días. El coste es el esfuerzo total multiplicado por la tasa de 25 €/hora.
 
 <p align="center">
-  <img src="https://github.com/user-attachments/assets/bf91aa16-15a9-4cb6-86ae-c091f7ab138d" alt="Tabla 26: Resumen de la planificación por fases" width="550">
+  <img src="https://github.com/user-attachments/assets/bf91aa16-15a9-4cb6-86ae-c091f7ab138d" alt="Tabla 26: Resumen de la planificación por fases" width="400">
 </p>
 
