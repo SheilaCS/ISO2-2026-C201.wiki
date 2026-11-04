@@ -21,7 +21,7 @@ Las iteraciones de distintos grupos pueden realizarse **en paralelo**, pero las 
 
 Las **iteraciones 1 a 22 comienzan el 9 de noviembre de 2026**.
 
-### 3.2.1. Alcance de la primera versión (MVP)
+## 3.2. Alcance de la primera versión (MVP)
 
 Aunque se han planificado **22 casos de uso**, no todos estarán terminados antes de la entrega del **15 de diciembre**. Por ello, se establece una primera versión denominada **Producto Mínimo Viable (MVP)**, que permite completar el flujo clínico principal: iniciar sesión, solicitar una prueba, asignar una cita, realizarla y consultar los resultados.
 
@@ -37,7 +37,7 @@ Aunque la **seguridad es una prioridad**, la gestión de roles y permisos y la a
 
 Si el equipo dispone de más tiempo del previsto, **RF18 y RF19 serán los primeros casos de uso en añadirse al MVP**.
 
-## 3.4. Esfuerzo por caso de uso
+## 3.3. Esfuerzo por caso de uso
 
 Para estimar el esfuerzo, cada caso de uso se desglosa por disciplinas (r: requisitos, a: análisis, d: diseño, i: implementación y p: pruebas), separando la parte de servidor y la de cliente, y se reparte entre las personas del grupo que lo desarrolla. La suma de cada tabla es el esfuerzo de la iteración, que alimenta la Tabla ??. Las horas de implementación ya incluyen la reducción del 30 % por el uso de agentes de IA, que no se aplica al resto de disciplinas.
 
