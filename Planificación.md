@@ -36,3 +36,14 @@ El proyecto se divide en **tres versiones**:
 Aunque la **seguridad es una prioridad**, la gestión de roles y permisos y la auditoría no se incluyen en el MVP. Como solución temporal, se utilizan **cuatro roles predefinidos** (paciente, médico, administrativo y administrador), incorporando estas funcionalidades al inicio de la segunda versión.
 
 Si el equipo dispone de más tiempo del previsto, **RF18 y RF19 serán los primeros casos de uso en añadirse al MVP**.
+
+## 3.4. Esfuerzo por caso de uso
+
+Para estimar el esfuerzo, cada caso de uso se desglosa por disciplinas (r: requisitos, a: análisis, d: diseño, i: implementación y p: pruebas), separando la parte de servidor y la de cliente, y se reparte entre las personas del grupo que lo desarrolla. La suma de cada tabla es el esfuerzo de la iteración, que alimenta la Tabla ??. Las horas de implementación ya incluyen la reducción del 30 % por el uso de agentes de IA, que no se aplica al resto de disciplinas.
+
+En cada tabla, la fila Total suma las horas de todas las personas y representa el esfuerzo, del que sale el coste. La duración se calcula aparte: para cada disciplina se toma la persona que más horas dedica (sumando sus horas de servidor y de cliente), porque las demás trabajan a la vez, y se suman esos cinco máximos.
+
+Por ejemplo, si en diseño dos personas dedican 1 hora cada una, el esfuerzo es de 2 horas pero la disciplina dura 1. El total de horas se convierte en días laborables a razón de 3 horas diarias por persona (15 horas semanales repartidas en cinco días), redondeando hacia arriba.
+
+En el CDU2, los máximos por disciplina son 1, 2, 3, 6 y 3 horas, que suman 15 horas, es decir, 5 días. El coste es el esfuerzo total multiplicado por la tasa de 25 €/hora.
+
