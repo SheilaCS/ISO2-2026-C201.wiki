@@ -60,7 +60,7 @@ El requisito funcional RF06 se realiza mediante el caso de uso **Solicitar Prueb
 
 👤 **Realizado por: [Miriam Gómez (servidor) y Yasmine Hamzat (cliente)]**
 
-Se generó el código a partir de los diagramas con ingeniería directa de Visual Paradigm y/o con agente de IA, y lo revisó una persona antes de integrarlo.
+Se generó el código a partir de los diagramas con ingeniería directa de Visual Paradigm.
 
 **Código generado**
 *   Servidor: rama `feature/cdu02-solicitudes-iteracion2`, paquete `cdu02_solicitudes`
