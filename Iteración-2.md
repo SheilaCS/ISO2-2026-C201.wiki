@@ -75,6 +75,8 @@ Se generó el código a partir de los diagramas con ingeniería directa de Visua
 *   Servidor: rama `feature/cdu02-solicitudes-iteracion2`, paquete `cdu02_solicitudes`
 *   Cliente: rama `feature/cdu02-solicitudes-iteracion2`, paquete `cliente.cdu02_solicitudes`
 
+<img width="353" height="600" alt="image" src="https://github.com/user-attachments/assets/51d7ebd1-4a03-48bb-aa71-e6b53ead1cf8" />
+
 ---
 
 ## Pruebas
