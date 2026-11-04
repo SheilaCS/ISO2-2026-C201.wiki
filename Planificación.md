@@ -57,7 +57,7 @@ Los días, en cambio, no se pueden sumar sin más, porque los tres grupos trabaj
 
 Por eso la elaboración ocupa los días 1 a 5, y la construcción empieza el día 5, cuando el trío inicia la iteración 4 mientras las parejas B y C terminan las iteraciones 2 y 3. Es la única ocasión en que una fase empieza el mismo día en que termina la anterior, y la aceptamos para no dejar a un grupo parado.
 
-La construcción termina el día 33 y la iteración final ocupa los días 34 a 37. Como consecuencia, las duraciones de las fases suman 43 días, pero el proyecto dura **42 días laborables**: 5 de la iteración 0, que se realiza la semana anterior, y 37 desde el 9 de noviembre.
+La construcción termina el día 33 y la iteración final ocupa los días 34 a 37. Como consecuencia, las duraciones de las fases suman 43 días, pero el proyecto dura 42 días laborables: 5 de la iteración 0, que se realiza la semana anterior, y 37 desde el 9 de noviembre.
 
 <p align="center">
   <img src="https://github.com/user-attachments/assets/bf91aa16-15a9-4cb6-86ae-c091f7ab138d" alt="Tabla 26: Resumen de la planificación por fases" width="400">
