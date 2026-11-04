@@ -45,7 +45,7 @@ En cada tabla, la fila Total suma las horas de todas las personas y representa e
 
 Por ejemplo, si en diseño dos personas dedican 1 hora cada una, el esfuerzo es de 2 horas pero la disciplina dura 1. El total de horas se convierte en días laborables a razón de 3 horas diarias por persona (15 horas semanales repartidas en cinco días), redondeando hacia arriba.
 
-En el CDU2, los máximos por disciplina son 1, 2, 3, 6 y 3 horas, que suman 15 horas, es decir, 5 días. El coste es el esfuerzo total multiplicado por la tasa de  25 €/hora.
+En el CDU2, los máximos por disciplina son 1, 2, 3, 6 y 3 horas, que suman 15 horas, es decir, 5 días. El coste es el esfuerzo total multiplicado por la tasa de    25 €/hora.
 
 ## 3.4. Calendario y costes
 
