@@ -15,7 +15,7 @@ Los costes corresponden únicamente a recursos humanos, ya que las herramientas 
 Se establecen dos iteraciones especiales:
 
 - **Iteración 0 (inicio):** del 2 al 6 de noviembre, con un coste de 1.000 €.
-- **Iteración final (transición):** 4 días, 80 horas de esfuerzo y un coste de 2.000 €.
+- **Iteración final (transición):** 4 días, 80 horas de esfuerzo y un coste de  2.000 €.
 
 Las iteraciones de distintos grupos pueden realizarse **en paralelo**, pero las de un mismo grupo no. La construcción puede comenzar el mismo día que finaliza la elaboración. No se trabaja los fines de semana ni los festivos del 8 y 25 de diciembre y 1 de enero.
 
