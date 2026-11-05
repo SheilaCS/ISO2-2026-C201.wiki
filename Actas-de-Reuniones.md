@@ -74,10 +74,7 @@ Tarea 3: Desarrollo de las funcionalidades del proyecto
 - Se acordó utilizar **Google Gemini** como herramienta de inteligencia artificial de referencia para todos los integrantes del equipo.
 
 
-
-# 📆 Segunda Acta - 27/10/2026
-
-
+# 📆 Segunda Acta - 05/11/2026
 
 ## 👥 Participantes (7)
 
@@ -91,11 +88,61 @@ Tarea 3: Desarrollo de las funcionalidades del proyecto
 
 ## 🕑 1. Inicio de la reunión
 
-
+La reunión estuvo dirigida por Sheila Calzado Salcedo.
 
 ## 📑 2. Temas tratados
 
+**Tarea 1: Organización del trabajo de teoría y laboratorio**
 
+**💬 Discusión:**
 
+- Se aclaró que el proyecto de Ingeniería del Software se divide en dos partes diferenciadas: la parte teórica y la parte práctica correspondiente al laboratorio.
+- Se explicó que ambas partes requieren trabajos y documentación específicos.
+- Se recordó la distribución de responsabilidades acordada anteriormente para desarrollar los apartados teóricos de calidad y gestión de configuración.
 
+**📌 Conclusiones:**
+
+- Se estableció la necesidad de diferenciar claramente las tareas correspondientes a teoría y laboratorio para facilitar la organización del trabajo y evitar confusiones entre los integrantes.
+
+**Tarea 2: Elaboración de la documentación teórica**
+
+**💬 Discusión:**
+
+- Se recordó que Miriam y Yasmine estaban encargadas del apartado relacionado con la gestión de calidad.
+- Se indicó que Mateo, Juan Manuel y Tomás tenían asignada la parte de gestión de configuración.
+
+**📌 Conclusiones:**
+
+- Cada grupo deberá completar los apartados teóricos que tenga asignados, adaptándolos a las características y necesidades del proyecto.
+
+**Tarea 2: Revisión del estado de la documentación**
+
+**💬 Discusión:**
+
+- Mateo informó de que el apartado de gestión de configuración se había trabajado el día anterior y se encontraba prácticamente terminado.
+- Tomás comentó que todavía tenía pendientes algunos elementos para completar su parte.
+- Se indicó que parte de la información ya se había incorporado al documento Word compartido.
+- Se aclaró que los apartados elaborados por Sheila y Celia no aparecían en el Word porque ya habían sido preparados en otro formato y compartidos mediante un archivo PDF.
+
+**📌 Conclusiones:**
+
+- Los integrantes deberán finalizar los apartados pendientes e incorporar al documento compartido la información correspondiente a sus responsabilidades.
+- Se continuará revisando el contenido para asegurar que la documentación esté completa.
+
+**Tarea 5: Revisión del desarrollo de las iteraciones 2 y 3 y planificación de las pruebas de integración**
+
+**💬 Discusión:**
+
+- Se informó de que Celia y Sheila habían finalizado el desarrollo de la **Iteración 3: Gestión de citas (RF13)**, completando tanto la parte del cliente como la del servidor.
+- Se comentó que Miriam y Yasmine también habían finalizado el desarrollo de la **Iteración 2: Solicitud de pruebas (RF6)**, implementando el código correspondiente al cliente y al servidor.
+- Ambos grupos explicaron algunos aspectos relacionados con el funcionamiento y la implementación del código de sus respectivas iteraciones.
+- Se indicó que toda la información y documentación correspondiente a las iteraciones 2 y 3 ya se había incorporado a la Wiki de GitHub, en los apartados específicos de cada iteración.
+- Se planteó que, una vez finalizado el código de todas las iteraciones, sería necesario realizar pruebas conjuntas para comprobar que los desarrollos de cada grupo funcionan correctamente en los equipos de los demás integrantes.
+- Se propuso dedicar la siguiente reunión a realizar estas comprobaciones y verificar la compatibilidad e integración de las diferentes funcionalidades antes de incorporar todo el código al repositorio común.
+
+**📌 Conclusiones:**
+
+- Se confirmó la finalización del desarrollo del cliente y del servidor de las iteraciones 2 y 3, así como la incorporación de su documentación a la Wiki de GitHub.
+- Se acordó que, en la próxima reunión, una vez completadas todas las iteraciones, se realizarán pruebas conjuntas para comprobar el correcto funcionamiento del código desarrollado por cada grupo.
+- Tras verificar que las funcionalidades funcionan correctamente en los equipos de los distintos integrantes, se procederá a integrar y subir el código al repositorio común de GitHub.
 
