@@ -34,11 +34,11 @@ El requisito funcional **RF13** se realiza mediante el caso de uso **CDU3 – Ge
 
 ### Vista estática – Diagrama de clases de análisis
 #### Aplicación Servidor
-<img width="969" height="429" alt="Captura de pantalla 2026-11-04 a las 22 46 47" src="https://github.com/user-attachments/assets/ce9c9de5-e966-4915-97a1-a5cd993de3b4" />
+<img width="952" height="125" alt="Captura de pantalla 2026-11-04 a las 22 47 08" src="https://github.com/user-attachments/assets/878cb390-0ed6-4e5d-95e4-51958bf177b4" />
 
 
 #### Aplicación Cliente
-<img width="604" height="649" alt="Captura de pantalla 2026-11-04 a las 22 45 52" src="https://github.com/user-attachments/assets/cdbb067b-0e69-4a5d-81db-c49b064bf955" />
+<img width="954" height="102" alt="Captura de pantalla 2026-11-04 a las 22 47 31" src="https://github.com/user-attachments/assets/4ea6a349-cfb1-4b91-9c1e-cd3887263698" />
 
 
 
@@ -49,12 +49,10 @@ El requisito funcional **RF13** se realiza mediante el caso de uso **CDU3 – Ge
 
 ### Vista estática – Diagrama de clases de diseño
 #### Aplicación Servidor
-<img width="952" height="125" alt="Captura de pantalla 2026-11-04 a las 22 47 08" src="https://github.com/user-attachments/assets/878cb390-0ed6-4e5d-95e4-51958bf177b4" />
-
-
+<img width="969" height="429" alt="Captura de pantalla 2026-11-04 a las 22 46 47" src="https://github.com/user-attachments/assets/ce9c9de5-e966-4915-97a1-a5cd993de3b4" />
 
 #### Aplicación Cliente
-<img width="954" height="102" alt="Captura de pantalla 2026-11-04 a las 22 47 31" src="https://github.com/user-attachments/assets/4ea6a349-cfb1-4b91-9c1e-cd3887263698" />
+<img width="604" height="649" alt="Captura de pantalla 2026-11-04 a las 22 45 52" src="https://github.com/user-attachments/assets/cdbb067b-0e69-4a5d-81db-c49b064bf955" />
 
 
 
@@ -63,7 +61,7 @@ El requisito funcional **RF13** se realiza mediante el caso de uso **CDU3 – Ge
 <img width="962" height="340" alt="Captura de pantalla 2026-11-04 a las 22 48 05" src="https://github.com/user-attachments/assets/dd8cc2b4-7642-4004-b4ac-2d48eea47f84" />
 
 
-#### Aplicación
+#### Aplicación Cliente
 <img width="954" height="502" alt="Captura de pantalla 2026-11-04 a las 22 48 29" src="https://github.com/user-attachments/assets/dc0bf000-4bbe-4a74-9601-1cd0645eff60" />
  Cliente
 
