@@ -76,6 +76,8 @@ Tarea 3: Desarrollo de las funcionalidades del proyecto
 
 # 📆 Segunda Acta - 05/11/2026
 
+[Informe de asistencia 11/05/26.csv](https://github.com/user-attachments/files/34419885/Meeting.-.Informe.de.asistencia.11-05-26.csv)
+
 ## 👥 Participantes (7)
 
 - SHEILA CALZADO SALCEDO
