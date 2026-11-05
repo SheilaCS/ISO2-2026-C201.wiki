@@ -104,17 +104,6 @@ La reunión estuvo dirigida por Sheila Calzado Salcedo.
 
 - Se estableció la necesidad de diferenciar claramente las tareas correspondientes a teoría y laboratorio para facilitar la organización del trabajo y evitar confusiones entre los integrantes.
 
-**Tarea 2: Elaboración de la documentación teórica**
-
-**💬 Discusión:**
-
-- Se recordó que Miriam y Yasmine estaban encargadas del apartado relacionado con la gestión de calidad.
-- Se indicó que Mateo, Juan Manuel y Tomás tenían asignada la parte de gestión de configuración.
-
-**📌 Conclusiones:**
-
-- Cada grupo deberá completar los apartados teóricos que tenga asignados, adaptándolos a las características y necesidades del proyecto.
-
 **Tarea 2: Revisión del estado de la documentación**
 
 **💬 Discusión:**
