@@ -74,4 +74,27 @@ Tarea 3: Desarrollo de las funcionalidades del proyecto
 - Se acordó utilizar **Google Gemini** como herramienta de inteligencia artificial de referencia para todos los integrantes del equipo.
 
 
+# 📆 Segunda Acta - 27/10/2026
+
+
+
+## 👥 Participantes (7)
+
+- SHEILA CALZADO SALCEDO
+- CELIA BARBA GARCÍA
+- MIRIAM GÓMEZ PALOMARES
+- YASMINE HAMZAT ADROU-BAKKALI
+- JUAN MANUEL FERRERO MARTÍN
+- MATEO BRETAÑO VILLAMOR
+- TOMÁS RODRÍGUEZ BORDALLO
+
+## 🕑 1. Inicio de la reunión
+
+
+
+## 📑 2. Temas tratados
+
+
+
+
 
