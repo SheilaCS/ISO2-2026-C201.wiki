@@ -2,16 +2,13 @@
 
 ## 📌 ¿Qué se ha realizado en la iteración 1?
 
-El requisito funcional **RF01** se realiza mediante el caso de uso **Iniciar sesión**, asignado al trío formado por Juan Manuel Ferrero, Mateo Bretaño y Tomás Rodríguez.
+El requisito funcional **RF01** se realiza mediante el caso de uso **CDU1 – Iniciar sesión**, desarrollado por el trío formado por Juan Manuel Ferrero, Mateo Bretaño y Tomás Rodríguez. Juanma y Mateo se encargan del código y Tomás de los diagramas.
 
-**RF01:** iniciar sesión mediante SSO corporativo.  
-**Actores:** paciente, médico, personal administrativo y administrador.
+**RF01:** iniciar sesión mediante SSO corporativo. Actores: paciente, médico, personal administrativo y administrador. Forma parte de la fase de Elaboración y establece la identificación del usuario y la obtención de su rol.
 
-Forma parte de la fase de elaboración y establece la base de identificación de los usuarios.
+**Implementación:** el servidor expone `IAutenticacionService`, implementada por `AutenticacionServiceImpl`. El cliente utiliza una ventana Swing (`LoginGUI`) y el adaptador `ServicioAutenticacionServidor`. La comunicación se realiza mediante llamadas Java locales, dentro del mismo proceso, sin HTTP.
 
-**Dependencias:** la integración real con el SSO depende de RF20. Inicialmente utilizamos autenticación simulada y roles predefinidos.
-
-Actualmente está implementada la parte cliente con un servicio simulado. La iteración continúa en desarrollo.
+**Dependencias:** la integración real con el SSO corresponde a RF20. Por ello, inicialmente utilizamos usuarios ficticios y cuatro roles predefinidos. El cliente ya está conectado al servicio de autenticación de demostración del módulo servidor.
 
 ## ℹ️ Índice
 
@@ -24,181 +21,138 @@ Actualmente está implementada la parte cliente con un servicio simulado. La ite
 
 ## Requisitos
 
-👤 **Responsables:** Juan Manuel, Mateo y Tomás.
+👤 **Responsables:** Juanma, Mateo y Tomás.
 
 ### Análisis textual del caso de uso
 
-| Elemento | Descripción |
-|---|---|
-| Caso de uso | CU01 — Iniciar sesión. |
-| Requisito | RF01. |
-| Actores | Todos los tipos de usuario. |
-| Objetivo | Identificar al usuario y obtener su rol. |
-| Precondición | El usuario no tiene una sesión iniciada en la pantalla. |
-| Flujo principal | Introducir credenciales, solicitar autenticación y recibir la sesión si el acceso es correcto. |
-| Alternativas | Campos vacíos o credenciales rechazadas. |
-| Resultado correcto | El cliente conserva el identificador y el rol recibidos. |
-| Alcance inicial | Autenticación simulada; integración real con SSO pendiente. |
-
-Esta especificación debe revisarse conjuntamente antes de cerrar la iteración.
+[Insertar tabla o captura de la especificación del CDU1: actores, precondiciones, flujo principal, alternativas y resultado.]
 
 ## Análisis
 
-👤 **Responsables:** pendientes de concretar en el reparto del equipo.
+👤 **Responsable de los diagramas:** Tomás.  
+👥 **Revisión conjunta:** Juanma y Mateo.
 
-Vista estática — Diagrama de clases de análisis.
+### Vista estática – Diagrama de clases de análisis
 
-### Aplicación Servidor
+#### Aplicación Servidor
 
-Responsable de comprobar la identidad y determinar el usuario y su rol.
+[Insertar diagrama de clases de análisis del servidor.]
 
-**Pendiente:** completar el análisis e incorporar el diagrama correspondiente.
+#### Aplicación Cliente
 
-### Aplicación Cliente
-
-Recoge las credenciales, solicita la autenticación y presenta el resultado.
-
-Se identifican la pantalla de acceso, el servicio de autenticación y los datos de sesión.
-
-**Pendiente:** revisar el análisis e incorporar el diagrama correspondiente.
+[Insertar diagrama de clases de análisis del cliente.]
 
 ## Diseño
 
-👤 **Responsables:** pendientes de concretar en el reparto del equipo.
+👤 **Responsable de los diagramas:** Tomás.  
+👥 **Revisión de correspondencia con el código:** Juanma y Mateo.
 
-Vista estática — Diagrama de clases de diseño.
+### Vista estática – Diagrama de clases de diseño
 
-### Aplicación Servidor
+#### Aplicación Servidor
 
-**Pendiente:** documentar el diseño del servidor y su integración con el cliente.
+[Insertar diagrama con IAutenticacionService, AutenticacionServiceImpl, Sesion y Rol.]
 
-### Aplicación Cliente
+#### Aplicación Cliente
 
-| Elemento | Responsabilidad |
-|---|---|
-| `LoginGUI` | Mostrar el formulario, validar campos y presentar el resultado. |
-| `ServicioAutenticacion` | Definir la operación utilizada por la pantalla. |
-| `ServicioAutenticacionSimulado` | Simular la autenticación mientras se prepara la integración. |
-| `SesionUsuario` | Conservar el identificador y el rol. |
+[Insertar diagrama con LoginGUI, ServicioAutenticacion, ServicioAutenticacionServidor, ServicioAutenticacionSimulado y SesionUsuario.]
 
-**Pendiente:** incorporar el diagrama de clases revisado.
+### Vista dinámica – Diagrama de secuencia de diseño
 
-### Contrato de autenticación
+#### Aplicación Servidor
 
-La interfaz actual del cliente es:
+[Insertar secuencia de comprobación de credenciales y devolución de sesión o rechazo.]
 
-```java
-SesionUsuario iniciarSesion(String usuario, char[] clave);
-```
+#### Aplicación Cliente
 
-- **Entrada:** usuario y contraseña.
-- **Acceso correcto:** devuelve una sesión con identificador y rol.
-- **Acceso rechazado:** devuelve `null`.
-
-Este contrato sirve como base para coordinar ambas partes. Falta concretar el mecanismo de comunicación con el servidor y completar el tratamiento de entradas inválidas y fallos técnicos.
-
-### Vista dinámica — Diagrama de secuencia de diseño
-
-Flujo previsto:
-
-1. El usuario introduce sus credenciales.
-2. La pantalla comprueba que los campos están completos.
-3. El cliente solicita la autenticación.
-4. El servicio devuelve una sesión o rechaza el acceso.
-5. La pantalla muestra el resultado y conserva la sesión si corresponde.
-
-**Pendiente:** incorporar el diagrama de secuencia revisado.
+[Insertar secuencia desde el botón de inicio de sesión, pasando por el adaptador, hasta mostrar la respuesta.]
 
 ## Implementación
 
-👤 **Realizado por:** Mateo Bretaño — parte cliente.
+👤 **Realizado por:** Mateo (cliente) y Juanma (servidor e integración).
 
-Se ha implementado el cliente en Java Swing con apoyo de IA. No se ha generado mediante ingeniería directa de Visual Paradigm.
+El cliente se ha implementado en Java Swing con apoyo de IA. Ambas partes se han conectado mediante un adaptador, manteniendo separadas la pantalla y la comprobación de credenciales.
 
 ### Aplicación Servidor
 
-**Pendiente:** incorporar la implementación y enlazar su rama y pull request.
+- **Rama:** `feature/CU01-servidor`.
+- **Paquete:** `com.sescam.radiodiagnostico.autenticacion`.
+- **Servicio:** `AutenticacionServiceImpl`.
+
+El servidor comprueba las credenciales ficticias y devuelve una sesión con el identificador y el rol. Si rechaza el acceso, devuelve `Optional.empty()`.
+
+[Insertar captura del código del servicio de autenticación del servidor.]
 
 ### Aplicación Cliente
 
 - **Rama:** `feature/CU01-cliente`.
 - **Paquete:** `com.sescam.radiodiagnostico.cliente.autenticacion`.
-- **Pull request:** [#34](https://github.com/SheilaCS/ISO2-2026-C201/pull/34).
+- **Pantalla:** `LoginGUI`.
+- **Adaptador:** `ServicioAutenticacionServidor`.
 
-Funcionalidades implementadas:
+El cliente valida los campos vacíos, solicita la autenticación y muestra el resultado. El adaptador convierte la sesión del servidor en `SesionUsuario`, o devuelve `null` si el acceso se rechaza.
 
-- Formulario de usuario y contraseña.
-- Validación de campos vacíos.
-- Mensajes de acceso correcto e incorrecto.
-- Conservación del identificador y rol.
-- Separación entre pantalla y servicio mediante una interfaz.
+[Insertar captura del código del cliente y del adaptador.]
 
-La implementación actual utiliza un servicio simulado:
+[Insertar captura de la pantalla con acceso correcto.]
 
-| Usuario de demostración | Contraseña | Rol |
+### Integración
+
+La rama `feature/CU01-integracion` reúne ambas partes. Las modificaciones se han incorporado a `develop` mediante las PR [#34](https://github.com/SheilaCS/ISO2-2026-C201/pull/34) y [#35](https://github.com/SheilaCS/ISO2-2026-C201/pull/35).
+
+Los usuarios de demostración son:
+
+| Usuario | Contraseña | Rol |
 |---|---|---|
+| `paciente.demo` | `demo` | `PACIENTE` |
 | `medico.demo` | `demo` | `MEDICO` |
-
-Los datos son ficticios. Todavía no existe conexión con la aplicación servidor ni con el SSO corporativo.
+| `administrativo.demo` | `demo` | `ADMINISTRATIVO` |
+| `admin.demo` | `demo` | `ADMINISTRADOR` |
 
 ## Pruebas
 
-👤 **Preparación y ejecución inicial:** Mateo Bretaño.  
-👤 **Revisión y verificación independiente:** pendiente de un compañero.
+👤 **Código de pruebas:** Juanma y Mateo.  
+👤 **Comprobación manual de la integración:** Mateo.
 
-Las pruebas actuales comprueban el cliente y su simulación, no la integración cliente-servidor.
+Se han ejecutado pruebas unitarias con JUnit y pruebas manuales de la pantalla conectada al servicio del servidor.
 
-### Pruebas manuales
+| Clase de pruebas | Número |
+|---|---:|
+| `AutenticacionServiceImplTest` | 5 |
+| `ServicioAutenticacionServidorTest` | 2 |
+| `ServicioAutenticacionSimuladoTest` | 3 |
+| **Total** | **10** |
 
-| Caso | Resultado esperado |
-|---|---|
-| Campos vacíos | Solicita completar usuario y contraseña. |
-| Credenciales incorrectas | Muestra un mensaje de acceso rechazado. |
-| Credenciales de demostración | Muestra acceso correcto con identificador y rol. |
+**Resultado:** 10 pruebas ejecutadas, sin fallos, errores ni pruebas omitidas.
 
-### Pruebas unitarias con JUnit
+Las pruebas del adaptador utilizan un servidor falso. La conexión con el servicio de demostración se ha comprobado manualmente desde la pantalla.
 
-Clase: `ServicioAutenticacionSimuladoTest`.
+Se han probado correctamente los cuatro usuarios y sus roles, una contraseña incorrecta, un usuario desconocido y los campos de usuario y contraseña vacíos.
 
-| Prueba | Resultado |
-|---|---|
-| Credenciales correctas | Devuelve la sesión y el rol esperados. |
-| Contraseña incorrecta | Devuelve `null`. |
-| Usuario desconocido | Devuelve `null`. |
+[Insertar capturas de los resultados JUnit del servidor y del cliente.]
 
-**Resultado local:** 3 pruebas ejecutadas, 0 fallos, 0 errores y 0 omitidas.
+[Insertar captura de BUILD SUCCESS.]
 
-Construcción ejecutada desde el POM padre:
+[Insertar captura de la pantalla mostrando un acceso rechazado.]
 
-```bash
-mvn clean verify
-```
-
-**Resultado:** `BUILD SUCCESS`.
-
-**Pendiente:** incorporar las evidencias de ejecución, realizar la verificación independiente y probar la integración con el servidor.
+La verificación independiente de las partes debe quedar registrada conforme al reparto y al plan del equipo.
 
 ## 📊 Resumen de la Iteración 1
 
 | Fase | Responsables | Estado | Observaciones |
 |---|---|---|---|
-| Requisitos | Juan Manuel, Mateo y Tomás | En revisión | Especificación inicial del inicio de sesión. |
-| Análisis | Por concretar | Pendiente | Completar y revisar los diagramas de análisis. |
-| Diseño | Por concretar | Parcial | Interfaz local del cliente definida; integración y diagramas pendientes. |
-| Implementación | Mateo: cliente; servidor por documentar | Parcial | Cliente con autenticación simulada y PR abierta. |
-| Pruebas | Mateo: ejecución inicial; revisor por asignar | Parcial | Tres JUnit superadas; verificación independiente e integración pendientes. |
+| Requisitos | Juanma, Mateo y Tomás | En revisión | Completar y revisar el análisis textual. |
+| Análisis | Tomás | Pendiente de incorporar | Clases de análisis de servidor y cliente. |
+| Diseño | Tomás; revisión de Juanma y Mateo | Pendiente de incorporar | Clases y secuencias de diseño. |
+| Implementación | Juanma y Mateo | Hecho | Cliente y servidor de demostración integrados en develop. |
+| Pruebas | Juanma y Mateo | Ejecutadas | 10 JUnit y ocho casos manuales correctos; completar evidencias y verificación independiente. |
 
 ⏱️ **Horas previstas:** consultar la planificación.  
 💰 **Coste previsto:** consultar la planificación.  
 📅 **Duración prevista:** consultar la planificación.  
-**Horas reales:** registrar el tiempo dedicado por cada integrante.  
+**Horas reales:** completar con el registro del equipo.  
 **Duración real:** completar al cerrar la iteración.
 
-### 🔗 Seguimiento
+**Seguimiento:** [Issue #9](https://github.com/SheilaCS/ISO2-2026-C201/issues/9).
 
-- [Issue #9 — Entregar Iteración 1 (RF01)](https://github.com/SheilaCS/ISO2-2026-C201/issues/9).
-- [Rama del cliente](https://github.com/SheilaCS/ISO2-2026-C201/tree/feature/CU01-cliente).
-- [Pull request #34](https://github.com/SheilaCS/ISO2-2026-C201/pull/34).
-- [Planificación](https://github.com/SheilaCS/ISO2-2026-C201/wiki/Planificaci%C3%B3n).
-
-> La iteración no se considera terminada hasta completar la revisión, la integración y las pruebas del caso de uso.
+**Planificación completa:** [Planificación](https://github.com/SheilaCS/ISO2-2026-C201/wiki/Planificaci%C3%B3n).
