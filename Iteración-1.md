@@ -69,9 +69,9 @@ El requisito funcional **RF01** se realiza mediante el caso de uso **CDU1 – In
 
 ## Implementación
 
-👤 **Realizado por:** Mateo (cliente) y Juanma (servidor e integración).
+👤 **Realizado por:** Mateo (cliente) y Juanma (servidor).
 
-El cliente se ha implementado en Java Swing con apoyo de IA. Ambas partes se han conectado mediante un adaptador, manteniendo separadas la pantalla y la comprobación de credenciales.
+El cliente se ha implementado en Java Swing. Ambas partes se han conectado mediante un adaptador, manteniendo separadas la pantalla y la comprobación de credenciales.
 
 ### Aplicación Servidor
 
