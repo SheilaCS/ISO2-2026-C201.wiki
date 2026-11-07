@@ -55,7 +55,7 @@ El requisito funcional **RF01** se realiza mediante el caso de uso **CDU1 – In
 
 #### Aplicación Cliente
 
-[Insertar diagrama con LoginGUI, ServicioAutenticacion, ServicioAutenticacionServidor, ServicioAutenticacionSimulado y SesionUsuario.]
+<img width="1548" height="580" alt="image" src="https://github.com/user-attachments/assets/e788e339-8402-461d-865a-96ee7484eaed" />
 
 ### Vista dinámica – Diagrama de secuencia de diseño
 
