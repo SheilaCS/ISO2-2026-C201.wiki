@@ -51,7 +51,7 @@ El requisito funcional **RF01** se realiza mediante el caso de uso **CDU1 – In
 
 #### Aplicación Servidor
 
-<img width="1499" height="653" alt="image" src="https://github.com/user-attachments/assets/29104057-cba6-49cb-8fe4-c7a41087267c" />
+<img width="1175" height="485" alt="image" src="https://github.com/user-attachments/assets/fd39f0a5-d42e-44ee-bed8-93fccdd96fa9" />
 
 #### Aplicación Cliente
 
