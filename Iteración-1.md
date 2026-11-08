@@ -44,7 +44,7 @@ El requisito funcional **RF01** se realiza mediante el caso de uso **CDU1 – In
 
 ## Diseño
 
-👤 **Responsable de los diagramas:** Tomás.  
+👤 **Responsable de los diagramas:** Tomás, Juan Manuel y Mateo.  
 👥 **Revisión de correspondencia con el código:** Juan Manuel y Mateo.
 
 ### Vista estática – Diagrama de clases de diseño
@@ -112,7 +112,7 @@ Los usuarios de demostración son:
 ## Pruebas
 
 👤 **Código de pruebas:** Juan Manuel y Mateo.  
-👤 **Comprobación manual de la integración:** Mateo.
+
 
 Se han ejecutado pruebas unitarias con JUnit y pruebas manuales de la pantalla conectada al servicio del servidor.
 
