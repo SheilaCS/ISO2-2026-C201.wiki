@@ -57,16 +57,29 @@ El requisito funcional **RF01** se realiza mediante el caso de uso **CDU1 – In
 
 <img width="1548" height="580" alt="image" src="https://github.com/user-attachments/assets/e788e339-8402-461d-865a-96ee7484eaed" />
 
-### Vista dinámica – Diagrama de secuencia de diseño
+### Vista dinámica – Diagramas de secuencia de diseño
+
+Los diagramas representan el flujo de inicio de sesión del servidor y del cliente, incluyendo la validación de los datos, la aceptación o el rechazo del acceso y la limpieza de la contraseña.
+
+Se han obtenido mediante ingeniería inversa en Visual Paradigm a partir de una copia simplificada del código para representar de forma explícita las alternativas. El código del proyecto conserva los bloques `try/finally`, que garantizan la limpieza también cuando se producen excepciones.
 
 #### Aplicación Servidor
 
-[Insertar secuencia de comprobación de credenciales y devolución de sesión o rechazo.]
+El servicio recibe el usuario y la contraseña. Si alguno es nulo, devuelve `Optional.empty()`. En caso contrario, consulta el rol y comprueba las credenciales de demostración.
+
+Si las credenciales son correctas, crea una sesión con el identificador y el rol del usuario. Si son incorrectas, devuelve `Optional.empty()`. Antes de finalizar la comprobación, limpia el array de contraseña esperado.
+
+<img width="1372" height="778" alt="Captura de pantalla 2026-11-08 165637" src="https://github.com/user-attachments/assets/8349cdc8-d1e7-48b5-b219-080963621fe4" />
 
 #### Aplicación Cliente
 
-[Insertar secuencia desde el botón de inicio de sesión, pasando por el adaptador, hasta mostrar la respuesta.]
+La pantalla obtiene el usuario y la contraseña y comprueba que ambos campos estén completos. Si falta alguno, muestra un aviso sin solicitar la autenticación.
 
+Cuando los campos están completos, llama al servicio de autenticación mediante la interfaz `ServicioAutenticacion`. Si el servicio rechaza el acceso, muestra un mensaje de error. Si lo acepta, guarda la sesión y muestra el identificador y el rol del usuario.
+
+Finalmente, limpia el array de contraseña y vacía el campo de contraseña de la pantalla.
+
+<img width="1432" height="787" alt="Captura de pantalla 2026-11-08 165939" src="https://github.com/user-attachments/assets/c6918e67-3a59-4001-80d7-da81300edd90" />
 ## Implementación
 
 👤 **Realizado por:** Mateo (cliente) y Juan Manuel (servidor).
