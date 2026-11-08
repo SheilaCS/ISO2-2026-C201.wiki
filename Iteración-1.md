@@ -36,11 +36,11 @@ El requisito funcional **RF01** se realiza mediante el caso de uso **CDU1 – In
 
 #### Aplicación Servidor
 
-[Insertar diagrama de clases de análisis del servidor.]
+<img width="632" height="158" alt="image" src="https://github.com/user-attachments/assets/0eb20c76-a946-4fef-b125-03c1600fe3c6" />
 
 #### Aplicación Cliente
 
-[Insertar diagrama de clases de análisis del cliente.]
+<img width="631" height="377" alt="image" src="https://github.com/user-attachments/assets/761230f4-8268-4693-80a6-8a87887bf8ee" />
 
 ## Diseño
 
