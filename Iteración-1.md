@@ -142,11 +142,8 @@ Las pruebas del adaptador utilizan un servidor falso. La conexión con el servic
 
 Se han probado correctamente los cuatro usuarios y sus roles, una contraseña incorrecta, un usuario desconocido y los campos de usuario y contraseña vacíos.
 
-[Insertar capturas de los resultados JUnit del servidor y del cliente.]
-
-[Insertar captura de BUILD SUCCESS.]
-
-[Insertar captura de la pantalla mostrando un acceso rechazado.]
+<img width="1168" height="322" alt="Captura de pantalla 2026-11-08 172202" src="https://github.com/user-attachments/assets/29c7de10-6b11-40d6-8b70-99811479b7c6" />
+<img width="1132" height="366" alt="Captura de pantalla 2026-11-08 172118" src="https://github.com/user-attachments/assets/493cb2bd-1889-43ff-aff5-4df0123a3b7b" />
 
 La verificación independiente de las partes debe quedar registrada conforme al reparto y al plan del equipo.
 
