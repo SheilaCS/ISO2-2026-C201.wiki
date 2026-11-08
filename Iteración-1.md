@@ -21,16 +21,16 @@ El requisito funcional **RF01** se realiza mediante el caso de uso **CDU1 – In
 
 ## Requisitos
 
-👤 **Responsables:** Juanma, Mateo y Tomás.
+👤 **Responsables:** Juan Manuel, Mateo y Tomás.
 
 ### Análisis textual del caso de uso
 
-[Insertar tabla o captura de la especificación del CDU1: actores, precondiciones, flujo principal, alternativas y resultado.]
+<img width="1854" height="666" alt="image" src="https://github.com/user-attachments/assets/d45c9c99-67c0-4651-bd9e-4b8b465986d2" />
 
 ## Análisis
 
 👤 **Responsable de los diagramas:** Tomás.  
-👥 **Revisión conjunta:** Juanma y Mateo.
+👥 **Revisión conjunta:** Juan Manuel y Mateo.
 
 ### Vista estática – Diagrama de clases de análisis
 
@@ -45,7 +45,7 @@ El requisito funcional **RF01** se realiza mediante el caso de uso **CDU1 – In
 ## Diseño
 
 👤 **Responsable de los diagramas:** Tomás.  
-👥 **Revisión de correspondencia con el código:** Juanma y Mateo.
+👥 **Revisión de correspondencia con el código:** Juan Manuel y Mateo.
 
 ### Vista estática – Diagrama de clases de diseño
 
@@ -69,7 +69,7 @@ El requisito funcional **RF01** se realiza mediante el caso de uso **CDU1 – In
 
 ## Implementación
 
-👤 **Realizado por:** Mateo (cliente) y Juanma (servidor).
+👤 **Realizado por:** Mateo (cliente) y Juan Manuel (servidor).
 
 El cliente se ha implementado en Java Swing. Ambas partes se han conectado mediante un adaptador, manteniendo separadas la pantalla y la comprobación de credenciales.
 
@@ -111,7 +111,7 @@ Los usuarios de demostración son:
 
 ## Pruebas
 
-👤 **Código de pruebas:** Juanma y Mateo.  
+👤 **Código de pruebas:** Juan Manuel y Mateo.  
 👤 **Comprobación manual de la integración:** Mateo.
 
 Se han ejecutado pruebas unitarias con JUnit y pruebas manuales de la pantalla conectada al servicio del servidor.
@@ -141,11 +141,11 @@ La verificación independiente de las partes debe quedar registrada conforme al 
 
 | Fase | Responsables | Estado | Observaciones |
 |---|---|---|---|
-| Requisitos | Juanma, Mateo y Tomás | En revisión | Completar y revisar el análisis textual. |
+| Requisitos | Juan Manuel, Mateo y Tomás | En revisión | Completar y revisar el análisis textual. |
 | Análisis | Tomás | Pendiente de incorporar | Clases de análisis de servidor y cliente. |
-| Diseño | Tomás; revisión de Juanma y Mateo | Pendiente de incorporar | Clases y secuencias de diseño. |
-| Implementación | Juanma y Mateo | Hecho | Cliente y servidor de demostración integrados en develop. |
-| Pruebas | Juanma y Mateo | Ejecutadas | 10 JUnit y ocho casos manuales correctos; completar evidencias y verificación independiente. |
+| Diseño | Tomás; revisión de Juan Manuel y Mateo | Pendiente de incorporar | Clases y secuencias de diseño. |
+| Implementación | Juan Manuel y Mateo | Hecho | Cliente y servidor de demostración integrados en develop. |
+| Pruebas | Juan Manuel y Mateo | Ejecutadas | 10 JUnit y ocho casos manuales correctos; completar evidencias y verificación independiente. |
 
 ⏱️ **Horas previstas:** consultar la planificación.  
 💰 **Coste previsto:** consultar la planificación.  
