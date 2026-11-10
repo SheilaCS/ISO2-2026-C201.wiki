@@ -137,3 +137,77 @@ La reunión estuvo dirigida por Sheila Calzado Salcedo.
 - Se acordó que, en la próxima reunión, una vez completadas todas las iteraciones, se realizarán pruebas conjuntas para comprobar el correcto funcionamiento del código desarrollado por cada grupo.
 - Tras verificar que las funcionalidades funcionan correctamente en los equipos de los distintos integrantes, se procederá a integrar y subir el código al repositorio común de GitHub.
 
+
+
+# 📆 Tercera Acta - 10/11/2026
+
+## 👥 Participantes (7)
+
+- SHEILA CALZADO SALCEDO
+- CELIA BARBA GARCÍA
+- MIRIAM GÓMEZ PALOMARES
+- YASMINE HAMZAT ADROU-BAKKALI
+- JUAN MANUEL FERRERO MARTÍN
+- MATEO BRETAÑO VILLAMOR
+- TOMÁS RODRÍGUEZ BORDALLO
+
+## 🕑 1. Inicio de la reunión
+
+La reunión estuvo dirigida por Sheila Calzado Salcedo, quien comenzó revisando el estado del proyecto y la planificación de las próximas iteraciones.
+
+## 📑 2. Temas tratados
+
+**Tarea 1: Planificación de las próximas iteraciones**
+
+**💬 Discusión:**
+
+- Se comentó que el proyecto avanza según lo previsto y que las iteraciones 1, 2 y 3 ya tienen desarrollado su código.
+- Se propuso comenzar las siguientes iteraciones:
+  - **Iteración 4:** Mateo, Juan Manuel y Tomás.
+  - **Iteración 5:** Miriam y Yasmine.
+  - **Iteración 6:** Celia y Sheila.
+- Se recordó la importancia de avanzar para tener la mayor parte del proyecto terminada antes del 15 de diciembre.
+
+**📌 Conclusiones:**
+
+- Cada grupo comenzará a trabajar en su nueva iteración
+
+**Tarea 2: Revisión de las pruebas unitarias con JUnit**
+
+**💬 Discusión:**
+
+- Se comentó que era necesario revisar los tests de las iteraciones 1, 2 y 3 para adaptarlos a lo explicado en el laboratorio.
+- Se recordó el uso de JUnit, `@Test` y métodos como `assertEquals`, `assertSame` y `assertAll`.
+- Miriam informó de que existían conflictos en las pruebas de la Iteración 2 que debían solucionarse.
+
+**📌 Conclusiones:**
+
+- Se acordó corregir y completar los tests durante la semana, siguiendo el material proporcionado en el Campus Virtual.
+
+**Tarea 3: Comprobación e integración del código en GitHub**
+
+**💬 Discusión:**
+
+- Se propuso que cada integrante descargue y pruebe el código desarrollado por los demás grupos para comprobar su funcionamiento.
+- Se recordó que las modificaciones deberán subirse mediante Pull Requests.
+- Se comentó la importancia de mantener actualizados los estados de las tareas y la documentación de la Wiki.
+
+**📌 Conclusiones:**
+
+- Se realizarán pruebas entre los integrantes antes de integrar definitivamente el código en el repositorio común.
+
+**Tarea 4: Revisión y entrega del trabajo teórico**
+
+**💬 Discusión:**
+
+- Sheila informó de que el profesor había revisado de forma general el documento teórico y había realizado una valoración positiva.
+- Se comentaron pequeñas modificaciones en la planificación y en la justificación de algunas decisiones.
+- Se detectaron algunas posibles incoherencias que debían revisarse antes de la entrega.
+- Se recordó que todos los integrantes debían firmar el documento.
+
+**📌 Conclusiones:**
+
+- Se acordó revisar las últimas correcciones y completar las firmas para que Sheila pueda entregar el documento definitivo.
+
+
+
