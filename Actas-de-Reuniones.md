@@ -141,6 +141,8 @@ La reunión estuvo dirigida por Sheila Calzado Salcedo.
 
 # 📆 Tercera Acta - 10/11/2026
 
+[Informe de asistencia - 10/11/2026.csv](https://github.com/user-attachments/files/34630927/Meeting.-.Informe.de.asistencia.11-05-26.2.csv)
+
 ## 👥 Participantes (7)
 
 - SHEILA CALZADO SALCEDO
