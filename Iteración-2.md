@@ -86,10 +86,17 @@ Se generó el código a partir de los diagramas con ingeniería directa de Visua
 
 👤 **Realizado por: [Yasmine Hamzat]**
 
-Quien implementa una parte no la prueba. Pruebas unitarias con JUnit.
+Quien implementa una parte no la prueba. Se han diseñado los casos de prueba utilizando las técnicas explicadas en clase (clases de equivalencia y valores límite) y se han implementado con JUnit 5.
 
-<img width="922" height="313" alt="image" src="https://github.com/user-attachments/assets/f723ed07-805a-40a6-bb98-c07bc0b780e1" />
+### Aplicación Servidor
+Se han implementado *5 pruebas unitarias* para validar la lógica de negocio. El resultado ha sido exitoso (Tests run: 5, Failures: 0).
 
+<img width="1120" height="313" alt="image" src="https://github.com/user-attachments/assets/c3b6a899-ef10-463e-b98b-448ec6b9d482" />
+
+### Aplicación Cliente
+Se han implementado *2 pruebas unitarias* para validar la interfaz gráfica (título y tamaño de la ventana). El resultado ha sido exitoso (Tests run: 2, Failures: 0).
+
+<img width="1117" height="291" alt="image" src="https://github.com/user-attachments/assets/a18d085c-8801-40c8-88ae-7eecceb72a35" />
 
 ---
 
