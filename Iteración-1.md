@@ -204,14 +204,14 @@ La [ejecución de GitHub Actions del commit integrado](https://github.com/Sheila
 
 ## Horas y costes
 
-⏱️ **Horas previstas:** pendiente de incorporar la estimación inicial de CDU1.  
-💰 **Coste previsto:** horas previstas × 25 €/hora.  
-📅 **Duración prevista:** 4 días laborables (9–12 de noviembre de 2026), según la secuencia de iteraciones de la planificación.  
+⏱️ **Horas previstas (planificación base):** 25 horas.  
+💰 **Coste previsto:** 625 € (25 h × 25 €/h).  
+📅 **Duración prevista (planificación base):** 4 días laborables.  
 **Horas reales:** 15 horas en total entre los tres integrantes.  
 **Coste real de personal:** 375 € (15 h × 25 €/h).  
 **Duración real:** 6 días.
 
-El esfuerzo real corresponde a la suma de las horas de los tres integrantes. Según la planificación, las herramientas gratuitas o con licencia académica no generan costes adicionales.
+El esfuerzo real fue 10 horas inferior al previsto, con una diferencia de coste de 250 €. La duración y el esfuerzo se contabilizan por separado.
 
 El código se integró el 6 de noviembre y las pruebas aportadas se ejecutaron el 8 de noviembre, antes del inicio previsto del 9 de noviembre. Este adelanto debe reflejarse en el seguimiento del calendario.
 
