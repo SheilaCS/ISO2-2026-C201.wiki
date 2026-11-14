@@ -43,8 +43,7 @@ El requisito funcional **RF01** se realiza mediante el caso de uso **CDU1 – In
 
 ## Análisis
 
-👤 **Responsable de los diagramas:** Tomás.  
-👥 **Revisión conjunta:** Juan Manuel y Mateo.
+👤 **Responsable de los diagramas:** Tomás, Mateo y Juan Manuel.  
 
 ### Vista estática – Diagramas de clases de análisis
 
@@ -70,8 +69,6 @@ El requisito funcional **RF01** se realiza mediante el caso de uso **CDU1 – In
 #### Aplicación Cliente
 
 <img width="1548" height="580" alt="Clases de diseño del cliente" src="https://github.com/user-attachments/assets/e788e339-8402-461d-865a-96ee7484eaed" />
-
-**Corrección pendiente de la imagen:** `SesionUsuario.rol` tiene tipo `String` en el cliente, aunque aparece como `Rol` en el diagrama. En el servidor, `Sesion.rol` sí tiene tipo `Rol`. El adaptador realiza la conversión mediante `name()`.
 
 ### Vista dinámica – Diagramas de secuencia de diseño
 
