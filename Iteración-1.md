@@ -157,20 +157,28 @@ La ejecución del 8 de noviembre de 2026 confirma estos resultados:
 |---|---:|---:|---:|---:|
 | `AutenticacionServiceImplTest` | 5 | 0 | 0 | 0 |
 | `ServicioAutenticacionServidorTest` | 2 | 0 | 0 | 0 |
-| `ServicioAutenticacionSimuladoTest` | 3 | 0 | 0 | 0 |
-| **Total** | **10** | **0** | **0** | **0** |
+| **Total** | **7** | **0** | **0** | **0** |
 
 Las pruebas del servidor verifican credenciales correctas, los cuatro roles, contraseña incorrecta, usuario desconocido y datos nulos.
 
-Las pruebas del adaptador verifican la conversión de la sesión y el rechazo utilizando un servidor falso. Las del servicio simulado comprueban el acceso correcto, la contraseña incorrecta y el usuario desconocido.
+Las pruebas del adaptador verifican la conversión de la sesión y el rechazo utilizando un servidor falso.
+
+Se ha añadido `@DisplayName` en español a los siete tests y se han organizado siguiendo la estructura preparar, ejecutar y comprobar, agrupando comprobaciones relacionadas con `assertAll`.
+
+Se han eliminado `ServicioAutenticacionSimulado` y su clase de pruebas, con tres tests, porque la pantalla ya utiliza el adaptador `ServicioAutenticacionServidor`.
 
 ### Resultados JUnit — Servidor
 
-<img width="1132" height="366" alt="Resultados JUnit del servidor: cinco pruebas correctas" src="https://github.com/user-attachments/assets/493cb2bd-1889-43ff-aff5-4df0123a3b7b" />
+5 pruebas superadas, sin fallos, errores ni omisiones.
+
+<img width="1072" height="214" alt="image" src="https://github.com/user-attachments/assets/c0b95a9e-1e23-462e-982a-f7f3ecc022ce" />
 
 ### Resultados JUnit — Cliente
 
-<img width="1168" height="322" alt="Resultados JUnit del cliente: cinco pruebas correctas" src="https://github.com/user-attachments/assets/29c7de10-6b11-40d6-8b70-99811479b7c6" />
+2 pruebas superadas, sin fallos, errores ni omisiones.
+
+<img width="1085" height="241" alt="image" src="https://github.com/user-attachments/assets/90a52a43-92a0-42a3-b393-33b0cbf8c170" />
+La validación se ha realizado mediante `mvn clean verify`. Los cambios están recogidos en la [PR #37](https://github.com/SheilaCS/ISO2-2026-C201/pull/37).
 
 ### Comprobaciones manuales
 
