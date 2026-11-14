@@ -53,7 +53,7 @@ El requisito funcional **RF01** se realiza mediante el caso de uso **CDU1 – In
 
 #### Aplicación Cliente
 
-<img width="2048" height="768" alt="image" src="https://github.com/user-attachments/assets/e02da193-26c2-493b-8b80-047a4c6e3962" />
+<img width="631" height="377" alt="Clases de análisis del cliente" src="https://github.com/user-attachments/assets/761230f4-8268-4693-80a6-8a87887bf8ee" />
 ## Diseño
 
 👤 **Responsables:** Tomás, Juan Manuel y Mateo.  
