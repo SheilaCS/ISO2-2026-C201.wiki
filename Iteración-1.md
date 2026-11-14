@@ -67,7 +67,7 @@ El requisito funcional **RF01** se realiza mediante el caso de uso **CDU1 – In
 
 #### Aplicación Cliente
 
-<img width="1548" height="580" alt="Clases de diseño del cliente" src="https://github.com/user-attachments/assets/e788e339-8402-461d-865a-96ee7484eaed" />
+<img width="2048" height="768" alt="image" src="https://github.com/user-attachments/assets/c798aca3-f75e-413a-8963-74181776c477" />
 
 ### Vista dinámica – Diagramas de secuencia de diseño
 
