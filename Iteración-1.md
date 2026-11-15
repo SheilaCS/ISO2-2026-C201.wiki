@@ -202,7 +202,7 @@ Se han eliminado `ServicioAutenticacionSimulado` y su clase de pruebas, con tres
 4 pruebas superadas, sin fallos, errores ni omisiones.
 
 <img width="1091" height="166" alt="image" src="https://github.com/user-attachments/assets/333f9e57-61d3-4ed9-9cde-d8600b66b012" />
-La validación se ha realizado mediante `mvn clean verify`. Los cambios están recogidos en la [PR #40](https://github.com/SheilaCS/ISO2-2026-C201/pull/40).
+La validación se ha realizado mediante `mvn clean verify`. Los cambios están recogidos en la ([PR #40](https://github.com/SheilaCS/ISO2-2026-C201/pull/40)).
 
 ### Comprobaciones manuales
 
@@ -224,7 +224,7 @@ La [ejecución de GitHub Actions del commit integrado](https://github.com/Sheila
 | Análisis | Tomás; revisión de Juan Manuel y Mateo | Incorporado | Clases de análisis del servidor y del cliente. |
 | Diseño | Tomás, Juan Manuel y Mateo | Incorporado con corrección pendiente | Clases y secuencias incluidas; corregir el tipo de rol en la imagen del cliente. |
 | Implementación | Juan Manuel y Mateo | Integrado | Cliente y servidor de demostración incorporados a develop. |
-| Pruebas | Juan Manuel y Mateo | Automatizadas superadas | Diez pruebas correctas; revisión independiente pendiente de registro. |
+| Pruebas | Juan Manuel y Mateo | Automatizadas superadas | 18 pruebas correctas; revisión independiente pendiente de registro. |
 
 ## Horas y costes
 
