@@ -202,7 +202,8 @@ Se han eliminado `ServicioAutenticacionSimulado` y su clase de pruebas, con tres
 4 pruebas superadas, sin fallos, errores ni omisiones.
 
 <img width="1091" height="166" alt="image" src="https://github.com/user-attachments/assets/333f9e57-61d3-4ed9-9cde-d8600b66b012" />
-La validación se ha realizado mediante `mvn clean verify`. Los cambios están recogidos en la ([PR #40](https://github.com/SheilaCS/ISO2-2026-C201/pull/40)).
+
+La validación se ha realizado mediante `mvn clean verify`. Los cambios están recogidos en la [PR #40](https://github.com/SheilaCS/ISO2-2026-C201/pull/40).
 
 ### Comprobaciones manuales
 
