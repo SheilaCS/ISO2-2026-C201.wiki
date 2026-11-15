@@ -147,17 +147,45 @@ Las pruebas JUnit se han ejecutado desde la raíz del proyecto mediante:
 mvn clean test
 ```
 
-La ejecución del 8 de noviembre de 2026 confirma estos resultados:
+La ejecución del 15 de noviembre de 2026 confirma estos resultados:
 
 | Clase de pruebas | Pruebas | Fallos | Errores | Omitidas |
 |---|---:|---:|---:|---:|
-| `AutenticacionServiceImplTest` | 5 | 0 | 0 | 0 |
-| `ServicioAutenticacionServidorTest` | 2 | 0 | 0 | 0 |
-| **Total** | **7** | **0** | **0** | **0** |
+| `AutenticacionServiceImplTest` | 14 | 0 | 0 | 0 |
+| `ServicioAutenticacionServidorTest` | 4 | 0 | 0 | 0 |
+| **Total** | **18** | **0** | **0** | **0** |
 
-Las pruebas del servidor verifican credenciales correctas, los cuatro roles, contraseña incorrecta, usuario desconocido y datos nulos.
+### Diseño de casos de prueba
 
-Las pruebas del adaptador verifican la conversión de la sesión y el rechazo utilizando un servidor falso.
+Casos diseñados con clases de equivalencia, valores límite y conjetura de errores ([PR #40](https://github.com/SheilaCS/ISO2-2026-C201/pull/40)).
+
+**Servidor — `AutenticacionServiceImplTest`**
+
+| Nº | Técnica | Usuario | Clave | Resultado esperado |
+|---:|---|---|---|---|
+| 1 | Clase válida | `medico.demo` | `demo` | Sesión con rol `MEDICO` |
+| 2 | Clase válida | `paciente.demo`, `administrativo.demo`, `admin.demo` | `demo` | Sesión con su rol |
+| 3 | Clase no válida (clave) | `medico.demo` | `mal` | Acceso rechazado |
+| 4 | Valor límite (clave) | `medico.demo` | `dem` | Acceso rechazado |
+| 5 | Valor límite (clave) | `medico.demo` | `demo1` | Acceso rechazado |
+| 6 | Valor límite (clave) | `medico.demo` | vacía | Acceso rechazado |
+| 7 | Conjetura de errores | `medico.demo` | `DEMO` | Acceso rechazado |
+| 8 | Clase no válida (usuario) | `desconocido` | `demo` | Acceso rechazado |
+| 9 | Conjetura de errores | `MEDICO.DEMO` | `demo` | Acceso rechazado |
+| 10 | Conjetura de errores | ` medico.demo` (espacio delante) | `demo` | Acceso rechazado |
+| 11 | Valor límite (usuario) | vacío | `demo` | Acceso rechazado |
+| 12 | Dato nulo | `null` | `demo` | Rechazado sin excepción |
+| 13 | Dato nulo | `medico.demo` | `null` | Rechazado sin excepción |
+| 14 | Conjetura de errores | `medico.demo` | `demo` | La clave recibida no se modifica |
+
+**Cliente — `ServicioAutenticacionServidorTest`** (con un servidor falso)
+
+| Nº | Técnica | Caso | Resultado esperado |
+|---:|---|---|---|
+| A1 | Clase válida | El servidor devuelve sesión de médico | `SesionUsuario` con `medico.demo` y `MEDICO` |
+| A2 | Clase válida | El servidor devuelve cada uno de los 4 roles | El rol llega con su nombre |
+| A3 | Clase no válida | El servidor rechaza el acceso | Devuelve `null` |
+| A4 | Conjetura de errores | Se envían usuario y clave | El servidor recibe los mismos datos |
 
 Se ha añadido `@DisplayName` en español a los siete tests y se han organizado siguiendo la estructura preparar, ejecutar y comprobar, agrupando comprobaciones relacionadas con `assertAll`.
 
@@ -165,16 +193,16 @@ Se han eliminado `ServicioAutenticacionSimulado` y su clase de pruebas, con tres
 
 ### Resultados JUnit — Servidor
 
-5 pruebas superadas, sin fallos, errores ni omisiones.
+14 pruebas superadas, sin fallos, errores ni omisiones.
 
-<img width="1072" height="214" alt="image" src="https://github.com/user-attachments/assets/c0b95a9e-1e23-462e-982a-f7f3ecc022ce" />
+<img width="940" height="149" alt="image" src="https://github.com/user-attachments/assets/33d756d9-3cdd-4d60-8432-49d19ff3334a" />
 
 ### Resultados JUnit — Cliente
 
-2 pruebas superadas, sin fallos, errores ni omisiones.
+4 pruebas superadas, sin fallos, errores ni omisiones.
 
-<img width="1085" height="241" alt="image" src="https://github.com/user-attachments/assets/90a52a43-92a0-42a3-b393-33b0cbf8c170" />
-La validación se ha realizado mediante `mvn clean verify`. Los cambios están recogidos en la [PR #37](https://github.com/SheilaCS/ISO2-2026-C201/pull/37).
+<img width="1091" height="166" alt="image" src="https://github.com/user-attachments/assets/333f9e57-61d3-4ed9-9cde-d8600b66b012" />
+La validación se ha realizado mediante `mvn clean verify`. Los cambios están recogidos en la [PR #40](https://github.com/SheilaCS/ISO2-2026-C201/pull/40).
 
 ### Comprobaciones manuales
 
