@@ -50,14 +50,23 @@ El proyecto consiste en el análisis, diseño, desarrollo y verificación de un 
 
 ## 💻 Tecnologías usadas
 
-| Tecnología | Versión |
+| Tecnología | Versión/Modelo |
 |---|---|
-| Visual Paradigm | x |
-| Excel | x |
-| Cladue | x | 
+| Visual Paradigm | 18.0 |
+| Chat GPT |  GPT-5.5 Instant |
+| Cladue | Sonet 5.5 | 
+
+## 📊 Diagrama de casos de uso
+### Diagrama del servidor
+<img width="957" height="519" alt="Captura de pantalla 2026-11-16 a las 17 13 35" src="https://github.com/user-attachments/assets/5ab8e77f-358a-45f8-b077-59cc3727c478" />
+
+### Diagrama del cliente
+
+<img width="945" height="626" alt="Captura de pantalla 2026-11-16 a las 17 15 18" src="https://github.com/user-attachments/assets/8e5c71c0-748e-4bff-a4e4-c07300c49065" />
+
 
 ## 🚦 Estado actual
-* **Iteración actual**: It0
-* **Próximo hito**: 13 de noviembre
+* **Iteración actual**: It4,5,6
+* **Próximo hito**: 5 de diciembre
 
 
