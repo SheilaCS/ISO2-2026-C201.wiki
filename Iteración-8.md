@@ -25,6 +25,7 @@ El requisito funcional RF09 se realiza mediante el caso de uso **Crear y consult
 
 **Análisis textual del caso de uso**
 
+<img width="475" height="358" alt="image" src="https://github.com/user-attachments/assets/99749360-1b9a-454f-906c-b6ea66893e97" />
 
 ---
 
@@ -70,11 +71,11 @@ El requisito funcional RF09 se realiza mediante el caso de uso **Crear y consult
 Se generó el código a partir de los diagramas con ingeniería directa de Visual Paradigm.
 
 **Código generado**
-*   Servidor: rama `feature/cdu02-solicitudes-iteracion2`, paquete `solicitudes`
+*   Servidor: rama `feature/informes-iteracion8`, paquete `parametros`
 
 <img width="470" height="430" alt="image" src="https://github.com/user-attachments/assets/e15bc2bc-d702-44d4-9e9b-1ea9a65c9285" />
 
-*   Cliente: rama `feature/cdu02-solicitudes-iteracion2`, paquete `cliente.solicitudes`
+*   Cliente: rama `feature/informes-iteracion8`, paquete `cliente.parametros`
 
 <img width="524" height="404" alt="image" src="https://github.com/user-attachments/assets/8cef444e-57d5-470c-b33a-fa1f343eef5e" />
 
