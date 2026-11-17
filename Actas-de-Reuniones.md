@@ -212,7 +212,9 @@ La reunión estuvo dirigida por Sheila Calzado Salcedo, quien comenzó revisando
 - Se acordó revisar las últimas correcciones y completar las firmas para que Sheila pueda entregar el documento definitivo.
 
 
+
 # 📆 Cuarta Acta - 17/11/2026
+[Informe de asistencia - 17/11/2026.csv(https://github.com/user-attachments/files/34973854/Registro.de.asistencia.pdf)
 
 ## 👥 Participantes (7)
 
