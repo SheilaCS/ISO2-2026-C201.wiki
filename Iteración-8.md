@@ -25,7 +25,7 @@ El requisito funcional RF09 se realiza mediante el caso de uso **Crear y consult
 
 **Análisis textual del caso de uso**
 
-<img width="475" height="358" alt="image" src="https://github.com/user-attachments/assets/99749360-1b9a-454f-906c-b6ea66893e97" />
+<img width="950" height="716" alt="image" src="https://github.com/user-attachments/assets/99749360-1b9a-454f-906c-b6ea66893e97" />
 
 ---
 
