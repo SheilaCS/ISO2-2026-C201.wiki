@@ -74,12 +74,11 @@ Se generó el código a partir de los diagramas con ingeniería directa de Visua
 **Código generado**
 *   Servidor: rama `feature/cdu02-solicitudes-iteracion2`, paquete `solicitudes`
 
-<img width="305" height="463" alt="image" src="https://github.com/user-attachments/assets/09e4decc-6d27-4a8d-8c4b-4661beff6b99" />
+<img width="234" height="215" alt="image" src="https://github.com/user-attachments/assets/ae575714-38f6-4af4-8632-2dd51c9549ee" />
 
 *   Cliente: rama `feature/cdu02-solicitudes-iteracion2`, paquete `cliente.solicitudes`
 
-<img width="353" height="600" alt="image" src="https://github.com/user-attachments/assets/bc481f15-515f-4cd0-a346-6906ee859925" />
-
+<img width="262" height="202" alt="image" src="https://github.com/user-attachments/assets/19b5a289-2c05-4e9f-9492-11cf55e4894b" />
 ---
 
 ## Pruebas
@@ -91,7 +90,7 @@ Quien implementa una parte no la prueba. Se han diseñado los casos de prueba ut
 ### Aplicación Servidor
 Se han implementado *5 pruebas unitarias* para validar la lógica de negocio. El resultado ha sido exitoso (Tests run: 5, Failures: 0).
 
-<img width="1120" height="313" alt="image" src="https://github.com/user-attachments/assets/deffc415-6cf9-49a9-9d87-1f29d885fa68" />
+<img width="1120" height="313" alt="image" src="https://github.com/user-attachments/assets/d22a5002-d8b2-4024-9bba-a2c3970647dc" />
 
 ### Aplicación Cliente
 Se han implementado *2 pruebas unitarias* para validar la interfaz gráfica (título y tamaño de la ventana). El resultado ha sido exitoso (Tests run: 2, Failures: 0).
@@ -113,7 +112,7 @@ Se han implementado *2 pruebas unitarias* para validar la interfaz gráfica (tí
 ⏱️ **Horas previstas:** 25 h (requisitos 2, análisis 4, diseño 5, implementación 9, pruebas 5) 
 💰 **Coste previsto:** 625 € 
 📅 **Duración prevista:** 5 días laborables (9–13 nov) 
-**Horas reales:** [rellenar al terminar] 
-**Duración real:** [rellenar al terminar]
+**Horas reales:** 12 horas aproximadamente 
+**Duración real:** 4 días laborales (3-6 nov)
 
 Planificación completa: [Planificación](https://github.com/SheilaCS/ISO2-2026-C201/wiki/Planificaci%C3%B3n)
