@@ -107,7 +107,7 @@ Se han implementado *2 pruebas unitarias* para validar la interfaz gráfica (tí
 | Análisis | [Miriam, Yasmine] | [x] | Clases de análisis servidor y cliente |
 | Diseño | [Miriam, Yasmine] | [x] | Clases y secuencia de diseño |
 | Implementación | [Miriam, Yasmine] | [x] | Código generado y revisado |
-| Pruebas | [Yasmine] | [x] | JUnit |
+| Pruebas | [Miriam] | [x] | JUnit |
 
 ⏱️ **Horas previstas:** 25 h (requisitos 2, análisis 4, diseño 5, implementación 9, pruebas 5) 
 💰 **Coste previsto:** 625 € 
