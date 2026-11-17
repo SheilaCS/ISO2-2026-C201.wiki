@@ -212,4 +212,88 @@ La reunión estuvo dirigida por Sheila Calzado Salcedo, quien comenzó revisando
 - Se acordó revisar las últimas correcciones y completar las firmas para que Sheila pueda entregar el documento definitivo.
 
 
+# 📆 Cuarta Acta - 17/11/2026
+
+## 👥 Participantes (7)
+
+- SHEILA CALZADO SALCEDO
+- CELIA BARBA GARCÍA
+- MIRIAM GÓMEZ PALOMARES
+- YASMINE HAMZAT ADROU-BAKKALI
+- JUAN MANUEL FERRERO MARTÍN
+- MATEO BRETAÑO VILLAMOR
+- TOMÁS RODRÍGUEZ BORDALLO
+
+## 🕑 1. Inicio de la reunión
+
+La reunión estuvo dirigida por Sheila Calzado Salcedo, quien comenzó revisando el estado de las iteraciones y las tareas pendientes del proyecto.
+
+## 📑 2. Temas tratados
+
+**Tarea 1: Revisión de las pruebas unitarias y cobertura del código**
+
+**💬 Discusión:**
+
+- Se comentó la necesidad de comprobar que las pruebas unitarias cubran al menos el **75 % del código**.
+- Se explicó cómo consultar el porcentaje de cobertura mediante los informes generados, siguiendo las indicaciones del material de prácticas.
+- Se recordó que deben revisarse las pruebas tanto de las iteraciones anteriores como de las nuevas.
+
+**📌 Conclusiones:**
+
+- Se acordó revisar los tests y comprobar que se alcanza el porcentaje mínimo de cobertura establecido.
+- Se subirán capturas de los resultados a un apartado específico de pruebas en la Wiki de GitHub.
+
+**Tarea 2: Desarrollo de las iteraciones 4, 5 y 6**
+
+**💬 Discusión:**
+
+- Se recordó que los grupos deben comenzar el desarrollo de las iteraciones 4, 5 y 6, siguiendo la distribución de trabajo establecida.
+- Se propuso finalizar estas iteraciones y revisar las pruebas pendientes de las anteriores antes del próximo lunes.
+- Se comentó la importancia de mantener actualizado el estado de las tareas en GitHub Projects.
+
+**📌 Conclusiones:**
+
+- Cada grupo continuará desarrollando su iteración, intentando finalizarla antes del lunes 23 de noviembre.
+- Se actualizarán las tareas en GitHub conforme avance el trabajo.
+
+**Tarea 3: Organización del código y actualización de la Wiki**
+
+**💬 Discusión:**
+
+- Se comentó que la profesora había indicado que el código no debía organizarse en carpetas identificadas por números de casos de uso o iteraciones.
+- Se propuso renombrar las carpetas utilizando nombres relacionados con las funcionalidades.
+- Se recordó la necesidad de documentar los resultados de las pruebas y sus porcentajes de cobertura en la Wiki.
+
+**📌 Conclusiones:**
+
+- Se acordó modificar los nombres de las carpetas y subir los cambios mediante Pull Requests.
+- Se mantendrá actualizada la documentación del proyecto en GitHub.
+
+**Tarea 4: Organización del segundo trabajo teórico**
+
+**💬 Discusión:**
+
+- Se informó de que el segundo trabajo teórico estará relacionado con el testing y contará con tres problemas diferentes.
+- Se comentó que cada pareja deberá encargarse de uno de los problemas, procurando que todos los integrantes participen en el trabajo.
+- Se propuso realizar la distribución definitiva de las tareas en la próxima reunión.
+
+**📌 Conclusiones:**
+
+- Se acordó organizar el reparto del segundo trabajo teórico en la siguiente reunión, manteniendo, si es posible, los grupos actuales.
+
+**Tarea 5: Seguimiento de la planificación y resolución de dudas**
+
+**💬 Discusión:**
+
+- Se revisó el calendario y se comentó la importancia de cumplir los plazos para finalizar el proyecto.
+- Se mencionó que algunas diapositivas de prácticas todavía no estaban correctamente actualizadas en el Campus Virtual.
+- Se propuso consultar al profesorado para disponer del material necesario.
+- Se recordó que los integrantes deben comunicar cualquier dificultad para recibir ayuda del resto del equipo.
+
+**📌 Conclusiones:**
+
+- Se acordó seguir la planificación establecida y mantener una comunicación constante entre los integrantes.
+- Se consultará al profesorado sobre el material de prácticas pendiente de actualizar.
+
+
 
