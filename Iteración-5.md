@@ -79,10 +79,14 @@ El requisito funcional RF17 se realiza mediante el caso de uso **Configurar Par�
 Quien implementa una parte no la prueba. Se han diseñado los casos de prueba utilizando las técnicas explicadas en clase (clases de equivalencia y valores límite) y se han implementado con JUnit 5.
 
 ### Aplicación Servidor
+Los tests validan las operaciones básicas del servicio (guardar y obtener parámetros), el comportamiento cuando una clave no existe, la actualización de valores ya existentes y el tratamiento correcto de datos nulos.
+
 <img width="1062" height="363" alt="image" src="https://github.com/user-attachments/assets/f4292e77-d8dc-4f86-813d-9657e7979df0" />
 
 
 ### Aplicación Cliente
+En la parte del cliente, los tests verifican que la ventana ParametroGUI se crea correctamente, tiene el título esperado y las dimensiones configuradas (400x300 píxeles). Además, se asegura la creación y destrucción correcta de la interfaz gráfica antes y después de cada prueba.
+
 <img width="1068" height="496" alt="image" src="https://github.com/user-attachments/assets/7461734f-a4d0-48c5-85b7-6567b8d81ad7" />
 
 
