@@ -72,11 +72,11 @@ El requisito funcional RF06 se realiza mediante el caso de uso **Solicitar Prueb
 Se generó el código a partir de los diagramas con ingeniería directa de Visual Paradigm.
 
 **Código generado**
-*   Servidor: rama `feature/cdu02-solicitudes-iteracion2`, paquete `cdu02_solicitudes`
+*   Servidor: rama `feature/cdu02-solicitudes-iteracion2`, paquete `solicitudes`
 
 <img width="305" height="463" alt="image" src="https://github.com/user-attachments/assets/5895b428-c649-407a-af43-d80bf943e2ef" />
 
-*   Cliente: rama `feature/cdu02-solicitudes-iteracion2`, paquete `cliente.cdu02_solicitudes`
+*   Cliente: rama `feature/cdu02-solicitudes-iteracion2`, paquete `cliente.solicitudes`
 
 <img width="353" height="600" alt="image" src="https://github.com/user-attachments/assets/51d7ebd1-4a03-48bb-aa71-e6b53ead1cf8" />
 
@@ -91,7 +91,7 @@ Quien implementa una parte no la prueba. Se han diseñado los casos de prueba ut
 ### Aplicación Servidor
 Se han implementado *5 pruebas unitarias* para validar la lógica de negocio. El resultado ha sido exitoso (Tests run: 5, Failures: 0).
 
-<img width="1120" height="313" alt="image" src="https://github.com/user-attachments/assets/c3b6a899-ef10-463e-b98b-448ec6b9d482" />
+<img width="1120" height="313" alt="image" src="https://github.com/user-attachments/assets/deffc415-6cf9-49a9-9d87-1f29d885fa68" />
 
 ### Aplicación Cliente
 Se han implementado *2 pruebas unitarias* para validar la interfaz gráfica (título y tamaño de la ventana). El resultado ha sido exitoso (Tests run: 2, Failures: 0).
