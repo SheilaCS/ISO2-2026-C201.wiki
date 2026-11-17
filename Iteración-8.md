@@ -72,11 +72,11 @@ Se generó el código a partir de los diagramas con ingeniería directa de Visua
 **Código generado**
 *   Servidor: rama `feature/cdu02-solicitudes-iteracion2`, paquete `solicitudes`
 
-<img width="229" height="214" alt="image" src="https://github.com/user-attachments/assets/e15bc2bc-d702-44d4-9e9b-1ea9a65c9285" />
+<img width="470" height="430" alt="image" src="https://github.com/user-attachments/assets/e15bc2bc-d702-44d4-9e9b-1ea9a65c9285" />
 
 *   Cliente: rama `feature/cdu02-solicitudes-iteracion2`, paquete `cliente.solicitudes`
 
-<img width="253" height="196" alt="image" src="https://github.com/user-attachments/assets/8cef444e-57d5-470c-b33a-fa1f343eef5e" />
+<img width="524" height="404" alt="image" src="https://github.com/user-attachments/assets/8cef444e-57d5-470c-b33a-fa1f343eef5e" />
 
 ---
 
