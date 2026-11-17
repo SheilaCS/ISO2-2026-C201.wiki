@@ -2,11 +2,11 @@
 
 ## 📌 ¿Qué se ha realizado en la iteración 5?
 
-El requisito funcional RF17 se realiza mediante el caso de uso **Configurar Parámetros**, desarrollado por la pareja B (Miriam Gómez y Yasmine Hamzat). Tiene parte de **servidor** y parte de **cliente**, ambas implementadas en esta iteración del proyecto.
+El requisito funcional RF17 se realiza mediante el caso de uso **Configurar Parámetros del Sistema**, desarrollado por la pareja B (Miriam Gómez y Yasmine Hamzat). Tiene parte de servidor y parte de cliente, ambas implementadas en esta iteración del proyecto.
 
-**RF17:** 
+**RF17:** Configurar parámetros del sistema (tipos de prueba, protocolos, horarios, políticas de citación y prioridades). Actor: administrador. Forma parte de la fase de elaboración: establece la configuración base que afecta a todo el sistema y a otras funcionalidades.
 
-**Dependencias:**  
+**Dependencias:** depende de la gestión de roles y permisos (RF18) para asegurar que solo el administrador pueda modificar la configuración. Entendemos por roles los distintos tipos de usuarios (paciente, médico, administrativo y administrador). Este requisito funcional del que dependemos se desarrollará en otra iteración del proyecto, por lo que en esta iteración se trabaja contra la interfaz acordada y un componente simulado (*mock*) hasta que esté disponible.
 
 ## ℹ️ Índice
 
@@ -25,7 +25,7 @@ El requisito funcional RF17 se realiza mediante el caso de uso **Configurar Par�
 
 **Análisis textual del caso de uso**
 
-<img width="482" height="355" alt="analisistextual" src="https://github.com/user-attachments/assets/7d29d043-e9cc-4558-9de1-13be2a9fb1bf" />
+<img width="800" height="589" alt="analisistextual" src="https://github.com/user-attachments/assets/7d29d043-e9cc-4558-9de1-13be2a9fb1bf" />
 
 ---
 
@@ -37,11 +37,11 @@ El requisito funcional RF17 se realiza mediante el caso de uso **Configurar Par�
 
 ### Aplicación Servidor
 
-<img width="260" height="265" alt="Vista estática – Diagrama de clases de análisis SERVIDOR" src="https://github.com/user-attachments/assets/c8f3dd02-43f1-4fe3-a713-83285ddada94" />
+<img width="520" height="530" alt="Vista estática – Diagrama de clases de análisis SERVIDOR" src="https://github.com/user-attachments/assets/c8f3dd02-43f1-4fe3-a713-83285ddada94" />
 
 ### Aplicación Cliente
 
-<img width="292" height="89" alt="Vista estática – Diagrama de clases de análisis CLIENTE" src="https://github.com/user-attachments/assets/6b4f4dbd-7a56-444f-be02-e80c5d12c1d4" />
+<img width="584" height="178" alt="Vista estática – Diagrama de clases de análisis CLIENTE" src="https://github.com/user-attachments/assets/6b4f4dbd-7a56-444f-be02-e80c5d12c1d4" />
 
 ---
 
@@ -52,22 +52,22 @@ El requisito funcional RF17 se realiza mediante el caso de uso **Configurar Par�
 **Vista estática – Diagrama de clases de diseño**
 
 ### Aplicación Servidor
-<img width="781" height="112" alt="Vista estática – Diagrama de clases de diseño S" src="https://github.com/user-attachments/assets/aab1d1f1-3585-4bff-ade8-efe5aa09d631" />
+<img width="900" height="150" alt="Vista estática – Diagrama de clases de diseño S" src="https://github.com/user-attachments/assets/aab1d1f1-3585-4bff-ade8-efe5aa09d631" />
 
 
 ### Aplicación Cliente
 
-<img width="785" height="214" alt="Vista estática – Diagrama de clases de diseño C" src="https://github.com/user-attachments/assets/01d6a25c-ba95-4cf6-8569-c97d402b8a4c" />
+<img width="900" height="250" alt="Vista estática – Diagrama de clases de diseño C" src="https://github.com/user-attachments/assets/01d6a25c-ba95-4cf6-8569-c97d402b8a4c" />
 
 **Vista dinámica – Diagrama de secuencia de diseño**
 
 ### Aplicación Servidor
 
-<img width="301" height="242" alt="Vista dinámica – Diagrama de secuencia de diseño S" src="https://github.com/user-attachments/assets/348e6dc6-a284-4ce7-9b4b-2b2d6ecbfbaf" />
+<img width="600" height="484" alt="Vista dinámica – Diagrama de secuencia de diseño S" src="https://github.com/user-attachments/assets/348e6dc6-a284-4ce7-9b4b-2b2d6ecbfbaf" />
 
 ### Aplicación Cliente
 
-<img width="475" height="225" alt="Vista dinámica – Diagrama de secuencia de diseño C" src="https://github.com/user-attachments/assets/693b18bd-9e9a-427a-9106-148c34f3c3ca" />
+<img width="800" height="380" alt="Vista dinámica – Diagrama de secuencia de diseño C" src="https://github.com/user-attachments/assets/693b18bd-9e9a-427a-9106-148c34f3c3ca" />
 
 ---
 
@@ -77,9 +77,11 @@ El requisito funcional RF17 se realiza mediante el caso de uso **Configurar Par�
 
 **Código generado**
 *   Servidor: rama "feature/cdu05_parametros"
+<img width="220" height="149" alt="image" src="https://github.com/user-attachments/assets/cc350c03-843b-4a66-ba8a-2935dd5d33fe" />
 
 
 *   Cliente: rama `feature/cdu05_parametros'
+<img width="256" height="134" alt="image" src="https://github.com/user-attachments/assets/660da6fd-d670-4854-8823-d4d2e0f187f9" />
 
 
 ---
