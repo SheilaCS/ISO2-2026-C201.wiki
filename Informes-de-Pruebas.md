@@ -1,6 +1,9 @@
 ## Iteración 1
 
 ## Iteración 2
+Cliente.
+<img width="1205" height="216" alt="image" src="https://github.com/user-attachments/assets/8a369900-0a9b-4822-992d-58d7993f2c7c" />
+<img width="998" height="310" alt="image" src="https://github.com/user-attachments/assets/b1b68bef-cba6-4b77-a8af-1b63a5a3bdee" />
 
 ## Iteración 3
 
