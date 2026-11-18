@@ -7,9 +7,9 @@ Cliente.
 
 ## Iteración 3
 ### Módulo servidor
-La cobertura total es del 95 % de instrucciones y del 94 % de ramas. El paquete de citas, que contiene la lógica de l
+La cobertura total es del 95 % de instrucciones y del 94 % de ramas. El paquete de citas, que contiene la lógica de la gestión de citas, está cubierto al 100 %.
 <img width="1146" height="148" alt="Captura de pantalla 2026-11-18 a las 16 52 42" src="https://github.com/user-attachments/assets/77714587-9b8b-4bd7-a9e2-43e096cef515" />
-a gestión de citas, está cubierto al 100 %.
+
 
 
 ### Módulo cliente
