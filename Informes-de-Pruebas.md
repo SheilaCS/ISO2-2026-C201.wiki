@@ -2,10 +2,14 @@
 
 ## Iteración 2
 ### Módulo Cliente.
+La cobertura del 100% se ha alcanzado mediante la definición de pruebas que ejercitan todos los caminos posibles de ejecución de la clase analizada.
+
 <img width="1205" height="216" alt="image" src="https://github.com/user-attachments/assets/8a369900-0a9b-4822-992d-58d7993f2c7c" />
 <img width="998" height="310" alt="image" src="https://github.com/user-attachments/assets/b1b68bef-cba6-4b77-a8af-1b63a5a3bdee" />
 
 ### Módulo Servidor.
+La cobertura obtenida es del 100% de líneas para la clase SolicitudServiceImpl, ya que todas las sentencias ejecutables han sido recorridas durante la ejecución de los tests.
+
 <img width="1253" height="211" alt="image" src="https://github.com/user-attachments/assets/ac5315c6-6d86-4fc1-95b2-0602cdcf29c3" />
 <img width="1218" height="204" alt="image" src="https://github.com/user-attachments/assets/5fe803da-17d6-4bd6-82ef-7add90f6b480" />
 <img width="902" height="609" alt="image" src="https://github.com/user-attachments/assets/28e9e127-2044-45be-81db-711511619f17" />
@@ -27,7 +31,7 @@ La cobertura total es del 89 % de instrucciones y del 100 % de ramas. El paquete
 
 ## Iteración 5
 ### Módulo del servidor
-Obtenemos una cobertura del 100%.
+Obtenemos una cobertura del 100%. El informe generado por JaCoCo muestra que todas las líneas y decisiones implementadas en la lógica de validación han sido ejecutadas durante las pruebas unitarias, garantizando una verificación completa del comportamiento esperado de la clase.
 
 <img width="1197" height="207" alt="image" src="https://github.com/user-attachments/assets/70042843-f6fa-4f49-b566-3370b7028d49" />
 
@@ -39,6 +43,9 @@ Durante la ejecución de los tests se obtuvo cobertura completa del constructor 
 
 La causa es que el método utiliza SwingUtilities.invokeLater(), que ejecuta la creación de la ventana de forma asíncrona en el Event Dispatch Thread (EDT) de Swing.
 Los tests unitarios ejecutan y finalizan sus comprobaciones antes de que la tarea enviada mediante invokeLater() llegue a ejecutarse. Como consecuencia, JaCoCo detecta que la línea asociada al método main() no ha sido recorrida durante la ejecución de los tests.
+
+Además, el método main() únicamente actúa como punto de entrada de la aplicación, delegando la creación de la interfaz gráfica al EDT. La funcionalidad relevante de la clase se encuentra en el constructor ParametroGUI(), que sí queda completamente cubierta mediante los tests unitarios realizados.
+Por este motivo, aunque la lógica de inicialización de la ventana está verificada, la cobertura del método main() puede aparecer sin cubrir en JaCoCo al tratarse de código de lanzamiento de la interfaz gráfica ejecutado de forma asíncrona.
 
 <img width="1071" height="404" alt="image" src="https://github.com/user-attachments/assets/af3df879-971f-48ea-8249-7f6f9dd30ccc" />
 
