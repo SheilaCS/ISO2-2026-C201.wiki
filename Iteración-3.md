@@ -63,7 +63,7 @@ El requisito funcional **RF13** se realiza mediante el caso de uso **CDU3 – Ge
 
 #### Aplicación Cliente
 <img width="954" height="502" alt="Captura de pantalla 2026-11-04 a las 22 48 29" src="https://github.com/user-attachments/assets/dc0bf000-4bbe-4a74-9601-1cd0645eff60" />
- Cliente
+
 
 
 * * *
@@ -71,7 +71,7 @@ El requisito funcional **RF13** se realiza mediante el caso de uso **CDU3 – Ge
 ## Implementación
 **👤 Realizado por:** Sheila y Celia 
 
-Se generó el código a partir de los diagramas con ingeniería directa de Visual Paradigm.
+
 #### Aplicación Servidor
 <img width="200" height="233" alt="Captura de pantalla 2026-11-04 a las 22 50 12" src="https://github.com/user-attachments/assets/925fe510-d872-423b-a5c3-dd7064ea13e5" />
 
