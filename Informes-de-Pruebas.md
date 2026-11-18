@@ -1,9 +1,15 @@
 ## Iteración 1
 
 ## Iteración 2
-Cliente.
+### Módulo Cliente.
 <img width="1205" height="216" alt="image" src="https://github.com/user-attachments/assets/8a369900-0a9b-4822-992d-58d7993f2c7c" />
 <img width="998" height="310" alt="image" src="https://github.com/user-attachments/assets/b1b68bef-cba6-4b77-a8af-1b63a5a3bdee" />
+
+### Módulo Servidor.
+<img width="1253" height="211" alt="image" src="https://github.com/user-attachments/assets/ac5315c6-6d86-4fc1-95b2-0602cdcf29c3" />
+<img width="1218" height="204" alt="image" src="https://github.com/user-attachments/assets/5fe803da-17d6-4bd6-82ef-7add90f6b480" />
+<img width="902" height="609" alt="image" src="https://github.com/user-attachments/assets/28e9e127-2044-45be-81db-711511619f17" />
+
 
 ## Iteración 3
 ### Módulo servidor
@@ -21,9 +27,18 @@ La cobertura total es del 89 % de instrucciones y del 100 % de ramas. El paquete
 
 ## Iteración 5
 ### Módulo del servidor
+Obtenemos una cobertura del 100%.
 
 <img width="1197" height="207" alt="image" src="https://github.com/user-attachments/assets/70042843-f6fa-4f49-b566-3370b7028d49" />
 
 <img width="772" height="480" alt="image" src="https://github.com/user-attachments/assets/27a0ad45-0594-4708-8e24-f118e409f172" />
 
-### Módulo del cliente
+### Módulo Cliente.
+
+Durante la ejecución de los tests se obtuvo cobertura completa del constructor de ParametroGUI, pero no del método main().
+
+La causa es que el método utiliza SwingUtilities.invokeLater(), que ejecuta la creación de la ventana de forma asíncrona en el Event Dispatch Thread (EDT) de Swing.
+Los tests unitarios ejecutan y finalizan sus comprobaciones antes de que la tarea enviada mediante invokeLater() llegue a ejecutarse. Como consecuencia, JaCoCo detecta que la línea asociada al método main() no ha sido recorrida durante la ejecución de los tests.
+
+<img width="1071" height="404" alt="image" src="https://github.com/user-attachments/assets/af3df879-971f-48ea-8249-7f6f9dd30ccc" />
+
