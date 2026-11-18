@@ -105,9 +105,9 @@ Quien implementa una parte no la prueba. Pruebas unitarias con JUnit.
 | Implementación | Sheila, Celia  | Hecho | Código generado y revisado |
 | Pruebas | Sheila, Celia  | Hecho | JUnit |
 
-** ⏱️ Horas previstas: 23 h (requisitos 2, análisis 3, diseño 5, implementación 8, pruebas 5)
-** 💰 Coste previsto: 575 €
-** 📅 Duración prevista: 5 días laborables (16–20 nov)
-** Horas reales: 16 horas (aproximadamente)
-** Duración real: 3 días
-** Planificación completa: [[Planificación]]
+**⏱️ Horas previstas: 23 h (requisitos 2, análisis 3, diseño 5, implementación 8, pruebas 5)
+**💰 Coste previsto: 575 €
+**📅 Duración prevista: 5 días laborables (16–20 nov)
+**Horas reales: 16 horas (aproximadamente)
+**Duración real: 3 días
+**Planificación completa: [[Planificación]]
