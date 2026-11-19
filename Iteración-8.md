@@ -37,11 +37,11 @@ El requisito funcional RF09 se realiza mediante el caso de uso **Crear y consult
 
 ### Aplicación Servidor
 
-<img width="600" height="699" alt="Análisis Servidor CDU8" src="https://github.com/user-attachments/assets/e89ce56d-e73f-45e8-93fc-160f6187003d" />
+<img width="450" height="524" alt="Análisis Servidor CDU8" src="https://github.com/user-attachments/assets/e89ce56d-e73f-45e8-93fc-160f6187003d" />
 
 ### Aplicación Cliente
 
-<img width="650" height="197" alt="Análisis Cliente CDU8" src="https://github.com/user-attachments/assets/750304c3-d36b-43df-aec8-2acde2456cbb" />
+<img width="480" height="145" alt="Análisis Cliente CDU8" src="https://github.com/user-attachments/assets/750304c3-d36b-43df-aec8-2acde2456cbb" />
 
 ---
 
