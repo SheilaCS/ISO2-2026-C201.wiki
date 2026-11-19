@@ -37,11 +37,11 @@ El requisito funcional RF09 se realiza mediante el caso de uso **Crear y consult
 
 ### Aplicación Servidor
 
-<img width="176" height="205" alt="image" src="https://github.com/user-attachments/assets/e89ce56d-e73f-45e8-93fc-160f6187003d" />
+<img width="600" height="699" alt="Análisis Servidor CDU8" src="https://github.com/user-attachments/assets/e89ce56d-e73f-45e8-93fc-160f6187003d" />
 
 ### Aplicación Cliente
 
-<img width="224" height="68" alt="image" src="https://github.com/user-attachments/assets/750304c3-d36b-43df-aec8-2acde2456cbb" />
+<img width="650" height="197" alt="Análisis Cliente CDU8" src="https://github.com/user-attachments/assets/750304c3-d36b-43df-aec8-2acde2456cbb" />
 
 ---
 
@@ -53,21 +53,21 @@ El requisito funcional RF09 se realiza mediante el caso de uso **Crear y consult
 
 ### Aplicación Servidor
 
-<img width="695" height="319" alt="image" src="https://github.com/user-attachments/assets/7875f9ae-f008-4ce6-aba6-bbb3fe15833a" />
+<img width="1100" height="505" alt="Diseño Servidor CDU8" src="https://github.com/user-attachments/assets/7875f9ae-f008-4ce6-aba6-bbb3fe15833a" />
 
 ### Aplicación Cliente
 
-<img width="497" height="112" alt="image" src="https://github.com/user-attachments/assets/410e1ada-1d21-461d-821b-02d8fe0a3428" />
+<img width="900" height="203" alt="Diseño Cliente CDU8" src="https://github.com/user-attachments/assets/410e1ada-1d21-461d-821b-02d8fe0a3428" />
 
 **Vista dinámica – Diagrama de secuencia de diseño**
 
 ### Aplicación Servidor
 
-<img width="248" height="145" alt="image" src="https://github.com/user-attachments/assets/aa265ec4-dad2-4084-a5f0-396be5519eb3" />
+<img width="700" height="409" alt="Secuencia Servidor CDU8" src="https://github.com/user-attachments/assets/aa265ec4-dad2-4084-a5f0-396be5519eb3" />
 
 ### Aplicación Cliente
 
-<img width="485" height="191" alt="image" src="https://github.com/user-attachments/assets/aea0bf27-00bc-4571-9267-b8e49696a81e" />
+<img width="950" height="374" alt="Secuencia Cliente CDU8" src="https://github.com/user-attachments/assets/aea0bf27-00bc-4571-9267-b8e49696a81e" />
 
 ---
 
