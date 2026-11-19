@@ -37,9 +37,11 @@ El requisito funcional RF09 se realiza mediante el caso de uso **Crear y consult
 
 ### Aplicación Servidor
 
+<img width="176" height="205" alt="image" src="https://github.com/user-attachments/assets/e89ce56d-e73f-45e8-93fc-160f6187003d" />
 
 ### Aplicación Cliente
 
+<img width="224" height="68" alt="image" src="https://github.com/user-attachments/assets/750304c3-d36b-43df-aec8-2acde2456cbb" />
 
 ---
 
@@ -51,16 +53,21 @@ El requisito funcional RF09 se realiza mediante el caso de uso **Crear y consult
 
 ### Aplicación Servidor
 
+<img width="695" height="319" alt="image" src="https://github.com/user-attachments/assets/7875f9ae-f008-4ce6-aba6-bbb3fe15833a" />
 
 ### Aplicación Cliente
 
+<img width="497" height="112" alt="image" src="https://github.com/user-attachments/assets/410e1ada-1d21-461d-821b-02d8fe0a3428" />
 
 **Vista dinámica – Diagrama de secuencia de diseño**
 
 ### Aplicación Servidor
 
+<img width="248" height="145" alt="image" src="https://github.com/user-attachments/assets/aa265ec4-dad2-4084-a5f0-396be5519eb3" />
 
 ### Aplicación Cliente
+
+<img width="485" height="191" alt="image" src="https://github.com/user-attachments/assets/aea0bf27-00bc-4571-9267-b8e49696a81e" />
 
 ---
 
@@ -112,7 +119,7 @@ Se han implementado *2 pruebas unitarias* para validar la interfaz gráfica (tí
 ⏱️ **Horas previstas:** 25 h (requisitos 2, análisis 4, diseño 5, implementación 9, pruebas 5) 
 💰 **Coste previsto:** 625 € 
 📅 **Duración prevista:** 5 días laborables (16–20 nov) 
-**Horas reales:** [rellenar al terminar] 
-**Duración real:** [rellenar al terminar]
+**Horas reales:** 16 horas (aproximadamente) 
+**Duración real:** 3 días
 
 Planificación completa: [Planificación](https://github.com/SheilaCS/ISO2-2026-C201/wiki/Planificaci%C3%B3n)
