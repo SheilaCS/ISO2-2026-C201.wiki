@@ -34,27 +34,11 @@ Dependencias: esta iteración depende de la Iteración 3 (RF13, CDU3), Gestión 
 
 ## Requisitos
 
-👤 **Realizado por:** [Indicar responsables]
+👤 **Realizado por:** [Sheila y Celia]
 
 ### Análisis textual del caso de uso
 
-El paciente puede consultar y gestionar sus citas programadas en el Servicio de Radiodiagnóstico e Imagen Médica del SESCAM.
-
-Cada cita tiene un identificador y está asociada a un paciente, una fecha, una hora y un estado.
-
-El paciente puede consultar sus citas, confirmar su asistencia, solicitar un cambio indicando el motivo o cancelar una cita.
-
-Para realizar estas operaciones, el sistema comprueba que los identificadores sean válidos, que la cita pertenezca al paciente y que su estado permita realizar la operación solicitada.
-
-El motivo de una solicitud de cambio es obligatorio y no puede superar los 200 caracteres.
-
-Las citas son creadas previamente por el personal administrativo mediante el módulo de Gestión de Citas.
-
-**Análisis textual realizado en Visual Paradigm:**
-
-[INSERTAR CAPTURA DEL ANÁLISIS TEXTUAL]
-
----
+<img width="686" height="596" alt="image" src="https://github.com/user-attachments/assets/c3b0298e-aeab-468f-a2cd-5334113095fc" />
 
 ## Análisis
 
