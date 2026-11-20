@@ -42,23 +42,19 @@ Dependencias: esta iteración depende de la Iteración 3 (RF13, CDU3), Gestión 
 
 ## Análisis
 
-👤 **Realizado por:** [Indicar responsables]
+👤 **Realizado por:** [Sheila y Celia]
 
 ### Vista estática – Diagrama de clases de análisis
 
 #### Aplicación Servidor
+<img width="773" height="500" alt="image" src="https://github.com/user-attachments/assets/9cd15d47-e58d-4449-b1e8-9c668d6e8691" />
 
-El análisis identifica los componentes que reciben las peticiones del paciente, gestionan las operaciones y acceden a las citas almacenadas.
 
-[INSERTAR DIAGRAMA DE CLASES DE ANÁLISIS DEL SERVIDOR]
 
 #### Aplicación Cliente
 
-El cliente está formado por la interfaz de usuario, las validaciones y el componente responsable de comunicarse con el servidor.
+<img width="521" height="395" alt="image" src="https://github.com/user-attachments/assets/a8f02c8f-6213-49c8-9755-0c8aaac5cd3b" />
 
-[INSERTAR DIAGRAMA DE CLASES DE ANÁLISIS DEL CLIENTE]
-
----
 
 ## Diseño
 
