@@ -3,21 +3,21 @@
 
 ## 📌 ¿Qué se ha realizado en la iteración 9?
 
-El requisito funcional RF02 se desarrolla mediante el caso de uso **CDU9 – Gestionar mis citas**, correspondiente a la consulta y gestión de las citas programadas de los pacientes del Sistema Integral de Radiodiagnóstico e Imagen Médica del SESCAM.
+El requisito funcional RF02 se desarrolla mediante el caso de uso CDU9 – Gestionar mis citas, correspondiente a la consulta y gestión de las citas programadas de los pacientes del Sistema Integral de Radiodiagnóstico e Imagen Médica del SESCAM.
 
 RF02: Consultar y gestionar citas programadas (confirmar, solicitar cambio y cancelar).
 
-**Actor principal:** Paciente.
+Actor principal: Paciente.
 
 Esta iteración forma parte de la fase de Construcción del Proceso Unificado de Desarrollo (PUD). Se han implementado tanto la parte de servidor como la parte de cliente.
 
-**Implementación:** el servidor expone la interfaz `IGestionMisCitasService`, implementada por `GestionMisCitasServiceImpl`, y recibe las peticiones HTTP mediante `GestionMisCitasHttpServer`. Para acceder a las citas existentes utiliza `ICitasPacienteProveedor` y `ProveedorCitasHttp`.
+Implementación: el servidor expone la interfaz `IGestionMisCitasService`, implementada por `GestionMisCitasServiceImpl`, y recibe las peticiones HTTP mediante `GestionMisCitasHttpServer`. Para acceder a las citas existentes utiliza `ICitasPacienteProveedor` y `ProveedorCitasHttp`.
 
 El cliente es una ventana Swing (`GestionMisCitasGUI`) que valida los datos mediante `ValidacionesMisCitas` y se comunica con el servidor utilizando `MisCitasHttpClient`.
 
 Las funcionalidades implementadas permiten consultar las citas de un paciente, confirmar una cita, solicitar un cambio indicando el motivo y cancelar una cita.
 
-**Dependencias:** esta iteración depende de la Iteración 3 (RF13, CDU3), Gestión de Citas. El personal administrativo asigna las citas y el paciente puede consultarlas y gestionarlas posteriormente.
+Dependencias: esta iteración depende de la Iteración 3 (RF13, CDU3), Gestión de Citas. El personal administrativo asigna las citas y el paciente puede consultarlas y gestionarlas posteriormente.
 
 ---
 
