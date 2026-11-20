@@ -134,7 +134,7 @@ Las pruebas JUnit se han ejecutado desde la raíz del proyecto mediante:
 mvn clean verify
 ```
 
-La ejecución del _[fecha]_ confirma estos resultados:
+La ejecución confirma estos resultados:
 
 | Clase de pruebas | Pruebas | Fallos | Errores | Omitidas |
 |---|---:|---:|---:|---:|
@@ -179,7 +179,7 @@ Casos diseñados con clases de equivalencia, valores límite y conjetura de erro
 | 24 | Clase no válida | Cancelar una cita inexistente | Rechazada |
 | 25 | Clase no válida | Consultar una cita inexistente | "No existe una cita con ese ID." |
 
-**Servidor HTTP — `GestionCitasHttpServerTest`** (servidor en puerto libre y peticiones reales)
+**Servidor HTTP — `GestionCitasHttpServerTest`** 
 
 | Grupo | Técnica | Casos | Resultado esperado |
 |---|---|---|---|
