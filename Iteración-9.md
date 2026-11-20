@@ -47,11 +47,14 @@ Dependencias: esta iteración depende de la Iteración 3 (RF13, CDU3), Gestión 
 ### Vista estática – Diagrama de clases de análisis
 
 #### Aplicación Servidor
+<img width="826" height="135" alt="image" src="https://github.com/user-attachments/assets/71e0e83f-808d-4a6b-a4f9-c1f2c51f5d21" />
+
 
 
 
 
 #### Aplicación Cliente
+<img width="461" height="131" alt="image" src="https://github.com/user-attachments/assets/137f847e-3c41-4f33-b30c-af729dd17d7e" />
 
 
 
@@ -86,7 +89,7 @@ Para confirmar cita:
 
 ## Implementación
 
-👤 **Realizado por:** [Indicar responsables]
+👤 **Realizado por:** [Sheila y Celia]
 
 La implementación se ha realizado en Java, utilizando una arquitectura cliente-servidor y comunicación mediante HTTP.
 
