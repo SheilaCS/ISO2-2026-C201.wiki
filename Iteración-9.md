@@ -96,7 +96,7 @@ La implementación se ha realizado en Java, utilizando una arquitectura cliente-
 
 ### Aplicación Servidor
 
-- **Rama:** [Añadir rama real de la Iteración 9].
+- **Rama:** feature/cdu09-miscitas.
 - **Paquete:** `com.sescam.radiodiagnostico.miscitas`.
 - **Interfaz:** `IGestionMisCitasService`.
 - **Implementación:** `GestionMisCitasServiceImpl`.
@@ -126,11 +126,17 @@ Para funcionar junto al módulo de Gestión de Citas, necesita que este último 
 - La longitud máxima del motivo es de 200 caracteres.
 - Las operaciones incorrectas deben rechazarse sin modificar indebidamente las citas.
 
-**Código del servicio:** [AÑADIR ENLACE]
 
-**Código del servidor HTTP:** [AÑADIR ENLACE]
+[Código del servidor HTTP](https://github.com/SheilaCS/ISO2-2026-C201/blob/develop/servidor/src/main/java/com/sescam/radiodiagnostico/miscitas/GestionMisCitasHttpServer.java).
 
-**Código del proveedor HTTP:** [AÑADIR ENLACE]
+[Código del servicio de Mis Citas](https://github.com/SheilaCS/ISO2-2026-C201/blob/develop/servidor/src/main/java/com/sescam/radiodiagnostico/miscitas/GestionMisCitasServiceImpl.java).
+
+[Código de la interfaz del proveedor](https://github.com/SheilaCS/ISO2-2026-C201/blob/develop/servidor/src/main/java/com/sescam/radiodiagnostico/miscitas/ICitasPacienteProveedor.java).
+
+[Código de la interfaz del servicio](https://github.com/SheilaCS/ISO2-2026-C201/blob/develop/servidor/src/main/java/com/sescam/radiodiagnostico/miscitas/IGestionMisCitasService.java).
+
+[Código del proveedor HTTP](https://github.com/SheilaCS/ISO2-2026-C201/blob/develop/servidor/src/main/java/com/sescam/radiodiagnostico/miscitas/ProveedorCitasHttp.java).
+
 
 ### Operaciones HTTP
 
@@ -173,12 +179,13 @@ Los resultados de las operaciones se muestran en el área de texto situada debaj
 
 El cliente HTTP se encarga de construir las peticiones y procesar las respuestas recibidas.
 
-**Código de la pantalla:** [AÑADIR ENLACE]
+### Aplicación Cliente
 
-**Código de validaciones:** [AÑADIR ENLACE]
+[Código de la pantalla](https://github.com/SheilaCS/ISO2-2026-C201/blob/develop/cliente/src/main/java/com/sescam/radiodiagnostico/cliente/miscitas/GestionMisCitasGUI.java).
 
-**Código del cliente HTTP:** [AÑADIR ENLACE]
+[Código de las validaciones](https://github.com/SheilaCS/ISO2-2026-C201/blob/develop/cliente/src/main/java/com/sescam/radiodiagnostico/cliente/miscitas/ValidacionesMisCitas.java).
 
+[Código del cliente HTTP](https://github.com/SheilaCS/ISO2-2026-C201/blob/develop/cliente/src/main/java/com/sescam/radiodiagnostico/cliente/miscitas/MisCitasHttpClient.java).
 ### Integración
 
 La Iteración 9 incorpora las funcionalidades de Gestión de Mis Citas, tanto en el cliente como en el servidor.
@@ -191,19 +198,30 @@ La aplicación necesita ejecutar los siguientes componentes:
 2. `GestionMisCitasHttpServer`, puerto 8082.
 3. `GestionMisCitasGUI`, interfaz gráfica del paciente.
 
-La integración permite que el paciente consulte y gestione citas creadas previamente desde el cliente administrativo.
 
-**Pull Request:** [AÑADIR ENLACE Y NÚMERO]
+### Integración
 
-**Commit de integración:** [AÑADIR COMMIT]
+La Iteración 9 incorpora la funcionalidad de Gestión de Mis Citas, desarrollada tanto en la aplicación cliente como en la aplicación servidor.
 
-**Rama de destino:** `develop` (comprobar integración).
+El código se ha desarrollado en la rama `feature/cdu09-miscitas` y debe integrarse en `develop` mediante una Pull Request.
+
+**Pull Request:** [Añadir número y enlace de la PR].
+
+**Commit de integración:** [Añadir identificador del commit].
+
+El módulo de Mis Citas se comunica mediante HTTP con el módulo de Gestión de Citas de la Iteración 3. Esta integración permite que los pacientes consulten y gestionen las citas creadas previamente por el personal administrativo.
+
+Para ejecutar la aplicación, primero se inicia `GestionCitasHttpServer` (método `main`, puerto 8080), después `GestionMisCitasHttpServer` (método `main`, puerto 8082) y, finalmente, `GestionMisCitasGUI` para abrir la interfaz gráfica del paciente.
+
+Los enlaces al código permiten consultar las clases implementadas en el repositorio y verificar la correspondencia entre la documentación y la implementación.
+
+
 
 ---
 
 ## Pruebas
 
-👤 **Código de pruebas:** [Indicar responsables]
+👤 **Código de pruebas:** Sheila
 
 Las pruebas unitarias y de integración se han implementado mediante JUnit.
 
@@ -318,26 +336,6 @@ Las siguientes tablas resumen escenarios de prueba representativos. Para documen
 | Conexión | Conjetura de errores | Servidor no disponible | Mensaje de error |
 | Arranque | Clase válida | Ejecutar método `main` | Interfaz iniciada |
 
-### Resultados JaCoCo
-
-Se ha utilizado JaCoCo para comprobar la cobertura del código de la Iteración 9.
-
-Los informes de los paquetes correspondientes a Gestión de Mis Citas muestran los siguientes resultados:
-
-| Módulo | Instrucciones | Ramas |
-|---|---:|---:|
-| Servidor — Mis Citas | 100 % | 100 % |
-| Cliente — Mis Citas | 100 % | 100 % |
-
-Los porcentajes corresponden a los paquetes de Mis Citas y no a la totalidad del proyecto.
-
-**Cobertura del servidor:**
-
-[INSERTAR CAPTURA DE JACOCO DEL SERVIDOR]
-
-**Cobertura del cliente:**
-
-[INSERTAR CAPTURA DE JACOCO DEL CLIENTE]
 
 ### Resultados JUnit
 
@@ -345,7 +343,8 @@ La ejecución de las pruebas correspondientes a la Iteración 9 ha finalizado co
 
 Se han superado 164 pruebas automatizadas, sin fallos, errores ni pruebas omitidas.
 
-[INSERTAR CAPTURA DE LOS RESULTADOS JUNIT]
+<img width="546" height="102" alt="image" src="https://github.com/user-attachments/assets/1ea0dd85-e6cb-466d-a340-34186494c955" />
+
 
 ### Comprobaciones manuales
 
@@ -372,8 +371,6 @@ Los módulos servidor y cliente se han compilado correctamente.
 
 El proyecto completo ha superado 519 pruebas automatizadas, de las cuales 164 corresponden a la Iteración 9.
 
-**Revisión independiente:** [Indicar responsable y fecha].
-
 ---
 
 ## 📊 Resumen de la Iteración 9
@@ -386,18 +383,5 @@ El proyecto completo ha superado 519 pruebas automatizadas, de las cuales 164 co
 | Implementación | [Indicar] | Implementada | Cliente y servidor HTTP |
 | Pruebas | [Indicar] | Correctas | 164 pruebas JUnit superadas |
 
-**⏱️ Horas previstas:** [Consultar planificación].
-
-**💰 Coste previsto:** [Consultar planificación].
-
-**📅 Duración prevista:** [Consultar planificación].
-
-**⏱️ Horas reales:** [Indicar horas registradas].
-
-**📅 Duración real:** [Indicar fechas].
-
-**🔗 Planificación completa:** [AÑADIR ENLACE].
-
-**🔗 Pull Request:** [AÑADIR ENLACE].
-
-**🔗 Commit de integración:** [AÑADIR COMMIT].
+**⏱️ Horas previstas:** 18h. **💰 Coste previsto:** 450 €. **📅 Duración prevista:** 3 días laborables.
+**⏱️ Horas reales:** 48.**📅 Duración real:** 48**🔗 Planificación completa:**[Planificación](https://github.com/SheilaCS/ISO2-2026-C201/wiki/Planificaci%C3%B3n).
