@@ -69,24 +69,196 @@ El requisito funcional **RF13** se realiza mediante el caso de uso **CDU3 – Ge
 * * *
 
 ## Implementación
-**👤 Realizado por:** Sheila y Celia 
 
+👤 **Realizado por:** Celia.
 
-#### Aplicación Servidor
-<img width="200" height="233" alt="Captura de pantalla 2026-11-04 a las 22 50 12" src="https://github.com/user-attachments/assets/925fe510-d872-423b-a5c3-dd7064ea13e5" />
+El cliente se ha implementado en Java Swing. La pantalla, las validaciones y la comunicación con el servidor se mantienen separadas, y el cliente se comunica con el servidor mediante peticiones HTTP.
 
-#### Aplicación Cliente
-<img width="191" height="267" alt="Captura de pantalla 2026-11-04 a las 22 49 40" src="https://github.com/user-attachments/assets/a1a6aa85-d879-4989-9acf-52691e75d3cb" />
+### Aplicación Servidor
 
+- **Rama:** `feature/cdu03-cliente-citas`.
+- **Paquete:** `com.sescam.radiodiagnostico.citas`.
+- **Interfaz:** `IGestionCitasService`.
+- **Implementación:** `GestionCitasServiceImpl`.
+- **Servidor HTTP:** `GestionCitasHttpServer`.
 
-* * *
+El servidor gestiona las citas en memoria. Permite asignar, reprogramar, cancelar y consultar citas, y devuelve un mensaje con el resultado de cada operación. Escucha en `127.0.0.1`, puerto 8080 (configurable con la propiedad `citas.puerto`).
+
+Reglas de negocio: los IDs deben ser enteros mayores que 0, la fecha y la hora deben ser válidas y futuras, y no puede haber dos citas `PROGRAMADA` en el mismo horario. Una cita cancelada libera su horario y ya no puede reprogramarse ni cancelarse de nuevo.
+
+[Código del servicio de citas](https://github.com/SheilaCS/ISO2-2026-C201/blob/0d8c4ea/servidor/src/main/java/com/sescam/radiodiagnostico/citas/GestionCitasServiceImpl.java).
+
+[Código del servidor HTTP](https://github.com/SheilaCS/ISO2-2026-C201/blob/0d8c4ea/servidor/src/main/java/com/sescam/radiodiagnostico/citas/GestionCitasHttpServer.java).
+
+| Operación | Método y ruta | Parámetros | Respuesta correcta | Respuesta si falla |
+|---|---|---|---|---|
+| Comprobar servidor | `GET /citas` | – | Servidor de citas SESCAM funcionando | – |
+| Asignar | `POST /citas/asignar` | `solicitud`, `paciente`, `fecha`, `hora` | Cita asignada correctamente | No se ha podido asignar la cita |
+| Reprogramar | `POST /citas/reprogramar` | `id`, `fecha`, `hora` | Cita reprogramada correctamente | No se ha podido reprogramar la cita |
+| Cancelar | `POST /citas/cancelar` | `id` | Cita cancelada correctamente | No se ha podido cancelar la cita |
+| Consultar | `GET /citas/consultar?id=` | `id` | Datos de la cita | No existe una cita con ese ID. |
+
+Los errores HTTP son 404 (ruta o método no permitido), 400 (datos incorrectos) y 500 (error interno).
+
+### Aplicación Cliente
+
+- **Rama:** `feature/cdu03-cliente-citas`.
+- **Paquete:** `com.sescam.radiodiagnostico.cliente.citas`.
+- **Pantalla:** `GestionCitasGUI`.
+- **Validaciones:** `ValidacionesCitas`.
+- **Cliente HTTP:** `CitasHttpClient`.
+
+La ventana "SESCAM - Gestion de Citas" tiene los campos ID de cita, ID de solicitud, ID de paciente, fecha y hora, los botones **Asignar cita**, **Reprogramar**, **Cancelar** y **Consultar**, y una tabla con las citas gestionadas. El cliente valida los datos antes de enviarlos y pide confirmación para cancelar. `CitasHttpClient` envía GET para consultar y POST para el resto, y devuelve el texto de la respuesta.
+
+[Código de la pantalla](https://github.com/SheilaCS/ISO2-2026-C201/blob/0d8c4ea/cliente/src/main/java/com/sescam/radiodiagnostico/cliente/citas/GestionCitasGUI.java).
+
+[Código de las validaciones](https://github.com/SheilaCS/ISO2-2026-C201/blob/0d8c4ea/cliente/src/main/java/com/sescam/radiodiagnostico/cliente/citas/ValidacionesCitas.java).
+
+[Código del cliente HTTP](https://github.com/SheilaCS/ISO2-2026-C201/blob/0d8c4ea/cliente/src/main/java/com/sescam/radiodiagnostico/cliente/citas/CitasHttpClient.java).
+
+### Integración
+
+La rama `feature/cdu03-cliente-citas` reúne el cliente y el servidor. La integración se ha incorporado a `develop` mediante las PR [#32](https://github.com/SheilaCS/ISO2-2026-C201/pull/32) y [#45](https://github.com/SheilaCS/ISO2-2026-C201/pull/45), con el commit `0d8c4ea`.
+
+Los enlaces al código apuntan a ese commit para conservar la trazabilidad de la versión revisada.
+
+Para ejecutarla: primero `GestionCitasHttpServer` (método `main`) y después `GestionCitasGUI`.
 
 ## Pruebas
-**👤 Realizado por:** Sheila y Celia
 
-Quien implementa una parte no la prueba. Pruebas unitarias con JUnit.
+👤 **Código de pruebas:** Sheila.
 
-<img width="185" height="163" alt="Captura de pantalla 2026-11-04 a las 22 51 38" src="https://github.com/user-attachments/assets/0fea158f-024e-45c0-b0b0-e0d5bea2e02f" />
+Las pruebas JUnit se han ejecutado desde la raíz del proyecto mediante:
+
+```bash
+mvn clean verify
+```
+
+La ejecución del _[fecha]_ confirma estos resultados:
+
+| Clase de pruebas | Pruebas | Fallos | Errores | Omitidas |
+|---|---:|---:|---:|---:|
+| `GestionCitasServiceTest` | 25 | 0 | 0 | 0 |
+| `GestionCitasHttpServerTest` | 29 | 0 | 0 | 0 |
+| `ValidacionesCitasTest` | 27 | 0 | 0 | 0 |
+| `CitasHttpClientTest` | 6 | 0 | 0 | 0 |
+| `GestionCitasGUITest` | 30 | 0 | 0 | 0 |
+| **Total** | **117** | **0** | **0** | **0** |
+
+### Diseño de casos de prueba
+
+Casos diseñados con clases de equivalencia, valores límite y conjetura de errores. No se prueban getters ni setters, solo comportamientos.
+
+**Servidor — `GestionCitasServiceTest`**
+
+| Nº | Técnica | Operación y datos | Resultado esperado |
+|---:|---|---|---|
+| 1 | Clase válida | Asignar: solicitud 1, paciente 1, fecha futura, 10:00 | Cita asignada |
+| 2 | Clase no válida (paciente) | Asignar con paciente negativo | Rechazada |
+| 3 | Valor límite (paciente) | Asignar con paciente 0 | Rechazada |
+| 4 | Valor límite (solicitud) | Asignar con solicitud 0 | Rechazada |
+| 5 | Clase no válida (solicitud) | Asignar con solicitud negativa | Rechazada |
+| 6 | Conjetura de errores | Asignar en un horario ya ocupado | Rechazada |
+| 7 | Clase no válida (fecha) | Asignar con fecha pasada | Rechazada |
+| 8 | Clase no válida (fecha) | Asignar con fecha de formato incorrecto | Rechazada |
+| 9 | Clase no válida (hora) | Asignar con hora de formato incorrecto | Rechazada |
+| 10 | Clase válida | Asignar dos citas en horas diferentes | Ambas asignadas |
+| 11 | Conjetura de errores | Asignar en el horario de una cita cancelada | Cita asignada |
+| 12 | Clase válida | Reprogramar una cita a un horario libre futuro | Reprogramada |
+| 13 | Clase no válida | Reprogramar una cita inexistente | Rechazada |
+| 14 | Clase no válida | Reprogramar una cita cancelada | Rechazada |
+| 15 | Clase no válida (fecha) | Reprogramar a una fecha pasada | Rechazada |
+| 16 | Clase no válida (fecha) | Reprogramar con fecha incorrecta | Rechazada |
+| 17 | Clase no válida (hora) | Reprogramar con hora incorrecta | Rechazada |
+| 18 | Conjetura de errores | Reprogramar a un horario ocupado por otra cita | Rechazada |
+| 19 | Valor límite | Reprogramar al mismo horario de la propia cita | Reprogramada |
+| 20 | Clase válida | Reprogramar a otro horario libre | Reprogramada |
+| 21 | Conjetura de errores | Reprogramar al horario de una cita cancelada | Reprogramada |
+| 22 | Clase válida | Cancelar una cita existente | Cancelada |
+| 23 | Conjetura de errores | Cancelar dos veces la misma cita | Segunda cancelación rechazada |
+| 24 | Clase no válida | Cancelar una cita inexistente | Rechazada |
+| 25 | Clase no válida | Consultar una cita inexistente | "No existe una cita con ese ID." |
+
+**Servidor HTTP — `GestionCitasHttpServerTest`** (servidor en puerto libre y peticiones reales)
+
+| Grupo | Técnica | Casos | Resultado esperado |
+|---|---|---|---|
+| Comprobación | Clase válida | Servidor activo y cabecera de respuesta | Mensaje de servidor funcionando |
+| Asignar | Clase válida / no válida | Correcto; paciente incorrecto; datos no numéricos; horario ocupado | Cita asignada, o mensaje de rechazo |
+| Consultar | Clase válida / no válida | Cita existente; inexistente; ID incorrecto; sin parámetros; parámetros vacíos | Datos de la cita, o error |
+| Reprogramar | Clase válida / no válida | Correcto; inexistente; datos incorrectos | Reprogramada, o rechazo |
+| Cancelar | Clase válida / no válida | Correcto; inexistente; datos incorrectos | Cancelada, o rechazo |
+| Rutas y métodos | Conjetura de errores | Ruta inexistente; GET en asignar, reprogramar y cancelar; POST en consultar y en la ruta principal | Error HTTP |
+| Parámetros | Conjetura de errores | Sin signo igual; vacíos; caracteres codificados | Lectura correcta o rechazo |
+| Errores internos | Conjetura de errores | Servicio simulado que falla | Error HTTP 500 |
+| Arranque | Clase válida | Constructor y método `main` | Servidor creado e iniciado |
+
+**Cliente — `ValidacionesCitasTest`**
+
+| Nº | Técnica | Dato | Resultado esperado |
+|---:|---|---|---|
+| 1 | Clase válida | ID `5` | Válido |
+| 2 | Valor límite | ID `1` (el menor válido) | Válido |
+| 3 | Valor límite | ID `2147483647` | Válido |
+| 4 | Clase no válida | ID negativo | Rechazado |
+| 5 | Valor límite | ID `0` | Rechazado |
+| 6 | Clase no válida | ID no numérico | Rechazado |
+| 7 | Clase no válida | ID decimal | Rechazado |
+| 8 | Valor límite | ID `2147483648` | Rechazado |
+| 9 | Conjetura de errores | ID con espacios | Válido |
+| 10 | Conjetura de errores | ID vacío o solo espacios | Rechazado |
+| 11 | Dato nulo | ID `null` | Rechazado sin excepción |
+| 12 | Clase válida | Fecha y hora futuras | Válidas |
+| 13 | Conjetura de errores | Fecha y hora con espacios | Válidas |
+| 14 | Clase no válida | Fecha pasada o fecha y hora pasadas | Rechazadas |
+| 15 | Clase no válida | Fecha incorrecta o fecha imposible | Rechazadas |
+| 16 | Clase no válida | Hora incorrecta o hora negativa | Rechazadas |
+| 17 | Valor límite | Cita un instante después de la hora actual | Válida |
+| 18 | Valor límite | Cita un instante antes de la hora actual | Rechazada |
+| 19 | Dato nulo / vacío | Fecha u hora nulas o vacías | Rechazadas sin excepción |
+| 20 | Clase válida | Constructor de la clase | Objeto creado |
+
+**Cliente — `CitasHttpClientTest`**
+
+| Nº | Técnica | Caso | Resultado esperado |
+|---:|---|---|---|
+| A1 | Clase válida | Consultar una cita | Petición GET con la ruta y el ID correctos |
+| A2 | Clase válida | Asignar una cita | Petición POST con los datos enviados |
+| A3 | Clase válida | Reprogramar una cita | Petición POST con los datos enviados |
+| A4 | Clase válida | Cancelar una cita | Petición POST con el ID enviado |
+| A5 | Conjetura de errores | Enviar caracteres especiales | Se codifican correctamente |
+| A6 | Clase válida | Constructor principal | Cliente creado |
+
+**Cliente — `GestionCitasGUITest`** 
+
+| Grupo | Técnica | Casos | Resultado esperado |
+|---|---|---|---|
+| Ventana | Clase válida | Creación, cuatro botones y tabla no editable | Ventana correcta |
+| Tabla | Clase válida / no válida | Añadir una cita; actualizar una existente; respuesta incompleta o sin separador; copiar ID al seleccionar; deseleccionar; dos citas | Tabla actualizada, o respuesta ignorada |
+| Datos incorrectos | Clase no válida | Solicitud, paciente, fecha pasada, ID incorrecto al reprogramar, cancelar o consultar, y fecha incorrecta | Mensaje de error sin llamar al servidor |
+| Asignar | Clase válida / no válida | Asignación correcta y fallo del servidor | Cita en la tabla, o mensaje de error |
+| Reprogramar | Clase válida / no válida | Correcta y fallo del servidor | Tabla actualizada, o sin cambios |
+| Cancelar | Conjetura de errores | Respuesta NO; respuesta SÍ; fallo del servidor | No cancela; cancela; tabla sin cambios |
+| Consultar | Clase válida / no válida | Cita existente, inexistente y error de conexión | Datos, aviso o mensaje de conexión |
+| Arranque | Clase válida | Constructor normal y método `main` | Ventana iniciada |
+
+### Resultados JUnit 
+
+Pruebas superadas, sin fallos, errores ni omisiones.
+
+<img width="451" height="256" alt="Captura de pantalla 2026-11-20 a las 9 57 33" src="https://github.com/user-attachments/assets/9d5732b0-9a7e-4177-bed8-62bc7cb903e4" />
+
+
+### Comprobaciones manuales
+
+El equipo ha descrito comprobaciones con los dos servidores y la ventana: asignar, consultar, reprogramar y cancelar citas con datos válidos e inválidos (horario ocupado, fecha pasada, IDs incorrectos y citas inexistentes).
+
+
+### Construcción y verificación
+
+_[La ejecución de GitHub Actions del commit integrado finalizó correctamente la semana del 16 de noviembre mediante `mvn -B verify`.]_
+
+**Revisión independiente:** queda pendiente registrar quién revisó cada parte y la fecha, conforme al plan del equipo.
 
 * * *
 
