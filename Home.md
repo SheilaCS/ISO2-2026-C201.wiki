@@ -64,6 +64,9 @@ El proyecto consiste en el análisis, diseño, desarrollo y verificación de un 
 
 <img width="945" height="626" alt="Captura de pantalla 2026-11-16 a las 17 15 18" src="https://github.com/user-attachments/assets/8e5c71c0-748e-4bff-a4e4-c07300c49065" />
 
+## 📚 Trabajo teórico
+* **Trabajo Teórico I**: 
+* **Trabajo Teórico II**: sin hace aún
 
 ## 🚦 Estado actual
 * **Iteración actual**: It4,5,6
