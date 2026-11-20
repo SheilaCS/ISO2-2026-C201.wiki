@@ -47,88 +47,42 @@ Dependencias: esta iteración depende de la Iteración 3 (RF13, CDU3), Gestión 
 ### Vista estática – Diagrama de clases de análisis
 
 #### Aplicación Servidor
-<img width="773" height="500" alt="image" src="https://github.com/user-attachments/assets/9cd15d47-e58d-4449-b1e8-9c668d6e8691" />
+
 
 
 
 #### Aplicación Cliente
 
-<img width="521" height="395" alt="image" src="https://github.com/user-attachments/assets/a8f02c8f-6213-49c8-9755-0c8aaac5cd3b" />
+
 
 
 ## Diseño
 
-👤 **Realizado por:** [Indicar responsables]
+👤 **Realizado por:** [Sheila y Celia]
 
 ### Vista estática – Diagrama de clases de diseño
 
 #### Aplicación Servidor
+<img width="773" height="500" alt="image" src="https://github.com/user-attachments/assets/9cd15d47-e58d-4449-b1e8-9c668d6e8691" />
 
-El diseño del servidor está organizado mediante interfaces y clases de implementación que permiten separar las responsabilidades.
-
-Las clases principales son:
-
-- `IGestionMisCitasService`
-- `GestionMisCitasServiceImpl`
-- `GestionMisCitasHttpServer`
-- `ICitasPacienteProveedor`
-- `ProveedorCitasHttp`
-
-La interfaz `IGestionMisCitasService` establece el contrato de las operaciones que pueden realizar los pacientes.
-
-`GestionMisCitasServiceImpl` implementa la lógica de gestión de citas.
-
-`GestionMisCitasHttpServer` recibe las peticiones HTTP y devuelve las respuestas.
-
-`ICitasPacienteProveedor` define las operaciones necesarias para acceder a las citas existentes.
-
-`ProveedorCitasHttp` permite la comunicación con el servidor de Gestión de Citas mediante HTTP.
-
-[INSERTAR DIAGRAMA DE CLASES DE DISEÑO DEL SERVIDOR]
 
 #### Aplicación Cliente
+<img width="521" height="395" alt="image" src="https://github.com/user-attachments/assets/a8f02c8f-6213-49c8-9755-0c8aaac5cd3b" />
 
-Las principales clases del cliente son:
-
-- `GestionMisCitasGUI`
-- `ValidacionesMisCitas`
-- `MisCitasHttpClient`
-
-`GestionMisCitasGUI` contiene la interfaz gráfica desarrollada en Java Swing.
-
-`ValidacionesMisCitas` comprueba los datos introducidos antes de enviarlos.
-
-`MisCitasHttpClient` realiza las peticiones HTTP al servidor y devuelve las respuestas a la interfaz.
-
-[INSERTAR DIAGRAMA DE CLASES DE DISEÑO DEL CLIENTE]
 
 ### Vista dinámica – Diagrama de secuencia de diseño
 
 #### Aplicación Servidor
+Para confirmar cita:
+<img width="749" height="300" alt="image" src="https://github.com/user-attachments/assets/6bbc77cf-28b1-4bcf-ad5c-04874a3e7c49" />
 
-El servidor recibe una petición HTTP y comprueba que el método y los parámetros sean correctos.
 
-A continuación, solicita al servicio la operación correspondiente. El servicio utiliza el proveedor de citas para acceder a los datos necesarios y devuelve el resultado.
-
-Finalmente, el servidor genera la respuesta HTTP.
-
-[INSERTAR DIAGRAMA DE SECUENCIA DEL SERVIDOR]
 
 #### Aplicación Cliente
+<img width="914" height="545" alt="image" src="https://github.com/user-attachments/assets/b96e3c67-7554-44fc-8029-9d234b6b9185" />
 
-El paciente introduce los datos y selecciona una operación desde la interfaz gráfica.
 
-La aplicación valida los datos mediante `ValidacionesMisCitas`.
 
-Si los datos son correctos, `MisCitasHttpClient` envía la petición al servidor.
-
-El servidor procesa la operación y devuelve una respuesta que se muestra en la interfaz.
-
-Si los datos no son válidos o se produce un error de conexión, se muestra el mensaje correspondiente.
-
-[INSERTAR DIAGRAMA DE SECUENCIA DEL CLIENTE]
-
----
 
 ## Implementación
 
