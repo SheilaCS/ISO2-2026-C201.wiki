@@ -50,6 +50,7 @@ Por este motivo, aunque la lógica de inicialización de la ventana está verifi
 <img width="1071" height="404" alt="image" src="https://github.com/user-attachments/assets/af3df879-971f-48ea-8249-7f6f9dd30ccc" />
 
 
+
 # Iteración 9
 
 ## Módulo servidor
@@ -58,7 +59,9 @@ La cobertura del paquete `com.sescam.radiodiagnostico.miscitas`, que contiene la
 
 Todas las líneas, métodos y clases del paquete están cubiertos por las pruebas automatizadas: 154 líneas, 25 métodos y 3 clases, sin elementos pendientes de cubrir.
 
-<img width="517" height="50" alt="image" src="https://github.com/user-attachments/assets/710b816f-a81c-486e-b6c6-f3fc2f693aa1" />
+<img src="https://github.com/user-attachments/assets/710b816f-a81c-486e-b6c6-f3fc2f693aa1" alt="Cobertura JaCoCo del servidor - Iteración 9" width="1200">
+
+---
 
 ## Módulo cliente
 
@@ -66,7 +69,4 @@ La cobertura del paquete `com.sescam.radiodiagnostico.cliente.miscitas`, que inc
 
 Todas las líneas, métodos y clases del paquete están cubiertos por las pruebas automatizadas: 138 líneas, 26 métodos y 3 clases, sin elementos pendientes de cubrir.
 
-<img width="527" height="67" alt="image" src="https://github.com/user-attachments/assets/b50ae37f-b4f5-4dde-9e26-83980ce90a8e" />
-
-
-
+<img src="https://github.com/user-attachments/assets/b50ae37f-b4f5-4dde-9e26-83980ce90a8e" alt="Cobertura JaCoCo del cliente - Iteración 9" width="1200">
