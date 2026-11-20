@@ -34,7 +34,7 @@ Dependencias: esta iteración depende de la Iteración 3 (RF13, CDU3), Gestión 
 
 ## Requisitos
 
-👤 **Realizado por:** [Sheila y Celia]
+👤 **Realizado por:** Sheila y Celia
 
 ### Análisis textual del caso de uso
 
@@ -42,7 +42,7 @@ Dependencias: esta iteración depende de la Iteración 3 (RF13, CDU3), Gestión 
 
 ## Análisis
 
-👤 **Realizado por:** [Sheila y Celia]
+👤 **Realizado por:** Sheila y Celia
 
 ### Vista estática – Diagrama de clases de análisis
 
@@ -75,8 +75,9 @@ Dependencias: esta iteración depende de la Iteración 3 (RF13, CDU3), Gestión 
 
 ### Vista dinámica – Diagrama de secuencia de diseño
 
-#### Aplicación Servidor
 Para confirmar cita:
+#### Aplicación Servidor
+
 <img width="749" height="300" alt="image" src="https://github.com/user-attachments/assets/6bbc77cf-28b1-4bcf-ad5c-04874a3e7c49" />
 
 
@@ -89,7 +90,7 @@ Para confirmar cita:
 
 ## Implementación
 
-👤 **Realizado por:** [Sheila y Celia]
+👤 **Realizado por:** Sheila
 
 La implementación se ha realizado en Java, utilizando una arquitectura cliente-servidor y comunicación mediante HTTP.
 
