@@ -74,22 +74,213 @@ Para crear horarios:
 * * *
 
 ## Implementación
-**👤 Realizado por:** Sheila y Celia 
 
+👤 **Realizado por:** Celia.
 
-#### Aplicación Servidor
+El cliente se ha implementado en Java Swing. La pantalla, las validaciones y la comunicación con el servidor se mantienen separadas, y el cliente se comunica con el servidor mediante peticiones HTTP.
 
+### Aplicación Servidor
 
-#### Aplicación Cliente
+- **Rama:** `feature/cdu06-agendas`.
+- **Paquete:** `com.sescam.radiodiagnostico.agendas`.
+- **Interfaz:** `IGestionAgendasService`.
+- **Implementación:** `GestionAgendasServiceImpl`.
+- **Servidor HTTP:** `GestionAgendasHttpServer`.
 
+El servidor gestiona en memoria los horarios disponibles de cada médico. Permite crear, consultar, modificar y eliminar horarios. Escucha en `127.0.0.1`, puerto 8081 (configurable con la propiedad `agendas.puerto`).
 
+Reglas de negocio: el ID de médico debe ser un entero mayor que 0, la fecha no puede ser anterior a hoy (el día actual es válido), la hora de inicio debe ser anterior a la de fin, y un médico no puede tener dos horarios solapados el mismo día. Los horarios consecutivos sí se permiten, y dos médicos pueden coincidir en el mismo horario. Al modificar, el horario no choca consigo mismo, y si la modificación falla se conserva el horario original.
 
-* * *
+[Código del servicio de agendas](https://github.com/SheilaCS/ISO2-2026-C201/blob/832c7f2/servidor/src/main/java/com/sescam/radiodiagnostico/agendas/GestionAgendasServiceImpl.java).
+
+[Código del servidor HTTP](https://github.com/SheilaCS/ISO2-2026-C201/blob/832c7f2/servidor/src/main/java/com/sescam/radiodiagnostico/agendas/GestionAgendasHttpServer.java).
+
+| Operación | Método y ruta | Parámetros | Respuesta correcta | Respuesta si falla |
+|---|---|---|---|---|
+| Crear | `POST /agendas/crear` | `idMedico`, `fecha`, `inicio`, `fin` | Horario creado correctamente | No se pudo crear el horario |
+| Consultar | `GET /agendas/consultar` | `idMedico` | Lista de horarios del médico | No hay horarios para este médico |
+| Modificar | `POST /agendas/modificar` | `idHorario`, `fecha`, `inicio`, `fin` | Horario modificado correctamente | No se pudo modificar el horario |
+| Eliminar | `POST /agendas/eliminar` | `idHorario` | Horario eliminado correctamente | No se pudo eliminar el horario |
+
+Los errores HTTP son 405 (método no permitido) y 400 (datos incorrectos, con el mensaje «Datos incorrectos»).
+
+### Aplicación Cliente
+
+- **Rama:** `feature/cdu06-agendas`.
+- **Paquete:** `com.sescam.radiodiagnostico.cliente.agendas`.
+- **Pantalla:** `GestionAgendasGUI`.
+- **Validaciones:** `ValidacionesAgendas`.
+- **Cliente HTTP:** `AgendasHttpClient`.
+
+La ventana "SESCAM - Gestion de agendas" tiene los campos ID médico, ID horario, fecha (AAAA-MM-DD), hora de inicio y hora de fin (HH:MM), los botones **Crear horario**, **Consultar agenda**, **Modificar horario** y **Eliminar horario**, y un área de resultados que no se puede editar. El cliente valida los datos antes de enviarlos y muestra un mensaje de error si no se puede conectar con el servidor. `AgendasHttpClient` envía GET para consultar y POST para el resto, y devuelve el texto de la respuesta.
+
+[Código de la pantalla](https://github.com/SheilaCS/ISO2-2026-C201/blob/832c7f2/cliente/src/main/java/com/sescam/radiodiagnostico/cliente/agendas/GestionAgendasGUI.java).
+
+[Código de las validaciones](https://github.com/SheilaCS/ISO2-2026-C201/blob/832c7f2/cliente/src/main/java/com/sescam/radiodiagnostico/cliente/agendas/ValidacionesAgendas.java).
+
+[Código del cliente HTTP](https://github.com/SheilaCS/ISO2-2026-C201/blob/832c7f2/cliente/src/main/java/com/sescam/radiodiagnostico/cliente/agendas/AgendasHttpClient.java).
+
+### Integración
+
+La rama `feature/cdu06-agendas` reúne el cliente y el servidor. La integración se ha incorporado a `develop` mediante la PR [#46](https://github.com/SheilaCS/ISO2-2026-C201/pull/46), con el commit `832c7f2`.
+
+Los enlaces al código apuntan a ese commit para conservar la trazabilidad de la versión revisada.
+
+Para ejecutarla: primero `GestionAgendasHttpServer` (método `main`) y después `GestionAgendasGUI`.
 
 ## Pruebas
-**👤 Realizado por:** Sheila y Celia
 
-Quien implementa una parte no la prueba. Pruebas unitarias con JUnit.
+👤 **Código de pruebas:** Sheila.
+
+Las pruebas JUnit se han ejecutado desde la raíz del proyecto mediante:
+
+```bash
+mvn clean verify
+```
+
+La ejecución confirma estos resultados:
+
+| Clase de pruebas | Pruebas | Fallos | Errores | Omitidas |
+|---|---:|---:|---:|---:|
+| `GestionAgendasServiceTest` | 39 | 0 | 0 | 0 |
+| `GestionAgendasHttpServerTest` | 25 | 0 | 0 | 0 |
+| `ValidacionesAgendasTest` | 31 | 0 | 0 | 0 |
+| `AgendasHttpClientTest` | 6 | 0 | 0 | 0 |
+| `GestionAgendasGUITest` | 21 | 0 | 0 | 0 |
+| **Total** | **122** | **0** | **0** | **0** |
+
+### Diseño de casos de prueba
+
+Casos diseñados con clases de equivalencia, valores límite y conjetura de errores. No se prueban getters ni setters, solo comportamientos.
+
+**Servidor — `GestionAgendasServiceTest`**
+
+| Nº | Técnica | Operación y datos | Resultado esperado |
+|---:|---|---|---|
+| 1 | Clase válida | Crear: médico 1, fecha futura, 09:00–10:00 | Horario creado |
+| 2 | Clase no válida (médico) | Crear con médico negativo | Rechazado |
+| 3 | Valor límite (médico) | Crear con médico 0 | Rechazado |
+| 4 | Valor límite (médico) | Crear con médico 1 (el menor válido) | Horario creado |
+| 5 | Clase no válida (fecha) | Crear con fecha pasada | Rechazado |
+| 6 | Valor límite (fecha) | Crear con la fecha de hoy | Horario creado |
+| 7 | Dato nulo | Crear con fecha nula | Rechazado sin excepción |
+| 8 | Dato nulo | Crear con hora inicial nula | Rechazado sin excepción |
+| 9 | Dato nulo | Crear con hora final nula | Rechazado sin excepción |
+| 10 | Valor límite (horas) | Crear con hora inicial igual a la final | Rechazado |
+| 11 | Clase no válida (horas) | Crear con horas invertidas | Rechazado |
+| 12 | Conjetura de errores | Crear un horario solapado con otro del mismo médico y día | Rechazado |
+| 13 | Valor límite | Crear un horario que empieza cuando acaba otro | Horario creado |
+| 14 | Valor límite | Crear un horario que acaba cuando empieza otro | Horario creado |
+| 15 | Clase válida | Dos médicos con el mismo horario | Ambos creados |
+| 16 | Clase válida | Mismo médico y mismo horario en fechas distintas | Ambos creados |
+| 17 | Clase válida | Horario anterior a otro sin solapamiento | Horario creado |
+| 18 | Clase válida | Consultar una agenda con horarios | Lista de horarios |
+| 19 | Clase válida | Consultar una agenda vacía | "No hay horarios para este médico" |
+| 20 | Clase no válida | Consultar con ID de médico negativo | "ID de médico no válido" |
+| 21 | Valor límite | Consultar con ID de médico 0 | "ID de médico no válido" |
+| 22 | Conjetura de errores | Consultar con horarios de varios médicos | Solo los del médico indicado |
+| 23 | Clase válida | Modificar un horario a una fecha y horas válidas | Modificado |
+| 24 | Clase no válida | Modificar un horario inexistente | Rechazado |
+| 25 | Dato nulo | Modificar con fecha nula | Rechazado |
+| 26 | Dato nulo | Modificar con hora inicial nula | Rechazado |
+| 27 | Dato nulo | Modificar con hora final nula | Rechazado |
+| 28 | Clase no válida | Modificar con fecha pasada | Rechazado |
+| 29 | Valor límite | Modificar con horas iguales | Rechazado |
+| 30 | Clase no válida | Modificar con horas invertidas | Rechazado |
+| 31 | Conjetura de errores | Modificar a un horario que se solapa con otro | Rechazado |
+| 32 | Valor límite | Modificar conservando su propio intervalo | Modificado (no choca consigo mismo) |
+| 33 | Clase válida | Modificar horarios de distintos médicos | Modificados |
+| 34 | Clase válida | Modificar horarios en distintas fechas | Modificados |
+| 35 | Valor límite | Modificar sin solapamiento con el horario posterior | Modificado |
+| 36 | Valor límite | Modificar sin solapamiento con el horario anterior | Modificado |
+| 37 | Conjetura de errores | Modificación fallida y consulta posterior | Se conserva el horario original |
+| 38 | Clase válida | Eliminar un horario existente | Eliminado |
+| 39 | Clase no válida | Eliminar un horario inexistente | Rechazado |
+
+**Servidor HTTP — `GestionAgendasHttpServerTest`** 
+
+| Grupo | Técnica | Casos | Resultado esperado |
+|---|---|---|---|
+| Crear | Clase válida / no válida | Correcto; ID de médico incorrecto; datos incorrectos | Horario creado, o rechazo |
+| Consultar | Clase válida / no válida | Agenda con horarios; agenda vacía; ID de médico incorrecto; datos incorrectos; sin parámetros; parámetros vacíos | Lista de horarios, aviso o error |
+| Modificar | Clase válida / no válida | Correcto; horario inexistente; datos incorrectos | Modificado, o rechazo |
+| Eliminar | Clase válida / no válida | Correcto; horario inexistente; datos incorrectos | Eliminado, o rechazo |
+| Métodos HTTP | Conjetura de errores | GET en crear, modificar y eliminar; POST en consultar | Error 405 |
+| Parámetros | Conjetura de errores | POST sin parámetros; sin signo igual; caracteres codificados en la URL | Rechazo o lectura correcta |
+| Respuesta | Clase válida | Cabecera HTTP de la respuesta | Cabecera correcta |
+| Arranque | Clase válida | Constructor del servidor y método `main` | Servidor creado e iniciado |
+
+**Cliente — `ValidacionesAgendasTest`**
+
+| Nº | Técnica | Dato | Resultado esperado |
+|---:|---|---|---|
+| 1 | Clase válida | ID positivo | Válido |
+| 2 | Conjetura de errores | ID con espacios | Válido |
+| 3 | Valor límite | ID `0` | Rechazado |
+| 4 | Clase no válida | ID negativo | Rechazado |
+| 5 | Clase no válida | ID con letras | Rechazado |
+| 6 | Conjetura de errores | ID vacío | Rechazado |
+| 7 | Valor límite | ID mayor que el máximo entero | Rechazado |
+| 8 | Dato nulo | ID `null` | Rechazado sin excepción |
+| 9 | Clase válida | Fecha futura | Válida |
+| 10 | Valor límite | Fecha de hoy | Válida |
+| 11 | Clase no válida | Fecha pasada | Rechazada |
+| 12 | Clase no válida | Fecha con formato incorrecto o imposible | Rechazada |
+| 13 | Dato nulo / vacío | Fecha nula o vacía | Rechazada sin excepción |
+| 14 | Clase válida | Hora correcta (HH:MM) | Válida |
+| 15 | Clase no válida | Hora con formato incorrecto, con letras o fuera de rango | Rechazada |
+| 16 | Dato nulo / vacío | Hora nula o vacía | Rechazada sin excepción |
+| 17 | Valor límite | Horas límite del día | Aceptadas o rechazadas según el rango |
+| 18 | Clase válida | Rango horario con inicio anterior al fin | Válido |
+| 19 | Valor límite | Rango con horas iguales | Rechazado |
+| 20 | Clase no válida | Rango invertido | Rechazado |
+| 21 | Clase no válida | Hora inicial o final incorrecta | Rechazado |
+| 22 | Dato nulo | Hora inicial, hora final o ambas nulas | Rechazado sin excepción |
+| 23 | Clase válida | Constructor de la clase | Objeto creado |
+
+**Cliente — `AgendasHttpClientTest`** 
+
+| Nº | Técnica | Caso | Resultado esperado |
+|---:|---|---|---|
+| A1 | Clase válida | Crear un horario | Petición POST con los datos enviados |
+| A2 | Clase válida | Consultar la agenda de un médico | Petición GET con el ID correcto |
+| A3 | Clase válida | Modificar un horario | Petición POST con los datos enviados |
+| A4 | Clase válida | Eliminar un horario | Petición POST con el ID enviado |
+| A5 | Conjetura de errores | Enviar caracteres especiales | Se codifican correctamente |
+| A6 | Clase válida | Constructor principal | Cliente creado |
+
+**Cliente — `GestionAgendasGUITest`** 
+
+| Grupo | Técnica | Casos | Resultado esperado |
+|---|---|---|---|
+| Ventana | Clase válida | Creación con cliente simulado y con constructor normal; área de resultados no editable | Ventana correcta |
+| Operaciones | Clase válida | Crear, consultar, modificar y eliminar correctamente | Resultado en el área de resultados |
+| Datos incorrectos | Clase no válida | ID incorrecto al crear, consultar, modificar y eliminar; fecha pasada al crear; fecha incorrecta al modificar; horas invertidas al crear; horas incorrectas al modificar | Mensaje de error sin llamar al servidor |
+| Conexión | Conjetura de errores | Error de conexión al crear, consultar, modificar y eliminar | Mensaje de error de conexión |
+| Mensajes | Clase válida | Mostrar y cerrar el mensaje de error | Diálogo mostrado y cerrado |
+| Arranque | Clase válida | Método `main` de la ventana | Ventana iniciada |
+
+
+### Resultados JUnit 
+
+Pruebas superadas, sin fallos, errores ni omisiones.
+
+<img width="579" height="170" alt="Captura de pantalla 2026-11-20 a las 10 10 52" src="https://github.com/user-attachments/assets/37f59701-f224-4587-a1b5-7f3256acac30" />
+
+
+
+
+### Comprobaciones manuales
+
+El equipo ha descrito comprobaciones con los dos servidores y la ventana: crear, consultar, modificar y eliminar horarios con datos válidos e inválidos (solapamientos, fecha pasada, horas invertidas, IDs incorrectos y horarios inexistentes).
+
+
+### Construcción y verificación
+
+_[La ejecución de GitHub Actions del commit integrado finalizó correctamente la semana del 20 de noviembre
+
+**Revisión independiente:** queda pendiente registrar quién revisó cada parte y la fecha, conforme al plan del equipo.
+
 
 
 
