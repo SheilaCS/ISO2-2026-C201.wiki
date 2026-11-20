@@ -49,3 +49,24 @@ Por este motivo, aunque la lógica de inicialización de la ventana está verifi
 
 <img width="1071" height="404" alt="image" src="https://github.com/user-attachments/assets/af3df879-971f-48ea-8249-7f6f9dd30ccc" />
 
+
+# Iteración 9
+
+## Módulo servidor
+
+La cobertura del paquete `com.sescam.radiodiagnostico.miscitas`, que contiene la lógica de consulta y gestión de citas de los pacientes, es del 100 % de instrucciones y del 100 % de ramas.
+
+Todas las líneas, métodos y clases del paquete están cubiertos por las pruebas automatizadas: 154 líneas, 25 métodos y 3 clases, sin elementos pendientes de cubrir.
+
+<img width="517" height="50" alt="image" src="https://github.com/user-attachments/assets/710b816f-a81c-486e-b6c6-f3fc2f693aa1" />
+
+## Módulo cliente
+
+La cobertura del paquete `com.sescam.radiodiagnostico.cliente.miscitas`, que incluye la interfaz gráfica, las validaciones y la comunicación HTTP, es del 100 % de instrucciones y del 100 % de ramas.
+
+Todas las líneas, métodos y clases del paquete están cubiertos por las pruebas automatizadas: 138 líneas, 26 métodos y 3 clases, sin elementos pendientes de cubrir.
+
+<img width="527" height="67" alt="image" src="https://github.com/user-attachments/assets/b50ae37f-b4f5-4dde-9e26-83980ce90a8e" />
+
+
+
