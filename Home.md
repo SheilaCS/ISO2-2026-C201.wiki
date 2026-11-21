@@ -65,7 +65,7 @@ El proyecto consiste en el análisis, diseño, desarrollo y verificación de un 
 <img width="945" height="626" alt="Captura de pantalla 2026-11-16 a las 17 15 18" src="https://github.com/user-attachments/assets/8e5c71c0-748e-4bff-a4e4-c07300c49065" />
 
 ## 📚 Trabajo teórico
-* **[Trabajo Teórico I*]*: (https://github.com/SheilaCS/ISO2-2026-C201/blob/9fdb41957c5644563251d2371e4f9ff68f4e0aee/ISOFT2-26%E2%80%9327-ET.01-C201.pdf) 
+* **Trabajo Teórico I**: [Consultar PDF](https://github.com/SheilaCS/ISO2-2026-C201/blob/9fdb41957c5644563251d2371e4f9ff68f4e0aee/ISOFT2-26%E2%80%9327-ET.01-C201.pdf)
 * **Trabajo Teórico II**: sin hace aún
 
 ## 🚦 Estado actual
