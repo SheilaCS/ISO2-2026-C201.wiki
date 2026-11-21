@@ -1,182 +1,196 @@
-# Propuesta de requisitos y diseño — Iteración 4
+# 🔁 Iteración 4
 
-**CDU4 — Gestión de pacientes (RF12)**  
-**Estado:** propuesta para revisión del grupo.
+## 📌 ¿Qué se ha realizado en la iteración 4?
 
-El enunciado establece el alta, modificación y baja de pacientes por parte del personal administrativo. Los detalles siguientes son decisiones propuestas para concretar su implementación, siguiendo la arquitectura del trabajo teórico.
+El requisito funcional **RF12** se realiza mediante el **CDU4 — Gestión de pacientes**, correspondiente al alta, modificación y baja de pacientes por parte del personal administrativo / admisión.
 
-## 1. Datos del paciente
+Forma parte de la fase de **Construcción** y está asignado al trío formado por Juan Manuel Ferrero, Mateo Bretaño y Tomás Rodríguez.
 
-| Campo | Regla |
+Actualmente se han implementado **el servidor y sus pruebas**, realizados por Mateo Bretaño. El resto de los apartados queda por incorporar.
+
+**Dependencias:** RF01 para la autenticación. Se utilizan los roles predefinidos mientras no esté disponible la gestión configurable de permisos de RF18.
+
+## ℹ️ Índice
+
+1. [Requisitos](#requisitos)
+2. [Análisis](#análisis)
+3. [Diseño](#diseño)
+4. [Implementación](#implementación)
+5. [Pruebas](#pruebas)
+6. [Resumen](#resumen)
+
+---
+
+## Requisitos
+
+La propuesta de requisitos y reglas de negocio ha sido aceptada por el grupo.
+
+- El paciente tiene identificador interno, CIP, nombre, apellidos, fecha de nacimiento y estado activo.
+- El servidor genera el identificador y no permite modificarlo.
+- El CIP es obligatorio, único e inmutable; se eliminan espacios exteriores y se normaliza a mayúsculas.
+- Nombre y apellidos son obligatorios.
+- La fecha de nacimiento no puede ser futura.
+- El alta crea pacientes activos.
+- La modificación conserva el identificador y el CIP.
+- La baja es lógica: conserva los datos y marca al paciente como inactivo.
+- No se permite reutilizar el CIP ni modificar o dar de baja nuevamente a un paciente inactivo.
+- Las operaciones quedan reservadas al rol `ADMINISTRATIVO`.
+- Se utilizan datos ficticios y almacenamiento en memoria.
+
+**Análisis textual gráfico del caso de uso:** por hacer.
+
+---
+
+## Análisis
+
+**Vista estática – Diagrama de clases de análisis**
+
+### Aplicación Servidor
+
+Por hacer.
+
+### Aplicación Cliente
+
+Por hacer.
+
+---
+
+## Diseño
+
+**Vista estática – Diagrama de clases de diseño**
+
+### Aplicación Servidor
+
+Por hacer.
+
+### Aplicación Cliente
+
+Por hacer.
+
+**Vista dinámica – Diagrama de secuencia de diseño**
+
+### Aplicación Servidor
+
+Por hacer.
+
+### Aplicación Cliente
+
+Por hacer.
+
+---
+
+## Implementación
+
+### Aplicación Servidor
+
+👤 **Realizado por:** Mateo Bretaño.
+
+- **Rama:** `feature/cdu04-pacientes`.
+- **Paquete:** `com.sescam.radiodiagnostico.pacientes`.
+- **Pull request:** [PR #51](https://github.com/SheilaCS/ISO2-2026-C201/pull/51).
+
+Se ha implementado el servidor en Java con apoyo de IA, manteniendo la estructura Maven del proyecto.
+
+| Clase o interfaz | Función |
 |---|---|
-| Identificador interno | Generado por el servidor, único e inmutable. |
-| CIP | Obligatorio, único e inmutable. Se guarda como texto para conservar ceros iniciales. |
-| Nombre | Obligatorio. |
-| Apellidos | Obligatorios. |
-| Fecha de nacimiento | Obligatoria; no puede ser posterior al día actual. |
-| Activo | Lo gestiona el servidor. Un paciente nuevo comienza activo. |
+| `Paciente` | Datos inmutables del paciente. |
+| `RepositorioPacientes` | Contrato de almacenamiento y búsqueda. |
+| `RepositorioPacientesEnMemoria` | Almacenamiento en memoria. |
+| `IPacientesService` | Contrato de las operaciones. |
+| `PacientesServiceImpl` | Validaciones y reglas de negocio. |
+| `PacienteException` | Errores controlados. |
+| `GestionPacientesHttpServer` | Comunicación HTTP y control de acceso. |
 
-No incluiremos datos de contacto ni información clínica en esta iteración. Solo utilizaremos datos ficticios.
+El servicio permite registrar pacientes, consultarlos por CIP, modificar sus datos y realizar la baja lógica. Las operaciones rechazadas no guardan cambios parciales.
 
-El CIP identifica al paciente; el identificador interno se utiliza para las operaciones del servicio.
+La comunicación utiliza `HttpServer` de Java y parámetros de formulario codificados en UTF-8, sin bibliotecas externas.
 
-## 2. Reglas y validaciones
-
-### Reglas comunes
-
-- El servidor valida siempre los datos, aunque el cliente también los compruebe.
-- Se eliminan los espacios exteriores de CIP, nombre y apellidos.
-- El CIP se normaliza a mayúsculas antes de comprobar duplicados y guardarlo.
-- No se admiten campos obligatorios nulos, vacíos o compuestos solo por espacios.
-- Nombre y apellidos admiten tildes, espacios, guiones y apóstrofos; no se restringen únicamente a letras.
-- La fecha se intercambia con formato `AAAA-MM-DD`.
-- Una operación rechazada no modifica los datos.
-
-### Alta
-
-- El servidor genera el identificador y establece `activo = true`.
-- Se rechaza un CIP ya registrado, aunque pertenezca a un paciente inactivo.
-- Registrar un paciente no crea una cuenta de acceso.
-
-### Consulta de apoyo
-
-- Se permite localizar un paciente por CIP.
-- Se muestran sus datos y su estado, incluso si está inactivo.
-- Si no existe, se informa de ello.
-
-Esta consulta sirve de apoyo al alta, modificación y baja; no constituye un nuevo caso de uso.
-
-### Modificación
-
-- El paciente debe existir y estar activo.
-- Se pueden modificar nombre, apellidos y fecha de nacimiento.
-- No se pueden modificar el identificador, el CIP ni el estado.
-- Se valida el conjunto de datos antes de guardar los cambios.
-
-### Baja
-
-- La baja es lógica: establece `activo = false`.
-- Los datos se conservan para mantener las referencias desde otros casos de uso.
-- Se rechaza la baja de un paciente inexistente o ya inactivo.
-- No se eliminan ni modifican citas, pruebas o informes.
-- La reactivación queda fuera del alcance de esta iteración.
-
-## 3. Organización técnica
-
-Se mantienen los módulos Maven `servidor` y `cliente`.
-
-### Servidor
-
-Paquete base: `com.sescam.radiodiagnostico.pacientes`.
-
-- `modelo`: datos del paciente.
-- `servicio`: interfaz y reglas de negocio.
-- `repositorio`: interfaz de almacenamiento e implementación en memoria.
-- `http`: recepción de peticiones y conversión de resultados a respuestas HTTP.
-
-### Cliente
-
-Paquete base: `com.sescam.radiodiagnostico.cliente.pacientes`.
-
-- `vista`: pantalla Swing.
-- `servicio`: contrato utilizado por la pantalla.
-- `http`: implementación que llama al servidor.
-- `modelo`: datos intercambiados con la pantalla.
-
-Las pruebas estarán en `src/test/java`, reproduciendo el paquete de la clase probada.
-
-Se reutilizarán las convenciones y herramientas HTTP existentes en el proyecto. No se añadirá una base de datos ni un framework nuevo para esta iteración.
-
-## 4. Contrato del servicio
-
-El servicio ofrecerá estas operaciones:
-
-- `altaPaciente(datos)`: devuelve el paciente creado.
-- `consultarPorCip(cip)`: devuelve el paciente o indica que no existe.
-- `modificarPaciente(id, datos)`: devuelve el paciente actualizado.
-- `bajaPaciente(id)`: deja al paciente inactivo.
-
-El alta recibe CIP, nombre, apellidos y fecha de nacimiento.
-
-La modificación recibe únicamente nombre, apellidos y fecha de nacimiento.
-
-Las respuestas no deben permitir modificar directamente los objetos guardados en el repositorio.
-
-## 5. Comunicación HTTP
-
-Se propone intercambiar JSON con estas operaciones:
-
-| Método y ruta | Operación | Respuesta correcta |
-|---|---|---|
-| `POST /pacientes` | Alta | `201 Created`, con el paciente creado. |
-| `GET /pacientes?cip=...` | Consulta por CIP | `200 OK`, con el paciente. |
-| `PUT /pacientes/{id}` | Modificación de los datos editables | `200 OK`, con el paciente actualizado. |
-| `DELETE /pacientes/{id}` | Baja lógica | `204 No Content`. |
-
-### Errores controlados
-
-| Situación | Respuesta |
+| Operación | Petición |
 |---|---|
-| Datos o formato de petición inválidos | `400 Bad Request` |
-| Usuario no autenticado | `401 Unauthorized` |
-| Rol sin permiso | `403 Forbidden` |
-| Paciente inexistente | `404 Not Found` |
-| CIP duplicado o paciente inactivo para la operación solicitada | `409 Conflict` |
-| Error inesperado del servidor | `500 Internal Server Error` |
+| Alta | `POST /pacientes` |
+| Consulta por CIP | `GET /pacientes?cip=...` |
+| Modificación | `PUT /pacientes/{id}` |
+| Baja lógica | `DELETE /pacientes/{id}` |
 
-Los errores devolverán un código identificable y un mensaje comprensible. No se enviarán trazas internas al cliente.
+El servidor comprueba las credenciales mediante el servicio de autenticación existente. Devuelve `401` ante credenciales inválidas y `403` cuando el rol no es `ADMINISTRATIVO`.
 
-El cliente mostrará los errores de negocio y de conexión sin indicar que una operación rechazada ha tenido éxito.
+Se utiliza autenticación HTTP Basic para la demostración local; fuera de ese entorno requiere HTTPS.
 
-## 6. Identidad y permisos
+### Aplicación Cliente
 
-- Todas las operaciones de esta iteración quedan reservadas al rol `ADMINISTRATIVO`.
-- El servidor comprueba el permiso antes de consultar o modificar pacientes.
-- La identidad debe proceder de una sesión validada por el servidor.
-- No se acepta como autorización un rol escrito libremente en la petición ni basta con ocultar botones.
+Por hacer / incorporar por el responsable del cliente.
 
-Como CU01 utiliza actualmente llamadas locales, acordaremos con sus responsables cómo exponer la autenticación por HTTP y obtener una referencia de sesión validable por el servidor.
+---
 
-Ese cambio se registrará como dependencia y petición de cambio. Mientras se desarrolla, las pruebas aisladas podrán usar una interfaz de validación de sesión con una implementación falsa. La integración no se considerará completada usando únicamente esa simulación.
+## Pruebas
 
-## 7. Criterios de aceptación
+### Aplicación Servidor
 
-| ID | Caso | Resultado esperado |
-|---|---|---|
-| CA01 | Alta con datos válidos y CIP nuevo | Se crea un paciente activo con identificador generado por el servidor. |
-| CA02 | Alta con CIP registrado, incluso inactivo | Se rechaza sin crear otro paciente. |
-| CA03 | Campo obligatorio vacío o fecha futura | Se rechaza sin guardar datos. |
-| CA04 | Consulta de CIP existente | Se muestran los datos y el estado. |
-| CA05 | Consulta de CIP inexistente | Se informa de que no existe. |
-| CA06 | Modificación válida de un paciente activo | Cambian solo nombre, apellidos y fecha de nacimiento. |
-| CA07 | Modificación inválida | Se conservan todos los datos anteriores. |
-| CA08 | Modificación de paciente inexistente o inactivo | Se rechaza la operación. |
-| CA09 | Baja de paciente activo | Queda inactivo y conserva sus datos. |
-| CA10 | Baja de paciente inexistente o ya inactivo | Se rechaza la operación. |
-| CA11 | Petición sin sesión válida o con otro rol | Se rechaza en el servidor sin consultar ni modificar pacientes. |
-| CA12 | Fallo de comunicación | La pantalla informa del problema y no muestra un éxito falso. |
+👤 **Realizado por:** Mateo Bretaño.
 
-## 8. Pruebas propuestas
+Se han implementado pruebas con JUnit Jupiter, `@DisplayName` en español y la estructura preparar, ejecutar y comprobar.
 
-Elegiremos casos representativos, evitando tests separados para getters y setters sencillos:
+| Clase de pruebas | Pruebas | Fallos | Errores | Omitidas |
+|---|---:|---:|---:|---:|
+| `PacientesServiceImplTest` | 18 | 0 | 0 | 0 |
+| `GestionPacientesHttpServerTest` | 34 | 0 | 0 | 0 |
+| **Total** | **52** | **0** | **0** | **0** |
 
-- Alta válida y comprobación del estado inicial.
-- CIP duplicado, incluyendo diferencias de mayúsculas y espacios exteriores.
-- Datos obligatorios vacíos y fecha futura.
-- Fecha de nacimiento igual al día actual como caso límite válido.
-- Consulta de paciente existente e inexistente.
-- Modificación válida y conservación de identificador y CIP.
-- Modificación inválida sin cambios parciales.
-- Baja lógica y rechazo de operaciones posteriores no permitidas.
-- Acceso sin autenticar y con un rol no autorizado.
-- Tratamiento de respuestas y fallos de conexión en el cliente.
+Las pruebas del servicio verifican altas, consultas, duplicados, modificaciones, bajas y datos inválidos. Incluyen la fecha actual y una fecha futura como valores límite.
 
-Se utilizarán JUnit Jupiter, `@DisplayName` en español y la estructura preparar, ejecutar y comprobar. Quien implemente una parte no escribirá sus pruebas.
+Las pruebas HTTP comprueban las operaciones, la autenticación, los permisos y las respuestas ante peticiones incorrectas y errores internos. Utilizan un puerto libre y detienen el servidor al finalizar cada prueba.
 
-## 9. Aprobación y cierre
+La ejecución aislada se ha realizado mediante:
 
-Esta propuesta debe revisarse entre los integrantes antes de implementar.
+```bash
+mvn -f servidor/pom.xml clean verify -Dtest=PacientesServiceImplTest,GestionPacientesHttpServerTest
+```
 
-Las decisiones aceptadas se registrarán en el issue de CDU4 y en `DECISIONS.md`. Después se elaborarán los diagramas de análisis y diseño.
+### Cobertura con JaCoCo
 
-El cierre requiere cliente y servidor integrados, criterios de aceptación comprobados, `mvn clean verify` correcto, revisión de la pull request y documentación y horas actualizadas.
+| Métrica del paquete de pacientes | Resultado |
+|---|---:|
+| Líneas cubiertas | 221 de 228 |
+| Cobertura de líneas | **96,93 %** |
+| Cobertura de instrucciones | **97 %** |
+| Cobertura de ramas | **100 %** |
+
+Se supera el mínimo del **75 % de cobertura de líneas** en el paquete `com.sescam.radiodiagnostico.pacientes`.
+
+[PEGAR AQUÍ LA CAPTURA DEL INFORME JACOCO]
+
+Estos resultados corresponden al servidor de pacientes, no al proyecto completo.
+
+En la ejecución completa se detectó un fallo en `GestionCitasGUITest.testAsignarSolicitudIncorrecta`, del cliente de citas. Debe revisarse si persiste en CI antes de fusionar.
+
+### Aplicación Cliente
+
+Por hacer / incorporar por el responsable del cliente.
+
+### Revisión independiente
+
+Por hacer. Otro integrante debe revisar la [PR #51](https://github.com/SheilaCS/ISO2-2026-C201/pull/51) antes de su integración.
+
+---
+
+## Resumen
+
+| Fase | Responsable | Estado | Observaciones |
+|---|---|---|---|
+| Requisitos | Trío | Propuesta aceptada | Análisis textual gráfico por hacer. |
+| Análisis | Según reparto | Por hacer | Diagramas del servidor y del cliente. |
+| Diseño | Según reparto | Por hacer | Clases y secuencias. |
+| Implementación del servidor | Mateo | Realizada | Pendiente de revisión e integración de la PR #51. |
+| Pruebas del servidor | Mateo | Superadas | 52 pruebas; cobertura de líneas del 96,93 %. |
+| Implementación y pruebas del cliente | Según reparto | Por hacer / incorporar | Pendiente de documentación. |
+| Revisión e integración | Otro integrante | Por hacer | Aprobación y checks correctos antes del merge. |
+
+⏱️ **Horas previstas — planificación base:** 23 h.  
+💰 **Coste previsto — planificación base:** 575 €.  
+📅 **Duración prevista — planificación base:** 4 días laborables.  
+**Horas reales:** por completar.  
+**Duración real:** por completar al cerrar la iteración.
+
+**Seguimiento:** [Issue #13 — Entregar Iteración 4](https://github.com/SheilaCS/ISO2-2026-C201/issues/13).
+
+**Planificación completa:** [Planificación](https://github.com/SheilaCS/ISO2-2026-C201/wiki/Planificaci%C3%B3n).
