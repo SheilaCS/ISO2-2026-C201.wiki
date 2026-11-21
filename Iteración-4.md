@@ -157,7 +157,7 @@ mvn -f servidor/pom.xml clean verify -Dtest=PacientesServiceImplTest,GestionPaci
 
 Se supera el mínimo del **75 % de cobertura de líneas** en el paquete `com.sescam.radiodiagnostico.pacientes`.
 
-[PEGAR AQUÍ LA CAPTURA DEL INFORME JACOCO]
+<img width="1423" height="355" alt="Captura de pantalla 2026-11-21 165521" src="https://github.com/user-attachments/assets/8594118e-54ed-4fb5-b63e-496b678321b3" />
 
 Estos resultados corresponden al servidor de pacientes, no al proyecto completo.
 
