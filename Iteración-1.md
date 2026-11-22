@@ -54,6 +54,7 @@ El requisito funcional **RF01** se realiza mediante el caso de uso **CDU1 – In
 #### Aplicación Cliente
 
 <img width="631" height="377" alt="Clases de análisis del cliente" src="https://github.com/user-attachments/assets/761230f4-8268-4693-80a6-8a87887bf8ee" />
+
 ## Diseño
 
 👤 **Responsables:** Tomás, Juan Manuel y Mateo.  
@@ -217,7 +218,7 @@ Se han eliminado `ServicioAutenticacionSimulado` y su clase de pruebas, con tres
 
 <img width="1034" height="199" alt="image" src="https://github.com/user-attachments/assets/080d4ce2-5824-4242-82f0-5ba8f1536df2" />
 
-La validación se ha realizado mediante `mvn clean verify`. Los cambios están recogidos en la [PR #40](https://github.com/SheilaCS/ISO2-2026-C201/pull/40).
+La validación se ha realizado mediante `mvn clean verify`. Los cambios están recogidos en las PR [#40](https://github.com/SheilaCS/ISO2-2026-C201/pull/40) y [#50](https://github.com/SheilaCS/ISO2-2026-C201/pull/50).
 
 ### Comprobaciones manuales
 
@@ -227,7 +228,7 @@ Las capturas anteriores acreditan las pruebas automatizadas, no las comprobacion
 
 ### Construcción y verificación
 
-La [ejecución de GitHub Actions del commit integrado](https://github.com/SheilaCS/ISO2-2026-C201/actions/runs/42200801689) finalizó correctamente el 6 de noviembre de 2026 mediante `mvn -B verify`.
+La [ejecución de GitHub Actions tras integrar la PR #50](https://github.com/SheilaCS/ISO2-2026-C201/actions/runs/44925390464) finalizó correctamente el 21 de noviembre de 2026 mediante `mvn -B verify`.
 
 **Revisión independiente:**
 
@@ -235,6 +236,7 @@ La [ejecución de GitHub Actions del commit integrado](https://github.com/Sheila
 |---|---|---|---|
 | [#37](https://github.com/SheilaCS/ISO2-2026-C201/pull/37) | Revisión de tests y eliminación del simulador | Juan Manuel | 15/11/2026 |
 | [#40](https://github.com/SheilaCS/ISO2-2026-C201/pull/40) | Ampliación de pruebas (clases de equivalencia y valores límite) | Mateo | 15/11/2026 |
+| [#50](https://github.com/SheilaCS/ISO2-2026-C201/pull/50) | Pruebas de la pantalla de inicio de sesión | Sheila | 21/11/2026 |
 
 ### Cobertura
 
@@ -246,9 +248,9 @@ El código del CU01 tiene un 100 % de cobertura de líneas y ramas en el servido
 |---|---|---|---|
 | Requisitos | Juan Manuel, Mateo y Tomás | Documentado | Especificación y análisis textual del caso de uso. |
 | Análisis | Tomás; revisión de Juan Manuel y Mateo | Incorporado | Clases de análisis del servidor y del cliente. |
-| Diseño | Tomás, Juan Manuel y Mateo | Incorporado con corrección pendiente | Clases y secuencias incluidas; corregir el tipo de rol en la imagen del cliente. |
+| Diseño | Tomás, Juan Manuel y Mateo | Incorporado | Clases y secuencias del servidor y del cliente. |
 | Implementación | Juan Manuel y Mateo | Integrado | Cliente y servidor de demostración incorporados a develop. |
-| Pruebas | Juan Manuel y Mateo | Automatizadas superadas | 18 pruebas correctas; revisión independiente pendiente de registro. |
+| Pruebas | Juan Manuel y Mateo | Automatizadas superadas | 26 pruebas correctas; 100 % de cobertura del CU01; revisión independiente registrada. |
 
 ## Horas y costes
 
@@ -263,7 +265,7 @@ El esfuerzo real fue 10 horas inferior al previsto, con una diferencia de coste 
 
 El código se integró el 6 de noviembre y las pruebas aportadas se ejecutaron el 8 de noviembre, antes del inicio previsto del 9 de noviembre. Este adelanto debe reflejarse en el seguimiento del calendario.
 
-**Pendientes de cierre:** corregir el tipo de rol en la imagen de clases del cliente, registrar la revisión independiente e incorporar la estimación inicial de horas y costes.
+**Pendientes de cierre:** ninguno.
 
 **Seguimiento:** [Issue #9](https://github.com/SheilaCS/ISO2-2026-C201/issues/9).
 
