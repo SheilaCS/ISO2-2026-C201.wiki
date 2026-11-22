@@ -1,4 +1,19 @@
 ## Iteración 1
+### Módulo servidor
+
+La cobertura del paquete `com.sescam.radiodiagnostico.autenticacion`, que contiene el servicio de inicio de sesión (`AutenticacionServiceImpl`, `Rol` y `Sesion`), es del 100 % de instrucciones, del 100 % de líneas (16/16) y del 100 % de ramas (8/8).
+
+Las 14 pruebas de `AutenticacionServiceImplTest` recorren credenciales correctas, claves y usuarios no válidos, valores límite, datos nulos y la conservación de la clave recibida.
+
+<img width="1083" height="205" alt="image" src="https://github.com/user-attachments/assets/03aaa463-2825-4bd2-80cc-7a106bc24363" />
+
+### Módulo cliente
+
+La cobertura del paquete `com.sescam.radiodiagnostico.cliente.autenticacion`, que incluye la pantalla `LoginGUI` y el adaptador `ServicioAutenticacionServidor`, es del 100 % de instrucciones, del 100 % de líneas (55/55) y del 100 % de ramas (6/6).
+
+`LoginGUI` pasó del 0 % al 100 % con las 8 pruebas de `LoginGUITest` ([PR #50](https://github.com/SheilaCS/ISO2-2026-C201/pull/50)), que usan un servicio de autenticación falso.
+
+<img width="1180" height="205" alt="image" src="https://github.com/user-attachments/assets/febb2869-811a-4374-ac7b-6c3c419bdc88" />
 
 ## Iteración 2
 ### Módulo Cliente.
