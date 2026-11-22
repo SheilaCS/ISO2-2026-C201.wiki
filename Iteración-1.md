@@ -147,13 +147,14 @@ Las pruebas JUnit se han ejecutado desde la raíz del proyecto mediante:
 mvn clean test
 ```
 
-La ejecución del 15 de noviembre de 2026 confirma estos resultados:
+La ejecución del 22 de noviembre de 2026 confirma estos resultados:
 
 | Clase de pruebas | Pruebas | Fallos | Errores | Omitidas |
 |---|---:|---:|---:|---:|
 | `AutenticacionServiceImplTest` | 14 | 0 | 0 | 0 |
 | `ServicioAutenticacionServidorTest` | 4 | 0 | 0 | 0 |
-| **Total** | **18** | **0** | **0** | **0** |
+| `LoginGUITest` | 8 | 0 | 0 | 0 |
+| **Total** | **26** | **0** | **0** | **0** |
 
 ### Diseño de casos de prueba
 
@@ -187,7 +188,20 @@ Casos diseñados con clases de equivalencia, valores límite y conjetura de erro
 | A3 | Clase no válida | El servidor rechaza el acceso | Devuelve `null` |
 | A4 | Conjetura de errores | Se envían usuario y clave | El servidor recibe los mismos datos |
 
-Se ha añadido `@DisplayName` en español a los siete tests y se han organizado siguiendo la estructura preparar, ejecutar y comprobar, agrupando comprobaciones relacionadas con `assertAll`.
+**Cliente — `LoginGUITest`** (con un servicio de autenticación falso, [PR #50](https://github.com/SheilaCS/ISO2-2026-C201/pull/50))
+
+| Nº | Técnica | Caso | Resultado esperado |
+|---:|---|---|---|
+| L1 | Clase válida | `medico.demo` / `demo` | "Acceso correcto: medico.demo (MEDICO)" |
+| L2 | Clase no válida (clave) | `medico.demo` / `mal` | "Usuario o contraseña incorrectos." |
+| L3 | Valor límite (usuario) | Usuario vacío | Pide rellenar los campos y no llama al servicio |
+| L4 | Valor límite (clave) | Clave vacía | Pide rellenar los campos y no llama al servicio |
+| L5 | Conjetura de errores | `  medico.demo  ` (espacios alrededor) | Se ignoran los espacios y accede |
+| L6 | Conjetura de errores | Tras pulsar el botón | El campo de contraseña queda vacío |
+| L7 | Clase válida | Título de la ventana | "SESCAM - Inicio de sesión" |
+| L8 | Clase válida | Método `main` | Abre la pantalla visible |
+
+Todas las pruebas usan `@DisplayName` en español y siguen la estructura preparar, ejecutar y comprobar, agrupando comprobaciones relacionadas con `assertAll`.
 
 Se han eliminado `ServicioAutenticacionSimulado` y su clase de pruebas, con tres tests, porque la pantalla ya utiliza el adaptador `ServicioAutenticacionServidor`.
 
@@ -199,9 +213,9 @@ Se han eliminado `ServicioAutenticacionSimulado` y su clase de pruebas, con tres
 
 ### Resultados JUnit — Cliente
 
-4 pruebas superadas, sin fallos, errores ni omisiones.
+12 pruebas superadas (8 de `LoginGUITest` y 4 de `ServicioAutenticacionServidorTest`), sin fallos, errores ni omisiones.
 
-<img width="1091" height="166" alt="image" src="https://github.com/user-attachments/assets/333f9e57-61d3-4ed9-9cde-d8600b66b012" />
+<img width="1034" height="199" alt="image" src="https://github.com/user-attachments/assets/080d4ce2-5824-4242-82f0-5ba8f1536df2" />
 
 La validación se ha realizado mediante `mvn clean verify`. Los cambios están recogidos en la [PR #40](https://github.com/SheilaCS/ISO2-2026-C201/pull/40).
 
@@ -215,7 +229,16 @@ Las capturas anteriores acreditan las pruebas automatizadas, no las comprobacion
 
 La [ejecución de GitHub Actions del commit integrado](https://github.com/SheilaCS/ISO2-2026-C201/actions/runs/42200801689) finalizó correctamente el 6 de noviembre de 2026 mediante `mvn -B verify`.
 
-**Revisión independiente:** queda pendiente registrar quién revisó cada parte y la fecha, conforme al plan del equipo.
+**Revisión independiente:**
+
+| PR | Contenido | Revisada y aprobada por | Fecha |
+|---|---|---|---|
+| [#37](https://github.com/SheilaCS/ISO2-2026-C201/pull/37) | Revisión de tests y eliminación del simulador | Juan Manuel | 15/11/2026 |
+| [#40](https://github.com/SheilaCS/ISO2-2026-C201/pull/40) | Ampliación de pruebas (clases de equivalencia y valores límite) | Mateo | 15/11/2026 |
+
+### Cobertura
+
+El código del CU01 tiene un 100 % de cobertura de líneas y ramas en el servidor y en el cliente. El detalle y las capturas de JaCoCo están en [Informes de Pruebas](https://github.com/SheilaCS/ISO2-2026-C201/wiki/Informes-de-Pruebas).
 
 ## Resumen de la Iteración 1
 
