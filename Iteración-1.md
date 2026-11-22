@@ -145,7 +145,7 @@ Los enlaces al código apuntan a ese commit para conservar la trazabilidad de la
 Las pruebas JUnit se han ejecutado desde la raíz del proyecto mediante:
 
 ```bash
-mvn clean test
+mvn clean verify
 ```
 
 La ejecución del 22 de noviembre de 2026 confirma estos resultados:
