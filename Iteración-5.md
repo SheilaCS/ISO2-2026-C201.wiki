@@ -137,4 +137,4 @@ Para ejecutarla: primero `ParametroHttpHandler` (método `main`) y después `Par
 **Horas reales:** 16 horas (aproximadamente)
 **Duración real:** 3 días
 
-Planificación completa: 
+Planificación completa: [Planificación](https://github.com/SheilaCS/ISO2-2026-C201/wiki/Planificaci%C3%B3n)
