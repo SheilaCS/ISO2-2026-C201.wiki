@@ -25,7 +25,7 @@ El requisito funcional RF09 se realiza mediante el caso de uso **Crear y consult
 
 **Análisis textual del caso de uso**
 
-<img width="950" height="716" alt="image" src="https://github.com/user-attachments/assets/99749360-1b9a-454f-906c-b6ea66893e97" />
+<img src="https://github.com/user-attachments/assets/99749360-1b9a-454f-906c-b6ea66893e97" width="100%" />
 
 ---
 
@@ -37,11 +37,11 @@ El requisito funcional RF09 se realiza mediante el caso de uso **Crear y consult
 
 ### Aplicación Servidor
 
-<img width="450" height="524" alt="Análisis Servidor CDU8" src="https://github.com/user-attachments/assets/e89ce56d-e73f-45e8-93fc-160f6187003d" />
+<img width="260" height="181" alt="image" src="https://github.com/user-attachments/assets/b4685932-5be1-48cf-94f3-a14e8fab23fd" />
 
 ### Aplicación Cliente
 
-<img width="480" height="145" alt="Análisis Cliente CDU8" src="https://github.com/user-attachments/assets/750304c3-d36b-43df-aec8-2acde2456cbb" />
+<img width="397" height="182" alt="image" src="https://github.com/user-attachments/assets/b165ad3c-fa8a-4dec-a1f8-e25d8f68db3e" />
 
 ---
 
@@ -53,21 +53,21 @@ El requisito funcional RF09 se realiza mediante el caso de uso **Crear y consult
 
 ### Aplicación Servidor
 
-<img width="1100" height="505" alt="Diseño Servidor CDU8" src="https://github.com/user-attachments/assets/7875f9ae-f008-4ce6-aba6-bbb3fe15833a" />
+<img width="590" height="352" alt="image" src="https://github.com/user-attachments/assets/e0b8749d-db8e-41d7-8d24-3623fd1d3ea7" />
 
 ### Aplicación Cliente
 
-<img width="900" height="203" alt="Diseño Cliente CDU8" src="https://github.com/user-attachments/assets/410e1ada-1d21-461d-821b-02d8fe0a3428" />
+<img width="686" height="332" alt="image" src="https://github.com/user-attachments/assets/7080fa5e-be44-4f03-9a53-27ddd5ad5293" />
 
 **Vista dinámica – Diagrama de secuencia de diseño**
 
 ### Aplicación Servidor
 
-<img width="700" height="409" alt="Secuencia Servidor CDU8" src="https://github.com/user-attachments/assets/aa265ec4-dad2-4084-a5f0-396be5519eb3" />
+
 
 ### Aplicación Cliente
 
-<img width="950" height="374" alt="Secuencia Cliente CDU8" src="https://github.com/user-attachments/assets/aea0bf27-00bc-4571-9267-b8e49696a81e" />
+
 
 ---
 
@@ -75,32 +75,51 @@ El requisito funcional RF09 se realiza mediante el caso de uso **Crear y consult
 
 👤 **Realizado por: [Yasmine Hamzat]**
 
-Se generó el código a partir de los diagramas con ingeniería directa de Visual Paradigm.
+El cliente se ha implementado en Java Swing. La pantalla, las validaciones y la comunicación con el servidor se mantienen separadas, y el cliente se comunica con el servidor mediante peticiones HTTP.
 
-**Código generado**
-*   Servidor: rama `feature/informes-iteracion8`, paquete `parametros`
+### Aplicación Servidor
 
-<img width="470" height="430" alt="image" src="https://github.com/user-attachments/assets/e15bc2bc-d702-44d4-9e9b-1ea9a65c9285" />
+*   **Rama:** `feature/cdu08-informes-mantenimiento`
+*   **Paquete:** `com.sescam.radiodiagnostico.informes`
+*   **Interfaz:** `IInformeService`
+*   **Implementación:** `InformeServiceImpl`
+*   **Servidor HTTP:** `InformeHttpHandler`
 
-*   Cliente: rama `feature/informes-iteracion8`, paquete `cliente.parametros`
+El servidor gestiona los informes en memoria. Permite generar un informe y consultarlo, y devuelve un mensaje con el resultado de cada operación. Escucha en `127.0.0.1`, puerto `8085`.
 
-<img width="524" height="404" alt="image" src="https://github.com/user-attachments/assets/8cef444e-57d5-470c-b33a-fa1f343eef5e" />
+**Reglas de negocio y seguridad:** 
+* El ID del equipo debe ser mayor que 0.
+* El tipo de prueba y la descripción no pueden estar vacíos.
+* La fecha debe tener un formato válido (AAAA-MM-DD).
+* **Seguridad (Control de acceso):** Solo los usuarios con rol `TECNICO` o `ADMIN` pueden generar y consultar informes. El servidor valida el rol recibido en cada petición y deniega el acceso (HTTP 403) si no es correcto.
+
+| Operación | Método y ruta | Parámetros | Respuesta correcta | Respuesta si falla |
+| :--- | :--- | :--- | :--- | :--- |
+| Comprobar servidor | GET `/informes` | – | Servidor de informes SESCAM funcionando | – |
+| Generar | POST `/informes/generar` | idEquipo, fecha, descripcion, rol | Informe generado correctamente | Error: Datos inválidos o acceso denegado |
+| Consultar | GET `/informes/consultar?id=` | id, rol | Datos del informe | Error de seguridad o ID inválido |
+
+### Aplicación Cliente
+
+*   **Rama:** `feature/cdu08-informes`
+*   **Paquete:** `com.sescam.radiodiagnostico.cliente.informes`
+*   **Pantalla:** `InformeGUI`
+*   **Validaciones:** `ValidacionesInformes`
+*   **Cliente HTTP:** `InformesHttpClient`
+
+La ventana "SESCAM - Informes de Mantenimiento" tiene los campos Rol del usuario, ID Equipo, Fecha, Descripción e ID Informe, junto con los botones Generar Informe y Consultar Informe. El cliente valida los datos antes de enviarlos para no sobrecargar al servidor. `InformesHttpClient` envía peticiones GET para consultar y POST para generar, y devuelve el texto de la respuesta.
+
+### Integración
+
+La rama `feature/cdu08-informes-mantenimiento` reúne el cliente y el servidor. La integración se incorporará a `develop` mediante el Pull Request correspondiente.
+
+Para ejecutarla: primero `InformeHttpHandler` (método `main`) y después `InformeGUI`.
 
 ---
 
 ## Pruebas
 
 👤 **Realizado por: [Miriam Gómez]**
-
-Quien implementa una parte no la prueba. Se han diseñado los casos de prueba utilizando las técnicas explicadas en clase (clases de equivalencia y valores límite) y se han implementado con JUnit 5.
-
-### Aplicación Servidor
-Se han implementado *5 pruebas unitarias* para validar la lógica de negocio. El resultado ha sido exitoso (Tests run: 5, Failures: 0).
-
-
-
-### Aplicación Cliente
-Se han implementado *2 pruebas unitarias* para validar la interfaz gráfica (título y tamaño de la ventana). El resultado ha sido exitoso (Tests run: 2, Failures: 0).
 
 
 
@@ -113,13 +132,13 @@ Se han implementado *2 pruebas unitarias* para validar la interfaz gráfica (tí
 | Requisitos | [Miriam, Yasmine] | [x] | Análisis textual |
 | Análisis | [Miriam, Yasmine] | [x] | Clases de análisis servidor y cliente |
 | Diseño | [Miriam, Yasmine] | [x] | Clases y secuencia de diseño |
-| Implementación | [Miriam, Yasmine] | [x] | Código generado y revisado |
+| Implementación | [Yasmine] | [x] | Código generado y revisado |
 | Pruebas | [Miriam] | [x] | JUnit |
 
-⏱️ **Horas previstas:** 25 h (requisitos 2, análisis 4, diseño 5, implementación 9, pruebas 5) 
-💰 **Coste previsto:** 625 € 
+⏱️ **Horas previstas:** 18h  
+💰 **Coste previsto:** 450 € 
 📅 **Duración prevista:** 5 días laborables (16–20 nov) 
-**Horas reales:** 16 horas (aproximadamente) 
-**Duración real:** 3 días
+**Horas reales:** 48
+**Duración real:** 48
 
 Planificación completa: [Planificación](https://github.com/SheilaCS/ISO2-2026-C201/wiki/Planificaci%C3%B3n)
