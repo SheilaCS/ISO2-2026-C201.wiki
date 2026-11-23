@@ -377,11 +377,11 @@ El proyecto completo ha superado 519 pruebas automatizadas, de las cuales 164 co
 
 | Fase | Responsables | Estado | Observaciones |
 |---|---|---|---|
-| Requisitos | [Indicar] | Pendiente de documentar | Análisis textual |
-| Análisis | [Indicar] | Pendiente de documentar | Diagramas de análisis |
-| Diseño | [Indicar] | Pendiente de documentar | Diagramas de diseño y secuencia |
-| Implementación | [Indicar] | Implementada | Cliente y servidor HTTP |
-| Pruebas | [Indicar] | Correctas | 164 pruebas JUnit superadas |
+| Requisitos | Sheila,Celia | Pendiente de documentar | Análisis textual |
+| Análisis | Sheila,Celia | Pendiente de documentar | Diagramas de análisis |
+| Diseño | Sheila,Celia | Pendiente de documentar | Diagramas de diseño y secuencia |
+| Implementación | Sheila,Celia | Implementada | Cliente y servidor HTTP |
+| Pruebas | Sheila,Celia | Correctas | 164 pruebas JUnit superadas |
 
 **⏱️ Horas previstas:** 18h. **💰 Coste previsto:** 450 €. **📅 Duración prevista:** 3 días laborables.
 **⏱️ Horas reales:** 48.**📅 Duración real:** 48**🔗 Planificación completa:**[Planificación](https://github.com/SheilaCS/ISO2-2026-C201/wiki/Planificaci%C3%B3n).
