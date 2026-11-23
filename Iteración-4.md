@@ -37,11 +37,9 @@ La propuesta de requisitos y reglas de negocio ha sido aceptada por el grupo.
 - Las operaciones quedan reservadas al rol `ADMINISTRATIVO`.
 - Se utilizan datos ficticios y almacenamiento en memoria.
 
-**Análisis textual gráfico del caso de uso:** por hacer.
+### Análisis textual gráfico del caso de uso
 
-<img width="878" height="600" alt="image" src="https://github.com/user-attachments/assets/bf297949-7464-43e9-976d-55904a8b4f02" />
-
----
+<img width="878" height="600" alt="Análisis textual del caso de uso" src="https://github.com/user-attachments/assets/bf297949-7464-43e9-976d-55904a8b4f02" />
 
 ## Análisis
 
