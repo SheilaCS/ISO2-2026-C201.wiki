@@ -6,7 +6,7 @@ El requisito funcional **RF12** se realiza mediante el **CDU4 — Gestión de pa
 
 Forma parte de la fase de **Construcción** y está asignado al trío formado por Juan Manuel Ferrero, Mateo Bretaño y Tomás Rodríguez.
 
-Se han realizado los requisitos, el análisis y el diseño, el servidor y sus pruebas, y el cliente, integrado con el servidor mediante la PR #53. Queda por documentar la implementación y las pruebas del cliente.
+Se han realizado los requisitos, el análisis y el diseño, el servidor y sus pruebas, y el cliente, integrado con el servidor mediante la PR #53.
 
 **Dependencias:** RF01 para la autenticación. Se utilizan los roles predefinidos mientras no esté disponible la gestión configurable de permisos de RF18.
 
@@ -196,7 +196,7 @@ La ejecución aislada se ha realizado mediante:
 mvn -f servidor/pom.xml clean verify -Dtest=PacientesServiceImplTest,GestionPacientesHttpServerTest
 ```
 
-### Cobertura con JaCoCo
+#### Cobertura con JaCoCo
 
 | Métrica del paquete de pacientes | Resultado |
 |---|---:|
@@ -207,7 +207,7 @@ mvn -f servidor/pom.xml clean verify -Dtest=PacientesServiceImplTest,GestionPaci
 
 Se supera el mínimo del **75 % de cobertura de líneas** en el paquete `com.sescam.radiodiagnostico.pacientes`.
 
-<img width="1423" height="355" alt="Captura de pantalla 2026-11-21 165521" src="https://github.com/user-attachments/assets/8594118e-54ed-4fb5-b63e-496b678321b3" />
+<img width="1423" height="355" alt="Cobertura JaCoCo del servidor de pacientes" src="https://github.com/user-attachments/assets/8594118e-54ed-4fb5-b63e-496b678321b3" />
 
 Estos resultados corresponden al servidor de pacientes, no al proyecto completo.
 
@@ -276,8 +276,8 @@ Estos resultados corresponden al cliente de pacientes, no al proyecto completo.
 ⏱️ **Horas previstas — planificación base:** 23 h.  
 💰 **Coste previsto — planificación base:** 575 €.  
 📅 **Duración prevista — planificación base:** 4 días laborables.  
-**Horas reales:** por completar.  
-**Duración real:** por completar al cerrar la iteración.
+**Horas reales:** 12 h.  
+**Duración real:** 3 días laborables.
 
 **Seguimiento:** [Issue #13 — Entregar Iteración 4](https://github.com/SheilaCS/ISO2-2026-C201/issues/13).
 
