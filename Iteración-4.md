@@ -6,7 +6,7 @@ El requisito funcional **RF12** se realiza mediante el **CDU4 — Gestión de pa
 
 Forma parte de la fase de **Construcción** y está asignado al trío formado por Juan Manuel Ferrero, Mateo Bretaño y Tomás Rodríguez.
 
-Actualmente se han implementado **el servidor y sus pruebas**, realizados por Mateo Bretaño. El resto de los apartados queda por incorporar.
+Se han realizado los requisitos, el análisis y el diseño, el servidor y sus pruebas, y el cliente, integrado con el servidor mediante la PR #53. Queda por documentar la implementación y las pruebas del cliente.
 
 **Dependencias:** RF01 para la autenticación. Se utilizan los roles predefinidos mientras no esté disponible la gestión configurable de permisos de RF18.
 
@@ -47,11 +47,11 @@ La propuesta de requisitos y reglas de negocio ha sido aceptada por el grupo.
 
 ### Aplicación Servidor
 
-<img width="837" height="372" alt="image" src="https://github.com/user-attachments/assets/04fc95a1-1cad-417e-b5bc-9f5cbb697116" />
+<img width="837" height="372" alt="Clases de análisis del servidor" src="https://github.com/user-attachments/assets/04fc95a1-1cad-417e-b5bc-9f5cbb697116" />
 
 ### Aplicación Cliente
 
-<img width="396" height="274" alt="image" src="https://github.com/user-attachments/assets/f9289061-9038-46a9-a704-a849d098a881" />
+<img width="396" height="274" alt="Clases de análisis del cliente" src="https://github.com/user-attachments/assets/f9289061-9038-46a9-a704-a849d098a881" />
 
 ---
 
@@ -61,11 +61,11 @@ La propuesta de requisitos y reglas de negocio ha sido aceptada por el grupo.
 
 ### Aplicación Servidor
 
-<img width="932" height="787" alt="image" src="https://github.com/user-attachments/assets/9a5e7c85-4e62-40c0-9e4c-0eae25968e18" />
+<img width="932" height="787" alt="Clases de diseño del servidor" src="https://github.com/user-attachments/assets/9a5e7c85-4e62-40c0-9e4c-0eae25968e18" />
 
 ### Aplicación Cliente
 
-<img width="1258" height="523" alt="image" src="https://github.com/user-attachments/assets/76a73aac-1a6a-4f6c-b6bc-2f1bffffc6cc" />
+<img width="1258" height="523" alt="Clases de diseño del cliente" src="https://github.com/user-attachments/assets/76a73aac-1a6a-4f6c-b6bc-2f1bffffc6cc" />
 
 ---
 **Vista dinámica – Diagrama de secuencia de diseño**
@@ -76,7 +76,7 @@ El diagrama representa el alta de un paciente. El servidor autentica la petició
 
 Si el acceso es válido, el servicio normaliza el CIP y valida el nombre, los apellidos y la fecha de nacimiento. Después busca el CIP en el repositorio: si ya existe, la operación se rechaza con `409`; si no, crea el paciente activo con un identificador UUID, lo guarda y el servidor responde `201` con sus datos.
 
-<img width="1236" height="776" alt="image" src="https://github.com/user-attachments/assets/401eeca9-0a13-4e9f-b857-899480a8c8de" />
+<img width="1236" height="776" alt="Secuencia de diseño del servidor" src="https://github.com/user-attachments/assets/401eeca9-0a13-4e9f-b857-899480a8c8de" />
 
 ### Aplicación Cliente
 
@@ -84,7 +84,7 @@ El diagrama representa el alta de un paciente desde la pantalla. La interfaz val
 
 Si los datos son correctos, normaliza el CIP y envía la petición mediante `PacientesHttpClient`. Si el servidor rechaza la operación, muestra el error; si la acepta, extrae los datos de la respuesta, añade el paciente a la tabla y muestra la confirmación.
 
-<img width="940" height="728" alt="image" src="https://github.com/user-attachments/assets/1cd1aa63-2c60-49db-969a-c85a842a5419" />
+<img width="940" height="728" alt="Secuencia de diseño del cliente" src="https://github.com/user-attachments/assets/1cd1aa63-2c60-49db-969a-c85a842a5419" />
 
 ---
 
@@ -127,6 +127,33 @@ Se utiliza autenticación HTTP Basic para la demostración local; fuera de ese e
 
 ### Aplicación Cliente
 
+👤 **Realizado por:** Tomás Rodríguez. Correcciones tras la revisión: Juan Manuel Ferrero y Mateo Bretaño.
+
+- **Rama:** `feature/cdu04-pacientes-cliente`.
+- **Paquete:** `com.sescam.radiodiagnostico.cliente.pacientes`.
+- **Pull request:** [PR #53](https://github.com/SheilaCS/ISO2-2026-C201/pull/53).
+
+Se ha implementado el cliente en Java Swing. La pantalla, las validaciones y la comunicación con el servidor se mantienen separadas.
+
+| Clase | Función |
+|---|---|
+| `GestionPacientesGUI` | Pantalla de gestión: credenciales, formulario, tabla de pacientes y botones de alta, consulta, modificación, baja y Nuevo/Limpiar. |
+| `PacientesHttpClient` | Comunicación HTTP con el servidor de pacientes mediante autenticación Basic. |
+| `ValidacionesPacientes` | Validaciones previas: CIP, campos obligatorios, fecha de nacimiento e identificador UUID. |
+
+La pantalla valida los datos antes de enviarlos y no llama al servidor si falta algún campo o la fecha es futura. Las peticiones se ejecutan en segundo plano mediante `SwingWorker` para no bloquear la ventana.
+
+| Botón | Petición |
+|---|---|
+| Alta paciente | `POST /pacientes` |
+| Consultar por CIP | `GET /pacientes?cip=...` |
+| Modificar | `PUT /pacientes/{id}` |
+| Dar de baja | `DELETE /pacientes/{id}` |
+
+Las respuestas del servidor se decodifican campo a campo y el paciente se muestra en la tabla. Al seleccionar una fila se cargan sus datos y el CIP queda bloqueado, ya que es inmutable; el botón **Nuevo/Limpiar** vacía el formulario y lo desbloquea. La baja solo se refleja en la tabla si el servidor la acepta.
+
+El cliente se conecta por defecto a `http://localhost:8084/pacientes`.
+
 ### Integración
 
 La rama `feature/cdu04-pacientes-cliente` reúne el cliente y el servidor. El servidor se incorporó a `develop` mediante la PR [#51](https://github.com/SheilaCS/ISO2-2026-C201/pull/51) (commit `9fdb419`) y la integración del cliente mediante la PR [#53](https://github.com/SheilaCS/ISO2-2026-C201/pull/53), con el commit `2cb1d91`.
@@ -142,6 +169,8 @@ Para ejecutarla: primero `GestionPacientesHttpServer` (método `main`, puerto 80
 | Credenciales incorrectas | — | `401` — credenciales incorrectas |
 
 Los datos se guardan en memoria, por lo que se pierden al detener el servidor.
+
+---
 
 ## Pruebas
 
@@ -182,11 +211,48 @@ Se supera el mínimo del **75 % de cobertura de líneas** en el paquete `com.ses
 
 Estos resultados corresponden al servidor de pacientes, no al proyecto completo.
 
-En la ejecución completa se detectó un fallo en `GestionCitasGUITest.testAsignarSolicitudIncorrecta`, del cliente de citas. Debe revisarse si persiste en CI antes de fusionar.
 
 ### Aplicación Cliente
 
-Por hacer / incorporar por el responsable del cliente.
+👤 **Realizado por:** Tomás Rodríguez. Pruebas adicionales: Juan Manuel Ferrero y Mateo Bretaño.
+
+Se han implementado pruebas con JUnit Jupiter y `@DisplayName` en español. Las pruebas de la pantalla utilizan un cliente HTTP simulado, por lo que no necesitan el servidor.
+
+| Clase de pruebas | Pruebas | Fallos | Errores | Omitidas |
+|---|---:|---:|---:|---:|
+| `GestionPacientesGUITest` | 9 | 0 | 0 | 0 |
+| `PacientesHttpClientTest` | 7 | 0 | 0 | 0 |
+| `ValidacionesPacientesTest` | 5 | 0 | 0 | 0 |
+| **Total** | **21** | **0** | **0** | **0** |
+
+<img width="951" height="234" alt="Resultados JUnit del cliente de pacientes" src="https://github.com/user-attachments/assets/1ae2728c-663d-4c18-9af4-242b8994c960" />
+
+Las pruebas de validaciones comprueban la normalización del CIP, los campos obligatorios, las fechas de nacimiento (hoy, pasadas, futuras e inválidas) y el formato UUID.
+
+Las pruebas del cliente HTTP comprueban el método y la ruta de cada operación, la cabecera de autenticación, el uso del UUID en la ruta, el puerto 8084 y el formato de los errores `401`, `403` y otros códigos.
+
+Las pruebas de la pantalla comprueban la validación previa de los campos, el flujo completo de alta, consulta, modificación y baja, el rechazo de identificadores no válidos, los errores de red y tres casos detectados en la revisión: la baja rechazada no marca al paciente, los datos con `&` se muestran completos y el botón Nuevo/Limpiar desbloquea el CIP.
+
+La ejecución aislada se ha realizado mediante:
+
+```bash
+mvn -pl cliente -am clean verify -Dtest=GestionPacientesGUITest,PacientesHttpClientTest,ValidacionesPacientesTest -Dsurefire.failIfNoSpecifiedTests=false
+```
+
+#### Cobertura con JaCoCo
+
+| Métrica del paquete de pacientes del cliente | Resultado |
+|---|---:|
+| Líneas cubiertas | 395 de 410 |
+| Cobertura de líneas | **96,34 %** |
+| Cobertura de instrucciones | **97 %** |
+| Cobertura de ramas | **83,55 %** |
+
+Se supera el mínimo del **75 % de cobertura de líneas** en el paquete `com.sescam.radiodiagnostico.cliente.pacientes`.
+
+<img width="1234" height="245" alt="Cobertura JaCoCo del cliente de pacientes" src="https://github.com/user-attachments/assets/c9b98036-5552-41fc-a4fb-52b1df0c2231" />
+
+Estos resultados corresponden al cliente de pacientes, no al proyecto completo.
 
 ### Revisión independiente
 
@@ -204,7 +270,7 @@ Por hacer / incorporar por el responsable del cliente.
 | Diseño | Juan Manuel | Realizado | Clases y secuencias de diseño del servidor y del cliente. |
 | Implementación del servidor | Mateo | Realizada | Integrada mediante la PR #51. |
 | Pruebas del servidor | Mateo | Superadas | 52 pruebas; cobertura de líneas del 96,93 %. |
-| Implementación y pruebas del cliente | Tomás; correcciones de Juan Manuel y Mateo | Realizada | Integrada mediante la PR #53; documentación pendiente. |
+| Implementación y pruebas del cliente | Tomás; correcciones de Juan Manuel y Mateo | Realizada | 21 pruebas; cobertura de líneas del 96,34 %. |
 | Revisión e integración | Juan Manuel y Mateo | Realizada | PR #51 y PR #53 aprobadas con checks correctos. |
 
 ⏱️ **Horas previstas — planificación base:** 23 h.  
