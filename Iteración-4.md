@@ -80,7 +80,11 @@ Si el acceso es válido, el servicio normaliza el CIP y valida el nombre, los ap
 
 ### Aplicación Cliente
 
-Por hacer.
+El diagrama representa el alta de un paciente desde la pantalla. La interfaz valida los campos mediante `ValidacionesPacientes`: si falta alguno o la fecha no es válida, muestra un aviso sin llamar al servidor.
+
+Si los datos son correctos, normaliza el CIP y envía la petición mediante `PacientesHttpClient`. Si el servidor rechaza la operación, muestra el error; si la acepta, extrae los datos de la respuesta, añade el paciente a la tabla y muestra la confirmación.
+
+<img width="940" height="728" alt="image" src="https://github.com/user-attachments/assets/1cd1aa63-2c60-49db-969a-c85a842a5419" />
 
 ---
 
