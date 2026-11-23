@@ -203,7 +203,7 @@ La aplicación necesita ejecutar los siguientes componentes:
 
 La Iteración 9 incorpora la funcionalidad de Gestión de Mis Citas, desarrollada tanto en la aplicación cliente como en la aplicación servidor.
 
-El código se ha desarrollado en la rama `feature/cdu09-miscitas` y debe integrarse en `develop` mediante una Pull Request.
+El código se desarrolló en la rama `feature/cdu09-miscitas` y se integró en `develop` mediante la [PR #52](https://github.com/SheilaCS/ISO2-2026-C201/pull/52).
 
 **Pull Request:** [Añadir número y enlace de la PR].
 
