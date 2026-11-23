@@ -226,6 +226,27 @@ El equipo ha descrito comprobaciones de los cuatro usuarios y sus roles, una con
 
 Las capturas anteriores acreditan las pruebas automatizadas, no las comprobaciones manuales de la pantalla.
 
+### Pruebas de acceso no autorizado
+
+Esta actividad evalúa **RNF-SEG-02** y **RNF-SEG-04** (confidencialidad).
+
+El CDU1 asigna el rol a cada usuario, por lo que se comprueba que nadie obtiene una sesión ni un rol que no le corresponde. El control de las acciones reservadas a cada rol se prueba en los casos de uso que las implementan, como el [CDU4](https://github.com/SheilaCS/ISO2-2026-C201/wiki/Iteraci%C3%B3n-4#pruebas-de-acceso-no-autorizado).
+
+| Intento | Resultado esperado | Resultado obtenido |
+|---|---|---|
+| Usuario válido con clave incorrecta, incompleta, con un carácter de más o en mayúsculas | Acceso rechazado | ✅ Rechazado |
+| Usuario desconocido, en mayúsculas o con espacios | Acceso rechazado | ✅ Rechazado |
+| Usuario o clave vacíos o nulos | Acceso rechazado, sin excepción | ✅ Rechazado |
+| Cada usuario de prueba con su clave | Sesión solo con su propio rol | ✅ Rol correcto |
+
+**Prueba unitaria:** `AutenticacionServiceImplTest` comprueba los intentos de acceso no válidos (pruebas 3 a 13) y que cada usuario obtiene únicamente su propio rol (prueba 2).
+
+<img width="924" height="166" alt="Prueba unitaria de acceso no autorizado" src="https://github.com/user-attachments/assets/3393a66d-740f-47e6-942a-71b799532303" />
+
+**Comprobación manual:** en la pantalla de inicio de sesión, el usuario `medico.demo` con una contraseña incorrecta obtiene el mensaje "Usuario o contraseña incorrectos." y no se crea la sesión.
+
+<img width="494" height="217" alt="Comprobación manual de acceso no autorizado" src="https://github.com/user-attachments/assets/986cbb8f-0991-4ebb-b848-26f98e8a17c5" />
+
 ### Construcción y verificación
 
 La [ejecución de GitHub Actions tras integrar la PR #50](https://github.com/SheilaCS/ISO2-2026-C201/actions/runs/44925390464) finalizó correctamente el 21 de noviembre de 2026 mediante `mvn -B verify`.
@@ -251,6 +272,7 @@ El código del CU01 tiene un 100 % de cobertura de líneas y ramas en el servido
 | Diseño | Tomás, Juan Manuel y Mateo | Incorporado | Clases y secuencias del servidor y del cliente. |
 | Implementación | Juan Manuel y Mateo | Integrado | Cliente y servidor de demostración incorporados a develop. |
 | Pruebas | Juan Manuel y Mateo | Automatizadas superadas | 26 pruebas correctas; 100 % de cobertura del CU01; revisión independiente registrada. |
+| Pruebas de acceso no autorizado | Juan Manuel | Realizadas | Intentos con credenciales no válidas rechazados y rol correcto para cada usuario. RNF-SEG-02 y RNF-SEG-04. |
 
 ## Horas y costes
 
