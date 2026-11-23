@@ -278,6 +278,7 @@ Estos resultados corresponden al cliente de pacientes, no al proyecto completo.
 📅 **Duración prevista — planificación base:** 4 días laborables.  
 **Horas reales:** 12 h.  
 **Duración real:** 3 días laborables.
+El esfuerzo real fue 11 horas inferior al previsto, con una diferencia de coste de 275 €. La duración y el esfuerzo se contabilizan por separado.
 
 **Seguimiento:** [Issue #13 — Entregar Iteración 4](https://github.com/SheilaCS/ISO2-2026-C201/issues/13).
 
