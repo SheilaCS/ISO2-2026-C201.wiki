@@ -268,13 +268,13 @@ Solo el rol `ADMINISTRATIVO` puede gestionar pacientes. Se comprueba que los dem
 | `admin.demo` | `ADMINISTRADOR` | Alta, consulta, modificación y baja | `403` — rechazado | ✅ `403`, sin cambios |
 | Credenciales incorrectas | — | Cualquier operación | `401` — rechazado | ✅ `401` |
 
-**Prueba unitaria:** `GestionPacientesHttpServerTest` comprueba los rechazos `401` y `403` en la consulta y, en el alta, la modificación y la baja, que los otros roles reciben `403` y que el paciente no se modifica ([PR #XX](enlace)).
+**Prueba unitaria:** `GestionPacientesHttpServerTest` comprueba los rechazos `401` y `403` en la consulta y, en el alta, la modificación y la baja, que los otros roles reciben `403` y que el paciente no se modifica ([PR #62](https://github.com/SheilaCS/ISO2-2026-C201/pull/62)).
 
-<img width="1118" height="150" alt="image" src="https://github.com/user-attachments/assets/05f30878-a1b1-4929-a4d2-fc1577e628ba" />
+<img width="1118" height="150" alt="Prueba unitaria de acceso no autorizado" src="https://github.com/user-attachments/assets/05f30878-a1b1-4929-a4d2-fc1577e628ba" />
 
 **Comprobación manual:** desde la pantalla, con el usuario `medico.demo`, el alta de un paciente se rechaza con el aviso de acceso denegado.
 
-<img width="881" height="637" alt="image" src="https://github.com/user-attachments/assets/2619b7ec-c892-4afb-b785-95e6fba9e064" />
+<img width="881" height="637" alt="Comprobación manual de acceso no autorizado" src="https://github.com/user-attachments/assets/2619b7ec-c892-4afb-b785-95e6fba9e064" />
 
 
 ### Revisión independiente
@@ -295,6 +295,7 @@ Solo el rol `ADMINISTRATIVO` puede gestionar pacientes. Se comprueba que los dem
 | Pruebas del servidor | Mateo | Superadas | 52 pruebas; cobertura de líneas del 96,93 %. |
 | Implementación y pruebas del cliente | Tomás; correcciones de Juan Manuel y Mateo | Realizada | 21 pruebas; cobertura de líneas del 96,34 %. |
 | Revisión e integración | Juan Manuel y Mateo | Realizada | PR #51 y PR #53 aprobadas con checks correctos. |
+| Pruebas de acceso no autorizado | Juan Manuel | Realizadas | 9 casos automáticos (3 roles × alta, modificación y baja) y comprobación manual. RNF-SEG-02, 04 y 05. |
 
 ⏱️ **Horas previstas — planificación base:** 23 h.  
 💰 **Coste previsto — planificación base:** 575 €.  
