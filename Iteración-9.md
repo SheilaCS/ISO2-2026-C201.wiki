@@ -185,7 +185,7 @@ El cliente HTTP se encarga de construir las peticiones y procesar las respuestas
 
 [Código de las validaciones](cliente/src/main/java/com/sescam/radiodiagnostico/cliente/miscitas/ValidacionesMisCitas.java).
 
-[Código del cliente HTTP](cliente/src/main/java/com/sescam/radiodiagnostico/cliente/miscitas/MisCitasHttpClient.java).
+[Código del cliente HTTP](cliente/src/main/java/com/sescam/radiodiagnostico/cliente/miscitas/GestionMisCitasGUI.java).
 ### Integración
 
 La Iteración 9 incorpora las funcionalidades de Gestión de Mis Citas, tanto en el cliente como en el servidor.
