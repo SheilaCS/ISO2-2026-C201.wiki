@@ -17,7 +17,12 @@ La cobertura del paquete `com.sescam.radiodiagnostico.cliente.autenticacion`, qu
 
 ## Iteración 2
 ### Módulo Cliente.
-La cobertura del 100% se ha alcanzado mediante la definición de pruebas que ejercitan todos los caminos posibles de ejecución de la clase analizada.
+
+La clase ValidacionesSolicitudes alcanza un 94% de cobertura de instrucciones y un 100% de cobertura de ramas. Las pruebas desarrolladas verifican todos los comportamientos funcionales relevantes de la clase.
+
+La línea que permanece sin cubrir no afecta a la lógica de negocio ni deja escenarios funcionales sin verificar, ya que todas las decisiones y caminos posibles del código han sido ejercitados durante las pruebas. Esto queda reflejado en el 100% de cobertura de ramas alcanzado por la clase.
+Por tanto, puede considerarse que la funcionalidad de validación implementada ha sido comprobada de forma completa, quedando únicamente elementos residuales sin impacto práctico en el comportamiento del sistema.
+
 
 <img width="755" height="206" alt="image" src="https://github.com/user-attachments/assets/8523aa52-a98f-4203-850e-652e31ec7d03" />
 <img width="532" height="287" alt="image" src="https://github.com/user-attachments/assets/2ce1383d-37dc-46f5-a8d9-00ed85a393eb" />
