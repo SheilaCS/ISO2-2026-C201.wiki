@@ -47,7 +47,7 @@ La propuesta de requisitos y reglas de negocio ha sido aceptada por el grupo.
 
 ### Aplicación Servidor
 
-Por hacer.
+<img width="837" height="372" alt="image" src="https://github.com/user-attachments/assets/04fc95a1-1cad-417e-b5bc-9f5cbb697116" />
 
 ### Aplicación Cliente
 
