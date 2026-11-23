@@ -37,10 +37,10 @@ El requisito funcional RF06 se realiza mediante el caso de uso **Solicitar Prueb
 
 ### Aplicación Servidor
 
-<img width="508" height="429" alt="image" src="https://github.com/user-attachments/assets/6e8c1f41-3ce9-49ca-9b9a-16d38afef905" />
+<img width="409" height="84" alt="image" src="https://github.com/user-attachments/assets/b4abad57-e252-4b38-a32b-25e6c3211062" />
 
 ### Aplicación Cliente
-<img width="538" height="205" alt="image" src="https://github.com/user-attachments/assets/ea4cc5c9-19ca-4e89-b474-14c4b3b5fe13" />
+<img width="409" height="86" alt="image" src="https://github.com/user-attachments/assets/3cf09130-0a62-438f-a245-743ff311170d" />
 
 
 ---
@@ -53,38 +53,44 @@ El requisito funcional RF06 se realiza mediante el caso de uso **Solicitar Prueb
 
 ### Aplicación Servidor
 
-<img width="1473" height="577" alt="image" src="https://github.com/user-attachments/assets/c244c46b-6a28-47fa-ac51-0da51cfd6b10" />
+<img width="606" height="293" alt="image" src="https://github.com/user-attachments/assets/f71b350e-8ee4-43e9-9f49-57b84d0334dc" />
 
 ### Aplicación Cliente
 
-<img width="976" height="493" alt="image" src="https://github.com/user-attachments/assets/bc12b5a7-7580-4032-b3a8-2ca5e816eb55" />
+<img width="655" height="365" alt="image" src="https://github.com/user-attachments/assets/0d5189e6-509c-4681-a599-8f2fe6f2ddbb" />
 
 **Vista dinámica – Diagrama de secuencia de diseño**
 
-<img width="1189" height="718" alt="image" src="https://github.com/user-attachments/assets/de684d07-b73e-440b-bd4d-b8ab1025e25f" />
+### Aplicación Servidor
+
+
+
+### Aplicación Cliente
+
+
 
 ---
 
 ## Implementación
 
-👤 **Realizado por: [Miriam Gómez (servidor) y Yasmine Hamzat (cliente)]**
+👤 **Realizado por: [ Yasmine Hamzat ]**
 
 Se generó el código a partir de los diagramas con ingeniería directa de Visual Paradigm.
 
 **Código generado**
-*   Servidor: rama `feature/cdu02-solicitudes-iteracion2`, paquete `solicitudes`
+*   Servidor: rama `feature/cdu02-solicitudes`, paquete `solicitudes`
 
-<img width="470" height="430" alt="Estructura servidor" src="https://github.com/user-attachments/assets/ae575714-38f6-4af4-8632-2dd51c9549ee" />
+<img width="247" height="260" alt="image" src="https://github.com/user-attachments/assets/914112a4-256c-49e9-b091-97df5b6b4e9f" />
 
-*   Cliente: rama `feature/cdu02-solicitudes-iteracion2`, paquete `cliente.solicitudes`
+*   Cliente: rama `feature/cdu02-solicitudes`, paquete `cliente.solicitudes`
 
-<img width="524" height="404" alt="Estructura cliente" src="https://github.com/user-attachments/assets/19b5a289-2c05-4e9f-9492-11cf55e4894b" />
+<img width="254" height="263" alt="image" src="https://github.com/user-attachments/assets/a58b2f0b-d54c-449c-b23d-5a5be7a4df81" />
 
 ---
 
 ## Pruebas
 
-👤 **Realizado por: [Yasmine Hamzat]**
+👤 **Realizado por: [Miriam Gómez]**
 
 Quien implementa una parte no la prueba. Se han diseñado los casos de prueba utilizando las técnicas explicadas en clase (clases de equivalencia y valores límite) y se han implementado con JUnit 5.
 
@@ -107,8 +113,8 @@ Se han implementado *2 pruebas unitarias* para validar la interfaz gráfica (tí
 | Requisitos | [Miriam, Yasmine] | [x] | Análisis textual |
 | Análisis | [Miriam, Yasmine] | [x] | Clases de análisis servidor y cliente |
 | Diseño | [Miriam, Yasmine] | [x] | Clases y secuencia de diseño |
-| Implementación | [Miriam, Yasmine] | [x] | Código generado y revisado |
-| Pruebas | [Yasmine] | [x] | JUnit |
+| Implementación | [Yasmine] | [x] | Código generado y revisado |
+| Pruebas | [Miriam] | [x] | JUnit |
 
 ⏱️ **Horas previstas:** 25 h (requisitos 2, análisis 4, diseño 5, implementación 9, pruebas 5) 
 💰 **Coste previsto:** 625 € 
