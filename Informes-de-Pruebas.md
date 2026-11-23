@@ -19,8 +19,11 @@ La cobertura del paquete `com.sescam.radiodiagnostico.cliente.autenticacion`, qu
 ### Módulo Cliente.
 La cobertura del 100% se ha alcanzado mediante la definición de pruebas que ejercitan todos los caminos posibles de ejecución de la clase analizada.
 
-<img width="1205" height="216" alt="image" src="https://github.com/user-attachments/assets/8a369900-0a9b-4822-992d-58d7993f2c7c" />
-<img width="998" height="310" alt="image" src="https://github.com/user-attachments/assets/b1b68bef-cba6-4b77-a8af-1b63a5a3bdee" />
+<img width="755" height="206" alt="image" src="https://github.com/user-attachments/assets/8523aa52-a98f-4203-850e-652e31ec7d03" />
+<img width="532" height="287" alt="image" src="https://github.com/user-attachments/assets/2ce1383d-37dc-46f5-a8d9-00ed85a393eb" />
+<img width="1203" height="351" alt="image" src="https://github.com/user-attachments/assets/35c3570e-4d54-432d-b07f-d9e581d7d516" />
+<img width="1145" height="207" alt="image" src="https://github.com/user-attachments/assets/891c9cca-3475-4b40-ab8a-bea98f937851" />
+
 
 ### Módulo Servidor.
 La cobertura obtenida es del 100% de líneas para la clase SolicitudServiceImpl, ya que todas las sentencias ejecutables han sido recorridas durante la ejecución de los tests.
