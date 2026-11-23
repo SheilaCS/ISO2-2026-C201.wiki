@@ -39,11 +39,11 @@ El requisito funcional **RF17** se realiza mediante el caso de uso **CDU5 – Co
 
 ### Aplicación Servidor
 
-<img width="80%" height="179" alt="image" src="https://github.com/user-attachments/assets/d79c5fee-bb12-4a7e-9148-dd7f929ecead" />
+<img width="50%" height="179" alt="image" src="https://github.com/user-attachments/assets/d79c5fee-bb12-4a7e-9148-dd7f929ecead" />
 
 ### Aplicación Cliente
 
-<img width="80%" height="182" alt="image" src="https://github.com/user-attachments/assets/7a7b971a-e6de-4d3e-a5e1-36d9eb6a07a3" />
+<img width="50%" height="182" alt="image" src="https://github.com/user-attachments/assets/7a7b971a-e6de-4d3e-a5e1-36d9eb6a07a3" />
 
 ---
 
