@@ -26,11 +26,12 @@ La cobertura del 100% se ha alcanzado mediante la definición de pruebas que eje
 
 
 ### Módulo Servidor.
-La cobertura obtenida es del 100% de líneas para la clase SolicitudServiceImpl, ya que todas las sentencias ejecutables han sido recorridas durante la ejecución de los tests.
 
-<img width="1253" height="211" alt="image" src="https://github.com/user-attachments/assets/ac5315c6-6d86-4fc1-95b2-0602cdcf29c3" />
-<img width="1218" height="204" alt="image" src="https://github.com/user-attachments/assets/5fe803da-17d6-4bd6-82ef-7add90f6b480" />
-<img width="902" height="609" alt="image" src="https://github.com/user-attachments/assets/28e9e127-2044-45be-81db-711511619f17" />
+La cobertura obtenida para el módulo de solicitudes supera el requisito mínimo establecido (75%), alcanzando un 81%.
+Las líneas que no han quedado cubiertas pertenecen principalmente a casos excepcionales o de inicialización que no forman parte del flujo habitual de ejecución. Se ha priorizado la cobertura de los flujos funcionales relevantes, las validaciones de datos y los distintos escenarios de petición y respuesta HTTP, garantizando así la verificación del comportamiento esperado del sistema.
+
+<img width="1270" height="192" alt="image" src="https://github.com/user-attachments/assets/40148902-4c7d-4cc5-a136-adff1baf604a" />
+<img width="1226" height="177" alt="image" src="https://github.com/user-attachments/assets/ccb39286-eadb-4a88-a12b-cc44b41665ef" />
 
 
 ## Iteración 3
