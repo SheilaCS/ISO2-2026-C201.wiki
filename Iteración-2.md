@@ -37,11 +37,11 @@ El requisito funcional RF06 se realiza mediante el caso de uso **Solicitar Prueb
 
 ### Aplicación Servidor
 
-<img width="409" height="84" alt="image" src="https://github.com/user-attachments/assets/b4abad57-e252-4b38-a32b-25e6c3211062" />
+<img width="600" height="84" alt="image" src="https://github.com/user-attachments/assets/b4abad57-e252-4b38-a32b-25e6c3211062" />
 
 ### Aplicación Cliente
 
-<img width="409" height="86" alt="image" src="https://github.com/user-attachments/assets/3cf09130-0a62-438f-a245-743ff311170d" />
+<img width="600" height="86" alt="image" src="https://github.com/user-attachments/assets/3cf09130-0a62-438f-a245-743ff311170d" />
 
 ---
 
@@ -53,11 +53,11 @@ El requisito funcional RF06 se realiza mediante el caso de uso **Solicitar Prueb
 
 ### Aplicación Servidor
 
-<img width="606" height="293" alt="image" src="https://github.com/user-attachments/assets/f71b350e-8ee4-43e9-9f49-57b84d0334dc" />
+<img width="800" height="293" alt="image" src="https://github.com/user-attachments/assets/f71b350e-8ee4-43e9-9f49-57b84d0334dc" />
 
 ### Aplicación Cliente
 
-<img width="655" height="365" alt="image" src="https://github.com/user-attachments/assets/0d5189e6-509c-4681-a599-8f2fe6f2ddbb" />
+<img width="800" height="365" alt="image" src="https://github.com/user-attachments/assets/0d5189e6-509c-4681-a599-8f2fe6f2ddbb" />
 
 **Vista dinámica – Diagrama de secuencia de diseño**
 
