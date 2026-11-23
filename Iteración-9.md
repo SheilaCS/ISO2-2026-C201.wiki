@@ -127,7 +127,7 @@ Para funcionar junto al módulo de Gestión de Citas, necesita que este último 
 - Las operaciones incorrectas deben rechazarse sin modificar indebidamente las citas.
 
 
-[Código del servidor HTTP](cliente/src/main/java/com/sescam/radiodiagnostico/cliente/miscitas/GestionMisCitasGUI.java).
+[Código del servidor HTTP](https://github.com/SheilaCS/ISO2-2026-C201/blob/develop/servidor/src/main/java/com/sescam/radiodiagnostico/miscitas/GestionMisCitasHttpServer.java
 
 [Código del servicio de Mis Citas](https://github.com/SheilaCS/ISO2-2026-C201/blob/develop/servidor/src/main/java/com/sescam/radiodiagnostico/miscitas/GestionMisCitasServiceImpl.java).
 
