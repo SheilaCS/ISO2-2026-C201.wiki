@@ -39,7 +39,7 @@ La propuesta de requisitos y reglas de negocio ha sido aceptada por el grupo.
 
 **Análisis textual gráfico del caso de uso:** por hacer.
 
-<img width="1856" height="592" alt="image" src="https://github.com/user-attachments/assets/4906c374-3f66-4854-ae8a-67672110c902" />
+<img width="878" height="600" alt="image" src="https://github.com/user-attachments/assets/bf297949-7464-43e9-976d-55904a8b4f02" />
 
 ---
 
