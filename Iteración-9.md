@@ -181,11 +181,11 @@ El cliente HTTP se encarga de construir las peticiones y procesar las respuestas
 
 ### Aplicación Cliente
 
-[Código de la pantalla](https://github.com/SheilaCS/ISO2-2026-C201/blob/develop/cliente/src/main/java/com/sescam/radiodiagnostico/cliente/miscitas/GestionMisCitasGUI.java).
+[Código de la pantalla](cliente/src/main/java/com/sescam/radiodiagnostico/cliente/miscitas/GestionMisCitasGUI.java).
 
-[Código de las validaciones](https://github.com/SheilaCS/ISO2-2026-C201/blob/develop/cliente/src/main/java/com/sescam/radiodiagnostico/cliente/miscitas/ValidacionesMisCitas.java).
+[Código de las validaciones](cliente/src/main/java/com/sescam/radiodiagnostico/cliente/miscitas/ValidacionesMisCitas.java).
 
-[Código del cliente HTTP](https://github.com/SheilaCS/ISO2-2026-C201/blob/develop/cliente/src/main/java/com/sescam/radiodiagnostico/cliente/miscitas/MisCitasHttpClient.java).
+[Código del cliente HTTP](cliente/src/main/java/com/sescam/radiodiagnostico/cliente/miscitas/MisCitasHttpClient.java).
 ### Integración
 
 La Iteración 9 incorpora las funcionalidades de Gestión de Mis Citas, tanto en el cliente como en el servidor.
