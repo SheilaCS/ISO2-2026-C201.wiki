@@ -254,6 +254,29 @@ Se supera el mínimo del **75 % de cobertura de líneas** en el paquete `com.ses
 
 Estos resultados corresponden al cliente de pacientes, no al proyecto completo.
 
+### Pruebas de acceso no autorizado
+
+Esta actividad evalúa **RNF-SEG-02** y **RNF-SEG-04** (confidencialidad) y, en las acciones de modificación, **RNF-SEG-05** (integridad).
+
+Solo el rol `ADMINISTRATIVO` puede gestionar pacientes. Se comprueba que los demás roles son rechazados y que los datos no cambian.
+
+| Usuario | Rol | Acción | Resultado esperado | Resultado obtenido |
+|---|---|---|---|---|
+| `administrativo.demo` | `ADMINISTRATIVO` | Alta, consulta, modificación y baja | Permitido | ✅ Permitido |
+| `medico.demo` | `MEDICO` | Alta, consulta, modificación y baja | `403` — rechazado | ✅ `403`, sin cambios |
+| `paciente.demo` | `PACIENTE` | Alta, consulta, modificación y baja | `403` — rechazado | ✅ `403`, sin cambios |
+| `admin.demo` | `ADMINISTRADOR` | Alta, consulta, modificación y baja | `403` — rechazado | ✅ `403`, sin cambios |
+| Credenciales incorrectas | — | Cualquier operación | `401` — rechazado | ✅ `401` |
+
+**Prueba unitaria:** `GestionPacientesHttpServerTest` comprueba los rechazos `401` y `403` en la consulta y, en el alta, la modificación y la baja, que los otros roles reciben `403` y que el paciente no se modifica ([PR #XX](enlace)).
+
+<img width="1118" height="150" alt="image" src="https://github.com/user-attachments/assets/05f30878-a1b1-4929-a4d2-fc1577e628ba" />
+
+**Comprobación manual:** desde la pantalla, con el usuario `medico.demo`, el alta de un paciente se rechaza con el aviso de acceso denegado.
+
+<img width="881" height="637" alt="image" src="https://github.com/user-attachments/assets/2619b7ec-c892-4afb-b785-95e6fba9e064" />
+
+
 ### Revisión independiente
 
 - **Servidor — [PR #51](https://github.com/SheilaCS/ISO2-2026-C201/pull/51):** revisada y aprobada por Sheila.
