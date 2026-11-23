@@ -37,11 +37,11 @@ El requisito funcional RF09 se realiza mediante el caso de uso **Crear y consult
 
 ### Aplicación Servidor
 
-<img width="560" height="181" alt="image" src="https://github.com/user-attachments/assets/b4685932-5be1-48cf-94f3-a14e8fab23fd" />
+<img width="560" height="381" alt="image" src="https://github.com/user-attachments/assets/b4685932-5be1-48cf-94f3-a14e8fab23fd" />
 
 ### Aplicación Cliente
 
-<img width="597" height="182" alt="image" src="https://github.com/user-attachments/assets/b165ad3c-fa8a-4dec-a1f8-e25d8f68db3e" />
+<img width="597" height="382" alt="image" src="https://github.com/user-attachments/assets/b165ad3c-fa8a-4dec-a1f8-e25d8f68db3e" />
 
 ---
 
