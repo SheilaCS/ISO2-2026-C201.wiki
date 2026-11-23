@@ -118,9 +118,21 @@ Se utiliza autenticación HTTP Basic para la demostración local; fuera de ese e
 
 ### Aplicación Cliente
 
-Por hacer / incorporar por el responsable del cliente.
+### Integración
 
----
+La rama `feature/cdu04-pacientes-cliente` reúne el cliente y el servidor. El servidor se incorporó a `develop` mediante la PR [#51](https://github.com/SheilaCS/ISO2-2026-C201/pull/51) (commit `9fdb419`) y la integración del cliente mediante la PR [#53](https://github.com/SheilaCS/ISO2-2026-C201/pull/53), con el commit `2cb1d91`.
+
+Antes de fusionar, se comprobó el flujo completo contra el servidor real: alta → consulta → modificación → baja lógica, datos con caracteres especiales, rechazo de credenciales incorrectas (`401`) y de roles sin permiso (`403`).
+
+Para ejecutarla: primero `GestionPacientesHttpServer` (método `main`, puerto 8084) y después `GestionPacientesGUI`.
+
+| Usuario | Contraseña | Resultado |
+|---|---|---|
+| `administrativo.demo` | `demo` | Acceso permitido |
+| `admin.demo`, `medico.demo`, `paciente.demo` | `demo` | `403` — acceso reservado a administrativos |
+| Credenciales incorrectas | — | `401` — credenciales incorrectas |
+
+Los datos se guardan en memoria, por lo que se pierden al detener el servidor.
 
 ## Pruebas
 
@@ -169,7 +181,8 @@ Por hacer / incorporar por el responsable del cliente.
 
 ### Revisión independiente
 
-Por hacer. Otro integrante debe revisar la [PR #51](https://github.com/SheilaCS/ISO2-2026-C201/pull/51) antes de su integración.
+- **Servidor — [PR #51](https://github.com/SheilaCS/ISO2-2026-C201/pull/51):** revisada y aprobada por Sheila.
+- **Cliente — [PR #53](https://github.com/SheilaCS/ISO2-2026-C201/pull/53):** revisada por Juan Manuel, Mateo y Sheila. En la revisión se detectaron y corrigieron la incompatibilidad del identificador (UUID), la carga de pacientes en la tabla, el puerto, la baja marcada pese a un error del servidor, la pérdida de datos con `&` y el bloqueo del CIP tras seleccionar un paciente. Aprobada con los checks correctos antes del merge.
 
 ---
 
@@ -180,10 +193,10 @@ Por hacer. Otro integrante debe revisar la [PR #51](https://github.com/SheilaCS/
 | Requisitos | Trío | Propuesta aceptada | Análisis textual gráfico por hacer. |
 | Análisis | Según reparto | Por hacer | Diagramas del servidor y del cliente. |
 | Diseño | Según reparto | Por hacer | Clases y secuencias. |
-| Implementación del servidor | Mateo | Realizada | Pendiente de revisión e integración de la PR #51. |
+| Implementación del servidor | Mateo | Realizada | Integrada mediante la PR #51. |
 | Pruebas del servidor | Mateo | Superadas | 52 pruebas; cobertura de líneas del 96,93 %. |
-| Implementación y pruebas del cliente | Según reparto | Por hacer / incorporar | Pendiente de documentación. |
-| Revisión e integración | Otro integrante | Por hacer | Aprobación y checks correctos antes del merge. |
+| Implementación y pruebas del cliente | Tomás; correcciones de Juan Manuel y Mateo | Realizada | Integrada mediante la PR #53; documentación pendiente. |
+| Revisión e integración | Juan Manuel y Mateo | Realizada | PR #51 y PR #53 aprobadas con checks correctos. |
 
 ⏱️ **Horas previstas — planificación base:** 23 h.  
 💰 **Coste previsto — planificación base:** 575 €.  
