@@ -51,7 +51,7 @@ La propuesta de requisitos y reglas de negocio ha sido aceptada por el grupo.
 
 ### Aplicación Cliente
 
-Por hacer.
+<img width="396" height="274" alt="image" src="https://github.com/user-attachments/assets/f9289061-9038-46a9-a704-a849d098a881" />
 
 ---
 
@@ -61,17 +61,22 @@ Por hacer.
 
 ### Aplicación Servidor
 
-Por hacer.
+<img width="932" height="787" alt="image" src="https://github.com/user-attachments/assets/9a5e7c85-4e62-40c0-9e4c-0eae25968e18" />
 
 ### Aplicación Cliente
 
-Por hacer.
+<img width="1258" height="523" alt="image" src="https://github.com/user-attachments/assets/76a73aac-1a6a-4f6c-b6bc-2f1bffffc6cc" />
 
+---
 **Vista dinámica – Diagrama de secuencia de diseño**
 
 ### Aplicación Servidor
 
-Por hacer.
+El diagrama representa el alta de un paciente. El servidor autentica la petición y comprueba el rol: responde `401` si las credenciales son incorrectas y `403` si el usuario no es administrativo.
+
+Si el acceso es válido, el servicio normaliza el CIP y valida el nombre, los apellidos y la fecha de nacimiento. Después busca el CIP en el repositorio: si ya existe, la operación se rechaza con `409`; si no, crea el paciente activo con un identificador UUID, lo guarda y el servidor responde `201` con sus datos.
+
+<img width="1236" height="776" alt="image" src="https://github.com/user-attachments/assets/401eeca9-0a13-4e9f-b857-899480a8c8de" />
 
 ### Aplicación Cliente
 
