@@ -32,15 +32,14 @@ La cobertura obtenida es del 100% de líneas para la clase SolicitudServiceImpl,
 
 ## Iteración 3
 ### Módulo servidor
-La cobertura total es del 95 % de instrucciones y del 94 % de ramas. El paquete de citas, que contiene la lógica de la gestión de citas, está cubierto al 100 %.
-<img width="1146" height="148" alt="Captura de pantalla 2026-11-18 a las 16 52 42" src="https://github.com/user-attachments/assets/77714587-9b8b-4bd7-a9e2-43e096cef515" />
+
+<img width="1098" height="200" alt="Captura de pantalla 2026-11-23 a las 19 28 02" src="https://github.com/user-attachments/assets/9e77ac65-62ae-48a1-a8f5-36cd848d1580" />
+
 
 
 
 ### Módulo cliente
-La cobertura total es del 89 % de instrucciones y del 100 % de ramas. El paquete de citas está cubierto al 99 %.
-<img width="1177" height="153" alt="Captura de pantalla 2026-11-18 a las 16 51 59" src="https://github.com/user-attachments/assets/2ec22f18-7b95-499d-806f-f59b51e36e28" />
-
+<img width="1184" height="233" alt="Captura de pantalla 2026-11-23 a las 19 26 35" src="https://github.com/user-attachments/assets/6dbdca48-aaa8-45ad-bcbb-1caaa9695bde" />
 
 ## Iteración 4
 
@@ -64,6 +63,13 @@ Por este motivo, aunque la lógica de inicialización de la ventana está verifi
 
 <img width="1071" height="404" alt="image" src="https://github.com/user-attachments/assets/af3df879-971f-48ea-8249-7f6f9dd30ccc" />
 
+# Iteración 6
+
+## Módulo servidor
+<img width="1149" height="170" alt="Captura de pantalla 2026-11-23 a las 19 30 01" src="https://github.com/user-attachments/assets/c2d6423c-c2f7-4b90-a8d6-2ebfa416064b" />
+
+## Módulo cliente
+<img width="1052" height="173" alt="Captura de pantalla 2026-11-23 a las 19 31 20" src="https://github.com/user-attachments/assets/92c8a655-3a70-455e-8eec-9b3e12bf1d57" />
 
 
 # Iteración 9
