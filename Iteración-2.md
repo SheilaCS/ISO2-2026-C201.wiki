@@ -40,8 +40,8 @@ El requisito funcional RF06 se realiza mediante el caso de uso **Solicitar Prueb
 <img width="409" height="84" alt="image" src="https://github.com/user-attachments/assets/b4abad57-e252-4b38-a32b-25e6c3211062" />
 
 ### Aplicación Cliente
-<img width="409" height="86" alt="image" src="https://github.com/user-attachments/assets/3cf09130-0a62-438f-a245-743ff311170d" />
 
+<img width="409" height="86" alt="image" src="https://github.com/user-attachments/assets/3cf09130-0a62-438f-a245-743ff311170d" />
 
 ---
 
@@ -73,18 +73,43 @@ El requisito funcional RF06 se realiza mediante el caso de uso **Solicitar Prueb
 
 ## Implementación
 
-👤 **Realizado por: [ Yasmine Hamzat ]**
+👤 **Realizado por: Yasmine Hamzat**
 
-Se generó el código a partir de los diagramas con ingeniería directa de Visual Paradigm.
+El cliente se ha implementado en Java Swing. La pantalla, las validaciones y la comunicación con el servidor se mantienen separadas, y el cliente se comunica con el servidor mediante peticiones HTTP.
 
-**Código generado**
-*   Servidor: rama `feature/cdu02-solicitudes`, paquete `solicitudes`
+### Aplicación Servidor
 
-<img width="247" height="260" alt="image" src="https://github.com/user-attachments/assets/914112a4-256c-49e9-b091-97df5b6b4e9f" />
+*   **Rama:** `feature/cdu02-solicitudes`
+*   **Paquete:** `com.sescam.radiodiagnostico.solicitudes`
+*   **Interfaz:** `ISolicitudService`
+*   **Implementación:** `SolicitudServiceImpl`
+*   **Servidor HTTP:** `SolicitudHttpHandler`
 
-*   Cliente: rama `feature/cdu02-solicitudes`, paquete `cliente.solicitudes`
+El servidor gestiona las solicitudes en memoria. Permite crear y consultar solicitudes, y devuelve un mensaje con el resultado de cada operación. Escucha en `127.0.0.1`, puerto `8083`.
 
-<img width="254" height="263" alt="image" src="https://github.com/user-attachments/assets/a58b2f0b-d54c-449c-b23d-5a5be7a4df81" />
+**Reglas de negocio:** Los IDs deben ser enteros mayores que 0. El tipo de prueba no puede estar vacío. La prioridad debe ser estrictamente `URGENTE`, `PREFERENTE` u `ORDINARIO` (el sistema convierte automáticamente a mayúsculas para evitar errores).
+
+| Operación | Método y ruta | Parámetros | Respuesta correcta | Respuesta si falla |
+| :--- | :--- | :--- | :--- | :--- |
+| Comprobar servidor | GET `/solicitudes` | – | Servidor de solicitudes SESCAM funcionando | – |
+| Crear | POST `/solicitudes/crear` | idPaciente, tipoPrueba, prioridad | Solicitud creada correctamente | Error en los datos de la solicitud |
+| Consultar | GET `/solicitudes/consultar?id=` | id | Datos de la solicitud | No existe una solicitud con ese ID |
+
+### Aplicación Cliente
+
+*   **Rama:** `feature/cdu02-solicitudes`
+*   **Paquete:** `com.sescam.radiodiagnostico.cliente.solicitudes`
+*   **Pantalla:** `SolicitudGUI`
+*   **Validaciones:** `ValidacionesSolicitudes`
+*   **Cliente HTTP:** `SolicitudHttpClient`
+
+La ventana "SESCAM - Módulo de Solicitudes" tiene los campos ID Paciente, ID Solicitud, Tipo de Prueba y Prioridad, junto con los botones Crear Solicitud y Consultar Solicitud. El cliente valida los datos antes de enviarlos para no sobrecargar al servidor. `SolicitudHttpClient` envía peticiones GET para consultar y POST para crear, y devuelve el texto de la respuesta.
+
+### Integración
+
+La rama `feature/cdu02-solicitudes` reúne el cliente y el servidor. La integración se ha incorporado a `develop` mediante el Pull Request correspondiente.
+
+Para ejecutarla: primero `SolicitudHttpHandler` (método `main`) y después `SolicitudGUI`.
 
 ---
 
