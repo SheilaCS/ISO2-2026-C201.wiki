@@ -199,9 +199,9 @@ Por hacer / incorporar por el responsable del cliente.
 
 | Fase | Responsable | Estado | Observaciones |
 |---|---|---|---|
-| Requisitos | Trío | Propuesta aceptada | Análisis textual gráfico por hacer. |
-| Análisis | Según reparto | Por hacer | Diagramas del servidor y del cliente. |
-| Diseño | Según reparto | Por hacer | Clases y secuencias. |
+| Requisitos | Trío | Realizado | Requisitos aceptados y análisis textual del caso de uso. |
+| Análisis | Juan Manuel | Realizado | Clases de análisis del servidor y del cliente. |
+| Diseño | Juan Manuel | Realizado | Clases y secuencias de diseño del servidor y del cliente. |
 | Implementación del servidor | Mateo | Realizada | Integrada mediante la PR #51. |
 | Pruebas del servidor | Mateo | Superadas | 52 pruebas; cobertura de líneas del 96,93 %. |
 | Implementación y pruebas del cliente | Tomás; correcciones de Juan Manuel y Mateo | Realizada | Integrada mediante la PR #53; documentación pendiente. |
