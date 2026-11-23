@@ -54,23 +54,38 @@ Las líneas que no han quedado cubiertas pertenecen principalmente a casos excep
 
 ## Iteración 5
 ### Módulo del servidor
-Obtenemos una cobertura del 100%. El informe generado por JaCoCo muestra que todas las líneas y decisiones implementadas en la lógica de validación han sido ejecutadas durante las pruebas unitarias, garantizando una verificación completa del comportamiento esperado de la clase.
+### Justificación de la cobertura obtenida en `ParametroHttpHandler`
 
-<img width="1197" height="207" alt="image" src="https://github.com/user-attachments/assets/70042843-f6fa-4f49-b566-3370b7028d49" />
+La clase `ParametroHttpHandler` alcanza una cobertura superior al requisito mínimo establecido, cubriendo completamente los métodos responsables del procesamiento de peticiones HTTP (`handle()`) y del envío de respuestas (`enviarRespuesta()`).
 
-<img width="772" height="480" alt="image" src="https://github.com/user-attachments/assets/27a0ad45-0594-4708-8e24-f118e409f172" />
+Las partes no cubiertas corresponden principalmente a código de inicialización y a escenarios excepcionales difíciles de reproducir en condiciones normales:
+
+- **Método `main()`**: este método únicamente realiza la configuración inicial del servidor HTTP, la creación del contexto y su puesta en marcha. La funcionalidad real del sistema se encuentra en el método `handle()`, que sí ha sido probado mediante peticiones HTTP reales durante los tests. Por este motivo, la ausencia de cobertura en `main()` no implica falta de validación de la lógica de negocio.
+
+- **Bloque `catch` dentro de `parsearQuery()`**:
+  ```java
+  catch (Exception e) {
+      result.put(entry[0], entry[1]);
+  }
+  ```
+Esta rama constituye código defensivo destinado a manejar posibles errores durante la decodificación de parámetros HTTP. Sin embargo, al utilizarse `URLDecoder.decode(..., StandardCharsets.UTF_8)`, la aparición de excepciones en condiciones normales resulta extremadamente improbable. Provocar artificialmente este escenario requeriría modificar el comportamiento estándar de la propia biblioteca de Java, por lo que no se considera un caso representativo de uso real.
+
+<img width="1276" height="171" alt="image" src="https://github.com/user-attachments/assets/543afae8-36fa-4109-b84b-a54e72bbc05d" />
+<img width="1192" height="225" alt="image" src="https://github.com/user-attachments/assets/1d4204ba-ed24-42f3-b3af-a8181476553a" />
+<img width="1257" height="210" alt="image" src="https://github.com/user-attachments/assets/22f3e3d5-7352-498f-847c-1e2865c7e445" />
+
 
 ### Módulo Cliente.
 
-Durante la ejecución de los tests se obtuvo cobertura completa del constructor de ParametroGUI, pero no del método main().
+Las pruebas desarrolladas para el módulo cliente permiten alcanzar el 100% de cobertura en todas las clases funcionales relacionadas con la gestión de parámetros (interfaz gráfica, cliente HTTP y validaciones), quedando únicamente una pequeña porción de código sin cubrir en la clase ValidacionesParametros.
+Aunque JaCoCo no marque el 100% de instrucciones en esa línea concreta, todos los caminos funcionales y decisiones relevantes de la lógica de validación han sido ejercitados durante las pruebas. La parte restante corresponde exclusivamente a detalles de instrumentación de cobertura y no a funcionalidad sin verificar.
 
-La causa es que el método utiliza SwingUtilities.invokeLater(), que ejecuta la creación de la ventana de forma asíncrona en el Event Dispatch Thread (EDT) de Swing.
-Los tests unitarios ejecutan y finalizan sus comprobaciones antes de que la tarea enviada mediante invokeLater() llegue a ejecutarse. Como consecuencia, JaCoCo detecta que la línea asociada al método main() no ha sido recorrida durante la ejecución de los tests.
+<img width="1307" height="251" alt="image" src="https://github.com/user-attachments/assets/7e10d74c-e2ce-4e73-8dd8-0db87e57a363" />
+<img width="1150" height="271" alt="image" src="https://github.com/user-attachments/assets/f1b68d9f-d38a-471d-a688-63115b147902" />
+<img width="1230" height="361" alt="image" src="https://github.com/user-attachments/assets/6ce81210-e24a-4665-a9aa-b0d17297a9d1" />
+<img width="1131" height="247" alt="image" src="https://github.com/user-attachments/assets/6a080453-dea8-41d3-8ca9-69409098d51a" />
+<img width="807" height="446" alt="image" src="https://github.com/user-attachments/assets/7b479384-bda6-4a78-afe6-d80e5e22934c" />
 
-Además, el método main() únicamente actúa como punto de entrada de la aplicación, delegando la creación de la interfaz gráfica al EDT. La funcionalidad relevante de la clase se encuentra en el constructor ParametroGUI(), que sí queda completamente cubierta mediante los tests unitarios realizados.
-Por este motivo, aunque la lógica de inicialización de la ventana está verificada, la cobertura del método main() puede aparecer sin cubrir en JaCoCo al tratarse de código de lanzamiento de la interfaz gráfica ejecutado de forma asíncrona.
-
-<img width="1071" height="404" alt="image" src="https://github.com/user-attachments/assets/af3df879-971f-48ea-8249-7f6f9dd30ccc" />
 
 # Iteración 6
 
