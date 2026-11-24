@@ -148,6 +148,22 @@ Todos los test se han superado con éxito.
 <img width="760" height="355" alt="image" src="https://github.com/user-attachments/assets/c753db65-0148-4a5e-b7ff-4faee397da81" />
 
 
+### Comprobaciones realizadas
+
+La validación del CDU08 se ha realizado principalmente mediante pruebas automatizadas desarrolladas con JUnit y ejecutadas mediante Maven (`mvn test`).
+
+Además de la ejecución automática de los casos de prueba, se revisaron manualmente los resultados obtenidos en los informes JaCoCo para comprobar que:
+
+- Todas las clases del cliente (`InformeGUI`, `InformesHttpClient` y `ValidacionesInformes`) eran ejecutadas durante las pruebas.
+- Todas las clases del servidor (`InformeHttpHandler` e `InformeServiceImpl`) eran ejecutadas durante las pruebas.
+- Se cubrían tanto escenarios correctos como escenarios de error.
+- Se ejercitaban las validaciones de identificadores, fechas, descripciones y roles.
+- Se comprobaba el comportamiento ante accesos no autorizados.
+- Se verificaba la comunicación cliente-servidor mediante peticiones HTTP simuladas.
+- Los métodos principales del módulo quedaban cubiertos y sin errores de ejecución.
+
+La ejecución de los tests finalizó satisfactoriamente, sin fallos ni errores, obteniéndose además una alta cobertura de código mediante JaCoCo.
+
 ---
 
 ## 📊 Resumen de la Iteración 8
