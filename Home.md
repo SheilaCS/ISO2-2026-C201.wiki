@@ -55,6 +55,7 @@ El proyecto consiste en el análisis, diseño, desarrollo y verificación de un 
 | Visual Paradigm | 18.0 |
 | Chat GPT |  GPT-5.5 Instant |
 | Cladue | Sonet 5.5 | 
+| VS Code| 1.147.0 |
 
 ## 📊 Diagrama de casos de uso
 ### Diagrama del servidor
