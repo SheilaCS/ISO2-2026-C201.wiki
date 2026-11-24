@@ -121,14 +121,10 @@ Para ejecutarla: primero `SolicitudHttpHandler` (método `main`) y después `Sol
 Quien implementa una parte no la prueba. Se han diseñado los casos de prueba utilizando las técnicas explicadas en clase (clases de equivalencia y valores límite) y se han implementado con JUnit 5.
 
 ### Aplicación Servidor
-Se han implementado *5 pruebas unitarias* para validar la lógica de negocio. El resultado ha sido exitoso (Tests run: 5, Failures: 0).
 
-<img width="1120" height="313" alt="image" src="https://github.com/user-attachments/assets/d22a5002-d8b2-4024-9bba-a2c3970647dc" />
 
 ### Aplicación Cliente
-Se han implementado *2 pruebas unitarias* para validar la interfaz gráfica (título y tamaño de la ventana). El resultado ha sido exitoso (Tests run: 2, Failures: 0).
 
-<img width="1117" height="291" alt="image" src="https://github.com/user-attachments/assets/a18d085c-8801-40c8-88ae-7eecceb72a35" />
 
 ---
 
