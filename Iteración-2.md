@@ -118,12 +118,124 @@ Para ejecutarla: primero `SolicitudHttpHandler` (método `main`) y después `Sol
 
 👤 **Realizado por: [Miriam Gómez]**
 
-Quien implementa una parte no la prueba. Se han diseñado los casos de prueba utilizando las técnicas explicadas en clase (clases de equivalencia y valores límite) y se han implementado con JUnit 5.
+### Diseño de casos de prueba
 
-### Aplicación Servidor
+Casos diseñados utilizando clases de equivalencia, valores límite y conjetura de errores. No se prueban getters ni setters, sino el comportamiento funcional del sistema.
+
+**Servidor — `SolicitudServiceImplTest`**
+
+| Nº | Técnica | Operación y datos | Resultado esperado |
+|---:|---|---|---|
+| 1 | Clase válida | Tipo de prueba válido y prioridad URGENTE | Solicitud aceptada |
+| 2 | Clase válida | Tipo de prueba válido y prioridad PREFERENTE | Solicitud aceptada |
+| 3 | Clase válida | Tipo de prueba válido y prioridad ORDINARIO | Solicitud aceptada |
+| 4 | Conjetura de errores | Prioridad en minúsculas | Solicitud aceptada |
+| 5 | Conjetura de errores | Prioridad con espacios | Solicitud aceptada |
+| 6 | Clase no válida | Tipo de prueba nulo | Solicitud rechazada |
+| 7 | Clase no válida | Tipo de prueba vacío | Solicitud rechazada |
+| 8 | Clase no válida | Tipo de prueba con solo espacios | Solicitud rechazada |
+| 9 | Clase no válida | Prioridad nula | Solicitud rechazada |
+| 10 | Clase no válida | Prioridad vacía | Solicitud rechazada |
+| 11 | Clase no válida | Prioridad con solo espacios | Solicitud rechazada |
+| 12 | Clase no válida | Prioridad no permitida | Solicitud rechazada |
+| 13 | Clase no válida | Prioridad desconocida | Solicitud rechazada |
+| 14 | Conjetura de errores | ID de paciente nulo | Solicitud aceptada |
+| 15 | Conjetura de errores | ID de paciente vacío | Solicitud aceptada |
+
+**Servidor HTTP — `SolicitudHttpHandlerTest`**
+
+| Grupo | Técnica | Casos | Resultado esperado |
+|---|---|---|---|
+| Crear | Clase válida | Solicitud con datos correctos | HTTP 200 |
+| Crear | Clase no válida | Prioridad inválida | Mensaje de error |
+| Consultar | Clase válida | Consulta correcta | HTTP 200 |
+| Rutas | Conjetura de errores | Ruta inexistente | HTTP 404 |
+| Parámetros | Conjetura de errores | Parámetros vacíos | Error de validación |
+
+**Cliente — `ValidacionesSolicitudesTest`**
+
+| Nº | Técnica | Dato | Resultado esperado |
+|---:|---|---|---|
+| 1 | Clase válida | ID positivo | Válido |
+| 2 | Conjetura de errores | ID con espacios | Válido |
+| 3 | Valor límite | ID igual a 0 | Rechazado |
+| 4 | Clase no válida | ID negativo | Rechazado |
+| 5 | Clase no válida | ID vacío | Rechazado |
+| 6 | Clase no válida | ID no numérico | Rechazado |
+| 7 | Dato nulo | ID nulo | Rechazado |
+| 8 | Clase válida | Texto correcto | Válido |
+| 9 | Clase válida | Texto con espacios alrededor | Válido |
+| 10 | Clase no válida | Texto vacío | Rechazado |
+| 11 | Clase no válida | Texto con solo espacios | Rechazado |
+| 12 | Dato nulo | Texto nulo | Rechazado |
+| 13 | Clase válida | Prioridad URGENTE | Válida |
+| 14 | Clase válida | Prioridad PREFERENTE | Válida |
+| 15 | Clase válida | Prioridad ORDINARIO | Válida |
+| 16 | Conjetura de errores | Prioridad en minúsculas | Válida |
+| 17 | Conjetura de errores | Prioridad con espacios | Válida |
+| 18 | Clase no válida | Prioridad vacía | Rechazada |
+| 19 | Clase no válida | Prioridad con espacios únicamente | Rechazada |
+| 20 | Clase no válida | Prioridad inválida | Rechazada |
+| 21 | Dato nulo | Prioridad nula | Rechazada |
+| 22 | Clase no válida | Prioridad no permitida | Rechazada |
+
+**Cliente — `SolicitudHttpClientTest`**
+
+| Nº | Técnica | Caso | Resultado esperado |
+|---:|---|---|---|
+| 1 | Clase válida | Crear solicitud | Petición POST correcta |
+| 2 | Clase válida | Consultar solicitud | Petición GET correcta |
+| 3 | Conjetura de errores | Tipo de prueba con espacios | Parámetros codificados correctamente |
+| 4 | Conjetura de errores | Caracteres especiales y UTF-8 | Parámetros codificados correctamente |
+| 5 | Clase válida | Constructor principal | Cliente creado correctamente |
+
+**Cliente — `SolicitudGUITest`**
+
+| Grupo | Técnica | Casos | Resultado esperado |
+|---|---|---|---|
+| Ventana | Clase válida | Creación de ventana y componentes | Ventana correcta |
+| Componentes | Clase válida | Área de resultados no editable | Configuración correcta |
+| Crear | Clase válida | Solicitud correcta | Resultado mostrado |
+| Crear | Clase no válida | ID de paciente inválido | Mensaje de error |
+| Crear | Clase no válida | Tipo de prueba vacío | Mensaje de error |
+| Crear | Clase no válida | Prioridad inválida | Mensaje de error |
+| Consultar | Clase válida | Consulta correcta | Resultado mostrado |
+| Consultar | Clase no válida | ID de solicitud inválido | Mensaje de error |
+| Comunicación | Conjetura de errores | Error de conexión al crear | Mensaje de conexión |
+| Comunicación | Conjetura de errores | Error de conexión al consultar | Mensaje de conexión |
+| Datos | Conjetura de errores | Campos con espacios | Datos normalizados correctamente |
+| Validaciones | Clase no válida | Prioridad ORDINARIO | Tratada correctamente |
+| Interfaz | Clase válida | Conservación de resultados tras error | Funcionamiento correcto |
+| Arranque | Clase válida | Método `main` | Ventana iniciada |
+| Errores | Clase válida | Visualización del diálogo de error | Diálogo mostrado |
+
+La tabla agrupa varios tests relacionados bajo el mismo escenario funcional. En total se ejecutaron 17 pruebas automatizadas para SolicitudGUITest, todas superadas correctamente.
+
+## Resultados JUnit.
+
+### Servidor
+
+Se ejecutaron satisfactoriamente las siguientes clases de prueba:
+
+- SolicitudHttpHandlerTest (5 pruebas)
+- SolicitudServiceImplTest (15 pruebas)
+
+Total de pruebas ejecutadas en el servidor: 20 pruebas.
+
+<img width="1363" height="90" alt="image" src="https://github.com/user-attachments/assets/0081ef40-3ef7-4b58-902e-a882934d8bf9" />
 
 
-### Aplicación Cliente
+### Cliente
+
+Se ejecutaron satisfactoriamente las siguientes clases de prueba:
+
+- SolicitudGUITest (17 pruebas)
+- SolicitudHttpClientTest (5 pruebas)
+- ValidacionesSolicitudesTest (22 pruebas)
+
+Total de pruebas ejecutadas en el cliente: 44 pruebas.
+
+<img width="1437" height="152" alt="image" src="https://github.com/user-attachments/assets/419bcc4d-b00b-4e00-8983-57e29e091b12" />
 
 
 ---
