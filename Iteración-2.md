@@ -63,11 +63,12 @@ El requisito funcional RF06 se realiza mediante el caso de uso **Solicitar Prueb
 
 ### Aplicación Servidor
 
+<img width="413" height="377" alt="image" src="https://github.com/user-attachments/assets/83391b4b-247c-4fa7-bcbb-cb0b9873abda" />
 
 
 ### Aplicación Cliente
 
-
+<img width="461" height="264" alt="image" src="https://github.com/user-attachments/assets/8f884722-4085-476b-9b8d-f6c77af59de5" />
 
 ---
 
