@@ -297,5 +297,98 @@ La reunión estuvo dirigida por Sheila Calzado Salcedo, quien comenzó revisando
 - Se acordó seguir la planificación establecida y mantener una comunicación constante entre los integrantes.
 - Se consultará al profesorado sobre el material de prácticas pendiente de actualizar.
 
+# 📆 Quinta Acta - 24/11/2026
+
+[Informe de asistencia - 24/11/2026.csv](https://github.com/user-attachments/files/35332686/Meeting.-.Informe.de.asistencia.11-05-26.1.csv)
+
+
+## 👥 Participantes (7)
+
+- SHEILA CALZADO SALCEDO
+- CELIA BARBA GARCÍA
+- MIRIAM GÓMEZ PALOMARES
+- YASMINE HAMZAT ADROU-BAKKALI
+- JUAN MANUEL FERRERO MARTÍN
+- MATEO BRETAÑO VILLAMOR
+- TOMÁS RODRÍGUEZ BORDALLO
+
+## 🕑 1. Inicio de la reunión
+
+La reunión estuvo dirigida por Sheila Calzado Salcedo, quien comenzó explicando la organización del segundo trabajo teórico y revisando el estado de desarrollo de las iteraciones del proyecto.
+
+## 📑 2. Temas tratados
+
+**Tarea 1: Organización del segundo trabajo teórico**
+
+**💬 Discusión:**
+
+- Se confirmó la división del equipo para realizar los tres problemas del segundo trabajo teórico:
+  - **Pareja 1:** Celia y Sheila.
+  - **Pareja 2:** Miriam y Yasmine.
+  - **Grupo 3:** Mateo, Juan Manuel y Tomás.
+- Se explicó que cada grupo participará en diferentes fases de los tres problemas: desarrollo del código, diseño de pruebas e implementación de pruebas.
+- Se informó de la creación de tres repositorios independientes de GitHub, uno por problema, y de un documento Word compartido para recopilar la documentación.
+- Se comentó que Celia y Sheila ya habían finalizado el primer paso del problema 1.
+
+**📌 Conclusiones:**
+
+- Cada grupo comenzará el primer paso del problema que tenga asignado, subiendo el código a su repositorio correspondiente.
+- Se completará la documentación en el Word compartido, que posteriormente Sheila pasará a LaTeX para su entrega.
+
+**Tarea 2: Revisión del desarrollo de las iteraciones y sus dependencias**
+
+**💬 Discusión:**
+
+- Se revisó el estado de las iteraciones, destacando que los grupos continúan avanzando en el desarrollo del cliente, servidor y documentación.
+- Juan Manuel informó de que su grupo había finalizado la Iteración 4.
+- Miriam comentó que habían finalizado la Iteración 8 y estaban completando la documentación de las anteriores.
+- Sheila indicó que la Iteración 15 ya estaba desarrollada, aunque su integración estaba pendiente de otras iteraciones.
+- Se destacó la importancia de finalizar la **Iteración 7**, ya que algunas funcionalidades posteriores, especialmente la Iteración 12, dependen de ella.
+
+**📌 Conclusiones:**
+
+- Se acordó priorizar el desarrollo de la Iteración 7 para evitar retrasos en las funcionalidades dependientes.
+- Cada grupo continuará avanzando en sus iteraciones, teniendo en cuenta las dependencias entre ellas.
+
+**Tarea 3: Organización interna del equipo y pruebas del código**
+
+**💬 Discusión:**
+
+- Mateo planteó la posibilidad de repartir las iteraciones individualmente entre los integrantes de su grupo para agilizar el desarrollo.
+- Se aclaró que cada grupo puede organizarse libremente, siempre que se cumplan las tareas asignadas.
+- Se recordó la importancia de descargar y probar periódicamente el código desarrollado por los compañeros para detectar posibles errores.
+
+**📌 Conclusiones:**
+
+- Se acordó permitir que cada grupo distribuya internamente el trabajo de la manera más conveniente.
+- Se realizarán comprobaciones periódicas del código para garantizar su correcto funcionamiento.
+
+**Tarea 4: Preparación de la primera versión del proyecto y gestión de calidad**
+
+**💬 Discusión:**
+
+- Se recordó que, según la planificación, la primera versión del proyecto debe publicarse el **30 de noviembre**.
+- Sheila explicó que se encargará de preparar la liberación en GitHub, incorporando los cambios a la rama principal y creando la etiqueta correspondiente.
+- Se comentó la preparación de documentos de auditoría y evaluación de calidad para comprobar el cumplimiento de los requisitos.
+- Se recordó la importancia de implementar los controles de acceso establecidos para determinados casos de uso.
+
+**📌 Conclusiones:**
+
+- Se acordó preparar la primera liberación del proyecto y completar la documentación correspondiente a calidad y auditorías.
+- Los documentos y resultados se incorporarán al repositorio y a la Wiki de GitHub.
+
+**Tarea 5: Actualización de GitHub y planificación de las próximas semanas**
+
+**💬 Discusión:**
+
+- Se recordó que deben mantenerse actualizados los estados de las tareas en GitHub Projects, la Wiki y el archivo `DECISIONS.md`.
+- Se destacó la necesidad de avanzar en las iteraciones pendientes para evitar retrasos durante el periodo de exámenes.
+- Se propuso solicitar ayuda a otros integrantes cuando alguna tarea esté bloqueada por dependencias o dificultades técnicas.
+
+**📌 Conclusiones:**
+
+- Se acordó continuar actualizando la documentación y el seguimiento del proyecto en GitHub.
+- Se estableció como objetivo tener el proyecto prácticamente finalizado para el **14 de diciembre**, dejando margen para realizar las comprobaciones antes de la entrega del día 15.
+
 
 
