@@ -95,6 +95,20 @@ Aunque JaCoCo no marque el 100% de instrucciones en esa línea concreta, todos l
 ## Módulo cliente
 <img width="1052" height="173" alt="Captura de pantalla 2026-11-23 a las 19 31 20" src="https://github.com/user-attachments/assets/92c8a655-3a70-455e-8eec-9b3e12bf1d57" />
 
+# Iteración 8
+## Módulo Servidor
+Las pruebas desarrolladas alcanzan un 100% de cobertura de instrucciones y líneas en el módulo servidor y un 90% de cobertura de ramas.
+
+La diferencia entre la cobertura de instrucciones (100%) y la cobertura de ramas (90%) se debe a caminos alternativos de ejecución de carácter defensivo y excepcional que no forman parte de los flujos funcionales habituales del sistema. Todas las funcionalidades implementadas y todos los requisitos del caso de uso han sido ejercitados y validados por las pruebas realizadas.
+
+<img width="1257" height="188" alt="image" src="https://github.com/user-attachments/assets/82595969-61b1-47d4-a366-5e723335d5e1" />
+
+## Módulo Cliente
+Las pruebas desarrolladas permiten alcanzar un 98% de cobertura de instrucciones y un 96% de cobertura de ramas en el paquete cliente.
+
+Las pocas líneas e instrucciones que permanecen sin cubrir corresponden a rutas de ejecución secundarias asociadas a elementos gráficos y comportamiento interno de Swing generados durante la gestión de eventos de la interfaz. No afectan a la lógica funcional ni a los requisitos del caso de uso, que han sido completamente verificados mediante pruebas automatizadas.
+
+<img width="1262" height="217" alt="image" src="https://github.com/user-attachments/assets/73685151-31a0-4797-b6b1-7409636dbc81" />
 
 # Iteración 9
 
