@@ -117,7 +117,105 @@ Para ejecutarla: primero `ParametroHttpHandler` (método `main`) y después `Par
 
 ## Pruebas
 
-👤 **Realizado por: [Miriam Gómez]** *(Pendiente de completar)*
+👤 **Realizado por: [Miriam Gómez]**
+
+### Diseño de casos de prueba
+
+Casos diseñados utilizando clases de equivalencia, valores límite y conjetura de errores. No se prueban getters ni setters, sino el comportamiento funcional del sistema.
+
+**Servidor — `ParametroServiceImplTest`**
+
+| Nº | Técnica | Operación y datos | Resultado esperado |
+|---:|---|---|---|
+| 1 | Clase válida | Guardar parámetro válido | Parámetro almacenado |
+| 2 | Clase válida | Recuperar parámetro existente | Valor recuperado |
+| 3 | Clase no válida | Consultar parámetro inexistente | "No encontrado" |
+| 4 | Clase no válida | Guardar con clave nula | No se almacena |
+| 5 | Clase no válida | Guardar con valor nulo | No se almacena |
+| 6 | Clase no válida | Guardar con clave y valor nulos | No se almacena |
+| 7 | Conjetura de errores | Sobrescribir parámetro existente | Nuevo valor almacenado |
+
+**Servidor HTTP — `ParametroHttpHandlerTest`**
+
+| Grupo | Técnica | Casos | Resultado esperado |
+|---|---|---|---|
+| Guardar | Clase válida | Parámetro correcto | HTTP 200 |
+| Consultar | Clase válida | Consulta correcta | HTTP 200 |
+| Consultar | Clase no válida | Consulta sin clave | Respuesta controlada |
+| Rutas | Conjetura de errores | Ruta inexistente | HTTP 404 |
+| Parámetros | Conjetura de errores | Parámetros con espacios o codificados | Procesamiento correcto |
+
+**Cliente — `ValidacionesParametrosTest`**
+
+| Nº | Técnica | Dato | Resultado esperado |
+|---:|---|---|---|
+| 1 | Clase válida | Texto válido | Aceptado |
+| 2 | Clase válida | Texto con espacios alrededor | Aceptado |
+| 3 | Clase no válida | Texto vacío | Rechazado |
+| 4 | Clase no válida | Texto formado solo por espacios | Rechazado |
+| 5 | Dato nulo | Texto nulo | Rechazado |
+| 6 | Clase válida | Número positivo | Aceptado |
+| 7 | Valor límite | Número igual a 0 | Aceptado |
+| 8 | Conjetura de errores | Número con espacios | Aceptado |
+| 9 | Clase no válida | Número negativo | Rechazado |
+| 10 | Clase no válida | Texto no numérico | Rechazado |
+| 11 | Clase no válida | Cadena vacía | Rechazado |
+| 12 | Clase no válida | Solo espacios | Rechazado |
+| 13 | Dato nulo | Valor nulo | Rechazado |
+
+**Cliente — `ParametrosHttpClientTest`**
+
+| Nº | Técnica | Caso | Resultado esperado |
+|---:|---|---|---|
+| 1 | Clase válida | Guardar parámetro | Petición POST correcta |
+| 2 | Clase válida | Consultar parámetro | Petición GET correcta |
+| 3 | Conjetura de errores | Clave y valor con espacios | Parámetros codificados |
+| 4 | Conjetura de errores | Caracteres especiales UTF-8 | Parámetros codificados |
+| 5 | Conjetura de errores | Consulta con espacios | URL generada correctamente |
+| 6 | Clase válida | Constructor normal | Cliente creado |
+| 7 | Clase válida | Constructor parametrizado | Cliente creado |
+
+**Cliente — `ParametroGUITest`**
+
+| Grupo | Técnica | Casos | Resultado esperado |
+|---|---|---|---|
+| Ventana | Clase válida | Creación de ventana y componentes | Ventana correcta |
+| Componentes | Clase válida | Área de resultados no editable | Configuración correcta |
+| Guardar | Clase válida | Parámetro correcto | Resultado mostrado |
+| Consultar | Clase válida | Consulta correcta | Resultado mostrado |
+| Validaciones | Clase no válida | Clave vacía al guardar | Mensaje de error |
+| Validaciones | Clase no válida | Clave vacía al consultar | Mensaje de error |
+| Comunicación | Conjetura de errores | Error de conexión al guardar | Mensaje de conexión |
+| Comunicación | Conjetura de errores | Error de conexión al consultar | Mensaje de conexión |
+| Datos | Conjetura de errores | Valores con espacios | Datos normalizados |
+| Persistencia visual | Conjetura de errores | Error tras operación válida | Resultado anterior conservado |
+| Errores | Clase válida | Diálogo de error | Correctamente mostrado |
+| Arranque | Clase válida | Método `main` | Ventana iniciada |
+| Constructores | Clase válida | Constructor normal y parametrizado | Correctos |
+
+### Resultados JUnit
+#### Servidor
+
+Se ejecutaron correctamente las siguientes clases de prueba:
+
+- ParametroHttpHandlerTest (5 pruebas)
+- ParametroServiceImplTest (7 pruebas)
+
+Total servidor: 12 pruebas ejecutadas, sin errores ni fallos.
+
+<img width="1343" height="92" alt="image" src="https://github.com/user-attachments/assets/80a87b87-b9f5-4441-b50d-ae6a24d01f5f" />
+
+#### Cliente
+
+Se ejecutaron correctamente las siguientes clases de prueba:
+
+- ParametroGUITest (13 pruebas)
+- ParametrosHttpClientTest (7 pruebas)
+- ValidacionesParametrosTest (13 pruebas)
+
+Total cliente: 33 pruebas ejecutadas, sin errores ni fallos.
+
+<img width="1435" height="137" alt="image" src="https://github.com/user-attachments/assets/a5a29368-d719-4652-aa76-0f08f583483e" />
 
 ---
 
