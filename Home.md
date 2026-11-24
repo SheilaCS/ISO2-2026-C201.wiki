@@ -8,16 +8,20 @@
 
 ## ℹ️ Índice de la Wiki
 
-1. [Actas de reuniones](enlace)
-2. [Autoevalución y experiencia](enlace)
-3. [Decisiones](enlace)
-4. [Equipos y roles](enlace)
-5. [Gestión de Calidad](enlace)
-6. [Gestión de Configuración](enlace)
-7. [Organización del proyecto](enlace)
-8. [Planificación](enlace)
-9. [Requisitos y Casos de Uso](enlace)
-
+1. [Actas de reuniones](Actas-de-Reuniones)
+2. [Auditorías](Auditorías)
+3. [Autoevaluación y experiencia](Autoevaluación-y-experiencia)
+4. [Decisiones](Decisiones)
+5. [Equipos y roles](Equipo-y-roles)
+6. [Evaluación de calidad](Evaluación-de-Calidad)
+7. [Gestión de calidad](Gestión-de-calidad)
+8. [Gestión de configuración](Gestión-de-configuración)
+9. [Informes de pruebas](Informes-de-Pruebas)
+10. [Inventario](Inventario)
+11. [Liberaciones](Liberaciones)
+12. [Organización del proyecto](Organización-del-proyecto)
+13. [Planificación](Planificación)
+14. [Requisitos y casos de uso](Requisitos-y-casos-de-uso)
 
 ## 🎯 Objetivos
 * Analizar y documentar los requisitos del sistema.
