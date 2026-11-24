@@ -122,6 +122,31 @@ Para ejecutarla: primero `InformeHttpHandler` (método `main`) y después `Infor
 👤 **Realizado por: [Miriam Gómez]**
 
 
+Para verificar el correcto funcionamiento del módulo de Informes se han desarrollado y ejecutado pruebas unitarias e integración tanto en el cliente como en el servidor.
+
+### Cliente
+Se ejecutaron satisfactoriamente las siguientes clases de prueba:
+- InformeGUITest (15 pruebas)
+- InformesHttpClientTest (7 pruebas)
+- ValidacionesInformesTest (26 pruebas)
+
+Total de pruebas ejecutadas en el cliente: 48 pruebas.
+
+<img width="1412" height="132" alt="image" src="https://github.com/user-attachments/assets/b690572f-f06b-4268-b0f7-d992fc0276df" />
+
+### Servidor
+Se ejecutaron satisfactoriamente las siguientes clases de prueba:
+- InformeHttpHandlerTest (8 pruebas)
+- InformeServiceImplTest (19 pruebas)
+
+Total de pruebas ejecutadas en el servidor: 27 pruebas.
+
+<img width="1317" height="202" alt="image" src="https://github.com/user-attachments/assets/adb923c0-2127-4c8f-85ed-4bc84309e28e" />
+
+Todos los test se han superado con éxito.
+
+<img width="760" height="355" alt="image" src="https://github.com/user-attachments/assets/c753db65-0148-4a5e-b7ff-4faee397da81" />
+
 
 ---
 
