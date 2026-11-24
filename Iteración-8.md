@@ -124,6 +124,107 @@ Para ejecutarla: primero `InformeHttpHandler` (método `main`) y después `Infor
 
 Para verificar el correcto funcionamiento del módulo de Informes se han desarrollado y ejecutado pruebas unitarias e integración tanto en el cliente como en el servidor.
 
+### Diseño de casos de prueba
+
+Casos diseñados utilizando clases de equivalencia, valores límite y conjetura de errores. No se prueban getters, setters ni aspectos puramente visuales de Swing, sino el comportamiento funcional del sistema.
+
+**Servidor — `InformeServiceImplTest`**
+
+| Nº | Técnica | Operación y datos | Resultado esperado |
+|---:|---|---|---|
+| 1 | Clase válida | Generar informe con rol TECNICO | Informe generado |
+| 2 | Clase válida | Generar informe con rol ADMIN | Informe generado |
+| 3 | Conjetura de errores | Rol en minúsculas | Informe generado |
+| 4 | Conjetura de errores | Rol con espacios | Informe generado |
+| 5 | Clase no válida | Rol nulo | Rechazado |
+| 6 | Clase no válida | Rol distinto de TECNICO o ADMIN | Rechazado |
+| 7 | Valor límite | ID de equipo igual a 0 | Rechazado |
+| 8 | Clase no válida | ID de equipo negativo | Rechazado |
+| 9 | Dato nulo | Descripción nula | Rechazado |
+| 10 | Clase no válida | Descripción vacía | Rechazado |
+| 11 | Clase no válida | Descripción formada solo por espacios | Rechazado |
+| 12 | Clase no válida | Fecha con formato incorrecto | Rechazado |
+| 13 | Clase no válida | Fecha vacía | Rechazado |
+| 14 | Clase válida | Consultar informe existente | Informe recuperado |
+| 15 | Conjetura de errores | Consultar con rol en minúsculas | Informe recuperado |
+| 16 | Clase no válida | Consultar con rol inválido | Error de seguridad |
+| 17 | Dato nulo | Consultar con rol nulo | Error de seguridad |
+| 18 | Clase no válida | Consultar con ID negativo | Error de validación |
+| 19 | Valor límite | Consultar con ID igual a 0 | Error de validación |
+
+**Servidor HTTP — `InformeHttpHandlerTest`**
+
+| Grupo | Técnica | Casos | Resultado esperado |
+|---|---|---|---|
+| Generar | Clase válida | Datos correctos y rol autorizado | HTTP 200 |
+| Generar | Clase no válida | Rol no permitido | HTTP 403 |
+| Generar | Clase no válida | ID de equipo no numérico | HTTP 403 |
+| Consultar | Clase válida | Consulta correcta | HTTP 200 |
+| Consultar | Clase no válida | ID de informe inválido | HTTP 403 |
+| Consultar | Conjetura de errores | Consulta sin parámetros | HTTP 403 |
+| Rutas | Conjetura de errores | Ruta inexistente | HTTP 404 |
+| Arranque | Clase válida | Método `main` y creación del servidor | Servidor iniciado |
+
+**Cliente — `ValidacionesInformesTest`**
+
+| Nº | Técnica | Dato | Resultado esperado |
+|---:|---|---|---|
+| 1 | Clase válida | ID positivo | Válido |
+| 2 | Conjetura de errores | ID con espacios | Válido |
+| 3 | Valor límite | ID igual a 0 | Rechazado |
+| 4 | Clase no válida | ID negativo | Rechazado |
+| 5 | Clase no válida | ID no numérico | Rechazado |
+| 6 | Dato nulo | ID nulo | Rechazado |
+| 7 | Clase válida | Texto correcto | Válido |
+| 8 | Conjetura de errores | Texto con espacios | Válido |
+| 9 | Clase no válida | Texto vacío | Rechazado |
+| 10 | Dato nulo | Texto nulo | Rechazado |
+| 11 | Clase válida | Fecha correcta | Válida |
+| 12 | Clase válida | Fecha bisiesta válida | Válida |
+| 13 | Clase no válida | Fecha imposible | Rechazada |
+| 14 | Clase no válida | Formato incorrecto | Rechazado |
+| 15 | Dato nulo | Fecha nula | Rechazada |
+| 16 | Clase válida | Rol TECNICO | Permitido |
+| 17 | Clase válida | Rol ADMIN | Permitido |
+| 18 | Conjetura de errores | Rol con espacios o minúsculas | Permitido |
+| 19 | Clase no válida | Rol no autorizado | Rechazado |
+| 20 | Dato nulo | Rol nulo | Rechazado |
+
+**Cliente — `InformesHttpClientTest`**
+
+| Nº | Técnica | Caso | Resultado esperado |
+|---:|---|---|---|
+| 1 | Clase válida | Generar informe | Petición POST correcta |
+| 2 | Clase válida | Consultar informe | Petición GET correcta |
+| 3 | Conjetura de errores | Descripción con espacios | Parámetros codificados |
+| 4 | Conjetura de errores | Caracteres UTF-8 | Codificación correcta |
+| 5 | Conjetura de errores | Rol con espacios | URL codificada |
+| 6 | Clase válida | Constructor normal | Cliente creado |
+| 7 | Clase válida | Constructor parametrizado | Cliente creado |
+
+**Cliente — `InformeGUITest`**
+
+| Grupo | Técnica | Casos | Resultado esperado |
+|---|---|---|---|
+| Ventana | Clase válida | Constructor, tamaño y estado inicial | Ventana correcta |
+| Componentes | Clase válida | Área de resultados no editable | Componente configurado |
+| Generar | Clase válida | Informe correcto | Resultado mostrado |
+| Consultar | Clase válida | Consulta correcta | Resultado mostrado |
+| Seguridad | Clase no válida | Rol sin permisos al generar | Mensaje de acceso denegado |
+| Seguridad | Clase no válida | Rol sin permisos al consultar | Mensaje de acceso denegado |
+| Validaciones | Clase no válida | ID de equipo incorrecto | Mensaje de error |
+| Validaciones | Clase no válida | Fecha incorrecta | Mensaje de error |
+| Validaciones | Clase no válida | Descripción vacía | Mensaje de error |
+| Validaciones | Clase no válida | ID de informe incorrecto | Mensaje de error |
+| Comunicación | Conjetura de errores | Error de conexión al generar | Mensaje de conexión |
+| Comunicación | Conjetura de errores | Error de conexión al consultar | Mensaje de conexión |
+| Datos | Conjetura de errores | Valores con espacios | Datos recortados correctamente |
+| Arranque | Clase válida | Método `main` | Ventana iniciada |
+| Errores | Clase válida | Visualización de diálogos de error | Diálogo mostrado |
+
+
+## Resultados en JUnit
+
 ### Cliente
 Se ejecutaron satisfactoriamente las siguientes clases de prueba:
 - InformeGUITest (15 pruebas)
