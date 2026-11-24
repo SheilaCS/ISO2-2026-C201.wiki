@@ -58,7 +58,8 @@ El proyecto consiste en el análisis, diseño, desarrollo y verificación de un 
 |---|---|
 | Visual Paradigm | 18.0 |
 | Chat GPT |  GPT-5.5 Instant |
-| Cladue | Sonet 5.5 | 
+| Claude | Sonet 5.5 |
+| Copilot | 157.0.4341.60 | 
 | VS Code| 1.147.0 |
 
 ## 📊 Diagrama de casos de uso
@@ -74,7 +75,7 @@ El proyecto consiste en el análisis, diseño, desarrollo y verificación de un 
 * **Trabajo Teórico II**: sin hace aún
 
 ## 🚦 Estado actual
-* **Iteración actual**: It4,5,6
-* **Próximo hito**: 5 de diciembre
+* **Iteración actual**: It7,8,12
+* **Próximo hito**: 15 de diciembre
 
 
