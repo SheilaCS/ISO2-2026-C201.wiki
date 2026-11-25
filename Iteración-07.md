@@ -68,7 +68,8 @@ Las siguientes reglas describen el comportamiento implementado, pendiente de cer
 
 ### Aplicación Cliente
 
-<img width="1127" height="715" alt="image" src="https://github.com/user-attachments/assets/5c0f3dab-59c1-4069-a7f3-c849a7754658" />
+<img width="1196" height="767" alt="image" src="https://github.com/user-attachments/assets/8f59cdff-45bb-4e07-a9e5-5013a050e7fb" />
+
 ---
 
 **Vista dinámica – Diagrama de secuencia de diseño**
