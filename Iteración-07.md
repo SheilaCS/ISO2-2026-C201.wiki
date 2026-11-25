@@ -64,7 +64,7 @@ Las siguientes reglas describen el comportamiento implementado, pendiente de cer
 
 ### Aplicación Servidor
 
-[Insertar diagrama de clases de diseño del servidor]
+<img width="1307" height="720" alt="image" src="https://github.com/user-attachments/assets/876bfbcc-9b50-40bd-980f-bdad2276354c" />
 
 ### Aplicación Cliente
 
