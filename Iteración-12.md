@@ -301,7 +301,7 @@ La construcción y verificación del proyecto se realiza mediante Maven y la int
 | Fase | Responsables | Estado | Observaciones |
 |---|---|---|---|
 | Requisitos | Sheila, Celia | Hecho | Análisis textual |
-| Análisis | Sheila, Celia | [Hecho | Clases de análisis servidor y cliente |
+| Análisis | Sheila, Celia | Hecho | Clases de análisis servidor y cliente |
 | Diseño | Sheila, Celia | Hecho| Clases y secuencia de diseño |
 | Implementación | Sheila, Celia | Hecho | Código generado e integrado en develop |
 | Pruebas | Sheila, Celia | Hecho | Pruebas JUnit |
