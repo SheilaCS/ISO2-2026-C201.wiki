@@ -130,12 +130,13 @@ Todas las líneas, métodos y clases del paquete están cubiertos por las prueba
 
 <img src="https://github.com/user-attachments/assets/b50ae37f-b4f5-4dde-9e26-83980ce90a8e" alt="Cobertura JaCoCo del cliente - Iteración 9" width="1200">
 
-# Iteración 15
+# Iteración 12
 
 ## Módulo servidor
-<img width="845" height="167" alt="image" src="https://github.com/user-attachments/assets/e4260b78-443a-4c92-b678-04a31545aa93" />
+<img width="935" height="241" alt="image" src="https://github.com/user-attachments/assets/db820b6d-ec64-4e16-9224-76afa6db0826" />
+
 
 ## Módulo cliente
-<img width="869" height="193" alt="image" src="https://github.com/user-attachments/assets/86c80fc9-e3df-450b-88a5-75bdacdff8e6" />
+<img width="941" height="258" alt="image" src="https://github.com/user-attachments/assets/3dfde936-f2d7-440e-935c-3b7dbf3b7446" />
 
 
