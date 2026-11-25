@@ -65,6 +65,7 @@ Las siguientes reglas describen el comportamiento implementado, pendiente de cer
 
 ### Aplicación Servidor
 
+<img width="1560" height="600" alt="image" src="https://github.com/user-attachments/assets/5fc1cf9d-ea15-41cd-b932-9c98b264d3e7" />
 
 
 ### Aplicación Cliente
