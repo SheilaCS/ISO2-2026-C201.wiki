@@ -40,7 +40,7 @@ Las siguientes reglas describen el comportamiento implementado, pendiente de cer
 
 ### Análisis textual gráfico del caso de uso
 
-[Insertar diagrama de análisis textual del CDU7 — Registrar la realización de la prueba e incidencias]
+<img width="1841" height="682" alt="Captura de pantalla 2026-11-25 160214" src="https://github.com/user-attachments/assets/4de2c848-b3a5-42b5-b701-c8f527c80b83" />
 
 ---
 
