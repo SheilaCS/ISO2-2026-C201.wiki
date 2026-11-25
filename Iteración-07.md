@@ -54,7 +54,7 @@ Las siguientes reglas describen el comportamiento implementado, pendiente de cer
 
 ### Aplicación Cliente
 
-[Insertar diagrama de clases de análisis del cliente]
+<img width="592" height="387" alt="image" src="https://github.com/user-attachments/assets/cb5925ae-167b-440d-8483-2c69747603ba" />
 
 ---
 
