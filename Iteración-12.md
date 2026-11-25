@@ -1,1 +1,309 @@
-.
+# 🔁 Iteración 12
+
+## 📌 ¿Qué se ha realizado en la iteración 12?
+
+El requisito funcional RF04 se realiza mediante el caso de uso **CDU12 – Consultar historial de pruebas, desarrollado por la pareja C (Sheila Calzado y Celia Barba). Tiene parte de servidor y parte de cliente, y ambas se han implementado en esta iteración.
+
+RF04: Consultar el historial de pruebas realizadas. Actores: paciente y médico. Forma parte de la fase de Construcción y permite consultar las pruebas diagnósticas realizadas anteriormente por un paciente, teniendo en cuenta los permisos de acceso correspondientes.
+
+Implementación: el servidor expone la interfaz `IHistorialService`, implementada por `HistorialServiceImpl`, y recibe las peticiones por HTTP a través de `GestionHistorialHttpServer`. El cliente es una ventana Swing (`GestionHistorialGUI`) que utiliza `HistorialHttpClient` para comunicarse con el servidor y `ValidacionesHistorial` para validar los datos introducidos.
+
+Dependencias: necesita la gestión de pacientes (RF12, CDU4) y el registro de realización de pruebas (RF10, CDU7). Para obtener las pruebas realizadas se dispone de la interfaz `IHistorialPruebasProveedor` y sus implementaciones. El acceso al historial se apoya en la interfaz `IVinculoPaciente`, que permite desacoplar la comprobación del vínculo con el paciente.
+
+## ℹ️ Índice
+
+1. [Requisitos](#requisitos)
+2. [Análisis](#análisis)
+3. [Diseño](#diseño)
+4. [Implementación](#implementación)
+5. [Pruebas](#pruebas)
+6. [Resumen](#-resumen-de-la-iteración-12)
+
+
+## Requisitos
+
+👤 **Realizado por:** Sheila y Celia.
+
+### Análisis textual del caso de uso
+
+El paciente consulta su historial de pruebas realizadas y el médico consulta el historial de pruebas realizadas de los pacientes a los que tiene acceso autorizado.
+
+<img width="552" height="400" alt="image" src="https://github.com/user-attachments/assets/d429b201-764e-4720-8fed-24271f03f763" />
+
+
+## Análisis
+
+👤 **Realizado por:** Sheila y Celia.
+
+### Vista estática – Diagrama de clases de análisis
+
+#### Aplicación Servidor
+
+<img width="467" height="425" alt="image" src="https://github.com/user-attachments/assets/861eb6d9-5eb8-4717-82dc-96500bd120fe" />
+
+#### Aplicación Cliente
+
+<img width="350" height="250" alt="image" src="https://github.com/user-attachments/assets/09274e58-b4a5-4e62-9f84-3befb25031ad" />
+
+
+## Diseño
+
+👤 **Realizado por:** Sheila y Celia.
+
+### Vista estática – Diagrama de clases de diseño
+
+#### Aplicación Servidor
+<img width="895" height="437" alt="image" src="https://github.com/user-attachments/assets/231c998c-8c1e-4c66-9ef0-dbb0e68012c3" />
+
+#### Aplicación Cliente
+
+<img width="711" height="527" alt="image" src="https://github.com/user-attachments/assets/e79c6d9e-ba24-47a2-815f-6600244dfa30" />
+
+
+### Vista dinámica – Diagrama de secuencia de diseño
+
+#### Aplicación Servidor
+<img width="728" height="715" alt="image" src="https://github.com/user-attachments/assets/59191291-8f46-4d6e-985d-b519ac5854d1" />
+
+
+
+#### Aplicación Cliente
+<img width="1091" height="704" alt="image" src="https://github.com/user-attachments/assets/4056bdea-4063-4287-a0da-0916acdff7d3" />
+
+
+---
+
+## Implementación
+
+👤 **Realizado por:Sheila.
+
+El cliente se ha implementado en Java Swing. La pantalla, las validaciones y la comunicación con el servidor se mantienen separadas, y el cliente se comunica con el servidor mediante peticiones HTTP.
+
+### Aplicación Servidor
+
+- **Rama:** feature/cdu12-historial.
+- **Paquete:** `com.sescam.radiodiagnostico.historial`.
+- **Interfaz:** `IHistorialService`.
+- **Implementación:** `HistorialServiceImpl`.
+- **Servidor HTTP:** `GestionHistorialHttpServer`.
+- **Interfaz de proveedor de pruebas:** `IHistorialPruebasProveedor`.
+- **Proveedor en memoria:** `ProveedorHistorialEnMemoria`.
+- **Proveedor de realización:** `ProveedorHistorialRealizacion`.
+- **Interfaz de vínculo con el paciente:** `IVinculoPaciente`.
+- **Implementación del vínculo:** `VinculoPacienteEnMemoria`.
+
+El servidor gestiona las consultas del historial de pruebas realizadas. La lógica de negocio se mantiene separada de la comunicación HTTP y del mecanismo utilizado para obtener las pruebas de los pacientes.
+
+La clase `HistorialServiceImpl` contiene la lógica del servicio de historial. La interfaz `IHistorialPruebasProveedor` permite obtener las pruebas realizadas sin acoplar directamente el servicio a una implementación concreta.
+
+La interfaz `IVinculoPaciente` permite abstraer la comprobación de la relación entre el usuario y el paciente cuyo historial se solicita.
+
+#### Clases auxiliares
+
+| Clase | Descripción |
+|---|---|
+| `PruebaRealizada` | Representa una prueba realizada. |
+| `ResultadoHistorial` | Representa el resultado de una consulta del historial. |
+| `RegistroConsultas` | Gestiona el registro de consultas realizadas. |
+| `ProveedorHistorialEnMemoria` | Proporciona datos de pruebas almacenados en memoria. |
+| `ProveedorHistorialRealizacion` | Proporciona datos procedentes del módulo de realización de pruebas. |
+| `VinculoPacienteEnMemoria` | Gestiona los vínculos con pacientes en memoria. |
+
+#### Reglas de negocio
+
+Los identificadores utilizados en las consultas deben ser válidos. El paciente debe poder consultar su propio historial y el médico debe disponer de autorización para consultar el historial del paciente solicitado.
+
+La consulta debe recuperar las pruebas realizadas correspondientes al paciente y gestionar adecuadamente los casos en los que no existan pruebas o no se permita el acceso.
+
+[Código del servicio de historial](https://github.com/SheilaCS/ISO2-2026-C201/blob/b6cf026aa4124f9a47818cfceae114ed7a6c1154/servidor/src/main/java/com/sescam/radiodiagnostico/historial/HistorialServiceImpl.java).
+
+[Código del servidor HTTP](https://github.com/SheilaCS/ISO2-2026-C201/blob/b6cf026aa4124f9a47818cfceae114ed7a6c1154/servidor/src/main/java/com/sescam/radiodiagnostico/historial/GestionHistorialHttpServer.java).
+
+[Código de la interfaz del servicio](https://github.com/SheilaCS/ISO2-2026-C201/blob/b6cf026aa4124f9a47818cfceae114ed7a6c1154/servidor/src/main/java/com/sescam/radiodiagnostico/historial/IHistorialService.java).
+
+#### Operaciones HTTP
+
+| Operación | Método y ruta | Parámetros | Respuesta correcta | Respuesta si falla |
+|---|---|---|---|---|
+| Comprobar servidor | [CONFIRMAR RUTA] | — | Servidor funcionando | — |
+| Consultar historial | [CONFIRMAR RUTA] | [CONFIRMAR PARÁMETROS] | Historial de pruebas del paciente | Mensaje de error o acceso denegado |
+
+### Aplicación Cliente
+
+- **Rama:** feature/cdu12-historial.
+- **Paquete:** `com.sescam.radiodiagnostico.cliente.historial`.
+- **Pantalla:** `GestionHistorialGUI`.
+- **Validaciones:** `ValidacionesHistorial`.
+- **Cliente HTTP:** `HistorialHttpClient`.
+- **Clase de datos:** `PruebaHistorial`.
+- **Clase de respuesta:** `RespuestaHistorial`.
+
+La aplicación cliente proporciona una interfaz gráfica para consultar el historial de pruebas realizadas.
+
+La clase `GestionHistorialGUI` permite al usuario introducir los datos necesarios para realizar la consulta y visualizar el resultado recibido del servidor.
+
+La clase `ValidacionesHistorial` se encarga de comprobar los datos introducidos antes de realizar la petición.
+
+La clase `HistorialHttpClient` gestiona la comunicación HTTP con el servidor, manteniendo esta responsabilidad separada de la interfaz gráfica.
+
+Las clases `PruebaHistorial` y `RespuestaHistorial` representan los datos de las pruebas y el resultado de la consulta, respectivamente.
+
+[Código de la pantalla](https://github.com/SheilaCS/ISO2-2026-C201/blob/b6cf026aa4124f9a47818cfceae114ed7a6c1154/cliente/src/main/java/com/sescam/radiodiagnostico/cliente/historial/GestionHistorialGUI.java.
+
+[Código de las validaciones](https://github.com/SheilaCS/ISO2-2026-C201/blob/b6cf026aa4124f9a47818cfceae114ed7a6c1154/cliente/src/main/java/com/sescam/radiodiagnostico/cliente/historial/ValidacionesHistorial.java).
+
+[Código del cliente HTTP](https://github.com/SheilaCS/ISO2-2026-C201/blob/b6cf026aa4124f9a47818cfceae114ed7a6c1154/cliente/src/main/java/com/sescam/radiodiagnostico/cliente/historial/HistorialHttpClient.java).
+
+
+
+### Integración
+
+La implementación del cliente y del servidor se encuentra integrada en la rama `develop` del repositorio.
+
+- **Rama de desarrollo:** feature/cdu12-historial.
+- **Pull Request:** 71.
+- **Commit de referencia:** `8a5ae64`.
+
+Los enlaces al código apuntan al commit de referencia para conservar la trazabilidad de la versión consultada.
+
+Para ejecutar la aplicación, se inicia primero `GestionHistorialHttpServer` y posteriormente `GestionHistorialGUI`, mediante sus correspondientes métodos `main`.
+
+---
+
+## Pruebas
+
+👤 **Código de pruebas:** Sheila.
+
+Las pruebas unitarias se realizan mediante JUnit y se ejecutan desde la raíz del proyecto mediante:
+
+```bash
+mvn clean verify
+```
+
+Los resultados de la ejecución se recogen en la siguiente tabla:
+
+| Clase de pruebas | Pruebas | Fallos | Errores | Omitidas |
+|---|---:|---:|---:|---:|
+| `HistorialServiceImplTest` | — | — | — | — |
+| `GestionHistorialHttpServerTest` | — | — | — | — |
+| `ProveedorHistorialRealizacionTest` | — | — | — | — |
+| `VinculoPacienteEnMemoriaTest` | — | — | — | — |
+| `ValidacionesHistorialTest` | — | — | — | — |
+| `HistorialHttpClientTest` | — | — | — | — |
+| `GestionHistorialGUITest` | — | — | — | — |
+| **Total** | — | — | — | — |
+
+### Diseño de casos de prueba
+
+Los casos de prueba se diseñan utilizando clases de equivalencia, valores límite y conjetura de errores. Se comprueba el comportamiento de las clases, las validaciones, la comunicación HTTP y las restricciones de acceso al historial.
+
+Los siguientes casos constituyen una propuesta de diseño que deberá contrastarse con las pruebas implementadas.
+
+#### Servidor — `HistorialServiceImplTest`
+
+| Nº | Técnica | Operación y datos | Resultado esperado |
+|---|---|---|---|
+| 1 | Clase válida | Paciente consulta su propio historial | Historial obtenido correctamente |
+| 2 | Clase válida | Médico autorizado consulta el historial de un paciente | Historial obtenido correctamente |
+| 3 | Clase no válida | Paciente intenta consultar el historial de otro paciente | Acceso rechazado |
+| 4 | Clase no válida | Médico sin vínculo autorizado con el paciente | Acceso rechazado |
+| 5 | Clase no válida | Identificador de paciente negativo | Consulta rechazada |
+| 6 | Valor límite | Identificador de paciente igual a 0 | Consulta rechazada |
+| 7 | Valor límite | Identificador de paciente igual a 1 | Consulta válida si está autorizada |
+| 8 | Clase válida | Paciente sin pruebas realizadas | Historial vacío |
+| 9 | Clase válida | Paciente con varias pruebas realizadas | Historial con sus pruebas |
+| 10 | Conjetura de errores | Usuario con rol no autorizado | Acceso rechazado |
+| 11 | Conjetura de errores | Error al obtener las pruebas del proveedor | Error gestionado |
+
+#### Servidor HTTP — `GestionHistorialHttpServerTest`
+
+| Grupo | Técnica | Casos | Resultado esperado |
+|---|---|---|---|
+| Comprobación | Clase válida | Servidor activo | Mensaje de servidor funcionando |
+| Consulta | Clase válida | Petición con datos correctos | Historial obtenido |
+| Consulta | Clase no válida | Identificadores incorrectos | Petición rechazada |
+| Autorización | Clase no válida | Usuario sin autorización | Acceso denegado |
+| Parámetros | Conjetura de errores | Parámetros ausentes o vacíos | Error gestionado |
+| Rutas y métodos | Conjetura de errores | Ruta o método HTTP incorrecto | Error HTTP |
+| Errores internos | Conjetura de errores | Fallo del servicio | Error gestionado |
+| Arranque | Clase válida | Creación e inicio del servidor | Servidor iniciado |
+
+#### Servidor — `ProveedorHistorialRealizacionTest`
+
+| Grupo | Técnica | Casos | Resultado esperado |
+|---|---|---|---|
+| Obtención de pruebas | Clase válida | Paciente con pruebas realizadas | Pruebas recuperadas |
+| Historial vacío | Clase válida | Paciente sin pruebas | Lista vacía |
+| Datos incorrectos | Clase no válida | Datos no válidos recibidos | Error gestionado |
+| Comunicación | Conjetura de errores | Fallo de conexión con el proveedor | Error gestionado |
+| Respuesta | Conjetura de errores | Respuesta incorrecta del proveedor | Error gestionado |
+
+#### Servidor — `VinculoPacienteEnMemoriaTest`
+
+| Grupo | Técnica | Casos | Resultado esperado |
+|---|---|---|---|
+| Vínculo existente | Clase válida | Usuario vinculado con el paciente | Acceso autorizado |
+| Vínculo inexistente | Clase no válida | Usuario no vinculado con el paciente | Acceso rechazado |
+| Identificadores | Valor límite | Identificador igual a 0 | Dato no válido |
+| Identificadores | Clase no válida | Identificadores negativos | Datos no válidos |
+| Varios vínculos | Clase válida | Usuario vinculado con varios pacientes | Vínculos reconocidos |
+
+#### Cliente — `ValidacionesHistorialTest`
+
+| Nº | Técnica | Dato | Resultado esperado |
+|---|---|---|---|
+| 1 | Clase válida | ID numérico positivo | Válido |
+| 2 | Valor límite | ID igual a 1 | Válido |
+| 3 | Valor límite | ID igual a 0 | Rechazado |
+| 4 | Clase no válida | ID negativo | Rechazado |
+| 5 | Clase no válida | ID no numérico | Rechazado |
+| 6 | Clase no válida | ID decimal | Rechazado |
+| 7 | Conjetura de errores | ID vacío | Rechazado |
+| 8 | Dato nulo | ID `null` | Rechazado sin excepción |
+| 9 | Valor límite | ID superior al máximo de un entero | Rechazado |
+
+#### Cliente — `HistorialHttpClientTest`
+
+| Grupo | Técnica | Caso | Resultado esperado |
+|---|---|---|---|
+| Consulta | Clase válida | Consultar historial con datos correctos | Petición HTTP correcta |
+| Respuesta | Clase válida | Servidor devuelve pruebas realizadas | Datos interpretados correctamente |
+| Historial vacío | Clase válida | Servidor devuelve un historial vacío | Respuesta vacía gestionada |
+| Autorización | Clase no válida | Servidor deniega el acceso | Error de autorización gestionado |
+| Comunicación | Conjetura de errores | Fallo de conexión | Error gestionado |
+| Respuesta incorrecta | Conjetura de errores | Datos inesperados del servidor | Error gestionado |
+| Constructor | Clase válida | Creación del cliente HTTP | Cliente creado |
+
+#### Cliente — `GestionHistorialGUITest`
+
+| Grupo | Técnica | Casos | Resultado esperado |
+|---|---|---|---|
+| Ventana | Clase válida | Creación de la interfaz gráfica | Ventana correcta |
+| Consulta | Clase válida | Introducción de datos correctos | Historial mostrado |
+| Datos incorrectos | Clase no válida | Identificadores incorrectos | Mensaje de error sin consultar al servidor |
+| Historial vacío | Clase válida | Consulta sin pruebas realizadas | Historial vacío o aviso |
+| Tabla | Clase válida | Consulta con varias pruebas | Datos mostrados correctamente |
+| Autorización | Clase no válida | Consulta sin permisos | Mensaje de acceso denegado |
+| Comunicación | Conjetura de errores | Error de conexión con el servidor | Mensaje de error |
+| Arranque | Clase válida | Constructor y método `main` | Ventana iniciada |
+
+### Resultados JUnit
+<img width="566" height="134" alt="image" src="https://github.com/user-attachments/assets/84580968-ab98-45d4-9c23-7f6020bdce84" />
+
+
+### Construcción y verificación
+
+La construcción y verificación del proyecto se realiza mediante Maven y la integración continua de GitHub Actions.
+
+
+## 📊 Resumen de la Iteración 12
+
+| Fase | Responsables | Estado | Observaciones |
+|---|---|---|---|
+| Requisitos | Sheila, Celia | Hecho | Análisis textual |
+| Análisis | Sheila, Celia | [Hecho | Clases de análisis servidor y cliente |
+| Diseño | Sheila, Celia | Hecho| Clases y secuencia de diseño |
+| Implementación | Sheila, Celia | Hecho | Código generado e integrado en develop |
+| Pruebas | Sheila, Celia | Hecho | Pruebas JUnit |
+
+⏱️ **Horas previstas:** 18 h (requisitos 2, análisis 2, diseño 4, implementación 6, pruebas 4).💰 **Coste previsto:** 450 €.🗓️ **Duración prevista:** 3 días laborables.**Horas reales:** 24h .**Duración real:** 24h.Planificación completa: [Planificación](Planificación).
