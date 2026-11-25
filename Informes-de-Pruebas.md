@@ -129,3 +129,13 @@ La cobertura del paquete `com.sescam.radiodiagnostico.cliente.miscitas`, que inc
 Todas las líneas, métodos y clases del paquete están cubiertos por las pruebas automatizadas: 138 líneas, 26 métodos y 3 clases, sin elementos pendientes de cubrir.
 
 <img src="https://github.com/user-attachments/assets/b50ae37f-b4f5-4dde-9e26-83980ce90a8e" alt="Cobertura JaCoCo del cliente - Iteración 9" width="1200">
+
+# Iteración 15
+
+## Módulo servidor
+<img width="845" height="167" alt="image" src="https://github.com/user-attachments/assets/e4260b78-443a-4c92-b678-04a31545aa93" />
+
+## Módulo cliente
+<img width="869" height="193" alt="image" src="https://github.com/user-attachments/assets/86c80fc9-e3df-450b-88a5-75bdacdff8e6" />
+
+
