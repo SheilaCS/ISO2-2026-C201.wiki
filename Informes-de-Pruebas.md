@@ -139,4 +139,12 @@ Todas las líneas, métodos y clases del paquete están cubiertos por las prueba
 ## Módulo cliente
 <img width="941" height="258" alt="image" src="https://github.com/user-attachments/assets/3dfde936-f2d7-440e-935c-3b7dbf3b7446" />
 
+# Iteración 15
+
+## Módulo servidor
+<img width="956" height="304" alt="image" src="https://github.com/user-attachments/assets/7815c283-141e-4ab9-88f0-f8a765f63f35" />
+
+
+## Módulo cliente
+<img width="994" height="289" alt="image" src="https://github.com/user-attachments/assets/ee3f2812-b736-44ee-874c-a6d2b861a693" />
 
