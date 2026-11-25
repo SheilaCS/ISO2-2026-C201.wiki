@@ -362,6 +362,7 @@ Los casos descritos agrupan las comprobaciones realizadas por las 19 ejecuciones
 ### Resultados JUnit
 
 Los informes de Maven incluidos en el ZIP muestran **166 pruebas superadas, sin fallos, errores ni omisiones**.
+<img width="857" height="138" alt="image" src="https://github.com/user-attachments/assets/73b3af22-a312-43c1-9f5a-aa3e212167bd" />
 
 
 ### Comprobaciones manuales
