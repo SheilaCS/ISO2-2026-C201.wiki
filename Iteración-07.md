@@ -68,8 +68,7 @@ Las siguientes reglas describen el comportamiento implementado, pendiente de cer
 
 ### Aplicación Cliente
 
-[Insertar diagrama de clases de diseño del cliente]
-
+<img width="1127" height="715" alt="image" src="https://github.com/user-attachments/assets/5c0f3dab-59c1-4069-a7f3-c849a7754658" />
 ---
 
 **Vista dinámica – Diagrama de secuencia de diseño**
