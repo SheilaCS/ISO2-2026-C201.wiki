@@ -37,11 +37,11 @@ El requisito funcional RF18 se realiza mediante el caso de uso **Gestionar la Ca
 
 ### Aplicación Servidor
 
-*(Aquí subes tu captura del análisis del servidor con los círculos `<<control>>` y `<<entity>>`)*
+<img width="658" height="107" alt="image" src="https://github.com/user-attachments/assets/d1a54736-4d09-4349-ac87-42209bf079aa" />
 
 ### Aplicación Cliente
 
-*(Aquí subes tu captura del análisis del cliente con los círculos `<<boundary>>` y `<<control>>`)*
+<img width="416" height="104" alt="image" src="https://github.com/user-attachments/assets/fd192e69-f085-40ac-9e65-0ef5b7d6f73d" />
 
 ---
 
@@ -53,21 +53,21 @@ El requisito funcional RF18 se realiza mediante el caso de uso **Gestionar la Ca
 
 ### Aplicación Servidor
 
-*(Aquí subes tu captura del diseño del servidor con las cajas)*
+<img width="779" height="335" alt="image" src="https://github.com/user-attachments/assets/e9bad532-6713-4b24-9eb2-432d9a781a88" />
 
 ### Aplicación Cliente
 
-*(Aquí subes tu captura del diseño del cliente con las cajas)*
+<img width="492" height="203" alt="image" src="https://github.com/user-attachments/assets/c3196155-1350-4c01-80bb-508d4fd8f672" />
 
 **Vista dinámica – Diagrama de secuencia de diseño**
 
 ### Aplicación Servidor
 
-*(Aquí subes tu captura de la secuencia del servidor)*
+<img width="722" height="344" alt="image" src="https://github.com/user-attachments/assets/0194ea3f-2f93-4ab0-9737-5b43546cb1db" />
 
 ### Aplicación Cliente
 
-*(Aquí subes tu captura de la secuencia del cliente)*
+<img width="709" height="291" alt="image" src="https://github.com/user-attachments/assets/804124f9-16d9-4640-b2a1-9e92c0dd1f42" />
 
 ---
 
