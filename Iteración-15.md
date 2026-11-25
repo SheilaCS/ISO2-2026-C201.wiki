@@ -60,20 +60,22 @@ Dependencias: necesita solicitudes (RF06, CDU2), citas (RF13, CDU3) y agendas (R
 ### Vista dinámica – Diagrama de secuencia de diseño
 
 #### Aplicación Servidor
+<img width="946" height="557" alt="image" src="https://github.com/user-attachments/assets/44f2656d-3623-4143-b1bc-04f7c68380aa" />
 
 
 #### Aplicación Cliente
+<img width="621" height="299" alt="image" src="https://github.com/user-attachments/assets/2f7d0714-2db3-4a22-9ade-01fd297d2ba5" />
 
 
 ## Implementación
 
-👤 **Realizado por:** [Responsable de implementación].
+👤 **Realizado por:** Sheila.
 
 El cliente se ha implementado en Java Swing. La pantalla, las validaciones y la comunicación con el servidor se mantienen separadas, y el cliente se comunica con el servidor mediante peticiones HTTP.
 
 ### Aplicación Servidor
 
-- **Rama:** [Rama de desarrollo del CDU15].
+- **Rama:** feature/cdu15-listasespera.
 - **Paquete:** `com.sescam.radiodiagnostico.listaespera`.
 - **Interfaz:** `IListaEsperaService`.
 - **Implementación:** `ListaEsperaServiceImpl`.
@@ -103,7 +105,7 @@ Las operaciones requieren autenticación HTTP Basic y están restringidas al per
 - Si la asignación se realiza correctamente, la solicitud se retira de la lista de espera y el hueco queda ocupado.
 - Si el servidor de citas rechaza la asignación, no se modifica la solicitud ni el hueco.
 
-[Código del servicio de listas de espera](https://github.com/SheilaCS/ISO2-2026-C201/tree/develop/servidor/src/main/java/com/sescam/radiodiagnostico/listaespera).
+[Código del servicio de listas de espera](https://github.com/SheilaCS/ISO2-2026-C201/tree/75d4a75ae64059e4bdc8d803049a97d57380d15b/servidor/src/main/java/com/sescam/radiodiagnostico/listasespera).
 
 | Operación | Método y ruta | Parámetros | Respuesta correcta | Respuesta si falla |
 |---|---|---|---|---|
@@ -118,7 +120,7 @@ Los errores HTTP contemplados son 400 (datos incorrectos), 401 (credenciales inc
 
 ### Aplicación Cliente
 
-- **Rama:** [Rama de desarrollo del CDU15].
+- **Rama:** feature/cdu15-listasespera.
 - **Paquete:** `com.sescam.radiodiagnostico.cliente.listaespera`.
 - **Pantalla:** `GestionListaEsperaGUI`.
 - **Validaciones:** `ValidacionesListaEspera`.
@@ -132,11 +134,11 @@ El cliente valida los datos introducidos antes de enviarlos al servidor. `ListaE
 
 La dirección del servidor utilizada por defecto es `http://localhost:8089/listaespera`.
 
-[Código de la pantalla](https://github.com/SheilaCS/ISO2-2026-C201/blob/develop/cliente/src/main/java/com/sescam/radiodiagnostico/cliente/listaespera/GestionListaEsperaGUI.java).
+[Código de la pantalla](https://github.com/SheilaCS/ISO2-2026-C201/blob/75d4a75ae64059e4bdc8d803049a97d57380d15b/cliente/src/main/java/com/sescam/radiodiagnostico/cliente/listaespera/GestionListaEsperaGUI.java).
 
-[Código de las validaciones](https://github.com/SheilaCS/ISO2-2026-C201/blob/develop/cliente/src/main/java/com/sescam/radiodiagnostico/cliente/listaespera/ValidacionesListaEspera.java).
+[Código de las validaciones](https://github.com/SheilaCS/ISO2-2026-C201/blob/75d4a75ae64059e4bdc8d803049a97d57380d15b/cliente/src/main/java/com/sescam/radiodiagnostico/cliente/listaespera/ValidacionesListaEspera.java).
 
-[Código del cliente HTTP](https://github.com/SheilaCS/ISO2-2026-C201/blob/develop/cliente/src/main/java/com/sescam/radiodiagnostico/cliente/listaespera/ListaEsperaHttpClient.java).
+[Código del cliente HTTP](https://github.com/SheilaCS/ISO2-2026-C201/blob/75d4a75ae64059e4bdc8d803049a97d57380d15b/cliente/src/main/java/com/sescam/radiodiagnostico/cliente/listaespera/ListaEsperaHttpClient.java).
 
 ### Integración
 
@@ -146,14 +148,14 @@ La integración con el módulo de citas (CDU3) se realiza mediante `AsignadorCit
 
 Para las solicitudes y los huecos disponibles se utiliza `ProveedorListaEsperaEnMemoria`, que implementa las interfaces correspondientes y permite sustituir posteriormente los datos simulados por los módulos de solicitudes y agendas.
 
-- **Pull request:** [Añadir enlace].
-- **Commit de integración:** [Añadir commit].
+- **Pull request:** 74.
+- **Commit de integración:** 74.
 
 Para ejecutarla, primero se inicia `GestionCitasHttpServer`, después `GestionListaEsperaHttpServer` y, por último, `GestionListaEsperaGUI`, mediante sus correspondientes métodos `main`.
 
 ## Pruebas
 
-👤 **Código de pruebas:** [Responsable de las pruebas].
+👤 **Código de pruebas:** Sheila.
 
 Las pruebas JUnit se ejecutan desde la raíz del proyecto mediante:
 
@@ -294,35 +296,8 @@ Casos diseñados con clases de equivalencia, valores límite y conjetura de erro
 
 Los informes disponibles en el repositorio recogen 180 pruebas sin fallos, errores ni omisiones. Queda pendiente confirmar los resultados mediante una nueva ejecución de Maven.
 
-<!-- Insertar captura del BUILD SUCCESS -->
+<img width="559" height="168" alt="image" src="https://github.com/user-attachments/assets/7cf2e550-b386-4a96-8d7d-c13fff557ce8" />
 
-### Cobertura de código
-
-La cobertura se comprueba mediante JaCoCo.
-
-#### Aplicación Servidor
-
-| Elemento | Cubiertos | Total | Cobertura |
-|---|---:|---:|---:|
-| Instrucciones | 1221 | 1226 | 99,59 % |
-| Ramas | 110 | 113 | 97,35 % |
-| Líneas | 294 | 295 | 99,66 % |
-| Métodos | 55 | 56 | 98,21 % |
-| Clases | 8 | 8 | 100 % |
-
-<!-- Insertar captura de JaCoCo del servidor -->
-
-#### Aplicación Cliente
-
-| Elemento | Cubiertos | Total | Cobertura |
-|---|---:|---:|---:|
-| Instrucciones | 1490 | 1493 | 99,80 % |
-| Ramas | 104 | 104 | 100 % |
-| Líneas | 312 | 313 | 99,68 % |
-| Métodos | 52 | 53 | 98,11 % |
-| Clases | 7 | 7 | 100 % |
-
-<!-- Insertar captura de JaCoCo del cliente -->
 
 ### Comprobaciones manuales
 
@@ -362,19 +337,9 @@ mvn -B verify
 | Fase | Responsables | Estado | Observaciones |
 |---|---|---|---|
 | Requisitos | Sheila, Celia | Hecho | Análisis textual |
-| Análisis | Sheila, Celia | Hecho si se completan los diagramas | Clases de análisis servidor y cliente |
-| Diseño | Sheila, Celia | Hecho si se completan los diagramas | Clases y secuencia de diseño |
-| Implementación | Sheila, Celia | Implementado | Código generado y revisado |
-| Pruebas | Sheila, Celia | Pendiente de verificación final | JUnit y JaCoCo |
+| Análisis | Sheila, Celia | Hecho | Clases de análisis servidor y cliente |
+| Diseño | Sheila, Celia | Hecho  | Clases y secuencia de diseño |
+| Implementación | Sheila, Celia | Hecho | Código generado y revisado |
+| Pruebas | Sheila, Celia | Hecho| JUnit y JaCoCo |
 
-⏱️ **Horas previstas:** 22 h (requisitos 2, análisis 3, diseño 5, implementación 7, pruebas 5).
-
-💰 **Coste previsto:** 550 €.
-
-🗓️ **Duración prevista:** 5 días laborables.
-
-**Horas reales:** [Indicar horas reales].
-
-**Duración real:** [Indicar duración real].
-
-Planificación completa: [Planificación](Planificación).
+⏱️ **Horas previstas:** 22 h (requisitos 2, análisis 3, diseño 5, implementación 7, pruebas 5).💰 **Coste previsto:** 550 €.🗓️ **Duración prevista:** 5 días laborables.**Horas reales:** 23h. **Duración real:** 23h.Planificación completa: [Planificación](Planificación).
