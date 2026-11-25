@@ -161,6 +161,7 @@ La rama `feature/cdu04-pacientes-cliente` reúne el cliente y el servidor. El se
 Antes de fusionar, se comprobó el flujo completo contra el servidor real: alta → consulta → modificación → baja lógica, datos con caracteres especiales, rechazo de credenciales incorrectas (`401`) y de roles sin permiso (`403`).
 
 Para ejecutarla: primero `GestionPacientesHttpServer` (método `main`, puerto 8087) y después `GestionPacientesGUI`.
+El puerto predeterminado se cambió de 8084 a 8087 en la [PR #66](https://github.com/SheilaCS/ISO2-2026-C201/pull/66), porque coincidía con el del servidor de parámetros.
 
 | Usuario | Contraseña | Resultado |
 |---|---|---|
