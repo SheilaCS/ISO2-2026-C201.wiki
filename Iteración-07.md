@@ -6,9 +6,9 @@ El requisito funcional **RF10** se realiza mediante el **CDU7 — Registrar la r
 
 Forma parte de la fase de **Construcción** y está asignado al trío formado por Juan Manuel Ferrero, Mateo Bretaño y Tomás Rodríguez.
 
-Se han implementado el servidor, el cliente y sus pruebas en la [PR #67](https://github.com/SheilaCS/ISO2-2026-C201/pull/67). La documentación gráfica, las evidencias de pruebas y el cierre de la revisión están pendientes.
+Se han implementado el servidor, el cliente y sus pruebas en la [PR #67](https://github.com/SheilaCS/ISO2-2026-C201/pull/67). Quedan pendientes los diagramas, las evidencias de pruebas y el cierre de la revisión.
 
-**Dependencias:** RF01 para la autenticación, RF06 para la solicitud y RF13 para la cita. El servidor consulta el servicio real de citas para comprobar su existencia y su correspondencia con la solicitud.
+**Dependencias:** RF01 para la autenticación, RF06 para la solicitud y RF13 para la cita. El servidor consulta el servicio de citas para comprobar su existencia y su correspondencia con la solicitud.
 
 ## ℹ️ Índice
 
@@ -36,11 +36,11 @@ Las siguientes reglas describen el comportamiento implementado, pendiente de cer
 - Se permite consultar por cita y listar las realizaciones registradas.
 - El almacenamiento es en memoria.
 
-**Pendiente de corregir:** el registro de una realización debe rechazar una cita cancelada; la versión revisada todavía permite ese caso.
+**Pendiente de corregir en la versión revisada:** rechazar el registro de realizaciones sobre citas canceladas.
 
 ### Análisis textual gráfico del caso de uso
 
-**Por hacer: insertar el análisis textual gráfico del CDU7.**
+[Insertar diagrama de análisis textual del CDU7 — Registrar la realización de la prueba e incidencias]
 
 ---
 
@@ -50,11 +50,11 @@ Las siguientes reglas describen el comportamiento implementado, pendiente de cer
 
 ### Aplicación Servidor
 
-**Por hacer: insertar el diagrama de clases de análisis del servidor.**
+[Insertar diagrama de clases de análisis del servidor]
 
 ### Aplicación Cliente
 
-**Por hacer: insertar el diagrama de clases de análisis del cliente.**
+[Insertar diagrama de clases de análisis del cliente]
 
 ---
 
@@ -64,11 +64,11 @@ Las siguientes reglas describen el comportamiento implementado, pendiente de cer
 
 ### Aplicación Servidor
 
-**Por hacer: insertar el diagrama de clases de diseño del servidor.**
+[Insertar diagrama de clases de diseño del servidor]
 
 ### Aplicación Cliente
 
-**Por hacer: insertar el diagrama de clases de diseño del cliente.**
+[Insertar diagrama de clases de diseño del cliente]
 
 ---
 
@@ -80,7 +80,7 @@ El flujo representa el registro de una realización. El servidor autentica la pe
 
 El servicio valida los datos, consulta la existencia de la cita y comprueba su correspondencia con la solicitud. Si no existe otra realización para esa cita, genera el UUID, guarda el registro en memoria y responde con `201`.
 
-**Por hacer: insertar el diagrama de secuencia del servidor.**
+[Insertar diagrama de secuencia de diseño del servidor — Registrar realización]
 
 ### Aplicación Cliente
 
@@ -88,7 +88,7 @@ El médico introduce las credenciales y los datos de la realización. La pantall
 
 Si son correctos, envía la petición HTTP en segundo plano. Si el servidor acepta la operación, muestra el registro en la tabla; si la rechaza, muestra el error.
 
-**Por hacer: insertar el diagrama de secuencia del cliente.**
+[Insertar diagrama de secuencia de diseño del cliente — Registrar realización]
 
 ---
 
@@ -179,17 +179,17 @@ Las clases utilizan JUnit Jupiter y nombres descriptivos mediante `@DisplayName`
 
 Las pruebas del proveedor utilizan un servidor HTTP simulado. Las del servidor de realización utilizan un proveedor y una autenticación simulados.
 
-**Resultados de ejecución:** pendientes de incorporar con su captura.
+**Resultados de ejecución:** pendientes de incorporar.
 
-**Por hacer: insertar la captura de resultados JUnit del servidor.**
+[Insertar captura de resultados JUnit del servidor]
 
 #### Cobertura con JaCoCo
 
-**Por hacer:** ejecutar las pruebas, consultar el informe y registrar la cobertura de líneas del paquete `com.sescam.radiodiagnostico.realizacion`.
+Pendiente de consultar el informe del paquete `com.sescam.radiodiagnostico.realizacion` y registrar sus resultados.
 
 El objetivo es alcanzar al menos el **75 % de cobertura de líneas**.
 
-**Por hacer: insertar la captura de JaCoCo del servidor.**
+[Insertar captura de cobertura JaCoCo del servidor]
 
 ### Aplicación Cliente
 
@@ -201,17 +201,17 @@ El objetivo es alcanzar al menos el **75 % de cobertura de líneas**.
 
 Las pruebas utilizan componentes simulados para comprobar el cliente de forma aislada.
 
-**Resultados de ejecución:** pendientes de incorporar con su captura.
+**Resultados de ejecución:** pendientes de incorporar.
 
-**Por hacer: insertar la captura de resultados JUnit del cliente.**
+[Insertar captura de resultados JUnit del cliente]
 
 #### Cobertura con JaCoCo
 
-**Por hacer:** consultar el informe del paquete `com.sescam.radiodiagnostico.cliente.realizacion` y registrar la cobertura.
+Pendiente de consultar el informe del paquete `com.sescam.radiodiagnostico.cliente.realizacion` y registrar sus resultados.
 
 El objetivo es alcanzar al menos el **75 % de cobertura de líneas**.
 
-**Por hacer: insertar la captura de JaCoCo del cliente.**
+[Insertar captura de cobertura JaCoCo del cliente]
 
 ### Pruebas de acceso no autorizado
 
@@ -219,17 +219,19 @@ Esta actividad evalúa **RNF-SEG-02** y **RNF-SEG-04** (confidencialidad) y **RN
 
 Solo el rol `MEDICO` puede acceder a las operaciones de realización.
 
-| Usuario | Acción | Resultado esperado | Resultado obtenido |
-|---|---|---|---|
-| `medico.demo` | Registrar y consultar | Permitido | Pendiente de evidencias. |
-| `administrativo.demo` | Registrar y consultar | `403` | Pendiente de evidencias. |
-| `paciente.demo` | Registrar y consultar | `403` | Pendiente de evidencias. |
-| `admin.demo` | Registrar y consultar | `403` | Pendiente de evidencias. |
-| Credenciales incorrectas | Registrar y consultar | `401` | Pendiente de evidencias. |
+| Usuario | Rol | Acción | Resultado esperado | Resultado obtenido |
+|---|---|---|---|---|
+| `medico.demo` | `MEDICO` | Registrar y consultar | Permitido | Pendiente de evidencias. |
+| `administrativo.demo` | `ADMINISTRATIVO` | Registrar y consultar | `403` | Pendiente de evidencias. |
+| `paciente.demo` | `PACIENTE` | Registrar y consultar | `403` | Pendiente de evidencias. |
+| `admin.demo` | `ADMINISTRADOR` | Registrar y consultar | `403` | Pendiente de evidencias. |
+| Credenciales incorrectas | — | Registrar y consultar | `401` | Pendiente de evidencias. |
 
 Existen pruebas automatizadas de rechazo para varias combinaciones de rol y operación. Queda completar la evidencia con la autenticación real y comprobar que los rechazos no crean registros.
 
-**Por hacer: insertar captura de las pruebas de permisos y de una comprobación manual desde la pantalla.**
+[Insertar captura de resultados de las pruebas de acceso no autorizado]
+
+[Insertar captura de comprobación manual con un rol no autorizado]
 
 ### Revisión independiente
 
@@ -240,7 +242,7 @@ Se ha revisado la PR #67 y comprobado el proveedor contra el servidor real de ci
 - Reconoce la solicitud correspondiente.
 - Rechaza una solicitud que no corresponde a la cita.
 
-Se detectó que una cita cancelada todavía puede registrarse como realizada. Queda pendiente corregir ese comportamiento y añadir una prueba que compruebe el rechazo sin guardar datos.
+En la versión revisada se detectó que una cita cancelada todavía puede registrarse como realizada. Queda pendiente corregir ese comportamiento y añadir una prueba que compruebe el rechazo sin guardar datos.
 
 La revisión parcial de integración no sustituye la ejecución completa de JUnit ni la comprobación manual del flujo desde la pantalla.
 
@@ -251,13 +253,13 @@ La revisión parcial de integración no sustituye la ejecución completa de JUni
 | Fase | Responsable | Estado | Observaciones |
 |---|---|---|---|
 | Requisitos | Trío | Pendiente de cierre | Reglas documentadas; revisar el tratamiento de citas canceladas. |
-| Análisis | Según reparto | Por hacer | Diagramas del servidor y del cliente. |
-| Diseño | Según reparto | Por hacer | Clases y secuencias de diseño. |
+| Análisis | Mateo | Por hacer | Diagramas del servidor y del cliente. |
+| Diseño | Mateo | Por hacer | Clases y secuencias de diseño. |
 | Implementación del servidor | Tomás | Implementada, en revisión | PR #67. |
 | Pruebas del servidor | Tomás | Implementadas | Pendientes de resultados y cobertura. |
 | Implementación y pruebas del cliente | Tomás | Implementadas, en revisión | Pendientes de resultados y cobertura. |
 | Pruebas de acceso no autorizado | Trío | Pendientes de cierre | Incorporar evidencias y comprobar ausencia de cambios. |
-| Revisión e integración | Otro integrante | En curso | Corregir el registro sobre citas canceladas y completar la validación. |
+| Revisión e integración | Mateo y Juanma | En curso | Completar las correcciones y la validación. |
 
 ⏱️ **Horas previstas — planificación base:** 23 h.  
 💰 **Coste previsto — planificación base:** 575 €.  
