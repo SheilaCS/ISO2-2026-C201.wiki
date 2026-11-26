@@ -1,4 +1,3 @@
-# Evaluación de la calidad
 
 ## Indicadores de seguimiento
 
