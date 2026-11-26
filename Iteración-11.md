@@ -121,9 +121,38 @@ Para ejecutarla: primero `SeguridadHttpHandler` (método `main`) y después `Seg
 
 ### Cliente
 
+Las pruebas desarrolladas para el módulo cliente permiten alcanzar el **100% de cobertura de instrucciones, líneas y ramas**.
+La batería de pruebas valida todos los componentes funcionales del CDU11:
+
+- Interfaz gráfica (`SeguridadGUI`).
+- Comunicación HTTP (`SeguridadHttpClient`).
+- Validaciones y comprobaciones de seguridad.
+- Gestión de errores de conexión.
+- Construcción y envío de peticiones HTTP.
+- Procesamiento de respuestas del servidor.
+- Funcionamiento de constructores y método `main`.
+
+Se han ejecutado escenarios de funcionamiento correcto, situaciones de error y casos límite, verificando tanto el comportamiento esperado como la gestión de incidencias. Como resultado, toda la funcionalidad implementada en el cliente ha sido ejercitada mediante pruebas automatizadas, obteniéndose cobertura completa.
+
 <img width="1251" height="192" alt="image" src="https://github.com/user-attachments/assets/61fc8522-562e-4e48-a4c9-db195a1ceb37" />
 
 ### Servidor
+Las pruebas desarrolladas para el módulo servidor alcanzan una cobertura muy elevada, verificando completamente la lógica de negocio y el procesamiento de peticiones HTTP asociados al CDU11.
+
+Las pruebas realizadas cubren:
+
+- Verificación de permisos según usuario, rol y acción solicitada.
+- Casos de acceso permitido y acceso denegado.
+- Gestión de auditorías de seguridad.
+- Consulta de registros de auditoría.
+- Procesamiento de peticiones HTTP GET y POST.
+- Gestión de respuestas HTTP 200, 403 y 404.
+- Control de acceso a la consulta de logs.
+- Procesamiento y validación de parámetros recibidos desde el cliente.
+
+La única parte que permanece sin cubrir corresponde al método `main()` de `SeguridadHttpHandler`, encargado exclusivamente de la creación, configuración y puesta en marcha del servidor HTTP.
+Dado que este método únicamente realiza tareas de inicialización de infraestructura y no contiene lógica funcional propia del caso de uso, se ha priorizado la validación de los componentes responsables del comportamiento real del sistema (`handle()`, `SeguridadServiceImpl` y el procesamiento de peticiones). Por este motivo, la ausencia de cobertura en dichas líneas no implica que exista funcionalidad sin comprobar.
+En consecuencia, puede considerarse que la funcionalidad implementada en el servidor ha sido validada de forma completa y satisfactoria mediante pruebas automatizadas.
 
 <img width="1267" height="191" alt="image" src="https://github.com/user-attachments/assets/612d92d3-ce31-4772-89f4-ca4cf3ae0e74" />
 
