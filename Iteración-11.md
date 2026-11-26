@@ -117,7 +117,15 @@ Para ejecutarla: primero `SeguridadHttpHandler` (método `main`) y después `Seg
 
 ## Pruebas
 
-👤 **Realizado por: [Miriam Gómez]** *(Pendiente de completar)*
+👤 **Realizado por: [Miriam Gómez]** 
+
+### Cliente
+
+<img width="1251" height="192" alt="image" src="https://github.com/user-attachments/assets/61fc8522-562e-4e48-a4c9-db195a1ceb37" />
+
+### Servidor
+
+<img width="1267" height="191" alt="image" src="https://github.com/user-attachments/assets/612d92d3-ce31-4772-89f4-ca4cf3ae0e74" />
 
 ---
 
