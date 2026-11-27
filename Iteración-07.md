@@ -205,7 +205,7 @@ Las pruebas utilizan componentes simulados para comprobar el cliente de forma ai
 
 **Resultados de ejecución:** pendientes de incorporar.
 
-[Insertar captura de resultados JUnit del cliente]
+<img width="1170" height="312" alt="image" src="https://github.com/user-attachments/assets/1d83f4f3-acc4-4e83-98b1-6dc3fa43ef9a" />
 
 #### Cobertura con JaCoCo
 
