@@ -191,7 +191,7 @@ Pendiente de consultar el informe del paquete `com.sescam.radiodiagnostico.reali
 
 El objetivo es alcanzar al menos el **75 % de cobertura de líneas**.
 
-[Insertar captura de cobertura JaCoCo del servidor]
+<img width="1392" height="322" alt="image" src="https://github.com/user-attachments/assets/08e6f989-0330-447f-9ae8-a097c5294a83" />
 
 ### Aplicación Cliente
 
@@ -213,7 +213,7 @@ Pendiente de consultar el informe del paquete `com.sescam.radiodiagnostico.clien
 
 El objetivo es alcanzar al menos el **75 % de cobertura de líneas**.
 
-[Insertar captura de cobertura JaCoCo del cliente]
+<img width="1497" height="336" alt="image" src="https://github.com/user-attachments/assets/a2c5f1c6-909c-4121-a93a-93f1aa7bcc0d" />
 
 ### Pruebas de acceso no autorizado
 
