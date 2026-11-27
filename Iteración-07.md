@@ -90,7 +90,7 @@ El médico introduce las credenciales y los datos de la realización. La pantall
 
 Si son correctos, envía la petición HTTP en segundo plano. Si el servidor acepta la operación, muestra el registro en la tabla; si la rechaza, muestra el error.
 
-[Insertar diagrama de secuencia de diseño del cliente — Registrar realización]
+<img width="972" height="770" alt="image" src="https://github.com/user-attachments/assets/f7b7b62f-204a-4abe-9a7d-b646e4ef4cbb" />
 
 ---
 
