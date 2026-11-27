@@ -183,7 +183,7 @@ Las pruebas del proveedor utilizan un servidor HTTP simulado. Las del servidor d
 
 **Resultados de ejecución:** pendientes de incorporar.
 
-[Insertar captura de resultados JUnit del servidor]
+<img width="1141" height="300" alt="image" src="https://github.com/user-attachments/assets/39e884d7-b6b3-4954-adeb-350515355c2b" />
 
 #### Cobertura con JaCoCo
 
