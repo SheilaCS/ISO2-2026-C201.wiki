@@ -231,7 +231,7 @@ Solo el rol `MEDICO` puede acceder a las operaciones de realización.
 
 Existen pruebas automatizadas de rechazo para varias combinaciones de rol y operación. Queda completar la evidencia con la autenticación real y comprobar que los rechazos no crean registros.
 
-[Insertar captura de resultados de las pruebas de acceso no autorizado]
+<img width="690" height="220" alt="image" src="https://github.com/user-attachments/assets/88a2b38d-5eb8-4def-9b49-3df85cfad917" />
 
 [Insertar captura de comprobación manual con un rol no autorizado]
 
