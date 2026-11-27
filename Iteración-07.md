@@ -82,7 +82,7 @@ El flujo representa el registro de una realización. El servidor autentica la pe
 
 El servicio valida los datos, consulta la existencia de la cita y comprueba su correspondencia con la solicitud. Si no existe otra realización para esa cita, genera el UUID, guarda el registro en memoria y responde con `201`.
 
-[Insertar diagrama de secuencia de diseño del servidor — Registrar realización]
+<img width="972" height="792" alt="image" src="https://github.com/user-attachments/assets/03638115-f4be-4606-98f9-d05602066c76" />
 
 ### Aplicación Cliente
 
