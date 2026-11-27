@@ -6,7 +6,7 @@ El requisito funcional **RF10** se realiza mediante el **CDU7 — Registrar la r
 
 Forma parte de la fase de **Construcción** y está asignado al trío formado por Juan Manuel Ferrero, Mateo Bretaño y Tomás Rodríguez.
 
-Se han implementado el servidor, el cliente y sus pruebas en la [PR #67](https://github.com/SheilaCS/ISO2-2026-C201/pull/67). Quedan pendientes los diagramas, las evidencias de pruebas y el cierre de la revisión.
+Se han realizado los diagramas de análisis y diseño, la implementación del servidor y del cliente y las pruebas automatizadas. El código se recoge en la [PR #67](https://github.com/SheilaCS/ISO2-2026-C201/pull/67).
 
 **Dependencias:** RF01 para la autenticación, RF06 para la solicitud y RF13 para la cita. El servidor consulta el servicio de citas para comprobar su existencia y su correspondencia con la solicitud.
 
@@ -23,10 +23,8 @@ Se han implementado el servidor, el cliente y sus pruebas en la [PR #67](https:/
 
 ## Requisitos
 
-Las siguientes reglas describen el comportamiento implementado, pendiente de cerrar su revisión:
-
 - Solo el rol `MEDICO` puede registrar y consultar realizaciones.
-- Cada realización contiene un UUID, el identificador de cita, el de solicitud, la fecha, las observaciones, la incidencia y el estado.
+- Cada realización contiene un UUID, los identificadores de cita y solicitud, la fecha, las observaciones, la incidencia y el estado.
 - Los identificadores de cita y solicitud deben ser positivos.
 - La cita debe existir y corresponder a la solicitud indicada.
 - La fecha es obligatoria y no puede ser futura.
@@ -36,41 +34,43 @@ Las siguientes reglas describen el comportamiento implementado, pendiente de cer
 - Se permite consultar por cita y listar las realizaciones registradas.
 - El almacenamiento es en memoria.
 
-**Pendiente de corregir en la versión revisada:** rechazar el registro de realizaciones sobre citas canceladas.
+**Observación de revisión:** en la versión revisada queda pendiente rechazar el registro sobre citas canceladas.
 
 ### Análisis textual gráfico del caso de uso
 
-<img width="1841" height="682" alt="Captura de pantalla 2026-11-25 160214" src="https://github.com/user-attachments/assets/4de2c848-b3a5-42b5-b701-c8f527c80b83" />
+<img width="1841" height="682" alt="Análisis textual del CDU7" src="https://github.com/user-attachments/assets/4de2c848-b3a5-42b5-b701-c8f527c80b83" />
 
 ---
 
 ## Análisis
 
+👤 **Realizado por:** Mateo Bretaño.
+
 **Vista estática – Diagrama de clases de análisis**
 
 ### Aplicación Servidor
 
-<img width="1012" height="547" alt="image" src="https://github.com/user-attachments/assets/b6d66a44-8781-43cc-a7fb-425ffee88439" />
-
+<img width="1012" height="547" alt="Clases de análisis del servidor" src="https://github.com/user-attachments/assets/b6d66a44-8781-43cc-a7fb-425ffee88439" />
 
 ### Aplicación Cliente
 
-<img width="592" height="387" alt="image" src="https://github.com/user-attachments/assets/cb5925ae-167b-440d-8483-2c69747603ba" />
+<img width="592" height="387" alt="Clases de análisis del cliente" src="https://github.com/user-attachments/assets/cb5925ae-167b-440d-8483-2c69747603ba" />
 
 ---
 
 ## Diseño
 
+👤 **Realizado por:** Mateo Bretaño.
+
 **Vista estática – Diagrama de clases de diseño**
 
 ### Aplicación Servidor
 
-<img width="1560" height="600" alt="image" src="https://github.com/user-attachments/assets/5fc1cf9d-ea15-41cd-b932-9c98b264d3e7" />
-
+<img width="1560" height="600" alt="Clases de diseño del servidor" src="https://github.com/user-attachments/assets/5fc1cf9d-ea15-41cd-b932-9c98b264d3e7" />
 
 ### Aplicación Cliente
 
-<img width="1196" height="767" alt="image" src="https://github.com/user-attachments/assets/8f59cdff-45bb-4e07-a9e5-5013a050e7fb" />
+<img width="1196" height="767" alt="Clases de diseño del cliente" src="https://github.com/user-attachments/assets/8f59cdff-45bb-4e07-a9e5-5013a050e7fb" />
 
 ---
 
@@ -78,19 +78,19 @@ Las siguientes reglas describen el comportamiento implementado, pendiente de cer
 
 ### Aplicación Servidor
 
-El flujo representa el registro de una realización. El servidor autentica la petición y comprueba que el usuario tiene el rol `MEDICO`.
+El diagrama representa el flujo correcto del registro. El servidor autentica la petición y comprueba el rol `MEDICO`.
 
 El servicio valida los datos, consulta la existencia de la cita y comprueba su correspondencia con la solicitud. Si no existe otra realización para esa cita, genera el UUID, guarda el registro en memoria y responde con `201`.
 
-<img width="972" height="792" alt="image" src="https://github.com/user-attachments/assets/03638115-f4be-4606-98f9-d05602066c76" />
+<img width="972" height="792" alt="Secuencia de diseño del servidor" src="https://github.com/user-attachments/assets/03638115-f4be-4606-98f9-d05602066c76" />
 
 ### Aplicación Cliente
 
-El médico introduce las credenciales y los datos de la realización. La pantalla valida los identificadores, la fecha y la presencia de observaciones o incidencias.
+El médico introduce las credenciales y los datos. La pantalla valida los identificadores, la fecha y la presencia de observaciones o incidencias.
 
-Si son correctos, envía la petición HTTP en segundo plano. Si el servidor acepta la operación, muestra el registro en la tabla; si la rechaza, muestra el error.
+Si son correctos, envía la petición HTTP mediante `SwingWorker`. Cuando el servidor acepta el registro, carga los datos en la tabla y muestra la confirmación.
 
-<img width="972" height="770" alt="image" src="https://github.com/user-attachments/assets/f7b7b62f-204a-4abe-9a7d-b646e4ef4cbb" />
+<img width="972" height="770" alt="Secuencia de diseño del cliente" src="https://github.com/user-attachments/assets/f7b7b62f-204a-4abe-9a7d-b646e4ef4cbb" />
 
 ---
 
@@ -105,7 +105,7 @@ Si son correctos, envía la petición HTTP en segundo plano. Si el servidor acep
 
 | Clase o interfaz | Función |
 |---|---|
-| `RealizacionPrueba` | Datos inmutables de la realización. |
+| `RealizacionPrueba` | Datos inmutables de la realización, mediante un record de Java. |
 | `IRealizacionService` | Contrato de registro y consulta. |
 | `RealizacionServiceImpl` | Validaciones, estados y almacenamiento en memoria. |
 | `IRealizacionProveedor` | Contrato para comprobar citas y su relación con solicitudes. |
@@ -169,51 +169,70 @@ Los registros se guardan en memoria y se pierden al detener el servidor.
 
 ## Pruebas
 
-Las clases utilizan JUnit Jupiter y nombres descriptivos mediante `@DisplayName`.
+👤 **Pruebas aportadas por:** Tomás Rodríguez.  
+👤 **Ejecución y documentación de resultados:** Mateo Bretaño.
+
+Se utiliza JUnit Jupiter con nombres descriptivos mediante `@DisplayName`.
+
+La ejecución de `mvn clean verify` finalizó con **BUILD SUCCESS**.
 
 ### Aplicación Servidor
 
-| Clase de pruebas | Comprobaciones |
-|---|---|
-| `RealizacionServiceImplTest` | Registro, consulta, estados, datos inválidos y duplicados. |
-| `ProveedorRealizacionHttpTest` | Existencia de cita, correspondencia con la solicitud y servidor no disponible. |
-| `RealizacionHttpServerTest` | Registro, consulta, listado, permisos y códigos HTTP. |
+| Clase de pruebas | Pruebas | Fallos | Errores | Omitidas |
+|---|---:|---:|---:|---:|
+| `ProveedorRealizacionHttpTest` | 2 | 0 | 0 | 0 |
+| `RealizacionHttpServerTest` | 9 | 0 | 0 | 0 |
+| `RealizacionServiceImplTest` | 3 | 0 | 0 | 0 |
+| **Total** | **14** | **0** | **0** | **0** |
 
-Las pruebas del proveedor utilizan un servidor HTTP simulado. Las del servidor de realización utilizan un proveedor y una autenticación simulados.
+Las pruebas verifican el registro, la consulta, los estados, los datos inválidos, los duplicados, la correspondencia entre cita y solicitud y los códigos HTTP.
 
-**Resultados de ejecución:** pendientes de incorporar.
+El proveedor se prueba con un servidor HTTP simulado. Las pruebas del servidor de realización utilizan un proveedor y una autenticación simulados.
 
-<img width="1141" height="300" alt="image" src="https://github.com/user-attachments/assets/39e884d7-b6b3-4954-adeb-350515355c2b" />
+<img width="1141" height="300" alt="Resultados JUnit del servidor: 14 pruebas superadas" src="https://github.com/user-attachments/assets/39e884d7-b6b3-4954-adeb-350515355c2b" />
 
 #### Cobertura con JaCoCo
 
-Pendiente de consultar el informe del paquete `com.sescam.radiodiagnostico.realizacion` y registrar sus resultados.
+| Métrica del paquete del servidor | Resultado |
+|---|---:|
+| Líneas cubiertas | 181 de 204 |
+| **Cobertura de líneas** | **88,73 %** |
+| Cobertura de instrucciones | 89 % |
+| Cobertura de ramas | 79 % |
 
-El objetivo es alcanzar al menos el **75 % de cobertura de líneas**.
+Se supera el mínimo del **75 % de cobertura de líneas** en el paquete `com.sescam.radiodiagnostico.realizacion`.
 
-<img width="1392" height="322" alt="image" src="https://github.com/user-attachments/assets/08e6f989-0330-447f-9ae8-a097c5294a83" />
+<img width="1392" height="322" alt="Cobertura JaCoCo del servidor de realización" src="https://github.com/user-attachments/assets/08e6f989-0330-447f-9ae8-a097c5294a83" />
 
 ### Aplicación Cliente
 
-| Clase de pruebas | Comprobaciones |
-|---|---|
-| `ValidacionesRealizacionTest` | Identificadores, fechas y observaciones o incidencias. |
-| `RealizacionHttpClientTest` | Peticiones y tratamiento de respuestas HTTP. |
-| `RealizacionGUITest` | Construcción de la pantalla, validaciones, operaciones y errores. |
+| Clase de pruebas | Pruebas | Fallos | Errores | Omitidas |
+|---|---:|---:|---:|---:|
+| `RealizacionGUITest` | 3 | 0 | 0 | 0 |
+| `RealizacionHttpClientTest` | 2 | 0 | 0 | 0 |
+| `ValidacionesRealizacionTest` | 1 | 0 | 0 | 0 |
+| **Total** | **6** | **0** | **0** | **0** |
 
-Las pruebas utilizan componentes simulados para comprobar el cliente de forma aislada.
+Las pruebas comprueban identificadores, fechas, observaciones e incidencias, peticiones HTTP, respuestas de error y comportamiento de la pantalla.
 
-**Resultados de ejecución:** pendientes de incorporar.
+Se utilizan componentes simulados para comprobar el cliente de forma aislada.
 
-<img width="1170" height="312" alt="image" src="https://github.com/user-attachments/assets/1d83f4f3-acc4-4e83-98b1-6dc3fa43ef9a" />
+<img width="1170" height="312" alt="Resultados JUnit del cliente: 6 pruebas superadas" src="https://github.com/user-attachments/assets/1d83f4f3-acc4-4e83-98b1-6dc3fa43ef9a" />
 
 #### Cobertura con JaCoCo
 
-Pendiente de consultar el informe del paquete `com.sescam.radiodiagnostico.cliente.realizacion` y registrar sus resultados.
+| Métrica del paquete del cliente | Resultado |
+|---|---:|
+| Líneas cubiertas | 177 de 192 |
+| **Cobertura de líneas** | **92,19 %** |
+| Cobertura de instrucciones | 91 % |
+| Cobertura de ramas | 90 % |
 
-El objetivo es alcanzar al menos el **75 % de cobertura de líneas**.
+Se supera el mínimo del **75 % de cobertura de líneas** en el paquete `com.sescam.radiodiagnostico.cliente.realizacion`.
 
-<img width="1497" height="336" alt="image" src="https://github.com/user-attachments/assets/a2c5f1c6-909c-4121-a93a-93f1aa7bcc0d" />
+<img width="1497" height="336" alt="Cobertura JaCoCo del cliente de realización" src="https://github.com/user-attachments/assets/a2c5f1c6-909c-4121-a93a-93f1aa7bcc0d" />
+
+Los porcentajes anteriores corresponden a los paquetes de realización, no al proyecto completo.
 
 ### Pruebas de acceso no autorizado
 
@@ -221,19 +240,25 @@ Esta actividad evalúa **RNF-SEG-02** y **RNF-SEG-04** (confidencialidad) y **RN
 
 Solo el rol `MEDICO` puede acceder a las operaciones de realización.
 
-| Usuario | Rol | Acción | Resultado esperado | Resultado obtenido |
-|---|---|---|---|---|
-| `medico.demo` | `MEDICO` | Registrar y consultar | Permitido | Pendiente de evidencias. |
-| `administrativo.demo` | `ADMINISTRATIVO` | Registrar y consultar | `403` | Pendiente de evidencias. |
-| `paciente.demo` | `PACIENTE` | Registrar y consultar | `403` | Pendiente de evidencias. |
-| `admin.demo` | `ADMINISTRADOR` | Registrar y consultar | `403` | Pendiente de evidencias. |
-| Credenciales incorrectas | — | Registrar y consultar | `401` | Pendiente de evidencias. |
+El método `rechazaAccesoNoAutorizadoPorRolYOperacion` comprueba los siguientes casos con autenticación simulada:
 
-Existen pruebas automatizadas de rechazo para varias combinaciones de rol y operación. Queda completar la evidencia con la autenticación real y comprobar que los rechazos no crean registros.
+| Método | Usuario | Resultado esperado | Resultado obtenido |
+|---|---|---|---|
+| GET | Sin credenciales | `401` | ✅ `401` |
+| POST | Sin credenciales | `401` | ✅ `401` |
+| GET | `invalido` | `401` | ✅ `401` |
+| GET | `paciente.demo` | `403` | ✅ `403` |
+| POST | `paciente.demo` | `403` | ✅ `403` |
+| GET | `administrativo.demo` | `403` | ✅ `403` |
+| POST | `admin.demo` | `403` | ✅ `403` |
 
-<img width="690" height="220" alt="image" src="https://github.com/user-attachments/assets/88a2b38d-5eb8-4def-9b49-3df85cfad917" />
+**Resultado: 7 casos de rechazo superados.** Están incluidos en las 14 pruebas del servidor y no se contabilizan de nuevo.
 
-[Insertar captura de comprobación manual con un rol no autorizado]
+El flujo permitido para el médico se comprueba mediante `flujoCompletoMedico`.
+
+Estas pruebas verifican el control de acceso con autenticación simulada; no acreditan una comprobación de las contraseñas reales.
+
+<img width="690" height="220" alt="Siete casos automáticos de acceso no autorizado superados" src="https://github.com/user-attachments/assets/88a2b38d-5eb8-4def-9b49-3df85cfad917" />
 
 ### Revisión independiente
 
@@ -244,9 +269,7 @@ Se ha revisado la PR #67 y comprobado el proveedor contra el servidor real de ci
 - Reconoce la solicitud correspondiente.
 - Rechaza una solicitud que no corresponde a la cita.
 
-En la versión revisada se detectó que una cita cancelada todavía puede registrarse como realizada. Queda pendiente corregir ese comportamiento y añadir una prueba que compruebe el rechazo sin guardar datos.
-
-La revisión parcial de integración no sustituye la ejecución completa de JUnit ni la comprobación manual del flujo desde la pantalla.
+En la versión revisada se detectó que una cita cancelada todavía puede registrarse como realizada. Queda pendiente validar su corrección y añadir una prueba de rechazo sin guardar datos.
 
 ---
 
@@ -254,20 +277,18 @@ La revisión parcial de integración no sustituye la ejecución completa de JUni
 
 | Fase | Responsable | Estado | Observaciones |
 |---|---|---|---|
-| Requisitos | Trío | Pendiente de cierre | Reglas documentadas; revisar el tratamiento de citas canceladas. |
-| Análisis | Mateo | Por hacer | Diagramas del servidor y del cliente. |
-| Diseño | Mateo | Por hacer | Clases y secuencias de diseño. |
-| Implementación del servidor | Tomás | Implementada, en revisión | PR #67. |
-| Pruebas del servidor | Tomás | Implementadas | Pendientes de resultados y cobertura. |
-| Implementación y pruebas del cliente | Tomás | Implementadas, en revisión | Pendientes de resultados y cobertura. |
-| Pruebas de acceso no autorizado | Trío | Pendientes de cierre | Incorporar evidencias y comprobar ausencia de cambios. |
-| Revisión e integración | Mateo y Juanma | En curso | Completar las correcciones y la validación. |
+| Requisitos | Trío | Documentados | Reglas y análisis textual incluidos. |
+| Análisis | Mateo | Realizado | Diagramas del servidor y del cliente. |
+| Diseño | Mateo | Realizado | Clases y secuencias de diseño. |
+| Implementación del servidor y del cliente | Tomás | Realizada | Código aportado en la PR #67. |
+| Pruebas del servidor | Tomás; ejecución de Mateo | Superadas | 14 pruebas; cobertura de líneas del 88,73 %. |
+| Pruebas del cliente | Tomás; ejecución de Mateo | Superadas | 6 pruebas; cobertura de líneas del 92,19 %. |
+| Pruebas automáticas de acceso | Tomás; ejecución de Mateo | Superadas | 7 casos de rechazo incluidos en las pruebas del servidor. |
+| Revisión | Mateo y Juanma | Con observación pendiente | Validar la corrección del registro sobre citas canceladas. |
 
 ⏱️ **Horas previstas — planificación base:** 23 h.  
 💰 **Coste previsto — planificación base:** 575 €.  
-📅 **Duración prevista — planificación base:** 5 días laborables.  
-**Horas reales:** por completar.  
-**Duración real:** por completar al cerrar la iteración.
+📅 **Duración prevista — planificación base:** 5 días laborables.
 
 **Seguimiento:** [Issue #16 — Entregar Iteración 7](https://github.com/SheilaCS/ISO2-2026-C201/issues/16).
 
