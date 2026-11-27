@@ -152,7 +152,7 @@ La pantalla valida los datos antes de enviarlos y no llama al servidor si falta 
 
 Las respuestas del servidor se decodifican campo a campo y el paciente se muestra en la tabla. Al seleccionar una fila se cargan sus datos y el CIP queda bloqueado, ya que es inmutable; el botón **Nuevo/Limpiar** vacía el formulario y lo desbloquea. La baja solo se refleja en la tabla si el servidor la acepta.
 
-El cliente se conecta por defecto a `http://localhost:8087/pacientes`.
+El cliente se conecta por defecto a `http://localhost:8092/pacientes`.
 
 ### Integración
 
@@ -160,8 +160,8 @@ La rama `feature/cdu04-pacientes-cliente` reúne el cliente y el servidor. El se
 
 Antes de fusionar, se comprobó el flujo completo contra el servidor real: alta → consulta → modificación → baja lógica, datos con caracteres especiales, rechazo de credenciales incorrectas (`401`) y de roles sin permiso (`403`).
 
-Para ejecutarla: primero `GestionPacientesHttpServer` (método `main`, puerto 8087) y después `GestionPacientesGUI`.
-El puerto predeterminado se cambió de 8084 a 8087 en la [PR #66](https://github.com/SheilaCS/ISO2-2026-C201/pull/66), porque coincidía con el del servidor de parámetros.
+Para ejecutarla: primero `GestionPacientesHttpServer` (método `main`, puerto 8092) y después `GestionPacientesGUI`.
+El puerto predeterminado se cambió de 8084 a 8092 en la [PR #66](https://github.com/SheilaCS/ISO2-2026-C201/pull/80), porque coincidía con el del servidor de parámetros.
 
 | Usuario | Contraseña | Resultado |
 |---|---|---|
@@ -230,7 +230,7 @@ Se han implementado pruebas con JUnit Jupiter y `@DisplayName` en español. Las 
 
 Las pruebas de validaciones comprueban la normalización del CIP, los campos obligatorios, las fechas de nacimiento (hoy, pasadas, futuras e inválidas) y el formato UUID.
 
-Las pruebas del cliente HTTP comprueban el método y la ruta de cada operación, la cabecera de autenticación, el uso del UUID en la ruta, el puerto 8087 y el formato de los errores `401`, `403` y otros códigos.
+Las pruebas del cliente HTTP comprueban el método y la ruta de cada operación, la cabecera de autenticación, el uso del UUID en la ruta, el puerto 8092 y el formato de los errores `401`, `403` y otros códigos.
 
 Las pruebas de la pantalla comprueban la validación previa de los campos, el flujo completo de alta, consulta, modificación y baja, el rechazo de identificadores no válidos, los errores de red y tres casos detectados en la revisión: la baja rechazada no marca al paciente, los datos con `&` se muestran completos y el botón Nuevo/Limpiar desbloquea el CIP.
 
