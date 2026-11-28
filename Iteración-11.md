@@ -182,19 +182,125 @@ Los enlaces al código permiten consultar las clases implementadas en el reposit
 
 ### Diseño de casos de prueba
 
+**Cliente – SeguridadGUITest**
+
+| Nº | Técnica | Caso de prueba | Resultado esperado |
+|----|----------|----------------|-------------------|
+| 1 | Clase válida | Creación de la ventana | Ventana creada correctamente |
+| 2 | Clase válida | Área de resultados no editable | Área configurada como solo lectura |
+| 3 | Clase válida | Existencia de los componentes gráficos | Todos los componentes disponibles |
+| 4 | Clase válida | Ejecución del método main | Apertura correcta de la interfaz |
+| 5 | Clase de equivalencia | Usuario vacío | Se mantiene el contenido esperado |
+| 6 | Conjetura de errores | Usuario y contraseña vacíos | Mensaje solicitando credenciales |
+| 7 | Conjetura de errores | Acción vacía | Mensaje solicitando acción |
+| 8 | Conjetura de errores | Error de conexión al registrar acción | Mensaje de error mostrado |
+| 9 | Conjetura de errores | Error de conexión al consultar logs | Mensaje de error mostrado |
+| 10 | Clase válida | Mostrar respuesta correcta | Mensaje mostrado correctamente |
+| 11 | Clase válida | Mostrar respuesta de error | Mensaje de error mostrado |
+| 12 | Clase válida | Consulta correcta de logs | Resultado mostrado |
+| 13 | Clase válida | Registro correcto de acción | Resultado mostrado |
+| 14 | Valor límite | Contraseña vacía | Solicitud de credenciales |
+
+**Cliente – SeguridadHttpClientTest**
+
+| Nº | Técnica | Caso de prueba | Resultado esperado |
+|----|----------|----------------|-------------------|
+| 1 | Clase válida | Registrar acción | Petición POST correcta |
+| 2 | Clase válida | Obtener logs | Petición GET correcta |
+| 3 | Valor límite | Credenciales con espacios | Credenciales normalizadas |
+| 4 | Valor límite | Credenciales nulas | Gestión correcta de valores nulos |
+| 5 | Clase válida | Constructor por defecto | Cliente creado |
+| 6 | Clase válida | Constructor parametrizado | Cliente creado |
+| 7 | Valor límite | Respuesta 200 | Operación correcta |
+| 8 | Valor límite | Respuesta 299 | Operación correcta |
+| 9 | Valor límite | Respuesta 300 | Operación incorrecta |
+| 10 | Clase no válida | Respuesta 403 | Operación incorrecta |
+| 11 | Conjetura de errores | Registro de acción con parámetros nulos | Petición generada correctamente |
+
+**Servidor – SeguridadServiceImplTest**
+
+| Nº | Técnica | Caso de prueba | Resultado esperado |
+|----|----------|----------------|-------------------|
+| 1 | Conjetura de errores | Constructor con servicio de roles nulo | Excepción lanzada |
+| 2 | Clase válida | Registro correcto de auditoría | Registro almacenado |
+| 3 | Clase no válida | Usuario nulo | Registro rechazado |
+| 4 | Clase no válida | Usuario vacío | Registro rechazado |
+| 5 | Clase no válida | Acción nula | Registro rechazado |
+| 6 | Clase no válida | Acción vacía | Registro rechazado |
+| 7 | Valor límite | Detalles nulos | Registro almacenado |
+| 8 | Clase válida | Usuario sin rol conocido | Rol registrado como DESCONOCIDO |
+| 9 | Clase válida | Usuario con rol conocido | Rol registrado correctamente |
+| 10 | Clase válida | Usuario con permiso CONSULTAR_AUDITORIA | Acceso permitido |
+| 11 | Clase no válida | Usuario sin permiso CONSULTAR_AUDITORIA | Acceso denegado |
+| 12 | Clase no válida | Usuario nulo al consultar auditoría | Acceso denegado |
+| 13 | Clase no válida | Usuario vacío al consultar auditoría | Acceso denegado |
+| 14 | Valor límite | Consulta de logs vacíos | Lista vacía |
+| 15 | Clase válida | Consulta de logs con registros | Registros recuperados |
+| 16 | Conjetura de errores | Modificación de lista devuelta | Excepción de inmutabilidad |
+
+**Servidor – SeguridadHttpHandlerTest**
+
+| Nº | Técnica | Caso de prueba | Resultado esperado |
+|----|----------|----------------|-------------------|
+| 1 | Clase válida | Comprobación de servidor activo | HTTP 200 |
+| 2 | Clase no válida | Ruta inexistente | HTTP 404 |
+| 3 | Clase no válida | Petición sin autenticación | HTTP 401 |
+| 4 | Clase no válida | Credenciales incorrectas | HTTP 401 |
+| 5 | Clase no válida | Cabecera Basic mal formada | HTTP 401 |
+| 6 | Clase no válida | Credenciales sin separador ":" | HTTP 401 |
+| 7 | Clase válida | Registro correcto de acción | HTTP 200 |
+| 8 | Clase no válida | Registro sin acción válida | HTTP 400 |
+| 9 | Clase válida | Consulta de auditoría autorizada | HTTP 200 |
+| 10 | Clase válida | Consulta de auditoría sin registros | HTTP 200 con mensaje informativo |
+| 11 | Clase no válida | Consulta sin permiso CONSULTAR_AUDITORIA | HTTP 403 |
+| 12 | Clase no válida | Error interno del servicio | HTTP 500 |
+| 13 | Clase válida | Creación programática del servidor | Servidor creado correctamente |
+| 14 | Clase válida | Procesamiento de parámetros HTTP | Parámetros interpretados correctamente |
+
 ### Resultados de las pruebas (JUnit).
+
 ### Cliente
+Para la validación del cliente del CDU11 se desarrollaron 25 pruebas automatizadas:
 
+- SeguridadGUITest: 14 pruebas.
+- SeguridadHttpClientTest: 11 pruebas.
 
+Todas las pruebas finalizaron correctamente, sin errores ni fallos.
+
+La cobertura obtenida fue:
+
+| Clase | Cobertura de instrucciones |
+|---------|---------|
+| SeguridadGUI | 97 % |
+| SeguridadHttpClient | 100 % |
+
+La cobertura media del paquete cliente.seguridad supera el 98 %, validando tanto el comportamiento de la interfaz gráfica como la comunicación HTTP con el servidor de auditoría.
 
 <img width="1412" height="87" alt="image" src="https://github.com/user-attachments/assets/def2eb88-0d0c-4c39-9357-81c8a438a8c8" />
 <img width="1347" height="136" alt="image" src="https://github.com/user-attachments/assets/24132820-bfbf-489b-ab56-e263923234bd" />
 
 
 ### Servidor
+Para la validación del servidor del CDU11 se desarrollaron 30 pruebas automatizadas:
 
+- SeguridadHttpHandlerTest: 14 pruebas.
+- SeguridadServiceImplTest: 16 pruebas.
+
+Todas las pruebas finalizaron correctamente, sin errores ni fallos.
+
+La cobertura obtenida fue:
+
+| Clase | Cobertura de instrucciones | Cobertura de ramas |
+|---------|---------|---------|
+| SeguridadServiceImpl | 97 % | 93 % |
+| SeguridadHttpHandler | 100 % | 87 % |
+
+La cobertura global del paquete com.sescam.radiodiagnostico.seguridad alcanzó el 99 % de instrucciones y el 89 % de ramas.
+
+Las pruebas verifican tanto la lógica de auditoría como el control de acceso basado en permisos, la autenticación HTTP Basic, el procesamiento de peticiones HTTP, la gestión de errores y la consulta protegida de registros de auditoría.
 
 <img width="1356" height="110" alt="image" src="https://github.com/user-attachments/assets/b8c60a40-eaa0-4eaa-8fa8-e74b6b633b9b" />
+<img width="1262" height="202" alt="image" src="https://github.com/user-attachments/assets/1bc4ac2d-05ec-472a-bd13-8412d5bf315b" />
 
 ---
 
