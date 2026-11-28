@@ -165,10 +165,10 @@ Las pruebas unitarias y de integración se han implementado mediante JUnit y se 
 
 | Fase | Responsables | Estado | Observaciones |
 |---|---|---|---|
-| Requisitos | Miriam y Yasmine | Realizado | Análisis textual |
-| Análisis | Miriam y Yasmine | [Pendiente] | Diagramas de análisis |
-| Diseño | Miriam y Yasmine | [Pendiente] | Diagramas de diseño y secuencia |
-| Implementación | Yasmine | Implementada | Cliente y servidor HTTP |
+| Requisitos | Miriam y Yasmine | x | Análisis textual |
+| Análisis | Miriam y Yasmine | x | Diagramas de análisis |
+| Diseño | Miriam y Yasmine | x| Diagramas de diseño y secuencia |
+| Implementación | Yasmine | x | Cliente y servidor HTTP |
 | Pruebas | Miriam | [Pendiente] | Pruebas JUnit |
 
 **⏱️ Horas previstas:** 22 h (requisitos 2, análisis 3, diseño 5, implementación 7, pruebas 5). **💰 Coste previsto:** 550 €. **📅 Duración prevista:** 5 días laborables.
