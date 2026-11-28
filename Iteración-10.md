@@ -291,12 +291,19 @@ Las siguientes tablas resumen los escenarios de prueba.
 
 ### Resultados JUnit
 
+### Resultados JUnit
+
 La ejecución de las pruebas correspondientes a la Iteración 10 ha finalizado correctamente.
 
 Se han superado 52 pruebas automatizadas, sin fallos, errores ni pruebas omitidas.
 
-<!-- Arrastra aquí la captura de los resultados de JUnit -->
+**Servidor (34 pruebas):**
 
+<img width="1438" height="313" alt="image" src="https://github.com/user-attachments/assets/f2095954-9b1d-46c1-b965-aae20b5376f1" />
+
+**Cliente (18 pruebas):**
+
+<img width="1455" height="372" alt="image" src="https://github.com/user-attachments/assets/826bf606-3bd4-490f-978a-fa6cdd8a2b15" />
 
 ### Comprobaciones manuales
 
