@@ -36,14 +36,9 @@ Dependencias: esta iteración depende de la Iteración 1 (RF01, CDU1), Iniciar s
 👤 **Realizado por:** Tomás Rodríguez Bordallo
 
 ### Análisis textual del caso de uso
+<img width="1686" height="448" alt="image" src="https://github.com/user-attachments/assets/a3ea8478-3fa0-424e-958f-6a0f0bf10558" />
 
-| Caso de uso | CDU10 – Gestionar roles y permisos (RF18) |
-|---|---|
-| **Actor principal** | Administrador |
-| **Precondiciones** | El administrador se ha identificado y su rol tiene el permiso `GESTIONAR_ROLES`. |
-| **Flujo principal** | 1. El administrador introduce su usuario y contraseña.<br>2. Indica el usuario que quiere gestionar y elige el nuevo rol.<br>3. Pulsa "Cambiar rol".<br>4. El sistema valida los datos, comprueba sus credenciales y su permiso.<br>5. El sistema guarda el nuevo rol y muestra el resultado. |
-| **Flujos alternativos** | 3a. Consultar rol, listar usuarios, ver permisos, conceder permiso o retirar permiso.<br>4a. Datos incompletos: se muestra un mensaje de error.<br>4b. Credenciales incorrectas o sin permiso: se rechaza la operación.<br>4c. Se incumple una regla de negocio: se rechaza la operación sin modificar los datos. |
-| **Postcondiciones** | El rol del usuario o los permisos del rol quedan actualizados. |
+<img width="1841" height="411" alt="image" src="https://github.com/user-attachments/assets/3ce2c516-4f0b-47d7-ab99-e47491970a5c" />
 
 ## Análisis
 
