@@ -181,9 +181,9 @@ El cliente HTTP se encarga de construir las peticiones y procesar las respuestas
 
 La Iteración 10 incorpora la funcionalidad de Gestión de roles y permisos, desarrollada tanto en la aplicación cliente como en la aplicación servidor.
 
-El código se desarrolló en la rama `feature/cdu10-roles-permisos` y se integró en `develop` mediante la PR.
+El código se desarrolló en la rama `feature/cdu10-roles-permisos` y se integró en `develop` mediante la [PR #79](https://github.com/SheilaCS/ISO2-2026-C201/pull/79).
 
-**Pull Request:** [Añadir número y enlace de la PR].
+**Pull Request:** [PR #79](https://github.com/SheilaCS/ISO2-2026-C201/pull/79).
 
 **Commit de integración:** [Añadir identificador del commit].
 
