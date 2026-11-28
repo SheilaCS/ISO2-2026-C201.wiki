@@ -182,103 +182,19 @@ Los enlaces al código permiten consultar las clases implementadas en el reposit
 
 ### Diseño de casos de prueba
 
-Casos diseñados utilizando clases de equivalencia, valores límite y conjetura de errores. No se prueban getters ni setters, sino el comportamiento funcional del sistema.
-
-**Servidor — `SeguridadServiceImplTest`**
-
-| Nº | Técnica | Operación y datos | Resultado esperado |
-|---:|---|---|---|
-| 1 | Clase válida | ADMINISTRADOR + GESTIONAR_USUARIOS | Permiso concedido |
-| 2 | Clase no válida | PACIENTE + GESTIONAR_USUARIOS | Permiso denegado |
-| 3 | Clase válida | PACIENTE + VER_HISTORIAL | Permiso concedido |
-| 4 | Clase válida | MEDICO + CONSULTAR | Permiso concedido |
-| 5 | Dato nulo | Usuario nulo | Permiso denegado |
-| 6 | Dato nulo | Rol nulo | Permiso denegado |
-| 7 | Dato nulo | Acción nula | Permiso denegado |
-| 8 | Clase válida | Registrar auditoría correctamente | Registro almacenado |
-| 9 | Dato nulo | Registrar auditoría con usuario nulo | Rechazado |
-| 10 | Dato nulo | Registrar auditoría con acción nula | Rechazado |
-| 11 | Clase válida | Obtener logs vacíos | Mensaje de logs vacíos |
-| 12 | Clase válida | Obtener logs con un registro | Registro recuperado |
-| 13 | Clase válida | Obtener logs con varios registros | Registros recuperados |
-
-**Servidor HTTP — `SeguridadHttpHandlerTest`**
-
-| Nº | Técnica | Caso | Resultado esperado |
-|---:|---|---|---|
-| 1 | Clase válida | ADMINISTRADOR gestionando usuarios | HTTP 200 |
-| 2 | Clase no válida | PACIENTE gestionando usuarios | HTTP 403 |
-| 3 | Clase válida | PACIENTE consultando historial | HTTP 200 |
-| 4 | Clase válida | Consulta de logs con ADMINISTRADOR | HTTP 200 |
-| 5 | Clase válida | Consulta de logs vacíos | Mensaje informativo |
-| 6 | Clase no válida | Consulta de logs con PACIENTE | HTTP 403 |
-| 7 | Clase no válida | Consulta de logs sin rol | HTTP 403 |
-| 8 | Conjetura de errores | Ruta inexistente | HTTP 404 |
-| 9 | Conjetura de errores | Verificación sin parámetros | HTTP 403 |
-
-**Cliente — `SeguridadHttpClientTest`**
-
-| Nº | Técnica | Caso | Resultado esperado |
-|---:|---|---|---|
-| 1 | Clase válida | Verificar permiso | Petición POST correcta |
-| 2 | Clase válida | Obtener logs | Petición GET correcta |
-| 3 | Conjetura de errores | Usuario y acción con espacios | Parámetros codificados correctamente |
-| 4 | Conjetura de errores | Caracteres especiales UTF-8 | Parámetros codificados correctamente |
-| 5 | Clase válida | Constructor normal | Cliente creado |
-| 6 | Clase válida | Constructor parametrizado | Cliente creado |
-
-**Cliente — `SeguridadGUITest`**
-
-| Nº | Técnica | Caso | Resultado esperado |
-|---:|---|---|---|
-| 1 | Clase válida | Constructor correcto | Ventana creada |
-| 2 | Clase válida | Área de resultado no editable | Configuración correcta |
-| 3 | Clase válida | Verificación de permiso correcta | Resultado mostrado |
-| 4 | Clase válida | Consulta de logs correcta | Resultado mostrado |
-| 5 | Conjetura de errores | Error de conexión al verificar permiso | Mensaje de error |
-| 6 | Conjetura de errores | Error de conexión al consultar logs | Mensaje de error |
-| 7 | Conjetura de errores | Campos con espacios | Datos normalizados correctamente |
-| 8 | Clase válida | Método main | Ventana iniciada |
 ### Resultados de las pruebas (JUnit).
 ### Cliente
 
-Las pruebas desarrolladas para el módulo cliente permiten alcanzar el **100% de cobertura de instrucciones, líneas y ramas**.
-La batería de pruebas valida todos los componentes funcionales del CDU11:
 
-- Interfaz gráfica (`SeguridadGUI`).
-- Comunicación HTTP (`SeguridadHttpClient`).
-- Validaciones y comprobaciones de seguridad.
-- Gestión de errores de conexión.
-- Construcción y envío de peticiones HTTP.
-- Procesamiento de respuestas del servidor.
-- Funcionamiento de constructores y método `main`.
 
-Se han ejecutado escenarios de funcionamiento correcto, situaciones de error y casos límite, verificando tanto el comportamiento esperado como la gestión de incidencias. Como resultado, toda la funcionalidad implementada en el cliente ha sido ejercitada mediante pruebas automatizadas, obteniéndose cobertura completa.
+<img width="1412" height="87" alt="image" src="https://github.com/user-attachments/assets/def2eb88-0d0c-4c39-9357-81c8a438a8c8" />
+<img width="1347" height="136" alt="image" src="https://github.com/user-attachments/assets/24132820-bfbf-489b-ab56-e263923234bd" />
 
-<img width="1251" height="192" alt="image" src="https://github.com/user-attachments/assets/61fc8522-562e-4e48-a4c9-db195a1ceb37" />
-<img width="1408" height="90" alt="image" src="https://github.com/user-attachments/assets/eac0fbd8-f5bc-473e-9fb1-e576c486f713" />
 
 ### Servidor
-Las pruebas desarrolladas para el módulo servidor alcanzan una cobertura muy elevada, verificando completamente la lógica de negocio y el procesamiento de peticiones HTTP asociados al CDU11.
 
-Las pruebas realizadas cubren:
 
-- Verificación de permisos según usuario, rol y acción solicitada.
-- Casos de acceso permitido y acceso denegado.
-- Gestión de auditorías de seguridad.
-- Consulta de registros de auditoría.
-- Procesamiento de peticiones HTTP GET y POST.
-- Gestión de respuestas HTTP 200, 403 y 404.
-- Control de acceso a la consulta de logs.
-- Procesamiento y validación de parámetros recibidos desde el cliente.
-
-La única parte que permanece sin cubrir corresponde al método `main()` de `SeguridadHttpHandler`, encargado exclusivamente de la creación, configuración y puesta en marcha del servidor HTTP.
-Dado que este método únicamente realiza tareas de inicialización de infraestructura y no contiene lógica funcional propia del caso de uso, se ha priorizado la validación de los componentes responsables del comportamiento real del sistema (`handle()`, `SeguridadServiceImpl` y el procesamiento de peticiones). Por este motivo, la ausencia de cobertura en dichas líneas no implica que exista funcionalidad sin comprobar.
-En consecuencia, puede considerarse que la funcionalidad implementada en el servidor ha sido validada de forma completa y satisfactoria mediante pruebas automatizadas.
-
-<img width="1267" height="191" alt="image" src="https://github.com/user-attachments/assets/612d92d3-ce31-4772-89f4-ca4cf3ae0e74" />
-<img width="1351" height="238" alt="image" src="https://github.com/user-attachments/assets/9f9f507c-33ca-45f9-b3e7-22d076ec53b8" />
-
+<img width="1356" height="110" alt="image" src="https://github.com/user-attachments/assets/b8c60a40-eaa0-4eaa-8fa8-e74b6b633b9b" />
 
 ---
 
