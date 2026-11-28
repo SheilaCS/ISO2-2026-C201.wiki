@@ -2,11 +2,21 @@
 
 ## 📌 ¿Qué se ha realizado en la iteración 11?
 
-El requisito funcional RF18 se realiza mediante el caso de uso **Gestionar la Calidad y la Seguridad**, desarrollado por la pareja B (Miriam Gómez y Yasmine Hamzat). Tiene parte de servidor y parte de cliente, ambas implementadas en esta iteración del proyecto.
+El requisito funcional RF19 se desarrolla mediante el caso de uso CDU11 – Auditoría de actividades y accesos, correspondiente al registro y la consulta de las acciones que realizan los usuarios del Sistema Integral de Radiodiagnóstico e Imagen Médica del SESCAM.
 
-**RF18:** Gestionar la calidad y la seguridad del sistema (control de acceso, trazabilidad y auditoría). Actor: administrador. Forma parte de la fase de elaboración: asegura la integridad de los datos y el cumplimiento de las políticas de seguridad del sistema.
+RF19: Auditoría de actividades y accesos a datos clínicos.
 
-**Dependencias:** depende de la autenticación de usuarios (RF01) y de la gestión de roles (RF18). Entendemos por roles los distintos tipos de usuarios (paciente, médico, administrativo y administrador). Estos requisitos funcionales de los que dependemos se desarrollan en otras iteraciones del proyecto, por lo que en esta iteración se trabaja contra las interfaces acordadas y componentes simulados (mocks) hasta que estén disponibles.
+Actor principal: Administrador.
+
+Esta iteración forma parte de la fase de Construcción del Proceso Unificado de Desarrollo (PUD). Se han implementado tanto la parte de servidor como la parte de cliente.
+
+Implementación: el servidor expone la interfaz `ISeguridadService`, implementada por `SeguridadServiceImpl`, y recibe las peticiones HTTP mediante `SeguridadHttpHandler`. Para conocer el rol de cada usuario y sus permisos utiliza `IRolesService`, del CDU10.
+
+El cliente es una ventana Swing (`SeguridadGUI`) que valida los datos y se comunica con el servidor utilizando `SeguridadHttpClient`.
+
+Las funcionalidades implementadas permiten registrar las acciones de los usuarios y consultar la auditoría del sistema.
+
+Dependencias: esta iteración depende de la Iteración 1 (RF01, CDU1), Iniciar sesión, y de la Iteración 10 (RF18, CDU10), Gestionar roles y permisos. El servidor utiliza el servicio de autenticación del CDU1 para comprobar quién realiza cada petición, y el servicio de roles del CDU10 para obtener su rol y comprobar si tiene el permiso `CONSULTAR_AUDITORIA`.
 
 ## ℹ️ Índice
 
@@ -37,11 +47,11 @@ El requisito funcional RF18 se realiza mediante el caso de uso **Gestionar la Ca
 
 ### Aplicación Servidor
 
-<img width="658" height="107" alt="image" src="https://github.com/user-attachments/assets/d1a54736-4d09-4349-ac87-42209bf079aa" />
+<img width="799" height="320" alt="image" src="https://github.com/user-attachments/assets/de3ff4dc-3144-4bf8-b3e9-18594a49e535" />
 
 ### Aplicación Cliente
 
-<img width="416" height="104" alt="image" src="https://github.com/user-attachments/assets/fd192e69-f085-40ac-9e65-0ef5b7d6f73d" />
+<img width="362" height="171" alt="image" src="https://github.com/user-attachments/assets/c4003360-fb41-476f-8453-49a06d202938" />
 
 ---
 
@@ -53,21 +63,21 @@ El requisito funcional RF18 se realiza mediante el caso de uso **Gestionar la Ca
 
 ### Aplicación Servidor
 
-<img width="779" height="335" alt="image" src="https://github.com/user-attachments/assets/e9bad532-6713-4b24-9eb2-432d9a781a88" />
+<img width="710" height="401" alt="image" src="https://github.com/user-attachments/assets/1b601a20-db60-45ba-a878-41ea1e778d23" />
 
 ### Aplicación Cliente
 
-<img width="492" height="203" alt="image" src="https://github.com/user-attachments/assets/c3196155-1350-4c01-80bb-508d4fd8f672" />
+<img width="482" height="396" alt="image" src="https://github.com/user-attachments/assets/3197915a-ed0f-40f4-864a-956315dae510" />
 
 **Vista dinámica – Diagrama de secuencia de diseño**
 
 ### Aplicación Servidor
 
-<img width="722" height="344" alt="image" src="https://github.com/user-attachments/assets/0194ea3f-2f93-4ab0-9737-5b43546cb1db" />
+<img width="745" height="377" alt="image" src="https://github.com/user-attachments/assets/72b0bbe8-d339-46da-94f6-6f0407abaf44" />
 
 ### Aplicación Cliente
 
-<img width="709" height="291" alt="image" src="https://github.com/user-attachments/assets/804124f9-16d9-4640-b2a1-9e92c0dd1f42" />
+<img width="719" height="367" alt="image" src="https://github.com/user-attachments/assets/838178c4-d084-4377-9e64-c9cdb9285d1f" />
 
 ---
 
@@ -75,43 +85,94 @@ El requisito funcional RF18 se realiza mediante el caso de uso **Gestionar la Ca
 
 👤 **Realizado por: [Yasmine Hamzat]**
 
-El cliente se ha implementado en Java Swing. La pantalla, las validaciones y la comunicación con el servidor se mantienen separadas, y el cliente se comunica con el servidor mediante peticiones HTTP.
+La implementación se ha realizado en Java, utilizando una arquitectura cliente-servidor y comunicación mediante HTTP.
 
 ### Aplicación Servidor
 
-*   **Rama:** `feature/cdu11-calidad-seguridad`
-*   **Paquete:** `com.sescam.radiodiagnostico.seguridad`
-*   **Interfaz:** `ISeguridadService`
-*   **Implementación:** `SeguridadServiceImpl`
-*   **Servidor HTTP:** `SeguridadHttpHandler`
+- **Rama:** feature/cdu11-calidad-seguridad.
+- **Paquete:** `com.sescam.radiodiagnostico.seguridad`.
+- **Interfaz:** `ISeguridadService`.
+- **Implementación:** `SeguridadServiceImpl`.
+- **Servidor HTTP:** `SeguridadHttpHandler`.
+- **Servicio de roles utilizado (CDU10):** `IRolesService`.
 
-El servidor gestiona las peticiones de seguridad en memoria. Permite verificar permisos y consultar los logs de auditoría. Escucha en `127.0.0.1`, puerto `8087` (para evitar conflictos con otros módulos).
+El servidor registra las acciones de los usuarios y permite consultar la auditoría.
 
-**Reglas de negocio y seguridad:** 
-* **Seguridad (Control de acceso):** Solo los usuarios con rol `ADMINISTRADOR` pueden realizar acciones críticas como `GESTIONAR_USUARIOS`. El sistema deniega el acceso (HTTP 403) si el rol no es el adecuado.
-* **Calidad (Auditoría):** Todas las peticiones (concedidas o denegadas) se registran en un log con la fecha y hora exacta, el usuario y la acción realizada, garantizando la trazabilidad.
-* **Consultar Logs:** Solo el rol `ADMINISTRADOR` puede visualizar los logs del sistema.
+Cada registro incluye la fecha y hora, el usuario, su rol, la acción realizada y los detalles.
 
-| Operación | Método y ruta | Parámetros | Respuesta correcta | Respuesta si falla |
-| :--- | :--- | :--- | :--- | :--- |
-| Comprobar servidor | GET `/seguridad` | – | Servidor de seguridad SESCAM funcionando | – |
-| Verificar permiso | POST `/seguridad/verificar` | usuario, rol, accion | Permiso concedido | Acceso denegado: No tiene permisos suficientes |
-| Consultar logs | GET `/seguridad/logs?rol=` | rol | Lista de logs | Acceso denegado: Se requiere rol ADMINISTRADOR |
+El servidor utiliza el servicio de autenticación del CDU1 para identificar al usuario, y el servicio de roles del CDU10 para obtener su rol y comprobar el permiso `CONSULTAR_AUDITORIA`.
+
+Los datos se mantienen en memoria, sin necesidad de una base de datos.
+
+El servidor escucha por defecto en `127.0.0.1`, puerto `8087`.
+
+### Reglas de negocio
+
+- Todas las peticiones, salvo la comprobación del servidor, requieren usuario y contraseña.
+- El usuario de cada registro es siempre el usuario autenticado, nunca un dato enviado por el cliente.
+- El rol de cada registro se obtiene del servicio de roles del CDU10.
+- Solo los usuarios con el permiso `CONSULTAR_AUDITORIA` pueden consultar la auditoría.
+- Las consultas a la auditoría, tanto permitidas como denegadas, también quedan registradas.
+- No se puede registrar una acción vacía.
+
+[Código del servidor HTTP](https://github.com/SheilaCS/ISO2-2026-C201/blob/feature/cdu11-calidad-seguridad/servidor/src/main/java/com/sescam/radiodiagnostico/seguridad/SeguridadHttpHandler.java).
+
+[Código del servicio de auditoría](https://github.com/SheilaCS/ISO2-2026-C201/blob/feature/cdu11-calidad-seguridad/servidor/src/main/java/com/sescam/radiodiagnostico/seguridad/SeguridadServiceImpl.java).
+
+[Código de la interfaz del servicio](https://github.com/SheilaCS/ISO2-2026-C201/blob/feature/cdu11-calidad-seguridad/servidor/src/main/java/com/sescam/radiodiagnostico/seguridad/ISeguridadService.java).
+
+### Operaciones HTTP
+
+| Operación | Método y ruta | Parámetros | Resultado esperado |
+|---|---|---|---|
+| Comprobar servidor | `GET /seguridad` | — | Servidor de auditoría funcionando |
+| Registrar acción | `POST /seguridad/registrar` | `accion`, `detalles` | Acción registrada |
+| Consultar auditoría | `GET /seguridad/logs` | — | Registros de auditoría |
+
+El servidor devuelve respuestas HTTP indicando el resultado de cada operación.
+
+Las peticiones sin acción producen un error 400, las credenciales incorrectas un error 401, los usuarios sin el permiso `CONSULTAR_AUDITORIA` un error 403 y las rutas inexistentes un error 404.
 
 ### Aplicación Cliente
 
-*   **Rama:** `feature/cdu11-calidad-seguridad`
-*   **Paquete:** `com.sescam.radiodiagnostico.cliente.seguridad`
-*   **Pantalla:** `SeguridadGUI`
-*   **Cliente HTTP:** `SeguridadHttpClient`
+- **Paquete:** `com.sescam.radiodiagnostico.cliente.seguridad`.
+- **Pantalla:** `SeguridadGUI`.
+- **Cliente HTTP:** `SeguridadHttpClient`.
 
-La ventana "SESCAM - Gestión de Seguridad y Calidad" tiene los campos Usuario, Rol y Acción, junto con los botones Verificar Permiso y Ver Logs. El cliente envía las peticiones al servidor y muestra los resultados de las validaciones y la auditoría en el área de texto.
+El cliente se ha desarrollado mediante Java Swing.
+
+La ventana "SESCAM - Auditoría de actividades y accesos (CDU11)" dispone de los siguientes campos:
+
+- Usuario y contraseña.
+- Acción a registrar.
+- Detalles.
+
+Las operaciones disponibles son:
+
+1. **Registrar acción:** registra en la auditoría una acción del usuario autenticado.
+2. **Ver auditoría:** muestra todos los registros de auditoría.
+
+La interfaz valida los datos antes de enviarlos al servidor.
+
+Los resultados de las operaciones se muestran en el área de texto situada debajo de los botones.
+
+El cliente HTTP se encarga de construir las peticiones y procesar las respuestas recibidas.
+
+[Código de la pantalla](https://github.com/SheilaCS/ISO2-2026-C201/blob/feature/cdu11-calidad-seguridad/cliente/src/main/java/com/sescam/radiodiagnostico/cliente/seguridad/SeguridadGUI.java).
+
+[Código del cliente HTTP](https://github.com/SheilaCS/ISO2-2026-C201/blob/feature/cdu11-calidad-seguridad/cliente/src/main/java/com/sescam/radiodiagnostico/cliente/seguridad/SeguridadHttpClient.java).
 
 ### Integración
 
-La rama `feature/cdu11-calidad-seguridad` reúne el cliente y el servidor. La integración se incorporará a `develop` mediante el Pull Request correspondiente.
+La Iteración 11 incorpora la funcionalidad de Auditoría de actividades y accesos, desarrollada tanto en la aplicación cliente como en la aplicación servidor.
 
-Para ejecutarla: primero `SeguridadHttpHandler` (método `main`) y después `SeguridadGUI`.
+El código se desarrolló en la rama `feature/cdu11-calidad-seguridad` y se integró en `develop` mediante la [PR #XX](https://github.com/SheilaCS/ISO2-2026-C201/pull/XX).
+
+El módulo de Auditoría utiliza el servicio de autenticación de la Iteración 1 para identificar al usuario y el servicio de roles de la Iteración 10 para obtener su rol y comprobar sus permisos. En esta iteración, el servidor de auditoría utiliza su propia copia en memoria de los roles y permisos; los cambios realizados desde la pantalla de Gestión de roles no se reflejan en él hasta que se aborde la conexión entre servidores en una iteración posterior.
+
+Para ejecutar la aplicación, primero se inicia `SeguridadHttpHandler` (método `main`, puerto 8087) y, después, `SeguridadGUI` para abrir la interfaz gráfica.
+
+Los enlaces al código permiten consultar las clases implementadas en el repositorio y verificar la correspondencia entre la documentación y la implementación.
 
 ---
 
