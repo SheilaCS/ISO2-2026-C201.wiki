@@ -314,10 +314,10 @@ Las pruebas verifican tanto la lógica de auditoría como el control de acceso b
 | Implementación | [Yasmine] | [x] | Código generado y revisado |
 | Pruebas | [Miriam] | [x] | JUnit |
 
-⏱️ **Horas previstas:** 18h  
+⏱️ **Horas previstas:** 18 h (requisitos 2, análisis 2, diseño 4, implementación 6, pruebas 4).  
 💰 **Coste previsto:** 450 € 
-📅 **Duración prevista:** 5 días laborables 
-**Horas reales:** [Poner las horas reales]
-**Duración real:** [Poner los días reales]
+📅 **Duración prevista:** 3 días laborables.
+**Horas reales:** 24h
+**Duración real:** 24h
 
 Planificación completa: [Planificación](https://github.com/SheilaCS/ISO2-2026-C201/wiki/Planificaci%C3%B3n)
