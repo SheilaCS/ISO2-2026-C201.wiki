@@ -47,10 +47,10 @@ Dependencias: esta iteración depende de la Iteración 1 (RF01, CDU1), Iniciar s
 ### Vista estática – Diagrama de clases de análisis
 
 #### Aplicación Servidor
-<!-- Arrastra aquí la imagen cdu10-analisis-servidor.png -->
+<img width="465" height="781" alt="cdu10-analisis-servidor" src="https://github.com/user-attachments/assets/8ba9541d-e0d2-4dfb-bf96-dc75b2ed6044" />
 
 #### Aplicación Cliente
-<!-- Arrastra aquí la imagen cdu10-analisis-cliente.png -->
+<img width="452" height="479" alt="cdu10-analisis-cliente" src="https://github.com/user-attachments/assets/bbb68f28-a2bd-47d3-bdb2-d4e65248e6c3" />
 
 ## Diseño
 
@@ -59,19 +59,19 @@ Dependencias: esta iteración depende de la Iteración 1 (RF01, CDU1), Iniciar s
 ### Vista estática – Diagrama de clases de diseño
 
 #### Aplicación Servidor
-<!-- Arrastra aquí la imagen cdu10-diseno-clases-servidor.png -->
+<img width="1836" height="1342" alt="cdu10-diseno-clases-servidor" src="https://github.com/user-attachments/assets/75f5e439-cb59-4a7d-8bbe-e75e16718209" />
 
 #### Aplicación Cliente
-<!-- Arrastra aquí la imagen cdu10-diseno-clases-cliente.png -->
+<img width="1534" height="1095" alt="cdu10-diseno-clases-cliente" src="https://github.com/user-attachments/assets/b799fa20-05ee-4c77-bf96-3c495aeb3cc6" />
 
 ### Vista dinámica – Diagrama de secuencia de diseño
 
 Para cambiar rol:
 #### Aplicación Servidor
-<!-- Arrastra aquí la imagen cdu10-secuencia-servidor-cambiar-rol.png -->
+<img width="1405" height="1484" alt="cdu10-secuencia-servidor-cambiar-rol" src="https://github.com/user-attachments/assets/005d4917-bac9-4f0b-88fe-5d3391caf4a2" />
 
 #### Aplicación Cliente
-<!-- Arrastra aquí la imagen cdu10-secuencia-cliente-cambiar-rol.png -->
+<img width="1345" height="1127" alt="cdu10-secuencia-cliente-cambiar-rol" src="https://github.com/user-attachments/assets/2b3b42b4-e5ea-46d5-907c-aff021570f30" />
 
 ## Implementación
 
