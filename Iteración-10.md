@@ -36,9 +36,9 @@ Dependencias: esta iteración depende de la Iteración 1 (RF01, CDU1), Iniciar s
 👤 **Realizado por:** Tomás Rodríguez Bordallo
 
 ### Análisis textual del caso de uso
-<img width="1686" height="448" alt="image" src="https://github.com/user-attachments/assets/a3ea8478-3fa0-424e-958f-6a0f0bf10558" />
+<img width="100%" alt="image" src="https://github.com/user-attachments/assets/a3ea8478-3fa0-424e-958f-6a0f0bf10558" />
 
-<img width="1841" height="411" alt="image" src="https://github.com/user-attachments/assets/3ce2c516-4f0b-47d7-ab99-e47491970a5c" />
+<img width="100%" alt="image" src="https://github.com/user-attachments/assets/3ce2c516-4f0b-47d7-ab99-e47491970a5c" />
 
 ## Análisis
 
@@ -47,10 +47,10 @@ Dependencias: esta iteración depende de la Iteración 1 (RF01, CDU1), Iniciar s
 ### Vista estática – Diagrama de clases de análisis
 
 #### Aplicación Servidor
-<img width="465" height="781" alt="cdu10-analisis-servidor" src="https://github.com/user-attachments/assets/8ba9541d-e0d2-4dfb-bf96-dc75b2ed6044" />
+<img width="465" alt="cdu10-analisis-servidor" src="https://github.com/user-attachments/assets/8ba9541d-e0d2-4dfb-bf96-dc75b2ed6044" />
 
 #### Aplicación Cliente
-<img width="452" height="479" alt="cdu10-analisis-cliente" src="https://github.com/user-attachments/assets/bbb68f28-a2bd-47d3-bdb2-d4e65248e6c3" />
+<img width="452" alt="cdu10-analisis-cliente" src="https://github.com/user-attachments/assets/bbb68f28-a2bd-47d3-bdb2-d4e65248e6c3" />
 
 ## Diseño
 
@@ -59,19 +59,19 @@ Dependencias: esta iteración depende de la Iteración 1 (RF01, CDU1), Iniciar s
 ### Vista estática – Diagrama de clases de diseño
 
 #### Aplicación Servidor
-<img width="1836" height="1342" alt="cdu10-diseno-clases-servidor" src="https://github.com/user-attachments/assets/75f5e439-cb59-4a7d-8bbe-e75e16718209" />
+<img width="100%" alt="cdu10-diseno-clases-servidor" src="https://github.com/user-attachments/assets/75f5e439-cb59-4a7d-8bbe-e75e16718209" />
 
 #### Aplicación Cliente
-<img width="1534" height="1095" alt="cdu10-diseno-clases-cliente" src="https://github.com/user-attachments/assets/b799fa20-05ee-4c77-bf96-3c495aeb3cc6" />
+<img width="100%" alt="cdu10-diseno-clases-cliente" src="https://github.com/user-attachments/assets/b799fa20-05ee-4c77-bf96-3c495aeb3cc6" />
 
 ### Vista dinámica – Diagrama de secuencia de diseño
 
 Para cambiar rol:
 #### Aplicación Servidor
-<img width="1405" height="1484" alt="cdu10-secuencia-servidor-cambiar-rol" src="https://github.com/user-attachments/assets/005d4917-bac9-4f0b-88fe-5d3391caf4a2" />
+<img width="100%" alt="cdu10-secuencia-servidor-cambiar-rol" src="https://github.com/user-attachments/assets/005d4917-bac9-4f0b-88fe-5d3391caf4a2" />
 
 #### Aplicación Cliente
-<img width="1345" height="1127" alt="cdu10-secuencia-cliente-cambiar-rol" src="https://github.com/user-attachments/assets/2b3b42b4-e5ea-46d5-907c-aff021570f30" />
+<img width="100%" alt="cdu10-secuencia-cliente-cambiar-rol" src="https://github.com/user-attachments/assets/2b3b42b4-e5ea-46d5-907c-aff021570f30" />
 
 ## Implementación
 
@@ -289,7 +289,6 @@ Las siguientes tablas resumen los escenarios de prueba.
 | Arranque | Clase válida | Ejecutar método `main` | Interfaz iniciada |
 
 
-### Resultados JUnit
 
 ### Resultados JUnit
 
@@ -299,11 +298,11 @@ Se han superado 52 pruebas automatizadas, sin fallos, errores ni pruebas omitida
 
 **Servidor (34 pruebas):**
 
-<img width="1438" height="313" alt="image" src="https://github.com/user-attachments/assets/f2095954-9b1d-46c1-b965-aae20b5376f1" />
+<img width="100%" alt="image" src="https://github.com/user-attachments/assets/f2095954-9b1d-46c1-b965-aae20b5376f1" />
 
 **Cliente (18 pruebas):**
 
-<img width="1455" height="372" alt="image" src="https://github.com/user-attachments/assets/826bf606-3bd4-490f-978a-fa6cdd8a2b15" />
+<img width="100%" alt="image" src="https://github.com/user-attachments/assets/826bf606-3bd4-490f-978a-fa6cdd8a2b15" />
 
 ### Comprobaciones manuales
 
