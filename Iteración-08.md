@@ -125,145 +125,131 @@ Para ejecutarla: primero `InformeHttpHandler` (método `main`) y después `Infor
 Para verificar el correcto funcionamiento del módulo de Informes se han desarrollado y ejecutado pruebas unitarias e integración tanto en el cliente como en el servidor.
 
 ### Diseño de casos de prueba
+#### Servidor – InformeServiceImplTest
 
-Casos diseñados utilizando clases de equivalencia, valores límite y conjetura de errores. No se prueban getters, setters ni aspectos puramente visuales de Swing, sino el comportamiento funcional del sistema.
+| Nº | Técnica | Caso de prueba | Resultado esperado |
+|----|----------|----------------|-------------------|
+| 1 | Clase válida | Crear informe correctamente | Informe creado y almacenado |
+| 2 | Clase no válida | Médico nulo | Excepción lanzada |
+| 3 | Clase no válida | ID de paciente inválido | Excepción lanzada |
+| 4 | Clase no válida | ID de prueba inválido | Excepción lanzada |
+| 5 | Clase no válida | Tipo de prueba vacío | Excepción lanzada |
+| 6 | Clase no válida | Contenido vacío | Excepción lanzada |
+| 7 | Clase no válida | Referencia de imagen vacía | Excepción lanzada |
+| 8 | Valor límite | Lista de imágenes vacía | Informe creado correctamente |
+| 9 | Clase válida | Consultar informe existente | Informe recuperado |
+| 10 | Clase no válida | Consultar informe inexistente | Optional vacío |
+| 11 | Clase válida | Consultar informes de un paciente | Lista de informes recuperada |
+| 12 | Clase válida | Paciente sin informes | Lista vacía |
 
-**Servidor — `InformeServiceImplTest`**
+#### Servidor – InformeHttpHandlerTest
 
-| Nº | Técnica | Operación y datos | Resultado esperado |
-|---:|---|---|---|
-| 1 | Clase válida | Generar informe con rol TECNICO | Informe generado |
-| 2 | Clase válida | Generar informe con rol ADMIN | Informe generado |
-| 3 | Conjetura de errores | Rol en minúsculas | Informe generado |
-| 4 | Conjetura de errores | Rol con espacios | Informe generado |
-| 5 | Clase no válida | Rol nulo | Rechazado |
-| 6 | Clase no válida | Rol distinto de TECNICO o ADMIN | Rechazado |
-| 7 | Valor límite | ID de equipo igual a 0 | Rechazado |
-| 8 | Clase no válida | ID de equipo negativo | Rechazado |
-| 9 | Dato nulo | Descripción nula | Rechazado |
-| 10 | Clase no válida | Descripción vacía | Rechazado |
-| 11 | Clase no válida | Descripción formada solo por espacios | Rechazado |
-| 12 | Clase no válida | Fecha con formato incorrecto | Rechazado |
-| 13 | Clase no válida | Fecha vacía | Rechazado |
-| 14 | Clase válida | Consultar informe existente | Informe recuperado |
-| 15 | Conjetura de errores | Consultar con rol en minúsculas | Informe recuperado |
-| 16 | Clase no válida | Consultar con rol inválido | Error de seguridad |
-| 17 | Dato nulo | Consultar con rol nulo | Error de seguridad |
-| 18 | Clase no válida | Consultar con ID negativo | Error de validación |
-| 19 | Valor límite | Consultar con ID igual a 0 | Error de validación |
+| Nº | Técnica | Caso de prueba | Resultado esperado |
+|----|----------|----------------|-------------------|
+| 1 | Clase válida | Comprobar funcionamiento del servidor | HTTP 200 |
+| 2 | Clase no válida | Ruta inexistente | HTTP 404 |
+| 3 | Clase no válida | Petición sin autenticación | HTTP 401 |
+| 4 | Clase no válida | Petición sin permiso REGISTRAR_REALIZACION | HTTP 403 |
+| 5 | Clase válida | Crear informe correctamente | HTTP 201 |
+| 6 | Clase no válida | Consultar informe inexistente | HTTP 404 |
+| 7 | Clase válida | Consultar paciente sin informes | HTTP 200 |
+| 8 | Clase no válida | ID de informe no numérico | HTTP 400 |
+| 9 | Clase no válida | ID de paciente no numérico | HTTP 400 |
+| 10 | Clase no válida | Cabecera Basic con Base64 inválido | HTTP 401 |
+| 11 | Clase no válida | Cabecera Basic sin separador ':' | HTTP 401 |
+| 12 | Clase válida | Formateado de informe | Texto generado correctamente |
+| 13 | Clase válida | Creación programática del servidor | Servidor creado |
+| 14 | Clase no válida | Error interno del servicio | HTTP 500 |
 
-**Servidor HTTP — `InformeHttpHandlerTest`**
+#### Cliente – InformeGUITest
 
-| Grupo | Técnica | Casos | Resultado esperado |
-|---|---|---|---|
-| Generar | Clase válida | Datos correctos y rol autorizado | HTTP 200 |
-| Generar | Clase no válida | Rol no permitido | HTTP 403 |
-| Generar | Clase no válida | ID de equipo no numérico | HTTP 403 |
-| Consultar | Clase válida | Consulta correcta | HTTP 200 |
-| Consultar | Clase no válida | ID de informe inválido | HTTP 403 |
-| Consultar | Conjetura de errores | Consulta sin parámetros | HTTP 403 |
-| Rutas | Conjetura de errores | Ruta inexistente | HTTP 404 |
-| Arranque | Clase válida | Método `main` y creación del servidor | Servidor iniciado |
+| Nº | Técnica | Caso de prueba | Resultado esperado |
+|----|----------|----------------|-------------------|
+| 1 | Clase válida | Construcción de la ventana | Ventana creada |
+| 2 | Clase válida | Área de resultados no editable | Campo configurado correctamente |
+| 3 | Clase válida | Existencia de componentes gráficos | Componentes disponibles |
+| 4 | Clase válida | Ejecución del método main | Apertura de la interfaz |
+| 5 | Clase no válida | Credenciales vacías | Error controlado |
+| 6 | Clase no válida | ID de paciente inválido | Error controlado |
+| 7 | Clase no válida | ID de prueba inválido | Error controlado |
+| 8 | Clase no válida | Contenido del informe vacío | Error controlado |
+| 9 | Clase no válida | Referencias de imágenes inválidas | Error controlado |
+| 10 | Clase válida | Mostrar respuesta correcta | Resultado mostrado |
+| 11 | Clase no válida | Mostrar respuesta de error | Error mostrado |
+| 12 | Clase no válida | Error de conexión al consultar informe | Error controlado |
+| 13 | Clase no válida | Error de conexión al consultar informes del paciente | Error controlado |
+| 14 | Clase válida | Creación correcta de informe | Operación ejecutada |
+| 15 | Clase válida | Consulta correcta de informe | Operación ejecutada |
+| 16 | Clase válida | Consulta correcta de informes del paciente | Operación ejecutada |
 
-**Cliente — `ValidacionesInformesTest`**
+#### Cliente – InformesHttpClientTest
 
-| Nº | Técnica | Dato | Resultado esperado |
-|---:|---|---|---|
-| 1 | Clase válida | ID positivo | Válido |
-| 2 | Conjetura de errores | ID con espacios | Válido |
-| 3 | Valor límite | ID igual a 0 | Rechazado |
-| 4 | Clase no válida | ID negativo | Rechazado |
-| 5 | Clase no válida | ID no numérico | Rechazado |
-| 6 | Dato nulo | ID nulo | Rechazado |
-| 7 | Clase válida | Texto correcto | Válido |
-| 8 | Conjetura de errores | Texto con espacios | Válido |
-| 9 | Clase no válida | Texto vacío | Rechazado |
-| 10 | Dato nulo | Texto nulo | Rechazado |
-| 11 | Clase válida | Fecha correcta | Válida |
-| 12 | Clase válida | Fecha bisiesta válida | Válida |
-| 13 | Clase no válida | Fecha imposible | Rechazada |
-| 14 | Clase no válida | Formato incorrecto | Rechazado |
-| 15 | Dato nulo | Fecha nula | Rechazada |
-| 16 | Clase válida | Rol TECNICO | Permitido |
-| 17 | Clase válida | Rol ADMIN | Permitido |
-| 18 | Conjetura de errores | Rol con espacios o minúsculas | Permitido |
-| 19 | Clase no válida | Rol no autorizado | Rechazado |
-| 20 | Dato nulo | Rol nulo | Rechazado |
-
-**Cliente — `InformesHttpClientTest`**
-
-| Nº | Técnica | Caso | Resultado esperado |
-|---:|---|---|---|
-| 1 | Clase válida | Generar informe | Petición POST correcta |
+| Nº | Técnica | Caso de prueba | Resultado esperado |
+|----|----------|----------------|-------------------|
+| 1 | Clase válida | Crear informe | Petición POST correcta |
 | 2 | Clase válida | Consultar informe | Petición GET correcta |
-| 3 | Conjetura de errores | Descripción con espacios | Parámetros codificados |
-| 4 | Conjetura de errores | Caracteres UTF-8 | Codificación correcta |
-| 5 | Conjetura de errores | Rol con espacios | URL codificada |
-| 6 | Clase válida | Constructor normal | Cliente creado |
-| 7 | Clase válida | Constructor parametrizado | Cliente creado |
+| 3 | Clase válida | Consultar informes de paciente | Petición GET correcta |
+| 4 | Clase válida | Constructor por defecto | Cliente creado correctamente |
+| 5 | Clase válida | Constructor parametrizado | Cliente creado correctamente |
+| 6 | Valor límite | Credenciales nulas | Gestión correcta |
+| 7 | Valor límite | Respuesta HTTP 200 | Operación correcta |
+| 8 | Valor límite | Respuesta HTTP 299 | Operación correcta |
+| 9 | Valor límite | Respuesta HTTP 300 | Operación incorrecta |
+| 10 | Clase no válida | Respuesta HTTP 403 | Operación incorrecta |
+| 11 | Conjetura de errores | Parámetros nulos | Petición procesada correctamente |
 
-**Cliente — `InformeGUITest`**
+#### Cliente – ValidacionesInformesTest
 
-| Grupo | Técnica | Casos | Resultado esperado |
-|---|---|---|---|
-| Ventana | Clase válida | Constructor, tamaño y estado inicial | Ventana correcta |
-| Componentes | Clase válida | Área de resultados no editable | Componente configurado |
-| Generar | Clase válida | Informe correcto | Resultado mostrado |
-| Consultar | Clase válida | Consulta correcta | Resultado mostrado |
-| Seguridad | Clase no válida | Rol sin permisos al generar | Mensaje de acceso denegado |
-| Seguridad | Clase no válida | Rol sin permisos al consultar | Mensaje de acceso denegado |
-| Validaciones | Clase no válida | ID de equipo incorrecto | Mensaje de error |
-| Validaciones | Clase no válida | Fecha incorrecta | Mensaje de error |
-| Validaciones | Clase no válida | Descripción vacía | Mensaje de error |
-| Validaciones | Clase no válida | ID de informe incorrecto | Mensaje de error |
-| Comunicación | Conjetura de errores | Error de conexión al generar | Mensaje de conexión |
-| Comunicación | Conjetura de errores | Error de conexión al consultar | Mensaje de conexión |
-| Datos | Conjetura de errores | Valores con espacios | Datos recortados correctamente |
-| Arranque | Clase válida | Método `main` | Ventana iniciada |
-| Errores | Clase válida | Visualización de diálogos de error | Diálogo mostrado |
-
+| Nº | Técnica | Caso de prueba | Resultado esperado |
+|----|----------|----------------|-------------------|
+| 1 | Clase válida | ID válido | true |
+| 2 | Valor límite | ID cero | false |
+| 3 | Clase no válida | ID negativo | false |
+| 4 | Clase no válida | ID no numérico | false |
+| 5 | Clase no válida | ID nulo | false |
+| 6 | Clase válida | Texto válido | true |
+| 7 | Clase no válida | Texto vacío | false |
+| 8 | Clase no válida | Texto nulo | false |
+| 9 | Clase válida | Imágenes vacías | true |
+| 10 | Clase válida | Imágenes nulas | true |
+| 11 | Clase válida | Lista de imágenes válida | true |
+| 12 | Clase no válida | Referencia de imagen vacía | false |
 
 ## Resultados en JUnit
 
 ### Cliente
-Se ejecutaron satisfactoriamente las siguientes clases de prueba:
-- InformeGUITest (15 pruebas)
-- InformesHttpClientTest (7 pruebas)
-- ValidacionesInformesTest (26 pruebas)
 
-Total de pruebas ejecutadas en el cliente: 48 pruebas.
+| Clase | Cobertura de instrucciones | Cobertura de ramas |
+|---------|---------|---------|
+| InformeGUI | 95 % | 90 % |
+| InformesHttpClient | 100 % | 100 % |
+| ValidacionesInformes | 100 % | 100 % |
 
-<img width="1412" height="132" alt="image" src="https://github.com/user-attachments/assets/b690572f-f06b-4268-b0f7-d992fc0276df" />
+- InformeGUITest: 16 pruebas
+- InformesHttpClientTest: 11 pruebas
+- ValidacionesInformesTest: 12 pruebas
+
+**Total cliente: 39 pruebas**
+
+<img width="1408" height="135" alt="image" src="https://github.com/user-attachments/assets/26171144-ed98-4bd7-a16c-bbc180d73d78" />
+<img width="1333" height="226" alt="image" src="https://github.com/user-attachments/assets/b9084f16-9d3f-4c7e-a5aa-5b6c2ffc6b9b" />
+
 
 ### Servidor
-Se ejecutaron satisfactoriamente las siguientes clases de prueba:
-- InformeHttpHandlerTest (8 pruebas)
-- InformeServiceImplTest (19 pruebas)
 
-Total de pruebas ejecutadas en el servidor: 27 pruebas.
+| Clase | Cobertura de instrucciones | Cobertura de ramas |
+|---------|---------|---------|
+| InformeHttpHandler | 92 % | 84 % |
+| InformeServiceImpl | 99 % | 95 % |
+| Informe | 100 % | N/A |
 
-<img width="1317" height="202" alt="image" src="https://github.com/user-attachments/assets/adb923c0-2127-4c8f-85ed-4bc84309e28e" />
+- InformeHttpHandlerTest: 14 pruebas
+- InformeServiceImplTest: 12 pruebas
 
-Todos los test se han superado con éxito.
+**Total servidor: 26 pruebas**
 
-<img width="760" height="355" alt="image" src="https://github.com/user-attachments/assets/c753db65-0148-4a5e-b7ff-4faee397da81" />
-
-
-### Comprobaciones realizadas
-
-La validación del CDU08 se ha realizado principalmente mediante pruebas automatizadas desarrolladas con JUnit y ejecutadas mediante Maven (`mvn test`).
-
-Además de la ejecución automática de los casos de prueba, se revisaron manualmente los resultados obtenidos en los informes JaCoCo para comprobar que:
-
-- Todas las clases del cliente (`InformeGUI`, `InformesHttpClient` y `ValidacionesInformes`) eran ejecutadas durante las pruebas.
-- Todas las clases del servidor (`InformeHttpHandler` e `InformeServiceImpl`) eran ejecutadas durante las pruebas.
-- Se cubrían tanto escenarios correctos como escenarios de error.
-- Se ejercitaban las validaciones de identificadores, fechas, descripciones y roles.
-- Se comprobaba el comportamiento ante accesos no autorizados.
-- Se verificaba la comunicación cliente-servidor mediante peticiones HTTP simuladas.
-- Los métodos principales del módulo quedaban cubiertos y sin errores de ejecución.
-
-La ejecución de los tests finalizó satisfactoriamente, sin fallos ni errores, obteniéndose además una alta cobertura de código mediante JaCoCo.
+<img width="1323" height="113" alt="image" src="https://github.com/user-attachments/assets/aab3a00b-a535-4b92-8d91-ab923a63d99d" />
+<img width="1302" height="220" alt="image" src="https://github.com/user-attachments/assets/616618ef-0f50-4860-816f-ab3bfd1ccaf7" />
 
 ---
 
