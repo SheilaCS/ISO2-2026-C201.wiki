@@ -215,27 +215,15 @@ La tabla agrupa varios tests relacionados bajo el mismo escenario funcional. En 
 
 ### Servidor
 
-Se ejecutaron satisfactoriamente las siguientes clases de prueba:
+<img width="1376" height="95" alt="image" src="https://github.com/user-attachments/assets/536a1056-4ec1-49b4-a9ef-db3fa1c49e67" />
+<img width="1272" height="257" alt="image" src="https://github.com/user-attachments/assets/e7985c55-ab7e-4784-92ad-5ef6a639a74d" />
 
-- SolicitudHttpHandlerTest (5 pruebas)
-- SolicitudServiceImplTest (15 pruebas)
-
-Total de pruebas ejecutadas en el servidor: 20 pruebas.
-
-<img width="1363" height="90" alt="image" src="https://github.com/user-attachments/assets/0081ef40-3ef7-4b58-902e-a882934d8bf9" />
 
 
 ### Cliente
 
-Se ejecutaron satisfactoriamente las siguientes clases de prueba:
-
-- SolicitudGUITest (17 pruebas)
-- SolicitudHttpClientTest (5 pruebas)
-- ValidacionesSolicitudesTest (22 pruebas)
-
-Total de pruebas ejecutadas en el cliente: 44 pruebas.
-
-<img width="1437" height="152" alt="image" src="https://github.com/user-attachments/assets/419bcc4d-b00b-4e00-8983-57e29e091b12" />
+<img width="1441" height="145" alt="image" src="https://github.com/user-attachments/assets/691fc894-7480-4040-867d-888fb33f200b" />
+<img width="1340" height="231" alt="image" src="https://github.com/user-attachments/assets/b9aadc72-ee8f-40a8-a0cb-bb8d4d499480" />
 
 
 ---
