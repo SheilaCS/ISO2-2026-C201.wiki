@@ -121,101 +121,147 @@ Para ejecutarla: primero `ParametroHttpHandler` (método `main`) y después `Par
 
 ### Diseño de casos de prueba
 
-Casos diseñados utilizando clases de equivalencia, valores límite y conjetura de errores. No se prueban getters ni setters, sino el comportamiento funcional del sistema.
+#### Cliente – ParametroGUITest
 
-**Servidor — `ParametroServiceImplTest`**
+| Nº | Técnica | Caso de prueba | Resultado esperado |
+|----|----------|----------------|-------------------|
+| 1 | Clase válida | Creación de la ventana con cliente simulado | Ventana creada correctamente |
+| 2 | Clase válida | Creación de la ventana con constructor por defecto | Ventana creada correctamente |
+| 3 | Clase válida | Área de resultados no editable | Área configurada como solo lectura |
+| 4 | Clase válida | Guardar parámetro correctamente | Resultado mostrado correctamente |
+| 5 | Clase válida | Consultar parámetro correctamente | Resultado mostrado correctamente |
+| 6 | Clase válida | Listar parámetros de una categoría | Resultado mostrado correctamente |
+| 7 | Clase válida | Comprobación de las categorías disponibles | Categorías cargadas correctamente |
+| 8 | Clase no válida | Usuario vacío | Solicitud de credenciales |
+| 9 | Clase no válida | Contraseña vacía | Solicitud de credenciales |
+| 10 | Clase no válida | Clave de parámetro vacía al guardar | Mensaje de validación mostrado |
+| 11 | Clase no válida | Valor vacío al guardar | Mensaje de validación mostrado |
+| 12 | Clase no válida | Clave vacía al consultar | Mensaje de validación mostrado |
+| 13 | Conjetura de errores | Error HTTP al guardar | Mensaje de error mostrado |
+| 14 | Conjetura de errores | Error HTTP al consultar | Mensaje de error mostrado |
+| 15 | Conjetura de errores | Error HTTP al listar | Mensaje de error mostrado |
+| 16 | Conjetura de errores | Error de conexión al guardar | Mensaje de conexión mostrado |
+| 17 | Conjetura de errores | Error de conexión al consultar | Mensaje de conexión mostrado |
+| 18 | Conjetura de errores | Error de conexión al listar | Mensaje de conexión mostrado |
+| 19 | Clase válida | Mostrar diálogo original de error | Diálogo mostrado correctamente |
+| 20 | Clase válida | Ejecución del método main | Apertura correcta de la interfaz |
 
-| Nº | Técnica | Operación y datos | Resultado esperado |
-|---:|---|---|---|
-| 1 | Clase válida | Guardar parámetro válido | Parámetro almacenado |
-| 2 | Clase válida | Recuperar parámetro existente | Valor recuperado |
-| 3 | Clase no válida | Consultar parámetro inexistente | "No encontrado" |
-| 4 | Clase no válida | Guardar con clave nula | No se almacena |
-| 5 | Clase no válida | Guardar con valor nulo | No se almacena |
-| 6 | Clase no válida | Guardar con clave y valor nulos | No se almacena |
-| 7 | Conjetura de errores | Sobrescribir parámetro existente | Nuevo valor almacenado |
+#### Cliente – ParametrosHttpClientTest
 
-**Servidor HTTP — `ParametroHttpHandlerTest`**
+| Nº | Técnica | Caso de prueba | Resultado esperado |
+|----|----------|----------------|-------------------|
+| 1 | Clase válida | Constructor por defecto | Cliente creado correctamente |
+| 2 | Clase válida | Constructor parametrizado | Cliente creado correctamente |
+| 3 | Clase válida | Guardar parámetro mediante POST | Petición enviada correctamente |
+| 4 | Clase válida | Consultar parámetro mediante GET | Petición enviada correctamente |
+| 5 | Clase válida | Listar parámetros mediante GET | Petición enviada correctamente |
+| 6 | Valor límite | Credenciales nulas | Gestión correcta de valores nulos |
+| 7 | Clase válida | Envío de cabecera Authorization | Cabecera generada correctamente |
+| 8 | Clase válida | Respuesta HTTP 200 | Operación correcta |
+| 9 | Valor límite | Respuesta HTTP 299 | Operación correcta |
+| 10 | Valor límite | Respuesta HTTP 300 | Operación incorrecta |
+| 11 | Clase no válida | Respuesta HTTP 404 | Operación incorrecta |
+| 12 | Valor límite | Codificación de espacios en parámetros | Espacios convertidos a %20 |
 
-| Grupo | Técnica | Casos | Resultado esperado |
-|---|---|---|---|
-| Guardar | Clase válida | Parámetro correcto | HTTP 200 |
-| Consultar | Clase válida | Consulta correcta | HTTP 200 |
-| Consultar | Clase no válida | Consulta sin clave | Respuesta controlada |
-| Rutas | Conjetura de errores | Ruta inexistente | HTTP 404 |
-| Parámetros | Conjetura de errores | Parámetros con espacios o codificados | Procesamiento correcto |
+#### Cliente – ValidacionesParametrosTest
 
-**Cliente — `ValidacionesParametrosTest`**
+| Nº | Técnica | Caso de prueba | Resultado esperado |
+|----|----------|----------------|-------------------|
+| 1 | Clase válida | Texto válido | Validación correcta |
+| 2 | Clase no válida | Texto nulo | Validación rechazada |
+| 3 | Clase no válida | Texto vacío | Validación rechazada |
+| 4 | Clase no válida | Texto formado solo por espacios | Validación rechazada |
+| 5 | Clase válida | Categoría TIPO_PRUEBA | Validación correcta |
+| 6 | Clase válida | Categoría PRIORIDAD | Validación correcta |
+| 7 | Clase válida | Categoría en minúsculas | Validación correcta |
+| 8 | Clase no válida | Categoría vacía | Validación rechazada |
+| 9 | Clase no válida | Categoría nula | Validación rechazada |
+| 10 | Clase no válida | Categoría inexistente | Validación rechazada |
 
-| Nº | Técnica | Dato | Resultado esperado |
-|---:|---|---|---|
-| 1 | Clase válida | Texto válido | Aceptado |
-| 2 | Clase válida | Texto con espacios alrededor | Aceptado |
-| 3 | Clase no válida | Texto vacío | Rechazado |
-| 4 | Clase no válida | Texto formado solo por espacios | Rechazado |
-| 5 | Dato nulo | Texto nulo | Rechazado |
-| 6 | Clase válida | Número positivo | Aceptado |
-| 7 | Valor límite | Número igual a 0 | Aceptado |
-| 8 | Conjetura de errores | Número con espacios | Aceptado |
-| 9 | Clase no válida | Número negativo | Rechazado |
-| 10 | Clase no válida | Texto no numérico | Rechazado |
-| 11 | Clase no válida | Cadena vacía | Rechazado |
-| 12 | Clase no válida | Solo espacios | Rechazado |
-| 13 | Dato nulo | Valor nulo | Rechazado |
+#### Servidor – ParametroServiceImplTest
 
-**Cliente — `ParametrosHttpClientTest`**
+| Nº | Técnica | Caso de prueba | Resultado esperado |
+|----|----------|----------------|-------------------|
+| 1 | Clase válida | Guardar parámetro correctamente | Parámetro almacenado |
+| 2 | Clase válida | Actualizar parámetro existente | Valor actualizado |
+| 3 | Clase válida | Obtener parámetro existente | Valor recuperado correctamente |
+| 4 | Clase no válida | Categoría nula al guardar | Excepción lanzada |
+| 5 | Clase no válida | Clave nula | Excepción lanzada |
+| 6 | Clase no válida | Clave vacía | Excepción lanzada |
+| 7 | Clase no válida | Valor nulo | Excepción lanzada |
+| 8 | Clase no válida | Valor vacío | Excepción lanzada |
+| 9 | Clase válida | Obtener parámetro inexistente | Optional vacío |
+| 10 | Clase válida | Obtener parámetro con categoría nula | Optional vacío |
+| 11 | Clase válida | Obtener parámetro con clave vacía | Optional vacío |
+| 12 | Clase válida | Listar categoría vacía | Lista vacía |
+| 13 | Clase válida | Listar parámetros ordenados | Lista ordenada por clave |
 
-| Nº | Técnica | Caso | Resultado esperado |
-|---:|---|---|---|
-| 1 | Clase válida | Guardar parámetro | Petición POST correcta |
-| 2 | Clase válida | Consultar parámetro | Petición GET correcta |
-| 3 | Conjetura de errores | Clave y valor con espacios | Parámetros codificados |
-| 4 | Conjetura de errores | Caracteres especiales UTF-8 | Parámetros codificados |
-| 5 | Conjetura de errores | Consulta con espacios | URL generada correctamente |
-| 6 | Clase válida | Constructor normal | Cliente creado |
-| 7 | Clase válida | Constructor parametrizado | Cliente creado |
+#### Servidor – ParametroHttpHandlerTest
 
-**Cliente — `ParametroGUITest`**
-
-| Grupo | Técnica | Casos | Resultado esperado |
-|---|---|---|---|
-| Ventana | Clase válida | Creación de ventana y componentes | Ventana correcta |
-| Componentes | Clase válida | Área de resultados no editable | Configuración correcta |
-| Guardar | Clase válida | Parámetro correcto | Resultado mostrado |
-| Consultar | Clase válida | Consulta correcta | Resultado mostrado |
-| Validaciones | Clase no válida | Clave vacía al guardar | Mensaje de error |
-| Validaciones | Clase no válida | Clave vacía al consultar | Mensaje de error |
-| Comunicación | Conjetura de errores | Error de conexión al guardar | Mensaje de conexión |
-| Comunicación | Conjetura de errores | Error de conexión al consultar | Mensaje de conexión |
-| Datos | Conjetura de errores | Valores con espacios | Datos normalizados |
-| Persistencia visual | Conjetura de errores | Error tras operación válida | Resultado anterior conservado |
-| Errores | Clase válida | Diálogo de error | Correctamente mostrado |
-| Arranque | Clase válida | Método `main` | Ventana iniciada |
-| Constructores | Clase válida | Constructor normal y parametrizado | Correctos |
+| Nº | Técnica | Caso de prueba | Resultado esperado |
+|----|----------|----------------|-------------------|
+| 1 | Clase válida | Comprobación de servidor activo | HTTP 200 |
+| 2 | Clase no válida | Ruta inexistente | HTTP 404 |
+| 3 | Clase no válida | Petición sin autenticación | HTTP 401 |
+| 4 | Clase no válida | Usuario sin permiso CONFIGURAR_PARAMETROS | HTTP 403 |
+| 5 | Clase válida | Guardar parámetro correctamente | HTTP 200 |
+| 6 | Clase no válida | Error de validación al guardar | HTTP 400 |
+| 7 | Clase válida | Consultar parámetro existente | HTTP 200 |
+| 8 | Clase no válida | Consultar parámetro inexistente | HTTP 404 |
+| 9 | Clase válida | Listar parámetros de una categoría | HTTP 200 |
+| 10 | Clase válida | Listar categoría sin parámetros | HTTP 200 |
 
 ### Resultados JUnit
+---
 #### Servidor
+Para la validación del servidor del CDU5 se desarrollaron **23 pruebas automatizadas**:
 
-Se ejecutaron correctamente las siguientes clases de prueba:
+- ParametroHttpHandlerTest: **10 pruebas**.
+- ParametroServiceImplTest: **13 pruebas**.
 
-- ParametroHttpHandlerTest (5 pruebas)
-- ParametroServiceImplTest (7 pruebas)
+Todas las pruebas finalizaron correctamente, sin errores ni fallos.
 
-Total servidor: 12 pruebas ejecutadas, sin errores ni fallos.
+La cobertura obtenida fue:
 
-<img width="1343" height="92" alt="image" src="https://github.com/user-attachments/assets/80a87b87-b9f5-4441-b50d-ae6a24d01f5f" />
+| Clase | Cobertura de instrucciones | Cobertura de ramas |
+|---------|---------|---------|
+| ParametroHttpHandler | 82 % | 81 % |
+| ParametroServiceImpl | 100 % | 100 % |
+| CategoriaParametro | 100 % | N/A |
+
+La cobertura global del paquete `com.sescam.radiodiagnostico.parametros` alcanzó el **85 % de instrucciones** y el **85 % de ramas**.
+
+Las pruebas verifican la gestión completa de la configuración de parámetros del sistema, incluyendo almacenamiento y actualización de parámetros, consultas, listados por categoría, autenticación HTTP Basic, control de permisos, validación de datos de entrada y gestión de errores de servicio.
+
+<img width="1367" height="97" alt="image" src="https://github.com/user-attachments/assets/fc771974-c271-44e9-98d8-bac66ea866f8" />
+<img width="1287" height="231" alt="image" src="https://github.com/user-attachments/assets/67001d31-c36f-4c36-9dd0-18101da021dc" />
+
 
 #### Cliente
+Para la validación del cliente del CDU5 se desarrollaron **42 pruebas automatizadas**:
 
-Se ejecutaron correctamente las siguientes clases de prueba:
+- ParametroGUITest: **20 pruebas**.
+- ParametrosHttpClientTest: **12 pruebas**.
+- ValidacionesParametrosTest: **10 pruebas**.
 
-- ParametroGUITest (13 pruebas)
-- ParametrosHttpClientTest (7 pruebas)
-- ValidacionesParametrosTest (13 pruebas)
+Todas las pruebas finalizaron correctamente, sin errores ni fallos.
 
-Total cliente: 33 pruebas ejecutadas, sin errores ni fallos.
+La cobertura obtenida fue:
 
-<img width="1435" height="137" alt="image" src="https://github.com/user-attachments/assets/a5a29368-d719-4652-aa76-0f08f583483e" />
+| Clase | Cobertura de instrucciones | Cobertura de ramas |
+|---------|---------|---------|
+| ParametroGUI | 97 % | 92 % |
+| ParametrosHttpClient | 98 % | 87 % |
+| ValidacionesParametros | 100 % | 100 % |
+| ParametrosHttpClient.Respuesta | 100 % | 75 % |
+
+La cobertura global del paquete `com.sescam.radiodiagnostico.cliente.parametros` alcanzó el **97 % de instrucciones** y el **91 % de ramas**.
+
+Las pruebas validan la interfaz gráfica de configuración de parámetros, la comunicación HTTP con el servidor y las validaciones de entrada realizadas en el cliente, incluyendo escenarios válidos, situaciones límite y condiciones de error.
+
+<img width="1440" height="132" alt="image" src="https://github.com/user-attachments/assets/26dd536e-80d6-4397-a5bc-a31d1c5dce06" />
+<img width="1366" height="253" alt="image" src="https://github.com/user-attachments/assets/3dd2d8b3-5334-41e7-b136-5ca724b11e37" />
+
 
 ---
 
