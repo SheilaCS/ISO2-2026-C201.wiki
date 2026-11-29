@@ -37,11 +37,11 @@ El requisito funcional RF09 se realiza mediante el caso de uso **Crear y consult
 
 ### Aplicación Servidor
 
-<img width="560" height="381" alt="image" src="https://github.com/user-attachments/assets/b4685932-5be1-48cf-94f3-a14e8fab23fd" />
+<img width="443" height="283" alt="image" src="https://github.com/user-attachments/assets/e2f0dd62-8bc0-4b9d-9fda-84a38c92adfd" />
 
 ### Aplicación Cliente
 
-<img width="597" height="382" alt="image" src="https://github.com/user-attachments/assets/b165ad3c-fa8a-4dec-a1f8-e25d8f68db3e" />
+<img width="353" height="167" alt="image" src="https://github.com/user-attachments/assets/90db3c4e-0e1c-45ff-b984-da1d7c3c0664" />
 
 ---
 
@@ -53,21 +53,21 @@ El requisito funcional RF09 se realiza mediante el caso de uso **Crear y consult
 
 ### Aplicación Servidor
 
-<img width="590" height="352" alt="image" src="https://github.com/user-attachments/assets/e0b8749d-db8e-41d7-8d24-3623fd1d3ea7" />
+<img width="829" height="302" alt="image" src="https://github.com/user-attachments/assets/0e7a9de8-46c1-45d4-aa0a-d789672145e5" />
 
 ### Aplicación Cliente
 
-<img width="686" height="332" alt="image" src="https://github.com/user-attachments/assets/7080fa5e-be44-4f03-9a53-27ddd5ad5293" />
+<img width="764" height="281" alt="image" src="https://github.com/user-attachments/assets/51a249e9-ba8e-43f7-ab6d-b504063e61a7" />
 
 **Vista dinámica – Diagrama de secuencia de diseño**
 
 ### Aplicación Servidor
 
-<img width="717" height="311" alt="image" src="https://github.com/user-attachments/assets/8542a8e8-50e4-4047-a4ea-0e00948048c5" />
+<img width="578" height="382" alt="image" src="https://github.com/user-attachments/assets/e4199234-051f-41a7-a9c9-8f074f4c4f25" />
 
 ### Aplicación Cliente
 
-<img width="395" height="265" alt="image" src="https://github.com/user-attachments/assets/6408b374-3a75-47a4-9d84-d9b7da87d3e1" />
+<img width="522" height="367" alt="image" src="https://github.com/user-attachments/assets/51f5d714-5eb5-4622-bdf4-dc831b598d5c" />
 
 ---
 
