@@ -39,11 +39,11 @@ El requisito funcional **RF17** se realiza mediante el caso de uso **CDU5 – Co
 
 ### Aplicación Servidor
 
-<img width="50%" height="179" alt="image" src="https://github.com/user-attachments/assets/d79c5fee-bb12-4a7e-9148-dd7f929ecead" />
+<img width="536" height="352" alt="image" src="https://github.com/user-attachments/assets/140e2045-1561-45c1-b096-a1fdc673907a" />
 
 ### Aplicación Cliente
 
-<img width="50%" height="182" alt="image" src="https://github.com/user-attachments/assets/7a7b971a-e6de-4d3e-a5e1-36d9eb6a07a3" />
+<img width="351" height="164" alt="image" src="https://github.com/user-attachments/assets/34dff7fb-b621-40d2-83be-8be853aeb363" />
 
 ---
 
@@ -55,21 +55,21 @@ El requisito funcional **RF17** se realiza mediante el caso de uso **CDU5 – Co
 
 ### Aplicación Servidor
 
-<img width="80%" height="365" alt="image" src="https://github.com/user-attachments/assets/728148cd-6e78-4af1-8540-db12b1704fd4" />
+<img width="810" height="382" alt="image" src="https://github.com/user-attachments/assets/898d8e44-886c-45bb-b908-b3ea79d87f0e" />
 
 ### Aplicación Cliente
 
-<img width="80%" height="325" alt="image" src="https://github.com/user-attachments/assets/5707ecb1-1871-4400-8f9d-21d4f4bd8b48" />
+<img width="827" height="325" alt="image" src="https://github.com/user-attachments/assets/fe362dc4-2437-41f9-886f-78350a9e1992" />
 
 **Vista dinámica – Diagrama de secuencia de diseño**
 
 ### Aplicación Servidor
 
-<img width="410" height="385" alt="image" src="https://github.com/user-attachments/assets/67fce971-f276-4a58-a3e8-ce23fb92f631" />
+<img width="612" height="324" alt="image" src="https://github.com/user-attachments/assets/f67d5e9c-11a3-467b-872f-3f221ad0ef8f" />
 
 ### Aplicación Cliente
 
-<img width="512" height="250" alt="image" src="https://github.com/user-attachments/assets/f4567690-18a5-471c-a7d7-903ccd76fc6e" />
+<img width="545" height="370" alt="image" src="https://github.com/user-attachments/assets/fc93c84c-703d-4f49-9a61-9c6757406ac3" />
 
 ---
 
