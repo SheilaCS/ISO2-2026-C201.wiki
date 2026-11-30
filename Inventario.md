@@ -1,6 +1,8 @@
 # 📦 Inventario de elementos de configuración
 
 > Inventario de la línea base. Se actualiza al cerrar cada iteración y antes de cada auditoría de configuración. Estado a **23/11/2026**, rama `develop`.
+>
+> **Actualización a 30/11/2026**, con la versión **v1.0.0** liberada. Las tablas de cada apartado conservan el estado del 23/11; las altas y cambios posteriores figuran en los bloques «Altas y cambios a 30/11/2026».
 
 ## 🎯 Qué recoge
 
@@ -21,6 +23,18 @@ Cada elemento de configuración (CI) lleva un identificador, su ubicación, la i
 | CI-09 | Documento de trabajo teórico | `ISOFT2-26‑27-ET.01-C201.pdf` | – | – |
 | CI-10 | Instrucciones del proyecto | `README.md` | – | – |
 
+### Altas y cambios a 30/11/2026
+
+| ID | Elemento | Ubicación | Cambio | Versión a 30/11/2026 |
+|---|---|---|---|---|
+| CI-01 | POM padre | `pom.xml` | Versión liberada | 1.0.0 |
+| CI-02 | Módulo servidor | `servidor/` | Versión liberada | 1.14.0 |
+| CI-03 | Módulo cliente | `cliente/` | Versión liberada | 1.14.0 |
+| CI-38 | Evaluación de calidad (PDF) | `Plantilla_Trabajo_Evaluación_de_Calidad_ISOii_v2_0.pdf` | Alta | – |
+| CI-39 | Auditoría de configuración v1.0.0 (PDF) | `Plantilla_Trabajo_Auditoría_ISOii_v2_0-2.pdf` | Alta | – |
+
+> Tras la liberación, `develop` pasa a `1.1.0-SNAPSHOT` (módulos `1.15.0-SNAPSHOT`) mediante la rama `chore/siguiente-version-snapshot`.
+
 ## 🧩 Paquetes del servidor
 
 Ubicación común: `servidor/src/main/java/com/sescam/radiodiagnostico/`.
@@ -34,6 +48,21 @@ Ubicación común: `servidor/src/main/java/com/sescam/radiodiagnostico/`.
 | CI-15 | `parametros` | CDU5 Configurar parámetros (RF17) | 5 | Integrado |
 | CI-16 | `agendas` | CDU6 Gestionar agendas (RF14) | 6 | Integrado |
 | CI-17 | `miscitas` | CDU9 Gestionar mis citas (RF02) | 9 | Integrado |
+
+### Altas y cambios a 30/11/2026
+
+| ID | Paquete | Caso de uso | Iteración | Estado |
+|---|---|---|---|---|
+| CI-14 | `pacientes` | CDU4 Gestión de pacientes (RF12) | 4 | Integrado (cambio: cliente integrado en la PR #53) |
+| CI-40 | `realizacion` | CDU7 Registrar realización e incidencias (RF10) | 7 | Integrado |
+| CI-41 | `informes` | CDU8 Crear y consultar informes e imágenes (RF09) | 8 | Integrado |
+| CI-42 | `roles` | CDU10 Gestionar roles y permisos (RF18) | 10 | Integrado |
+| CI-43 | `seguridad` | CDU11 Auditoría de actividades y accesos (RF19) | 11 | Integrado |
+| CI-44 | `historial` | CDU12 Historial de pruebas (RF04) | 12 | Integrado |
+| CI-45 | `notificaciones` | CDU13 Notificaciones y recordatorios (RF03) | 13 | Integrado |
+| CI-46 | `estadosolicitudes` | CDU14 Consultar el estado de solicitudes y agendas (RF08) | 14 | Integrado |
+| CI-47 | `listasespera` | CDU15 Listas de espera y huecos (RF15) | 15 | Integrado |
+| CI-48 | `encuestas` | CDU18 Comunicar incidencias y responder encuestas (RF05) | 18 | Integrado |
 
 ## 🖥️ Paquetes del cliente
 
@@ -49,6 +78,21 @@ Ubicación común: `cliente/src/main/java/com/sescam/radiodiagnostico/cliente/`.
 | CI-23 | `miscitas` | CDU9 | 9 | Integrado |
 | CI-24 | `pacientes` | CDU4 | 4 | Pendiente de integrar |
 
+### Altas y cambios a 30/11/2026
+
+| ID | Paquete | Caso de uso | Iteración | Estado |
+|---|---|---|---|---|
+| CI-24 | `pacientes` | CDU4 | 4 | Integrado (cambio: PR #53) |
+| CI-49 | `realizacion` | CDU7 | 7 | Integrado |
+| CI-50 | `informes` | CDU8 | 8 | Integrado |
+| CI-51 | `roles` | CDU10 | 10 | Integrado |
+| CI-52 | `seguridad` | CDU11 | 11 | Integrado |
+| CI-53 | `historial` | CDU12 | 12 | Integrado |
+| CI-54 | `notificaciones` | CDU13 | 13 | Integrado |
+| CI-55 | `estadosolicitudes` | CDU14 | 14 | Integrado |
+| CI-56 | `listaespera` | CDU15 | 15 | Integrado |
+| CI-57 | `encuestas` | CDU18 | 18 | Integrado |
+
 ## 🧪 Pruebas
 
 Las pruebas están en `src/test/java` de cada módulo, en el mismo paquete que la clase probada.
@@ -58,6 +102,15 @@ Las pruebas están en `src/test/java` de cada módulo, en el mismo paquete que l
 | CI-25 | Pruebas del servidor | `servidor/src/test/java/` | JUnit Jupiter 6.1.3, Surefire 3.5.6 |
 | CI-26 | Pruebas del cliente | `cliente/src/test/java/` | JUnit Jupiter, ejecución con `xvfb-run` en integración continua |
 | CI-27 | Informes de cobertura | `*/target/site/jacoco/` (no versionado) | JaCoCo, mínimo 75 % |
+
+### Altas y cambios a 30/11/2026
+
+Resultado de `mvn clean verify` sobre `release/1.0.0`:
+
+| ID | Elemento | Pruebas | Fallos | Errores | Omitidas | Cobertura (instrucciones / ramas) |
+|---|---|---:|---:|---:|---:|---|
+| CI-25 | Pruebas del servidor | 827 | 0 | 0 | 0 | 97 % / 93 % |
+| CI-26 | Pruebas del cliente | 641 | 0 | 0 | 0 | 98 % / 94 % |
 
 ## 📚 Documentación en la wiki
 
@@ -74,6 +127,14 @@ Las pruebas están en `src/test/java` de cada módulo, en el mismo paquete que l
 | CI-36 | Iteraciones 1 a 6, 8 y 9 | Documentación de cada iteración |
 | CI-37 | Liberaciones | Versiones publicadas |
 
+### Altas y cambios a 30/11/2026
+
+| ID | Página | Contenido |
+|---|---|---|
+| CI-36 | Iteraciones 7 y 10 a 15 y 18 | Documentación de cada iteración (alta de las iteraciones 7, 10, 11, 12, 13, 14, 15 y 18) |
+| CI-37 | Liberaciones | Versión v1.0.0 (MVP) liberada el 30/11/2026 |
+| CI-29 | Planificación y Actas de reuniones | Tabla de planificación con inicio, fin y versión por iteración; acta del 30/11/2026 |
+
 ## 🔖 Etiquetas y ramas
 
 | Elemento | Estado actual | Previsto |
@@ -83,8 +144,20 @@ Las pruebas están en `src/test/java` de cada módulo, en el mismo paquete que l
 | `v1.0.0` | No creada | Se crea tras la autorización del CCB |
 | `release/1.0.0` | No creada | Se crea desde `develop` |
 
+### Altas y cambios a 30/11/2026
+
+| Elemento | Estado a 30/11/2026 | Detalle |
+|---|---|---|
+| `main` | Con la versión 1.0.0 | Recibió `release/1.0.0` mediante la PR #92 (commit `0bd3421`) |
+| `v1.0.0` | Creada el 30/11/2026 | Etiqueta anotada sobre el commit de fusión de la PR #92 |
+| `release/1.0.0` | Creada y fusionada | Creada desde `develop` y fusionada en `main` mediante la PR #92 |
+| Release de GitHub v1.0.0 | Publicada el 30/11/2026 | Paquetes `servidor-1.14.0.jar` y `cliente-1.14.0.jar` |
+| `main` en `develop` | Fusionado el 30/11/2026 | PR #95 |
+| `chore/siguiente-version-snapshot` | Abierta | `develop` pasa a `1.1.0-SNAPSHOT` (módulos `1.15.0-SNAPSHOT`) |
+
 ## ✍️ Registro de actualizaciones
 
 | Fecha | Cambio | Responsable |
 |---|---|---|
 | 23/11/2026 | Primera versión del inventario sobre `develop`  | Sheila C. |
+| 30/11/2026 | Actualización tras la liberación de la v1.0.0: nuevos paquetes de servidor y cliente (CDU4 a CDU18 integrados), versiones de los POM, pruebas, etiqueta, release y ramas | Sheila C. |
