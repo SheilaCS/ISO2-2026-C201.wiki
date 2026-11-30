@@ -1,6 +1,6 @@
 # ✅ Evaluación de Calidad 
 
-> **Evaluación de calidad de la versión 1.0.0 (MVP).** El informe completo, con los indicadores, la evaluación por iteración, el registro de hallazgos de seguridad y los requisitos no funcionales, está en el documento [Evaluación de calidad v1.0.0 (PDF)](https://github.com/SheilaCS/ISO2-2026-C201/blob/develop/Plantilla_Trabajo_Evaluación_de_Calidad_ISOii_v2_0.pdf
+> **Evaluación de calidad de la versión 1.0.0 (MVP).** El informe completo, con los indicadores, la evaluación por iteración, el registro de hallazgos de seguridad y los requisitos no funcionales, está en el documento [Evaluación de calidad v1.0.0 (PDF)](https://github.com/SheilaCS/ISO2-2026-C201/blob/develop/Plantilla_Trabajo_Evaluación_de_Calidad_ISOii_v2_0.pdf)
 
 ## 📊 Indicadores de seguimiento
 
