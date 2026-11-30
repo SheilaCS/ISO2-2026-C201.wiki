@@ -110,43 +110,45 @@ La iteración final cierra el proyecto el 31 de diciembre.
 
 ### 📋 3.4.4. Seguimiento y planificación de las iteraciones
 
-Para facilitar el seguimiento y control del proyecto, la siguiente tabla recoge las iteraciones del proyecto: la fase del PUD a la que pertenecen, el caso de uso que desarrollan, la fecha de inicio, la fecha de finalización prevista, la fecha de finalización real, la versión de los módulos tras integrar el caso de uso y la release en la que se publica.
+Para facilitar el seguimiento y control del proyecto, la siguiente tabla recoge todas las iteraciones: la fase del PUD a la que pertenecen, el caso de uso que desarrollan, la fecha de inicio, la fecha de finalización prevista, la fecha de finalización real, la versión de los módulos y la release en la que se publica cada caso de uso.
 
-- **Fecha prevista:** es la de la planificación inicial y **no se borra nunca**. La fecha real se escribe al lado, para que se vean las desviaciones.
-- **Fecha real:** es el día en que el caso de uso queda integrado en `develop` mediante su pull request. Si una iteración se desvía, el motivo se recoge en el acta de la reunión y el cambio en `DECISIONS.md`.
-- **Versión del módulo:** cada caso de uso sube la versión *minor* de los módulos `servidor` y `cliente`, siguiendo el orden real de integración en `develop`. El POM padre solo cambia en las releases.
-- **Release:** cada hito del plan de versiones tiene su release, con una etiqueta en `main` y una Release en GitHub, como mínimo al terminar la Elaboración, la Construcción y la Transición. El resto de iteraciones no publican release (—).
+- **Inicio y fin previsto:** son los de la planificación inicial y **no se borran nunca**. La fecha real se escribe al lado, para que se vean las desviaciones.
+- **Fin real:** es el día en que el caso de uso queda integrado en `develop` mediante su pull request. Si una iteración se desvía, el motivo se recoge en el acta de la reunión y el cambio en `DECISIONS.md`.
+- **Versión del módulo:** es la asignada a cada caso de uso en el plan de versiones de los módulos (trabajo teórico 1, apartado 4.5.3 y Tabla 32). Los módulos `servidor` y `cliente` empiezan en 1.0.0 con el CDU1 y suben una versión menor con cada caso de uso, siguiendo el orden de integración previsto en el calendario.
+- **Release:** es la versión del producto (POM padre) en la que se publica el caso de uso, con su etiqueta en `main` y su Release en GitHub. El proceso de cada liberación se detalla en la página [Liberaciones](Liberaciones).
 
 | Iteración | Fase | Caso de uso | Inicio | Fin previsto | Fin real | Versión del módulo | Release |
 |---|---|---|---|---|---|---|---|
-| It0 | Inicio | Plan del proyecto | 02/11 | 06/11 | 06/11 | — | — |
-| It1 | Elaboración | CDU1 · Iniciar sesión (SSO) | 09/11 | 12/11 | 06/11 ¹ | servidor 1.0.0 · cliente 1.0.0 | — |
-| It2 | Elaboración | CDU2 · Solicitar prueba diagnóstica | 09/11 | 13/11 | 28/11 ² | servidor 1.11.0 · cliente 1.11.0 | — |
-| It3 | Elaboración | CDU3 · Gestionar citas | 09/11 | 13/11 | 19/11 | servidor 1.1.0 · cliente 1.1.0 | v0.1.0 · línea base (fin de Elaboración) |
-| It4 | Construcción | CDU4 · Gestión de pacientes | 13/11 | 18/11 | 23/11 | servidor 1.4.0 · cliente 1.4.0 | — |
-| It5 | Construcción | CDU5 · Configurar parámetros | 16/11 | 19/11 | 29/11 ² | servidor 1.12.0 · cliente 1.12.0 | — |
-| It6 | Construcción | CDU6 · Gestionar agendas | 16/11 | 20/11 | 19/11 | servidor 1.2.0 · cliente 1.2.0 | — |
-| It7 | Construcción | CDU7 · Registrar realización e incidencias | 19/11 | 24/11 | 25/11 | servidor 1.5.0 · cliente 1.5.0 | — |
-| It8 | Construcción | CDU8 · Informes e imágenes | 20/11 | 26/11 | 29/11 ² | servidor 1.13.0 · cliente 1.13.0 | v1.0.0 · MVP (CDU1–CDU9) ³ |
-| It9 | Construcción | CDU9 · Gestionar mis citas | 23/11 | 25/11 | 21/11 | servidor 1.3.0 · cliente 1.3.0 | — |
-| It10 | Construcción | CDU10 · Roles y permisos | 25/11 | 30/11 | 28/11 | servidor 1.9.0 · cliente 1.9.0 | — |
-| It11 | Construcción | CDU11 · Auditoría | 27/11 | 02/12 | 28/11 ² | servidor 1.10.0 · cliente 1.10.0 | — |
-| It12 | Construcción | CDU12 · Historial de pruebas | 26/11 | 30/11 | 25/11 | servidor 1.6.0 · cliente 1.6.0 | — |
-| It13 | Construcción | CDU13 · Notificaciones y recordatorios | 01/12 | 04/12 | 30/11 | servidor 1.15.0 · cliente 1.15.0 | — |
-| It14 | Construcción | CDU14 · Estado de solicitudes y agendas | 03/12 | 09/12 | 30/11 | servidor 1.14.0 · cliente 1.14.0 | v1.1.0 (CDU10–CDU15) |
-| It15 | Construcción | CDU15 · Listas de espera y huecos | 01/12 | 07/12 | 26/11 | servidor 1.7.0 · cliente 1.7.0 | — |
-| It16 | Construcción | CDU16 · Prescribir seguimientos | 07/12 | 11/12 | | servidor 1.16.0 · cliente 1.16.0 | — |
-| It17 | Construcción | CDU17 · Consultar seguimiento (paciente) | 10/12 | 11/12 | | servidor 1.17.0 · cliente 1.17.0 | — |
-| It18 | Construcción | CDU18 · Incidencias y encuestas | 09/12 | 11/12 | 26/11 | servidor 1.8.0 · cliente 1.8.0 | — |
-| It19 | Construcción | CDU19 · Estadísticas del médico | 14/12 | 17/12 | | servidor 1.18.0 · cliente 1.18.0 | — |
-| It20 | Construcción | CDU20 · Informes operativos | 14/12 | 17/12 | | servidor 1.19.0 · cliente 1.19.0 | — |
-| It21 | Construcción | CDU21 · Estadísticas globales | 14/12 | 17/12 | | servidor 1.20.0 · cliente 1.20.0 | — |
-| It22 | Construcción | CDU22 · Configurar integraciones | 18/12 | 24/12 | | servidor 1.21.0 · cliente 1.21.0 | v1.2.0 (CDU16–CDU22, fin de Construcción) |
-| Final | Transición | Integración, pruebas de integración, despliegue y manual de usuario | 28/12 | 31/12 | | — | v2.0.0 · entrega final (fin de Transición) |
+| It0 | Inicio | Plan del proyecto, estructura Maven e interfaces | 02/11 | 06/11 | 06/11 | servidor y cliente 1.0.0-SNAPSHOT | — ¹ |
+| It1 | Elaboración | CDU1 · Iniciar sesión (SSO) | 09/11 | 12/11 | 06/11 ² | servidor y cliente 1.0.0 | v1.0.0 (MVP) |
+| It2 | Elaboración | CDU2 · Solicitar prueba diagnóstica | 09/11 | 13/11 | 28/11 ³ | servidor y cliente 1.1.0 | v1.0.0 (MVP) |
+| It3 | Elaboración | CDU3 · Gestionar citas | 09/11 | 13/11 | 19/11 | servidor y cliente 1.2.0 | v1.0.0 (MVP) |
+| It4 | Construcción | CDU4 · Gestión de pacientes | 13/11 | 18/11 | 23/11 | servidor y cliente 1.3.0 | v1.0.0 (MVP) |
+| It5 | Construcción | CDU5 · Configurar parámetros | 16/11 | 19/11 | 29/11 ³ | servidor y cliente 1.4.0 | v1.0.0 (MVP) |
+| It6 | Construcción | CDU6 · Gestionar agendas | 16/11 | 20/11 | 19/11 | servidor y cliente 1.5.0 | v1.0.0 (MVP) |
+| It7 | Construcción | CDU7 · Registrar realización e incidencias | 19/11 | 24/11 | 25/11 | servidor y cliente 1.6.0 | v1.0.0 (MVP) |
+| It8 | Construcción | CDU8 · Informes e imágenes | 20/11 | 26/11 | 29/11 ³ | servidor y cliente 1.8.0 | v1.0.0 (MVP) |
+| It9 | Construcción | CDU9 · Gestionar mis citas | 23/11 | 25/11 | 21/11 | servidor y cliente 1.7.0 | v1.0.0 (MVP) |
+| It10 | Construcción | CDU10 · Roles y permisos | 25/11 | 30/11 | 28/11 | servidor y cliente 1.9.0 | v1.0.0 (MVP) ⁴ |
+| It11 | Construcción | CDU11 · Auditoría | 27/11 | 02/12 | 28/11 ³ | servidor y cliente 1.11.0 | v1.0.0 (MVP) ⁴ |
+| It12 | Construcción | CDU12 · Historial de pruebas | 26/11 | 30/11 | 25/11 | servidor y cliente 1.10.0 | v1.0.0 (MVP) ⁴ |
+| It13 | Construcción | CDU13 · Notificaciones y recordatorios | 01/12 | 04/12 | 30/11 | servidor y cliente 1.12.0 | v1.0.0 (MVP) ⁴ |
+| It14 | Construcción | CDU14 · Estado de solicitudes y agendas | 03/12 | 09/12 | 30/11 | servidor y cliente 1.14.0 | v1.0.0 (MVP) ⁴ |
+| It15 | Construcción | CDU15 · Listas de espera y huecos | 01/12 | 07/12 | 26/11 | servidor y cliente 1.13.0 | v1.0.0 (MVP) ⁴ |
+| It16 | Construcción | CDU16 · Prescribir seguimientos | 07/12 | 11/12 | | servidor y cliente 1.15.0 | v1.1.0 (prevista) ⁶ |
+| It17 | Construcción | CDU17 · Consultar seguimiento (paciente) | 10/12 | 11/12 | | servidor y cliente 1.16.0 | v1.1.0 (prevista) ⁶ |
+| It18 | Construcción | CDU18 · Incidencias y encuestas | 09/12 | 11/12 | 26/11 | servidor y cliente 1.17.0 ⁵ | v1.0.0 (MVP) ⁴ |
+| It19 | Construcción | CDU19 · Estadísticas del médico | 14/12 | 17/12 | | servidor y cliente 1.18.0 | v1.2.0 (prevista) |
+| It20 | Construcción | CDU20 · Informes operativos | 14/12 | 17/12 | | servidor y cliente 1.19.0 | v1.2.0 (prevista) |
+| It21 | Construcción | CDU21 · Estadísticas globales | 14/12 | 17/12 | | servidor y cliente 1.20.0 | v1.2.0 (prevista) |
+| It22 | Construcción | CDU22 · Configurar integraciones | 18/12 | 24/12 | | servidor y cliente 1.21.0 | v1.2.0 (prevista) |
+| Final | Transición | Integración, pruebas de integración, despliegue y manual de usuario | 28/12 | 31/12 | | servidor y cliente 1.21.x | v1.2.1 (solo si hay correcciones) |
 
-¹ El CDU1 se integró en `develop` durante la semana de la iteración 0 (PR #35). Sus pruebas se completaron después: revisión y ampliación el 15/11 (PR #37 y #40) y pruebas de la pantalla el 21/11 (PR #50).
+¹ La línea base v0.1.0 estaba prevista como hito interno de la iteración 0 (Tabla 32). No se etiquetó, porque esa etapa no produce software liberable; la decisión se recoge en la página [Liberaciones](Liberaciones).
 
-² Iteración integrada y corregida después. La fecha real es la de la corrección, que es cuando la iteración cumple su requisito:
+² El CDU1 se integró en `develop` durante la semana de la iteración 0 (PR #35). Sus pruebas se completaron después: revisión y ampliación el 15/11 (PR #37 y #40) y pruebas de la pantalla el 21/11 (PR #50).
+
+³ Iteración integrada y corregida antes de la liberación. La fecha real es la de la corrección, que es cuando el caso de uso cumple su requisito:
 - **It2:** integrada el 24/11 (PR #57) y corregida el 28/11 (PR #82).
 - **It5:** integrada el 24/11 (PR #60) y corregida el 29/11 (PR #83).
 - **It8:** integrada el 24/11 (PR #61), rehecha el 29/11 (PR #84) y con la cobertura de pruebas mejorada el 30/11 (PR #87).
@@ -154,21 +156,25 @@ Para facilitar el seguimiento y control del proyecto, la siguiente tabla recoge 
 
 La corrección y sus motivos se recogen en `DECISIONS.md` y en el acta correspondiente.
 
-³ La release v1.0.0 (MVP) estaba prevista para el 26/11 y sale con retraso. La fecha real de publicación se anotará en la tabla de seguimiento de las releases y el motivo en el acta de la reunión.
+⁴ Los CDU10 a CDU15 y el CDU18, previstos para las versiones 1.1.0 y 1.2.0, ya estaban terminados y aprobados en la fecha de la liberación, por lo que se adelantaron a la v1.0.0 (decisión 4 de la página Liberaciones).
 
-Las versiones de los módulos de las iteraciones 16, 17 y 19 a 22 son las previstas y se confirmarán según el orden real de integración.
+⁵ La v1.0.0 se publicó con los módulos en **1.14.0**, que según la Tabla 32 es la versión del último caso de uso de la v1.1.0 (CDU14). El CDU18, adelantado, se publicó dentro de esa versión, aunque su número previsto en el plan es el 1.17.0.
+
+⁶ El contenido de la v1.1.0 se revisará en la próxima reunión, ya que los casos de uso previstos para ella (CDU10 a CDU15) se publicaron en la v1.0.0. Tras la liberación, `develop` trabaja en `1.1.0-SNAPSHOT` (POM padre) y `1.15.0-SNAPSHOT` (módulos), que corresponde al CDU16.
 
 #### 📅 Seguimiento de las releases
 
 Debido a la incorporación de las actividades adicionales del Plan de Gestión de la Calidad, se ha realizado una revisión del calendario inicial del proyecto.
 
-| Release | Hito | Casos de uso | Fecha prevista inicial | Fecha prevista revisada | Fecha real de publicación |
+| Release | Casos de uso | Versión de los módulos | Fecha prevista inicial | Fecha prevista revisada | Fecha real de publicación |
 |---|---|---|---|---|---|
-| v0.1.0 | Línea base, fin de Elaboración (It3) | CDU1 – CDU3 | 13/11/2026 | — | |
-| v1.0.0 (MVP) | It8 | CDU1 – CDU9 | 26/11/2026 | 30/11/2026 | |
-| v1.1.0 | It14 | CDU10 – CDU15 | 09/12/2026 | 14/12/2026 | |
-| v1.2.0 | It22, fin de Construcción | CDU16 – CDU22 | 24/12/2026 | 05/01/2027 | |
-| v2.0.0 | Iteración final, fin de Transición | Proyecto completo | 31/12/2026 | — | |
+| v0.1.0 | Ninguno (estructura Maven e interfaces) | 1.0.0-SNAPSHOT | 06/11/2026 | — | No etiquetada ¹ |
+| v1.0.0 (MVP) | CDU1 – CDU15 y CDU18 | 1.14.0 | 26/11/2026 | 30/11/2026 | 30/11/2026 ([PR #92](https://github.com/SheilaCS/ISO2-2026-C201/pull/92), etiqueta `v1.0.0`) |
+| v1.1.0 | Pendiente de revisión ⁶ | Desde 1.15.0 | 09/12/2026 | 14/12/2026 | |
+| v1.2.0 | Resto de casos de uso hasta el CDU22 | Hasta 1.21.0 | 24/12/2026 | 05/01/2027 | |
+| v1.2.1 | Correcciones de la iteración final, si las hay | 1.21.x | 31/12/2026 | — | |
+
+La v1.0.0 se publicó con 4 días de retraso respecto a la fecha prevista inicial (26/11), debido a las actividades del Plan de Gestión de la Calidad. Coincide con la fecha prevista revisada. El motivo queda registrado en el acta del 30/11/2026 y en la página [Liberaciones](Liberaciones).
 
 Las fechas de la planificación inicial se conservarán durante todo el desarrollo del proyecto. Las desviaciones, los retrasos y las modificaciones de la planificación se analizarán en las reuniones semanales del equipo y quedarán registrados en las actas correspondientes.
 
