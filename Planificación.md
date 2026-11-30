@@ -77,7 +77,7 @@ Según el calendario, con la dedicación prevista de **15 horas semanales por pe
 
 **📅 Calendario de versiones:**
 
-- **Versión 1.0.0 (MVP):** 26 de noviembre. Incluye los CDU1 a CDU9 y permite completar el flujo clínico principal: iniciar sesión, solicitar una prueba, citarla, realizarla y consultar el resultado.
+- **Versión 1.0.0 (MVP):** 30 de noviembre. Incluye los CDU1 a CDU9 y permite completar el flujo clínico principal: iniciar sesión, solicitar una prueba, citarla, realizarla y consultar el resultado.
 - **Versión 1.1.0:** 9 de diciembre. Incluye los CDU10 a CDU15.
 - **Versión 1.2.0:** 24 de diciembre. Completa los 22 casos de uso.
 - **Cierre del proyecto:** 31 de diciembre, tras la integración, las pruebas de integración, el despliegue y el manual de usuario.
@@ -99,7 +99,9 @@ Para reducir el retraso, se propone aumentar la dedicación de **15 a 20 horas s
 El avance y los posibles cambios se revisarán en las reuniones del equipo y se registrarán en las actas correspondientes.
 
 <p align="center">
-  <img src="https://github.com/user-attachments/assets/53bae77e-075f-455e-8752-b4a7e4cfa8e4" alt="Tabla 27: Calendario del proyecto" width="700">
+  <img src=
+"<img width="455" height="634" alt="Captura de pantalla 2026-11-30 a las 8 50 49" src="https://github.com/user-attachments/assets/e0d5104b-bc32-4ada-b7c2-7d55be51d780" />"
+ alt="Tabla 27: Calendario del proyecto" width="700">
 </p>
 
 ### 🏷️3.4.3. Calendario de versiones
