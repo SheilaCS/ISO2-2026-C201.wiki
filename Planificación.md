@@ -118,22 +118,22 @@ Las fechas previstas se mantienen para identificar las posibles desviaciones res
 |---|---|---|---|---|---|---|
 | It1 | CDU1 – Iniciar sesión (SSO) | 09/11 | 12/11 | | 1.0.0 | v1.0.0 (MVP) |
 | It2 | CDU2 – Solicitar prueba diagnóstica | 09/11 | 13/11 | | 1.1.0 | v1.0.0 (MVP) |
-| It3 | CDU3 – Gestionar citas | 09/11 | 13/11 | | 1.2.0 | v1.0.0 (MVP) |
+| It3 | CDU3 – Gestionar citas | 09/11 | 13/11 |13/11 | 1.2.0 | v1.0.0 (MVP) |
 | It4 | CDU4 – Gestión de pacientes | 13/11 | 18/11 | | 1.3.0 | v1.0.0 (MVP) |
 | It5 | CDU5 – Configurar parámetros | 16/11 | 19/11 | | 1.4.0 | v1.0.0 (MVP) |
-| It6 | CDU6 – Gestionar agendas | 16/11 | 20/11 | | 1.5.0 | v1.0.0 (MVP) |
+| It6 | CDU6 – Gestionar agendas | 16/11 | 20/11 |20/11 | 1.5.0 | v1.0.0 (MVP) |
 | It7 | CDU7 – Registrar realización e incidencias | 19/11 | 24/11 | | 1.6.0 | v1.0.0 (MVP) |
 | It8 | CDU8 – Informes e imágenes | 20/11 | 26/11 | | 1.8.0 | v1.0.0 (MVP) |
-| It9 | CDU9 – Gestionar mis citas | 23/11 | 25/11 | | 1.7.0 | v1.0.0 (MVP) |
+| It9 | CDU9 – Gestionar mis citas | 23/11 | 25/11 | 25/11 | 1.7.0 | v1.0.0 (MVP) |
 | It10 | CDU10 – Roles y permisos | 25/11 | 30/11 | | 1.9.0 | v1.1.0 |
 | It11 | CDU11 – Auditoría | 27/11 | 02/12 | | 1.11.0 | v1.1.0 |
-| It12 | CDU12 – Historial de pruebas | 26/11 | 30/11 | | 1.10.0 | v1.1.0 |
+| It12 | CDU12 – Historial de pruebas | 26/11 | 30/11 | 30/11 | 1.10.0 | v1.1.0 |
 | It13 | CDU13 – Notificaciones y recordatorios | 01/12 | 04/12 | | 1.12.0 | v1.1.0 |
 | It14 | CDU14 – Estado de solicitudes y agendas | 03/12 | 09/12 | | 1.14.0 | v1.1.0 |
-| It15 | CDU15 – Listas de espera y huecos | 01/12 | 07/12 | | 1.13.0 | v1.1.0 |
+| It15 | CDU15 – Listas de espera y huecos | 01/12 | 07/12 | 7/12 | 1.13.0 | v1.1.0 |
 | It16 | CDU16 – Prescribir seguimientos | 07/12 | 11/12 | | 1.15.0 | v1.2.0 |
 | It17 | CDU17 – Consultar seguimiento (paciente) | 10/12 | 11/12 | | 1.16.0 | v1.2.0 |
-| It18 | CDU18 – Incidencias y encuestas | 09/12 | 11/12 | | 1.17.0 | v1.2.0 |
+| It18 | CDU18 – Incidencias y encuestas | 09/12 | 11/12 | 11/12 | 1.17.0 | v1.2.0 |
 | It19 | CDU19 – Estadísticas del médico | 14/12 | 17/12 | | 1.18.0 | v1.2.0 |
 | It20 | CDU20 – Informes operativos | 14/12 | 17/12 | | 1.19.0 | v1.2.0 |
 | It21 | CDU21 – Estadísticas globales | 14/12 | 17/12 | | 1.20.0 | v1.2.0 |
