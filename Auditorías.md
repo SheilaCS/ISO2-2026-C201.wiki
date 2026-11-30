@@ -1,3 +1,6 @@
+# ⚒️ Auditorías
+
+> **Auditoría de la versión 1.0.0 (MVP).** El informe completo, con los indicadores, la evaluación por iteración, el registro de hallazgos de seguridad y los requisitos no funcionales, está en el documento [Evaluación de calidad v1.0.0 (PDF)](https://github.com/SheilaCS/ISO2-2026-C201/blob/5de832bc98442a68cf267f7b071d745643f7b7a6/Plantilla_Trabajo_Evaluacio%CC%81n_de_Calidad_ISOii_v2_0.pdf)
 ## Datos de auditoría
 La auditoría de configuración de la versión 1.0.0 (MVP) se realizó sobre la rama de liberación correspondiente antes de su publicación definitiva. Su objetivo fue verificar que la línea base del proyecto estuviera correctamente preparada para la entrega, comprobando tanto los aspectos funcionales como los elementos de configuración asociados a la versión. La auditoría fue realizada por miembros independientes del equipo de desarrollo, garantizando la objetividad del proceso. La revisión se llevó a cabo tras la autorización del Comité de Control de Cambios (CCB).
 
