@@ -157,7 +157,152 @@ Para ejecutar la aplicación, se inician los servidores de los que depende (`Sol
 👤 **Código de pruebas:** Miriam Gómez
 
 Las pruebas unitarias y de integración se han implementado mediante JUnit y se ejecutan con `mvn clean verify`.
+### Casos de uso de las pruebas
+#### Cliente – EstadoSolicitudesGUITest
 
+| Nº | Técnica | Caso de prueba | Resultado esperado |
+|----|----------|----------------|-------------------|
+| 1 | Clase válida | Construcción de la ventana | La interfaz se crea correctamente |
+| 2 | Clase válida | Área de resultados inicializada | Área no editable |
+| 3 | Clase válida | Creación de componentes gráficos | Todos los componentes existen |
+| 4 | Clase válida | Mostrar respuesta correcta | Resultado mostrado en pantalla |
+| 5 | Clase no válida | Mostrar respuesta de error | Mensaje de error mostrado |
+| 6 | Clase no válida | Consulta de estado sin credenciales | Mensaje de validación mostrado |
+| 7 | Clase no válida | Consulta de estado con ID inválido | Mensaje de validación mostrado |
+| 8 | Clase válida | Consulta de estado correcta | Estado mostrado en pantalla |
+| 9 | Clase no válida | Error de servidor al consultar estado | Mensaje de error mostrado |
+| 10 | Clase no válida | Consulta de agenda con ID inválido | Mensaje de validación mostrado |
+| 11 | Clase válida | Consulta de agenda correcta | Agenda mostrada en pantalla |
+| 12 | Clase no válida | Error de servidor al consultar agenda | Mensaje de error mostrado |
+
+#### Cliente – EstadoSolicitudesHttpClientTest
+
+| Nº | Técnica | Caso de prueba | Resultado esperado |
+|----|----------|----------------|-------------------|
+| 1 | Clase válida | Consulta de estado | Petición GET generada correctamente |
+| 2 | Clase válida | Consulta de agenda | Petición GET generada correctamente |
+| 3 | Clase válida | Constructor por defecto | Cliente creado correctamente |
+| 4 | Clase válida | Constructor parametrizado | Cliente creado correctamente |
+| 5 | Clase válida | Credenciales nulas | No se produce excepción |
+| 6 | Valor límite | Respuesta HTTP 200 | Respuesta considerada correcta |
+| 7 | Valor límite | Respuesta HTTP 299 | Respuesta considerada correcta |
+| 8 | Valor límite | Respuesta HTTP 300 | Respuesta considerada incorrecta |
+| 9 | Clase no válida | Respuesta HTTP 403 | Respuesta considerada incorrecta |
+| 10 | Clase válida | Consulta de estado con autenticación | Cabecera Authorization enviada |
+| 11 | Clase válida | Consulta de agenda con autenticación | Cabecera Authorization enviada |
+
+#### Cliente – ValidacionesEstadoSolicitudesTest
+
+| Nº | Técnica | Caso de prueba | Resultado esperado |
+|----|----------|----------------|-------------------|
+| 1 | Clase válida | Identificador positivo | Validación correcta |
+| 2 | Clase válida | Identificador con espacios | Validación correcta |
+| 3 | Valor límite | Identificador cero | Validación incorrecta |
+| 4 | Clase no válida | Identificador negativo | Validación incorrecta |
+| 5 | Clase no válida | Identificador alfanumérico | Validación incorrecta |
+| 6 | Clase no válida | Identificador nulo | Validación incorrecta |
+| 7 | Clase válida | Texto válido | Validación correcta |
+| 8 | Clase válida | Texto con espacios | Validación correcta |
+| 9 | Clase no válida | Texto vacío | Validación incorrecta |
+| 10 | Clase no válida | Texto formado solo por espacios | Validación incorrecta |
+| 11 | Clase no válida | Texto nulo | Validación incorrecta |
+
+#### Servidor – EstadoSolicitudesHttpServerTest
+
+| Nº | Técnica | Caso de prueba | Resultado esperado |
+|----|----------|----------------|-------------------|
+| 1 | Clase válida | Comprobación del servidor | HTTP 200 |
+| 2 | Clase no válida | Ruta inexistente | HTTP 404 |
+| 3 | Clase no válida | Solicitud sin autenticación | HTTP 401 |
+| 4 | Clase no válida | Usuario sin permiso SOLICITAR_PRUEBAS | HTTP 403 |
+| 5 | Clase válida | Consulta de estado existente | HTTP 200 |
+| 6 | Clase no válida | Consulta de estado inexistente | HTTP 404 |
+| 7 | Clase no válida | ID de solicitud no numérico | HTTP 400 |
+| 8 | Clase válida | Consulta de agenda existente | HTTP 200 |
+| 9 | Clase no válida | ID de médico no numérico | HTTP 400 |
+| 10 | Clase no válida | Cabecera Basic con Base64 inválido | HTTP 401 |
+| 11 | Clase no válida | Cabecera Basic sin separador ':' | HTTP 401 |
+| 12 | Clase no válida | Cabecera Authorization distinta de Basic | HTTP 401 |
+| 13 | Clase no válida | ID de médico igual a cero | HTTP 400 |
+| 14 | Clase no válida | ID de solicitud igual a cero | HTTP 400 |
+| 15 | Clase no válida | Error interno inesperado | HTTP 500 |
+| 16 | Clase no válida | Servicio externo no disponible | HTTP 503 |
+| 17 | Clase válida | Creación programática del servidor | Servidor creado correctamente |
+
+#### Servidor – EstadoSolicitudesServiceImplTest
+
+| Nº | Técnica | Caso de prueba | Resultado esperado |
+|----|----------|----------------|-------------------|
+| 1 | Clase no válida | Constructor con fuentes nulas | Excepción lanzada |
+| 2 | Clase no válida | Solicitud inexistente | Optional vacío |
+| 3 | Clase válida | Estado PENDIENTE_DE_CITA | Estado calculado correctamente |
+| 4 | Clase válida | Estado CITADA | Estado calculado correctamente |
+| 5 | Clase válida | Estado REALIZADA | Estado calculado correctamente |
+| 6 | Clase no válida | Identificador de solicitud igual a cero | Excepción lanzada |
+| 7 | Clase no válida | Identificador de solicitud negativo | Excepción lanzada |
+| 8 | Clase válida | Cita cancelada ignorada | Estado pendiente de cita |
+| 9 | Clase no válida | Identificador de médico inválido | Excepción lanzada |
+| 10 | Clase válida | Consulta de agenda correcta | Agenda recuperada |
+
+#### Servidor – FuentesEstadoHttpTest
+
+| Nº | Técnica | Caso de prueba | Resultado esperado |
+|----|----------|----------------|-------------------|
+| 1 | Clase válida | Constructor por defecto | Objeto creado correctamente |
+| 2 | Clase válida | Constructor parametrizado | Objeto creado correctamente |
+| 3 | Clase válida | Consulta de solicitud existente | Solicitud recuperada |
+| 4 | Clase no válida | Consulta de solicitud inexistente | Optional vacío |
+| 5 | Clase no válida | Respuesta de solicitud mal formada | Excepción lanzada |
+| 6 | Clase válida | Consulta de citas de paciente | Lista de citas recuperada |
+| 7 | Clase válida | Consulta de cita sin solicitud asociada | Lista vacía |
+| 8 | Clase válida | Consulta de realización existente | Realización recuperada |
+| 9 | Clase no válida | Consulta de realización inexistente | Optional vacío |
+| 10 | Clase válida | Consulta de agenda | Agenda recuperada |
+| 11 | Clase no válida | Respuesta HTTP 401 | Excepción lanzada |
+| 12 | Clase no válida | Respuesta HTTP 403 | Excepción lanzada |
+| 13 | Clase no válida | Respuesta HTTP 500 | Excepción lanzada |
+| 14 | Clase no válida | Servidor no disponible | Excepción lanzada |
+| 15 | Clase válida | Grupo encontrado por expresión regular | Valor recuperado |
+| 16 | Clase no válida | Grupo no encontrado por expresión regular | Valor por defecto |
+| 17 | Clase no válida | Formulario mal formado | Mapa vacío |
+
+#### Servidor – ResultadoEstadoTest
+
+| Nº | Técnica | Caso de prueba | Resultado esperado |
+|----|----------|----------------|-------------------|
+| 1 | Clase válida | Texto para estado pendiente | Texto generado correctamente |
+| 2 | Clase válida | Texto con cita asociada | Información de cita incluida |
+| 3 | Clase válida | Texto con realización asociada | Información de realización incluida |
+
+### Cliente
+
+| Clase | Cobertura instrucciones | Cobertura ramas |
+|---------|------------------------|-----------------|
+| EstadoSolicitudesGUI | 91% | 90% |
+| EstadoSolicitudesHttpClient | 100% | 100% |
+| ValidacionesEstadoSolicitudes | 100% | 100% |
+| EstadoSolicitudesHttpClient.Respuesta | 100% | 75% |
+| **Total cliente CDU14** | **94%** | **92%** |
+
+<img width="1442" height="200" alt="image" src="https://github.com/user-attachments/assets/a2321808-128a-48a8-bb10-e5b0283dc23f" />
+<img width="1416" height="242" alt="image" src="https://github.com/user-attachments/assets/d635197e-3339-466b-ad19-2b0d7575f01f" />
+
+### Servidor
+
+| Clase | Cobertura instrucciones | Cobertura ramas |
+|---------|------------------------|-----------------|
+| FuentesEstadoHttp | 97% | 100% |
+| EstadoSolicitudesHttpServer | 99% | 84% |
+| EstadoSolicitudesServiceImpl | 99% | 92% |
+| ResultadoEstado | 100% | 100% |
+| CitaSolicitud | 100% | 100% |
+| EstadoSolicitud | 100% | N/A |
+| SolicitudConsultada | 100% | N/A |
+| RealizacionSolicitud | 100% | N/A |
+| **Total servidor CDU14** | **98%** | **90%** |
+
+<img width="1442" height="235" alt="image" src="https://github.com/user-attachments/assets/9ecb2009-e640-4490-87a0-519d9a8e6186" />
+<img width="1382" height="336" alt="image" src="https://github.com/user-attachments/assets/1bf9cb63-4ce0-4ab8-acf0-a33988ddd5f0" />
 
 ---
 
