@@ -28,7 +28,7 @@ Esta página recoge las versiones liberadas del sistema, su contenido, las decis
 | Versión del POM padre | 1.0.0 |
 | Versión de los módulos `servidor` y `cliente` | 1.14.0 |
 | Paquetes publicados | `servidor-1.14.0.jar` y `cliente-1.14.0.jar` |
-| Auditoría de configuración | [Documento de auditorías](https://github.com/SheilaCS/ISO2-2026-C201/blob/ecb70d5b79cbad37f0aa556644937af738f5bd38/Plantilla_Trabajo_Auditori%CC%81a_ISOii_v2_0-2.pdf) |
+| Auditoría de configuración | [Documento de auditorías](https://github.com/SheilaCS/ISO2-2026-C201/blob/d5ef1f087351ff4654ae829e0e76fa624cb6b40e/Plantilla_Trabajo_Auditori%CC%81a_ISOii_v2_0-2.pdf) |
 | Autorización del CCB | Acta del 30/11/2026 |
 
 ### Contenido de la versión
@@ -97,12 +97,12 @@ Un posible uso de `0.1.0` habría sido etiquetar el cierre de la iteración 0 (l
 
 ### Discrepancias detectadas y resueltas
 
-Las discrepancias de la preparación de la versión (cliente del CDU4, CDU7 y CDU8 pendientes, versiones de POM, etiquetas, versión de Java, wiki, revisiones y `DECISIONS.md`) se recogen con su resolución en el [documento de auditorías](https://github.com/SheilaCS/ISO2-2026-C201/blob/ecb70d5b79cbad37f0aa556644937af738f5bd38/Plantilla_Trabajo_Auditori%CC%81a_ISOii_v2_0-2.pdf).
+Las discrepancias de la preparación de la versión (cliente del CDU4, CDU7 y CDU8 pendientes, versiones de POM, etiquetas, versión de Java, wiki, revisiones y `DECISIONS.md`) se recogen con su resolución en el [documento de auditorías](https://github.com/SheilaCS/ISO2-2026-C201/blob/d5ef1f087351ff4654ae829e0e76fa624cb6b40e/Plantilla_Trabajo_Auditori%CC%81a_ISOii_v2_0-2.pdf).
 
 ### Trazabilidad
 
 - [Pull Request #92: release/1.0.0 a main](https://github.com/SheilaCS/ISO2-2026-C201/pull/92)
-- [Auditoría de configuración de la v1.0.0](https://github.com/SheilaCS/ISO2-2026-C201/blob/ecb70d5b79cbad37f0aa556644937af738f5bd38/Plantilla_Trabajo_Auditori%CC%81a_ISOii_v2_0-2.pdf)
+- [Auditoría de configuración de la v1.0.0](https://github.com/SheilaCS/ISO2-2026-C201/blob/d5ef1f087351ff4654ae829e0e76fa624cb6b40e/Plantilla_Trabajo_Auditori%CC%81a_ISOii_v2_0-2.pdf)
 - [Planificación](Planificación)
 - [Inventario](Inventario)
 
