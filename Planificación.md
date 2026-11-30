@@ -98,11 +98,9 @@ Para reducir el retraso, se propone aumentar la dedicación de **15 a 20 horas s
 
 El avance y los posibles cambios se revisarán en las reuniones del equipo y se registrarán en las actas correspondientes.
 
-<p align="center">
-  <img src=
-"<img width="455" height="634" alt="Captura de pantalla 2026-11-30 a las 8 50 49" src="https://github.com/user-attachments/assets/e0d5104b-bc32-4ada-b7c2-7d55be51d780" />"
- alt="Tabla 27: Calendario del proyecto" width="700">
-</p>
+<img width="455" height="634" alt="Captura de pantalla 2026-11-30 a las 8 50 49" src="https://github.com/user-attachments/assets/5eb52e5e-b981-4e1e-8741-c27ef3cea59d" />
+
+
 
 ### 🏷️3.4.3. Calendario de versiones
 
