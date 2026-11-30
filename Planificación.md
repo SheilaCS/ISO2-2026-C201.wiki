@@ -130,7 +130,7 @@ Las fechas previstas se mantienen para identificar las posibles desviaciones res
 | It12 | CDU12 – Historial de pruebas | 26/11 | 30/11 | 30/11 | 1.10.0 | v1.1.0 |
 | It13 | CDU13 – Notificaciones y recordatorios | 01/12 | 04/12 | | 1.12.0 | v1.1.0 |
 | It14 | CDU14 – Estado de solicitudes y agendas | 03/12 | 09/12 | | 1.14.0 | v1.1.0 |
-| It15 | CDU15 – Listas de espera y huecos | 01/12 | 07/12 | 7/12 | 1.13.0 | v1.1.0 |
+| It15 | CDU15 – Listas de espera y huecos | 01/12 | 07/12 | 07/12 | 1.13.0 | v1.1.0 |
 | It16 | CDU16 – Prescribir seguimientos | 07/12 | 11/12 | | 1.15.0 | v1.2.0 |
 | It17 | CDU17 – Consultar seguimiento (paciente) | 10/12 | 11/12 | | 1.16.0 | v1.2.0 |
 | It18 | CDU18 – Incidencias y encuestas | 09/12 | 11/12 | 11/12 | 1.17.0 | v1.2.0 |
