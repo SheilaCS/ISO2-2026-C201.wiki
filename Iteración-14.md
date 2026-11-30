@@ -274,6 +274,7 @@ Las pruebas unitarias y de integración se han implementado mediante JUnit y se 
 | 2 | Clase válida | Texto con cita asociada | Información de cita incluida |
 | 3 | Clase válida | Texto con realización asociada | Información de realización incluida |
 
+## Resultados de JUnit
 ### Cliente
 
 | Clase | Cobertura instrucciones | Cobertura ramas |
