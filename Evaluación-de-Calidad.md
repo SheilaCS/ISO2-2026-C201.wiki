@@ -1,5 +1,5 @@
 
-## Indicadores de seguimiento
+## 📊 Indicadores de seguimiento
 
 Para evaluar el cumplimiento de los objetivos de calidad definidos para el proyecto se utilizaron los siguientes indicadores:
 
@@ -17,7 +17,7 @@ Estos indicadores no pretenden ser una métrica exhaustiva de la calidad del pro
 
 Al tratarse de un proyecto académico, la evaluación se apoya en una combinación de pruebas automatizadas, revisiones manuales y comprobaciones documentadas.
 
-### Actividades de evaluación
+### 🎯 Actividades de evaluación
 
 La evaluación de los requisitos no funcionales se apoyó en distintas actividades realizadas durante el desarrollo:
 
@@ -31,11 +31,11 @@ La evaluación de los requisitos no funcionales se apoyó en distintas actividad
 - Revisión de mantenibilidad. 
 - Revisión de compatibilidad.
 
-## Relación entre evaluación y requisitos no funcionales
+## ✅ Relación entre evaluación y requisitos no funcionales
 
 Con el objetivo de garantizar la trazabilidad entre los requisitos no funcionales y las actividades de evaluación realizadas, cada requisito se ha asociado con al menos un mecanismo de comprobación.
 
-### Requisitos de seguridad
+### 🛡️ Requisitos de seguridad
 
 | RNF | Actividad de evaluación | Momento |
 |------|-------------------------|----------|
@@ -46,14 +46,14 @@ Con el objetivo de garantizar la trazabilidad entre los requisitos no funcionale
 | RNF-SEG-05 | Pruebas de acceso no autorizado (de modificación) y revisión por Pull Request | Iteraciones con datos clínicos, cada Pull Request sobre casos de uso clínicos y evaluación final |
 | RNF-SEG-06 | Revisión de auditoría | Evaluación final |
 
-### Requisitos de comunicación e interoperabilidad
+### 🔗 Requisitos de comunicación e interoperabilidad
 
 | RNF | Actividad de evaluación | Momento |
 |------|-------------------------|----------|
 | RNF-COM-01 a RNF-COM-05 | Revisión de interfaces y pruebas de integración | Cada Pull Request sobre CDU1, CDU8 y CDU22 y evaluación final |
 | RNF-COM-06 | Revisión de interfaces y revisión de compatibilidad | Pull Request de CDU8 y CDU22 y evaluación final |
 
-### Requisitos de mantenibilidad
+### 🧩 Requisitos de mantenibilidad
 
 | RNF | Actividad de evaluación | Momento |
 |------|-------------------------|----------|
@@ -65,7 +65,7 @@ Con el objetivo de garantizar la trazabilidad entre los requisitos no funcionale
 | RNF-MAN-06 | Revisión de mantenibilidad | Evaluación final |
 | RNF-MAN-07 | Pruebas de integración | Evaluación final |
 
-## Conclusiones
+## 📝 Conclusiones
 
 Todos los requisitos no funcionales definidos cuentan con al menos una actividad de evaluación asociada.
 
