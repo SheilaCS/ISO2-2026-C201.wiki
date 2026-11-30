@@ -27,11 +27,11 @@ Aunque se han planificado **22 casos de uso**, no todos estarán terminados ante
 
 El proyecto se divide en **tres versiones**:
 
-- **🔄 Versión 1.0.0 (MVP) – 26 de noviembre:** incluye 9 casos de uso: inicio de sesión (RF01), gestión de pacientes (RF12), configuración de parámetros (RF17), gestión de agendas (RF14), solicitud de pruebas (RF06), gestión de citas (RF13), realización de pruebas (RF10), informes e imágenes (RF09) y gestión de citas del paciente (RF02).
+- **🔄 Versión 1.0.0 (MVP) – 26 de noviembre:** incluye 9 casos de uso: inicio de sesión (RF01), gestión de pacientes (RF12), configuración de parámetros (RF17), gestión de agendas (RF14), solicitud de pruebas (RF06), gestión de citas (RF13), realización de pruebas (RF10), informes e imágenes (RF09) y gestión de citas del paciente (RF02). Sin embargo, teniendo en cuenta los criterios de calidad que hemos seleccionado, hemos recalculado el calendario, planificando nuestra primera versión al 30 de noviembre. 
 
-- **⚙️ Versión 1.1.0 – 9 de diciembre:** incorpora roles y permisos (RF18), auditoría (RF19), historial de pruebas (RF04), notificaciones (RF03), consulta del estado de solicitudes (RF08) y listas de espera (RF15).
+- **⚙️ Versión 1.1.0 – 9 de diciembre:** incorpora roles y permisos (RF18), auditoría (RF19), historial de pruebas (RF04), notificaciones (RF03), consulta del estado de solicitudes (RF08) y listas de espera (RF15). Lo mismo que sucede con la anterior versión, tenemos está versión el 14 de diciembre.
 
-- **📊 Versión 1.2.0 – 24 de diciembre:** añade seguimientos periódicos (RF07 y RF22), incidencias y encuestas (RF05), estadísticas e informes (RF11, RF16 y RF21) y configuración de integraciones (RF20).
+- **📊 Versión 1.2.0 – 24 de diciembre:** añade seguimientos periódicos (RF07 y RF22), incidencias y encuestas (RF05), estadísticas e informes (RF11, RF16 y RF21) y configuración de integraciones (RF20). Finalmente, nuestra última versión acabaría el 5 de enero pero, dado la fecha de entrega, intentaremos acabar todo para antes de 15 de diciembre, sin seguir del todo la planificación, para poder finalizar antes de lo previsto. 
 
 Aunque la **seguridad es una prioridad**, la gestión de roles y permisos y la auditoría no se incluyen en el MVP. Como solución temporal, se utilizan cuatro roles predefinidos (paciente, médico, administrativo y administrador), incorporando estas funcionalidades al inicio de la segunda versión.
 
