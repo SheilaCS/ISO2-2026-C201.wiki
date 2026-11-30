@@ -110,50 +110,71 @@ La iteración final cierra el proyecto el 31 de diciembre.
 
 ### 📋 3.4.4. Seguimiento y planificación de las iteraciones
 
-Con el objetivo de facilitar el seguimiento y control del proyecto, se recoge en la siguiente tabla la planificación de las 22 iteraciones, indicando el caso de uso asociado, la fecha de inicio, la fecha de finalización prevista, la fecha de finalización real, la versión de los módulos y la release correspondiente.
+Para facilitar el seguimiento y control del proyecto, la siguiente tabla recoge las iteraciones del proyecto: la fase del PUD a la que pertenecen, el caso de uso que desarrollan, la fecha de inicio, la fecha de finalización prevista, la fecha de finalización real, la versión de los módulos tras integrar el caso de uso y la release en la que se publica.
 
-Las fechas previstas se mantienen para identificar las posibles desviaciones respecto a la planificación inicial. Las fechas reales se actualizarán conforme finalicen las iteraciones y las versiones de los módulos se asignarán siguiendo el orden de integración de los casos de uso en la rama `develop`.
+- **Fecha prevista:** es la de la planificación inicial y **no se borra nunca**. La fecha real se escribe al lado, para que se vean las desviaciones.
+- **Fecha real:** es el día en que el caso de uso queda integrado en `develop` mediante su pull request. Si una iteración se desvía, el motivo se recoge en el acta de la reunión y el cambio en `DECISIONS.md`.
+- **Versión del módulo:** cada caso de uso sube la versión *minor* de los módulos `servidor` y `cliente`, siguiendo el orden real de integración en `develop`. El POM padre solo cambia en las releases.
+- **Release:** cada hito del plan de versiones tiene su release, con una etiqueta en `main` y una Release en GitHub, como mínimo al terminar la Elaboración, la Construcción y la Transición. El resto de iteraciones no publican release (—).
 
-| Iteración | Casos de uso | Inicio previsto | Fin previsto | Fin real | Versión del módulo prevista | Release prevista |
-|---|---|---|---|---|---|---|
-| It1 | CDU1 – Iniciar sesión (SSO) | 09/11 | 12/11 | | 1.0.0 | v1.0.0 (MVP) |
-| It2 | CDU2 – Solicitar prueba diagnóstica | 09/11 | 13/11 | | 1.1.0 | v1.0.0 (MVP) |
-| It3 | CDU3 – Gestionar citas | 09/11 | 13/11 |13/11 | 1.2.0 | v1.0.0 (MVP) |
-| It4 | CDU4 – Gestión de pacientes | 13/11 | 18/11 | | 1.3.0 | v1.0.0 (MVP) |
-| It5 | CDU5 – Configurar parámetros | 16/11 | 19/11 | | 1.4.0 | v1.0.0 (MVP) |
-| It6 | CDU6 – Gestionar agendas | 16/11 | 20/11 |20/11 | 1.5.0 | v1.0.0 (MVP) |
-| It7 | CDU7 – Registrar realización e incidencias | 19/11 | 24/11 | | 1.6.0 | v1.0.0 (MVP) |
-| It8 | CDU8 – Informes e imágenes | 20/11 | 26/11 | | 1.8.0 | v1.0.0 (MVP) |
-| It9 | CDU9 – Gestionar mis citas | 23/11 | 25/11 | 25/11 | 1.7.0 | v1.0.0 (MVP) |
-| It10 | CDU10 – Roles y permisos | 25/11 | 30/11 | | 1.9.0 | v1.1.0 |
-| It11 | CDU11 – Auditoría | 27/11 | 02/12 | | 1.11.0 | v1.1.0 |
-| It12 | CDU12 – Historial de pruebas | 26/11 | 30/11 | 30/11 | 1.10.0 | v1.1.0 |
-| It13 | CDU13 – Notificaciones y recordatorios | 01/12 | 04/12 | | 1.12.0 | v1.1.0 |
-| It14 | CDU14 – Estado de solicitudes y agendas | 03/12 | 09/12 | | 1.14.0 | v1.1.0 |
-| It15 | CDU15 – Listas de espera y huecos | 01/12 | 07/12 | 07/12 | 1.13.0 | v1.1.0 |
-| It16 | CDU16 – Prescribir seguimientos | 07/12 | 11/12 | | 1.15.0 | v1.2.0 |
-| It17 | CDU17 – Consultar seguimiento (paciente) | 10/12 | 11/12 | | 1.16.0 | v1.2.0 |
-| It18 | CDU18 – Incidencias y encuestas | 09/12 | 11/12 | 11/12 | 1.17.0 | v1.2.0 |
-| It19 | CDU19 – Estadísticas del médico | 14/12 | 17/12 | | 1.18.0 | v1.2.0 |
-| It20 | CDU20 – Informes operativos | 14/12 | 17/12 | | 1.19.0 | v1.2.0 |
-| It21 | CDU21 – Estadísticas globales | 14/12 | 17/12 | | 1.20.0 | v1.2.0 |
-| It22 | CDU22 – Configurar integraciones | 18/12 | 24/12 | | 1.21.0 | v1.2.0 |
+| Iteración | Fase | Caso de uso | Inicio | Fin previsto | Fin real | Versión del módulo | Release |
+|---|---|---|---|---|---|---|---|
+| It0 | Inicio | Plan del proyecto | 02/11 | 06/11 | 06/11 | — | — |
+| It1 | Elaboración | CDU1 · Iniciar sesión (SSO) | 09/11 | 12/11 | 06/11 ¹ | servidor 1.0.0 · cliente 1.0.0 | — |
+| It2 | Elaboración | CDU2 · Solicitar prueba diagnóstica | 09/11 | 13/11 | 28/11 ² | servidor 1.11.0 · cliente 1.11.0 | — |
+| It3 | Elaboración | CDU3 · Gestionar citas | 09/11 | 13/11 | 19/11 | servidor 1.1.0 · cliente 1.1.0 | v0.1.0 · línea base (fin de Elaboración) |
+| It4 | Construcción | CDU4 · Gestión de pacientes | 13/11 | 18/11 | 23/11 | servidor 1.4.0 · cliente 1.4.0 | — |
+| It5 | Construcción | CDU5 · Configurar parámetros | 16/11 | 19/11 | 29/11 ² | servidor 1.12.0 · cliente 1.12.0 | — |
+| It6 | Construcción | CDU6 · Gestionar agendas | 16/11 | 20/11 | 19/11 | servidor 1.2.0 · cliente 1.2.0 | — |
+| It7 | Construcción | CDU7 · Registrar realización e incidencias | 19/11 | 24/11 | 25/11 | servidor 1.5.0 · cliente 1.5.0 | — |
+| It8 | Construcción | CDU8 · Informes e imágenes | 20/11 | 26/11 | 29/11 ² | servidor 1.13.0 · cliente 1.13.0 | v1.0.0 · MVP (CDU1–CDU9) ³ |
+| It9 | Construcción | CDU9 · Gestionar mis citas | 23/11 | 25/11 | 21/11 | servidor 1.3.0 · cliente 1.3.0 | — |
+| It10 | Construcción | CDU10 · Roles y permisos | 25/11 | 30/11 | 28/11 | servidor 1.9.0 · cliente 1.9.0 | — |
+| It11 | Construcción | CDU11 · Auditoría | 27/11 | 02/12 | 28/11 ² | servidor 1.10.0 · cliente 1.10.0 | — |
+| It12 | Construcción | CDU12 · Historial de pruebas | 26/11 | 30/11 | 25/11 | servidor 1.6.0 · cliente 1.6.0 | — |
+| It13 | Construcción | CDU13 · Notificaciones y recordatorios | 01/12 | 04/12 | 30/11 | servidor 1.15.0 · cliente 1.15.0 | — |
+| It14 | Construcción | CDU14 · Estado de solicitudes y agendas | 03/12 | 09/12 | 30/11 | servidor 1.14.0 · cliente 1.14.0 | v1.1.0 (CDU10–CDU15) |
+| It15 | Construcción | CDU15 · Listas de espera y huecos | 01/12 | 07/12 | 26/11 | servidor 1.7.0 · cliente 1.7.0 | — |
+| It16 | Construcción | CDU16 · Prescribir seguimientos | 07/12 | 11/12 | | servidor 1.16.0 · cliente 1.16.0 | — |
+| It17 | Construcción | CDU17 · Consultar seguimiento (paciente) | 10/12 | 11/12 | | servidor 1.17.0 · cliente 1.17.0 | — |
+| It18 | Construcción | CDU18 · Incidencias y encuestas | 09/12 | 11/12 | 26/11 | servidor 1.8.0 · cliente 1.8.0 | — |
+| It19 | Construcción | CDU19 · Estadísticas del médico | 14/12 | 17/12 | | servidor 1.18.0 · cliente 1.18.0 | — |
+| It20 | Construcción | CDU20 · Informes operativos | 14/12 | 17/12 | | servidor 1.19.0 · cliente 1.19.0 | — |
+| It21 | Construcción | CDU21 · Estadísticas globales | 14/12 | 17/12 | | servidor 1.20.0 · cliente 1.20.0 | — |
+| It22 | Construcción | CDU22 · Configurar integraciones | 18/12 | 24/12 | | servidor 1.21.0 · cliente 1.21.0 | v1.2.0 (CDU16–CDU22, fin de Construcción) |
+| Final | Transición | Integración, pruebas de integración, despliegue y manual de usuario | 28/12 | 31/12 | | — | v2.0.0 · entrega final (fin de Transición) |
+
+¹ El CDU1 se integró en `develop` durante la semana de la iteración 0 (PR #35). Sus pruebas se completaron después: revisión y ampliación el 15/11 (PR #37 y #40) y pruebas de la pantalla el 21/11 (PR #50).
+
+² Iteración integrada y corregida después. La fecha real es la de la corrección, que es cuando la iteración cumple su requisito:
+- **It2:** integrada el 24/11 (PR #57) y corregida el 28/11 (PR #82).
+- **It5:** integrada el 24/11 (PR #60) y corregida el 29/11 (PR #83).
+- **It8:** integrada el 24/11 (PR #61), rehecha el 29/11 (PR #84) y con la cobertura de pruebas mejorada el 30/11 (PR #87).
+- **It11:** integrada el 26/11 (PR #72) y corregida el 28/11 (PR #81).
+
+La corrección y sus motivos se recogen en `DECISIONS.md` y en el acta correspondiente.
+
+³ La release v1.0.0 (MVP) estaba prevista para el 26/11 y sale con retraso. La fecha real de publicación se anotará en la tabla de seguimiento de las releases y el motivo en el acta de la reunión.
+
+Las versiones de los módulos de las iteraciones 16, 17 y 19 a 22 son las previstas y se confirmarán según el orden real de integración.
 
 #### 📅 Seguimiento de las releases
 
 Debido a la incorporación de las actividades adicionales del Plan de Gestión de la Calidad, se ha realizado una revisión del calendario inicial del proyecto.
 
-| Release | Casos de uso | Fecha prevista inicial | Fecha prevista revisada | Fecha real de publicación |
-|---|---|---|---|---|
-| v1.0.0 (MVP) | CDU1 – CDU9 | 26/11/2026 | 30/11/2026 | |
-| v1.1.0 | CDU10 – CDU15 | 09/12/2026 | 14/12/2026 | |
-| v1.2.0 | CDU16 – CDU22 | 24/12/2026 | 05/01/2027 | |
+| Release | Hito | Casos de uso | Fecha prevista inicial | Fecha prevista revisada | Fecha real de publicación |
+|---|---|---|---|---|---|
+| v0.1.0 | Línea base, fin de Elaboración (It3) | CDU1 – CDU3 | 13/11/2026 | — | |
+| v1.0.0 (MVP) | It8 | CDU1 – CDU9 | 26/11/2026 | 30/11/2026 | |
+| v1.1.0 | It14 | CDU10 – CDU15 | 09/12/2026 | 14/12/2026 | |
+| v1.2.0 | It22, fin de Construcción | CDU16 – CDU22 | 24/12/2026 | 05/01/2027 | |
+| v2.0.0 | Iteración final, fin de Transición | Proyecto completo | 31/12/2026 | — | |
 
 Las fechas de la planificación inicial se conservarán durante todo el desarrollo del proyecto. Las desviaciones, los retrasos y las modificaciones de la planificación se analizarán en las reuniones semanales del equipo y quedarán registrados en las actas correspondientes.
 
 La versión de los módulos cliente y servidor se incrementará con la integración de cada nuevo caso de uso, mientras que la versión del POM padre se actualizará conforme al calendario de releases establecido en el Plan de Gestión de Configuración.
 
-### ⚖️3.4.4. Comparación de escenarios
+### ⚖️3.4.5. Comparación de escenarios
 
 Asimismo, comparamos el plan con otros dos escenarios. La Tabla 28 contrapone el plan solapado, en el que los tres grupos trabajan a la vez, con un escenario secuencial en el que solo se realiza una iteración cada vez.
 
@@ -168,7 +189,5 @@ La opción solapada es claramente más razonable, porque acorta el proyecto a me
 La Tabla 29 compara el resultado con y sin agente de IA. Las 167 horas de implementación que hemos estimado con agente serían unas 239 horas sin él (167 entre 0,7), es decir, unas 72 horas más y unos 1.800 € adicionales.La reducción afecta solo a la implementación, por lo que el ahorro total es de en torno al 11 % del presupuesto. No hemos recalculado las duraciones sin agente, que serían algo mayores.
 
 <p align="center">
-  <img src="https://github.com/user-attachments/assets/39b02298-f851-4a5d-9e9b-301fff9867ef" alt="Tabla 29: Comparación entre el desarrollo con y sin agente de IA" width="500">
+  <img src="https://github.com/user-attachments/assets/39b02298-f851-4a5d-9e9b-301fff9867ef" alt="Tabla 29: Comparación entre el desarrollo con y sin agente de IA" width="700">
 </p>
-
-
