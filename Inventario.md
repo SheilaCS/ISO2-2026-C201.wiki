@@ -13,8 +13,8 @@ Cada elemento de configuración (CI) lleva un identificador, su ubicación, la i
 | ID | Elemento | Ubicación | Versión actual | Versión a liberar (v1.0.0) |
 |---|---|---|---|---|
 | CI-01 | POM padre | `pom.xml` | 0.1.0-SNAPSHOT | - |
-| CI-02 | Módulo servidor | `servidor/` | 1.0.0 | 1.8.0 |
-| CI-03 | Módulo cliente | `cliente/` | 1.0.0 | 1.8.0 |
+| CI-02 | Módulo servidor | `servidor/` | 1.0.0 | 1.14.0 |
+| CI-03 | Módulo cliente | `cliente/` | 1.0.0 | 1.14.0 |
 | CI-04 | Integración continua | `.github/workflows/maven.yml` | – | – |
 | CI-05 | Plantilla de issues de casos de uso | `.github/ISSUE_TEMPLATE/caso-de-uso.md` | – | – |
 | CI-06 | Registro de decisiones | `DECISIONS.md` | – | – |
