@@ -162,9 +162,40 @@ En las tablas, *(v. límite)* indica un valor límite y *(conjetura)* un valor p
 | `this` (citas ya programadas) | Horario sin ninguna cita `PROGRAMADA`<br>Horario con otra cita `PROGRAMADA` | Horario libre<br>Horario ocupado por otra cita<br>Horario liberado por una cita cancelada *(conjetura)* |
 | `idCita` y estado de la cita (reprogramar, cancelar) | Cita existente `PROGRAMADA` o `CONFIRMADA`<br>Cita `CANCELADA`<br>Cita inexistente | Cita programada<br>Cita cancelada<br>`idCita` 999 (no existe)<br>`idCita` 0 *(v. límite)*<br>Reprogramar al mismo horario *(conjetura)* |
 
+### Combinación de los valores de prueba: pairwise
+
+Una vez elegidos los valores de cada parámetro, hay que combinarlos en casos de prueba. Probar todas las combinaciones (producto cartesiano) es inviable porque crece muy deprisa, y el criterio *each use* (cada valor en al menos un caso) es muy débil, porque nunca prueba valores de distintos parámetros juntos. Hemos elegido **pairwise (todos los pares)**: los casos se construyen de modo que cada par de valores de dos parámetros cualesquiera aparece al menos una vez. La mayoría de los fallos que dependen de la combinación de datos se deben a la interacción de solo dos parámetros, de modo que se detectan con un conjunto de casos mucho más pequeño. Así se busca el equilibrio entre mantenibilidad y capacidad de detección (*minimax*).
+
+Aplicamos dos reglas:
+
+- Se combinan por pairwise únicamente los valores **válidos**, incluidos los valores límite válidos.
+- Cada valor **no válido** se prueba **por separado**, con el resto de valores válidos, para que un error no enmascare a otro (si hay dos datos incorrectos, el sistema solo informa del primero que comprueba).
+
+Para la operación `asignarCita`, el producto cartesiano de todos los valores sería de **72 casos**; con este criterio bastan **9 casos** (4 pairwise y 5 de error). Los resultados esperados se derivan de las reglas de negocio del caso de uso.
+
+**Casos con valores válidos (pairwise)**
+
+| Nº | idSolicitud | idPaciente | Fecha y hora | Horario | Resultado esperado |
+|---|---|---|---|---|---|
+| 1 | 25 | 15 | Mañana 10:00 | Libre | Cita asignada |
+| 2 | 1 | 1 | Mañana 10:00 | Libre | Cita asignada |
+| 3 | 1 | 15 | Ahora + 1 min | Libre | Cita asignada |
+| 4 | 25 | 1 | Ahora + 1 min | Libre | Cita asignada |
+
+**Casos con un valor no válido (se prueba uno cada vez)**
+
+| Nº | idSolicitud | idPaciente | Fecha y hora | Horario | Resultado esperado |
+|---|---|---|---|---|---|
+| 5 | **0** | 1 | Mañana 10:00 | Libre | Rechazada (ID no válido) |
+| 6 | 1 | **0** | Mañana 10:00 | Libre | Rechazada (ID no válido) |
+| 7 | 1 | 1 | **"01/12/2026"** | Libre | Rechazada (formato) |
+| 8 | 1 | 1 | **Ahora − 1 min** | Libre | Rechazada (no futura) |
+| 9 | 1 | 1 | Mañana 10:00 | **Ocupado** | Rechazada (horario ocupado) |
+
+
 ### Diseño de casos de prueba
 
-Casos diseñados con clases de equivalencia, valores límite y conjetura de errores. No se prueban getters ni setters, solo comportamientos.
+Casos diseñados con clases de equivalencia, valores límite y conjetura de errores. 
 
 **Servidor — `GestionCitasServiceTest`**
 
