@@ -142,12 +142,12 @@ La ejecución confirma estos resultados:
 
 | Clase de pruebas | Pruebas | Fallos | Errores | Omitidas |
 |---|---:|---:|---:|---:|
-| `GestionAgendasServiceTest` | 39 | 0 | 0 | 0 |
+| `GestionAgendasServiceTest` | 45 | 0 | 0 | 0 |
 | `GestionAgendasHttpServerTest` | 25 | 0 | 0 | 0 |
 | `ValidacionesAgendasTest` | 31 | 0 | 0 | 0 |
 | `AgendasHttpClientTest` | 6 | 0 | 0 | 0 |
 | `GestionAgendasGUITest` | 21 | 0 | 0 | 0 |
-| **Total** | **122** | **0** | **0** | **0** |
+| **Total** | **128** | **0** | **0** | **0** |
 
 
 ### Clases de equivalencia y valores límite
@@ -199,6 +199,18 @@ Para la operación `crearHorario`, el producto cartesiano de todos los valores s
 | 9 | 1 | Mañana | **09:00-08:00** | Ninguno | Rechazado (inicio posterior al fin) |
 | 10 | 1 | Mañana | 08:00-09:00 | **Solapado 1 min** | Rechazado (se solapa) |
 
+
+**Pruebas que implementan estos casos** (`GestionAgendasServiceTest`)
+
+| Casos | Prueba |
+|---|---|
+| 1 a 5 | `testCrearHorarioPairwiseValido` (parametrizada, 5 ejecuciones) |
+| 6 | `testIdMedicoCero` |
+| 7 | `testFechaPasada` |
+| 8 | `testHorasIguales` |
+| 9 | `testHoraFinalAnterior` |
+| 10 | `testHorarioSolapadoUnMinuto` |
+
 ### Diseño de casos de prueba
 
 Casos diseñados con clases de equivalencia, valores límite y conjetura de errores.
@@ -246,7 +258,8 @@ Casos diseñados con clases de equivalencia, valores límite y conjetura de erro
 | 37 | Conjetura de errores | Modificación fallida y consulta posterior | Se conserva el horario original |
 | 38 | Clase válida | Eliminar un horario existente | Eliminado |
 | 39 | Clase no válida | Eliminar un horario inexistente | Rechazado |
-
+| 40 | Valor límite | Crear un horario que se solapa un solo minuto con otro | Rechazado |
+| 41 | Pairwise | Crear con las 5 combinaciones válidas de la tabla | Horario creado |
 **Servidor HTTP — `GestionAgendasHttpServerTest`** 
 
 | Grupo | Técnica | Casos | Resultado esperado |
