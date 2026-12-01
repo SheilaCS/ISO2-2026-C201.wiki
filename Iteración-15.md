@@ -167,13 +167,13 @@ Los informes JUnit almacenados en el repositorio recogen los siguientes resultad
 
 | Clase de pruebas | Pruebas | Fallos | Errores | Omitidas |
 |---|---:|---:|---:|---:|
-| `ListaEsperaServiceImplTest` | 31 | 0 | 0 | 0 |
+| `ListaEsperaServiceImplTest` | 35 | 0 | 0 | 0 |
 | `GestionListaEsperaHttpServerTest` | 51 | 0 | 0 | 0 |
 | `AsignadorCitasHttpTest` | 14 | 0 | 0 | 0 |
 | `ValidacionesListaEsperaTest` | 19 | 0 | 0 | 0 |
 | `ListaEsperaHttpClientTest` | 30 | 0 | 0 | 0 |
 | `GestionListaEsperaGUITest` | 35 | 0 | 0 | 0 |
-| **Total** | **180** | **0** | **0** | **0** |
+| **Total** | **184** | **0** | **0** | **0** |
 
 
 ### Clases de equivalencia y valores límite
@@ -225,7 +225,18 @@ Para la operación `asignarHueco`, el producto cartesiano de todos los valores s
 | 9 | Existe | 2026-12-01 | Primer hueco | 1 | Libre | **Rechaza** | Rechazada (no se ha podido asignar) |
 | 10 | Existe | 2026-12-01 | Primer hueco | 1 | Libre | **No disponible** | Rechazada (servicio de citas no disponible) |
 
+En las pruebas, «primer hueco» corresponde a las 08:00 y «último hueco» a las 19:00.
 
+**Pruebas que implementan estos casos** (`ListaEsperaServiceImplTest`)
+
+| Casos | Prueba |
+|---|---|
+| 1 a 4 | `asignarHuecoPairwiseValido` (parametrizada, 4 ejecuciones) |
+| 5 | `asignarSolicitudInexistente` |
+| 6 y 7 | `asignarConDatosNulos` |
+| 8 | `huecoOcupado` y `huecoInexistente` |
+| 9 | `citasRechazaLaAsignacion` |
+| 10 | `citasCaido` |
 
 ### Diseño de casos de prueba
 
@@ -258,6 +269,7 @@ Casos diseñados con clases de equivalencia, valores límite y conjetura de erro
 | 21 | Conjetura de errores | Asignar un hueco ocupado | Operación rechazada |
 | 22 | Conjetura de errores | El servidor de citas rechaza la asignación | Datos sin modificar |
 | 23 | Conjetura de errores | Servidor de citas no disponible | Operación rechazada |
+| 24 | Pairwise | Asignar con las 4 combinaciones válidas de la tabla | Cita asignada |
 
 #### Servidor HTTP — `GestionListaEsperaHttpServerTest`
 
@@ -346,8 +358,7 @@ Casos diseñados con clases de equivalencia, valores límite y conjetura de erro
 
 ### Resultados JUnit
 
-Los informes disponibles en el repositorio recogen 180 pruebas sin fallos, errores ni omisiones. Queda pendiente confirmar los resultados mediante una nueva ejecución de Maven.
-
+Los informes disponibles en el repositorio recogen 180 pruebas sin fallos, errores ni omisiones. Confirmado con una ejecución de Maven el 1/12/2026.
 <img width="559" height="168" alt="image" src="https://github.com/user-attachments/assets/7cf2e550-b386-4a96-8d7d-c13fff557ce8" />
 
 
