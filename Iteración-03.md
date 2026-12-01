@@ -140,10 +140,10 @@ La ejecución confirma estos resultados:
 |---|---:|---:|---:|---:|
 | `GestionCitasServiceTest` | 25 | 0 | 0 | 0 |
 | `GestionCitasHttpServerTest` | 29 | 0 | 0 | 0 |
-| `ValidacionesCitasTest` | 27 | 0 | 0 | 0 |
+| `ValidacionesCitasTest` | 30 | 0 | 0 | 0 |
 | `CitasHttpClientTest` | 6 | 0 | 0 | 0 |
 | `GestionCitasGUITest` | 30 | 0 | 0 | 0 |
-| **Total** | **117** | **0** | **0** | **0** |
+| **Total** | **122** | **0** | **0** | **0** |
 
 
 ### Clases de equivalencia y valores límite
@@ -193,9 +193,20 @@ Para la operación `asignarCita`, el producto cartesiano de todos los valores se
 | 9 | 1 | 1 | Mañana 10:00 | **Ocupado** | Rechazada (horario ocupado) |
 
 
+**Pruebas que implementan estos casos** (`GestionCitasServiceTest`)
+
+| Casos | Prueba |
+|---|---|
+| 1 a 4 | `testAsignarCitaPairwiseValida` (parametrizada, 4 ejecuciones) |
+| 5 | `testSolicitudCero` |
+| 6 | `testPacienteCero` |
+| 7 | `testAsignarFechaIncorrecta` |
+| 8 | `testAsignarUnMinutoEnElPasado` |
+| 9 | `testHorarioOcupado` |
+
 ### Diseño de casos de prueba
 
-Casos diseñados con clases de equivalencia, valores límite y conjetura de errores. 
+Casos diseñados con clases de equivalencia, valores límite y conjetura de errores. Corresponden a las pruebas implementadas; los casos pairwise se relacionan con ellas en la tabla anterior. 
 
 **Servidor — `GestionCitasServiceTest`**
 
@@ -226,7 +237,8 @@ Casos diseñados con clases de equivalencia, valores límite y conjetura de erro
 | 23 | Conjetura de errores | Cancelar dos veces la misma cita | Segunda cancelación rechazada |
 | 24 | Clase no válida | Cancelar una cita inexistente | Rechazada |
 | 25 | Clase no válida | Consultar una cita inexistente | "No existe una cita con ese ID." |
-
+| 26 | Valor límite (fecha y hora) | Asignar una cita un minuto en el pasado | Rechazada |
+| 27 | Pairwise | Asignar con las 4 combinaciones válidas de la tabla | Cita asignada |
 **Servidor HTTP — `GestionCitasHttpServerTest`** 
 
 | Grupo | Técnica | Casos | Resultado esperado |
