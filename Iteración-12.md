@@ -215,6 +215,39 @@ En las tablas, *(v. límite)* indica un valor límite y *(conjetura)* un valor p
 
 
 
+### Combinación de los valores de prueba: pairwise
+
+Una vez elegidos los valores de cada parámetro, hay que combinarlos en casos de prueba. Probar todas las combinaciones (producto cartesiano) es inviable porque crece muy deprisa, y el criterio *each use* (cada valor en al menos un caso) es muy débil, porque nunca prueba valores de distintos parámetros juntos. Hemos elegido **pairwise (todos los pares)**: los casos se construyen de modo que cada par de valores de dos parámetros cualesquiera aparece al menos una vez. La mayoría de los fallos que dependen de la combinación de datos se deben a la interacción de solo dos parámetros, de modo que se detectan con un conjunto de casos mucho más pequeño. Así se busca el equilibrio entre mantenibilidad y capacidad de detección (*minimax*).
+
+Aplicamos dos reglas:
+
+- Se combinan por pairwise únicamente los valores **válidos**, incluidos los valores límite válidos.
+- Cada valor **no válido** se prueba **por separado**, con el resto de valores válidos, para que un error no enmascare a otro (si hay dos datos incorrectos, el sistema solo informa del primero que comprueba).
+
+Para la operación `consultarHistorial`, el producto cartesiano de todos los valores sería de **48 casos**; con este criterio bastan **9 casos** (3 pairwise y 6 de error). Los resultados esperados se derivan de las reglas de negocio del caso de uso.
+
+En esta operación existe una restricción: un paciente no puede consultar el historial de otro. Esa combinación (Paciente con el ID de otro paciente) no se incluye entre los casos válidos y se prueba como caso de error.
+
+**Casos con valores válidos (pairwise)**
+
+| Nº | Sesión | idPaciente | Paciente asociado | Servicio de pruebas | Resultado esperado |
+|---|---|---|---|---|---|
+| 1 | Paciente | pac-01 (el suyo) | Sí | Disponible | CORRECTO |
+| 2 | Médico | pac-02 (otro) | Sí | Disponible | CORRECTO |
+| 3 | Médico | pac-01 (el suyo) | Sí | Disponible | CORRECTO |
+
+**Casos con un valor no válido (se prueba uno cada vez)**
+
+| Nº | Sesión | idPaciente | Paciente asociado | Servicio de pruebas | Resultado esperado |
+|---|---|---|---|---|---|
+| 4 | **Sin sesión** | pac-01 (el suyo) | Sí | Disponible | NO_AUTENTICADO |
+| 5 | **Administrativo** | pac-01 (el suyo) | Sí | Disponible | PROHIBIDO (rol) |
+| 6 | Médico | **""** | Sí | Disponible | DATOS_INVALIDOS |
+| 7 | Paciente | **pac-02 (otro)** | Sí | Disponible | PROHIBIDO (historial de otro paciente) |
+| 8 | Paciente | pac-01 (el suyo) | **No** | Disponible | PROHIBIDO (sin paciente asociado) |
+| 9 | Médico | pac-01 (el suyo) | Sí | **No disponible** | NO_DISPONIBLE |
+
+
 ### Diseño de casos de prueba
 
 Los casos de prueba se diseñan utilizando clases de equivalencia, valores límite y conjetura de errores. Se comprueba el comportamiento de las clases, las validaciones, la comunicación HTTP y las restricciones de acceso al historial.
