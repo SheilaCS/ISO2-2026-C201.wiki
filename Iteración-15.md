@@ -194,6 +194,38 @@ En las tablas, *(v. límite)* indica un valor límite y *(conjetura)* un valor p
 | Datos de asignación (servidor) | `fecha` e `inicio` informados<br>`fecha` o `inicio` nulos | Fecha e inicio correctos<br>`fecha` nula *(conjetura)*<br>`inicio` nulo *(conjetura)* |
 
 
+### Combinación de los valores de prueba: pairwise
+
+Una vez elegidos los valores de cada parámetro, hay que combinarlos en casos de prueba. Probar todas las combinaciones (producto cartesiano) es inviable porque crece muy deprisa, y el criterio *each use* (cada valor en al menos un caso) es muy débil, porque nunca prueba valores de distintos parámetros juntos. Hemos elegido **pairwise (todos los pares)**: los casos se construyen de modo que cada par de valores de dos parámetros cualesquiera aparece al menos una vez. La mayoría de los fallos que dependen de la combinación de datos se deben a la interacción de solo dos parámetros, de modo que se detectan con un conjunto de casos mucho más pequeño. Así se busca el equilibrio entre mantenibilidad y capacidad de detección (*minimax*).
+
+Aplicamos dos reglas:
+
+- Se combinan por pairwise únicamente los valores **válidos**, incluidos los valores límite válidos.
+- Cada valor **no válido** se prueba **por separado**, con el resto de valores válidos, para que un error no enmascare a otro (si hay dos datos incorrectos, el sistema solo informa del primero que comprueba).
+
+Para la operación `asignarHueco`, el producto cartesiano de todos los valores sería de **216 casos**; con este criterio bastan **10 casos** (4 pairwise y 6 de error). Los resultados esperados se derivan de las reglas de negocio del caso de uso.
+
+**Casos con valores válidos (pairwise)**
+
+| Nº | Solicitud | Fecha | Inicio | Médico | Hueco | Servicio de citas | Resultado esperado |
+|---|---|---|---|---|---|---|---|
+| 1 | Existe | 2028-02-29 | Último hueco | 7 | Libre | Asigna | Cita asignada |
+| 2 | Existe | 2026-12-01 | Primer hueco | 7 | Libre | Asigna | Cita asignada |
+| 3 | Existe | 2026-12-01 | Último hueco | 1 | Libre | Asigna | Cita asignada |
+| 4 | Existe | 2028-02-29 | Primer hueco | 1 | Libre | Asigna | Cita asignada |
+
+**Casos con un valor no válido (se prueba uno cada vez)**
+
+| Nº | Solicitud | Fecha | Inicio | Médico | Hueco | Servicio de citas | Resultado esperado |
+|---|---|---|---|---|---|---|---|
+| 5 | **No existe** | 2026-12-01 | Primer hueco | 1 | Libre | Asigna | Rechazada (no existe la solicitud) |
+| 6 | Existe | **Nula** | Primer hueco | 1 | Libre | Asigna | Rechazada (datos incorrectos) |
+| 7 | Existe | 2026-12-01 | **Nulo** | 1 | Libre | Asigna | Rechazada (datos incorrectos) |
+| 8 | Existe | 2026-12-01 | Primer hueco | 1 | **Ocupado o inexistente** | Asigna | Rechazada (hueco no disponible) |
+| 9 | Existe | 2026-12-01 | Primer hueco | 1 | Libre | **Rechaza** | Rechazada (no se ha podido asignar) |
+| 10 | Existe | 2026-12-01 | Primer hueco | 1 | Libre | **No disponible** | Rechazada (servicio de citas no disponible) |
+
+
 
 ### Diseño de casos de prueba
 
