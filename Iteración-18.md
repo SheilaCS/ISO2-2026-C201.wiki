@@ -249,6 +249,45 @@ En las tablas, *(v. límite)* indica un valor límite y *(conjetura)* un valor p
 | `this` (cita y prueba) | Cita del paciente autenticado<br>Cita de otro paciente<br>Prueba realizada<br>Prueba sin realizar | Cita propia<br>Cita ajena<br>Prueba realizada<br>Prueba sin realizar |
 | `this` (encuestas ya enviadas) | Cita sin encuesta<br>Cita con encuesta | Primera encuesta de la cita<br>Segunda encuesta de la misma cita |
 
+
+### Combinación de los valores de prueba: pairwise
+
+Una vez elegidos los valores de cada parámetro, hay que combinarlos en casos de prueba. Probar todas las combinaciones (producto cartesiano) es inviable porque crece muy deprisa, y el criterio *each use* (cada valor en al menos un caso) es muy débil, porque nunca prueba valores de distintos parámetros juntos. Hemos elegido **pairwise (todos los pares)**: los casos se construyen de modo que cada par de valores de dos parámetros cualesquiera aparece al menos una vez. La mayoría de los fallos que dependen de la combinación de datos se deben a la interacción de solo dos parámetros, de modo que se detectan con un conjunto de casos mucho más pequeño. Así se busca el equilibrio entre mantenibilidad y capacidad de detección (*minimax*).
+
+Aplicamos dos reglas:
+
+- Se combinan por pairwise únicamente los valores **válidos**, incluidos los valores límite válidos.
+- Cada valor **no válido** se prueba **por separado**, con el resto de valores válidos, para que un error no enmascare a otro (si hay dos datos incorrectos, el sistema solo informa del primero que comprueba).
+
+Para la operación `responderEncuesta`, el producto cartesiano de todos los valores sería de **240 casos**; con este criterio bastan **16 casos** (9 pairwise y 7 de error). Los resultados esperados se derivan de las reglas de negocio del caso de uso.
+
+**Casos con valores válidos (pairwise)**
+
+| Nº | idCita | Puntuación | Comentario | Cita y prueba | Resultado esperado |
+|---|---|---|---|---|---|
+| 1 | 1 | 1 | null | Propia, realizada, sin encuesta | Encuesta registrada |
+| 2 | 30 | 3 | "" | Propia, realizada, sin encuesta | Encuesta registrada |
+| 3 | 1 | 5 | 500 car. | Propia, realizada, sin encuesta | Encuesta registrada |
+| 4 | 30 | 1 | 500 car. | Propia, realizada, sin encuesta | Encuesta registrada |
+| 5 | 30 | 5 | null | Propia, realizada, sin encuesta | Encuesta registrada |
+| 6 | 1 | 1 | "" | Propia, realizada, sin encuesta | Encuesta registrada |
+| 7 | 1 | 3 | null | Propia, realizada, sin encuesta | Encuesta registrada |
+| 8 | 1 | 3 | 500 car. | Propia, realizada, sin encuesta | Encuesta registrada |
+| 9 | 1 | 5 | "" | Propia, realizada, sin encuesta | Encuesta registrada |
+
+**Casos con un valor no válido (se prueba uno cada vez)**
+
+| Nº | idCita | Puntuación | Comentario | Cita y prueba | Resultado esperado |
+|---|---|---|---|---|---|
+| 10 | **0** | 3 | "" | Propia, realizada, sin encuesta | Rechazada (ID no válido) |
+| 11 | 1 | **0** | "" | Propia, realizada, sin encuesta | Rechazada (puntuación) |
+| 12 | 1 | **6** | "" | Propia, realizada, sin encuesta | Rechazada (puntuación) |
+| 13 | 1 | 3 | **501 car.** | Propia, realizada, sin encuesta | Rechazada (comentario demasiado largo) |
+| 14 | 1 | 3 | "" | **Cita de otro paciente** | Rechazada (la cita no pertenece al paciente) |
+| 15 | 1 | 3 | "" | **Propia, prueba sin realizar** | Rechazada (prueba sin realizar) |
+| 16 | 1 | 3 | "" | **Propia, realizada, con encuesta** | Rechazada (ya existe una encuesta) |
+
+
 ### Diseño de casos de prueba
 
 Los casos de prueba se diseñan utilizando clases de equivalencia, valores límite y conjetura de errores. Se comprueban las reglas de negocio, las validaciones, la comunicación HTTP y las restricciones de acceso.
