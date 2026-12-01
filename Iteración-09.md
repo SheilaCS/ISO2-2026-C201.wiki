@@ -243,7 +243,8 @@ La ejecución de las pruebas de la Iteración 9 ha finalizado correctamente, sin
 | `ValidacionesMisCitasTest` | 25 | 0 | 0 | 0 |
 | `MisCitasHttpClientTest` | 12 | 0 | 0 | 0 |
 | `GestionMisCitasGUITest` | 35 | 0 | 0 | 0 |
-| **TOTAL** | **164** | **0** | **0** | **0** |
+| `GestionCitasPacienteServiceTest` | 58 | 0 | 0 | 0 |
+| **TOTAL** | **222** | **0** | **0** | **0** |
 
 
 ### Clases de equivalencia y valores límite
@@ -278,34 +279,46 @@ Para la operación `solicitarCambioCita`, el producto cartesiano de todos los va
 
 | Nº | idCita | idPaciente | Motivo | Cita | Resultado esperado |
 |---|---|---|---|---|---|
-| 1 | 40 | 15 | 1 car. | Programada | Cambio registrado |
-| 2 | 40 | 15 | 200 car. | Confirmada | Cambio registrado |
-| 3 | 40 | 15 | 1 car. | Confirmada | Cambio registrado |
-| 4 | 40 | 15 | 200 car. | Programada | Cambio registrado |
+| 1 | 1 | 1 | 1 car. | Programada | Cambio registrado |
+| 2 | 1 | 1 | 200 car. | Confirmada | Cambio registrado |
+| 3 | 1 | 1 | 1 car. | Confirmada | Cambio registrado |
+| 4 | 1 | 1 | 200 car. | Programada | Cambio registrado |
 
-**Casos con un valor no válido (se prueba uno cada vez)**
+ **Casos con un valor no válido (se prueba uno cada vez)**
 
 | Nº | idCita | idPaciente | Motivo | Cita | Resultado esperado |
 |---|---|---|---|---|---|
-| 5 | **0** | 15 | 1 car. | Programada | Rechazada (ID no válido) |
-| 6 | 40 | **0** | 1 car. | Programada | Rechazada (ID no válido) |
-| 7 | 40 | 15 | **null** | Programada | Rechazada (motivo obligatorio) |
-| 8 | 40 | 15 | **""** | Programada | Rechazada (motivo obligatorio) |
-| 9 | 40 | 15 | **201 car.** | Programada | Rechazada (motivo demasiado largo) |
-| 10 | 40 | 15 | 1 car. | **Con cambio solicitado** | Rechazada (ya hay un cambio solicitado) |
-| 11 | 40 | 15 | 1 car. | **Cancelada** | Rechazada (cita cancelada) |
-| 12 | 40 | 15 | 1 car. | **Ya pasada** | Rechazada (cita ya pasada) |
-| 13 | 40 | 15 | 1 car. | **De otro paciente** | Rechazada (no pertenece al paciente) |
+| 5 | **0** | 1 | 1 car. | Programada | Rechazada (ID no válido) |
+| 6 | 1 | **0** | 1 car. | Programada | Rechazada (ID no válido) |
+| 7 | 1 | 1 | **null** | Programada | Rechazada (motivo obligatorio) |
+| 8 | 1 | 1 | **""** | Programada | Rechazada (motivo obligatorio) |
+| 9 | 1 | 1 | **201 car.** | Programada | Rechazada (motivo demasiado largo) |
+| 10 | 1 | 1 | 1 car. | **Con cambio solicitado** | Rechazada (ya hay un cambio solicitado) |
+| 11 | 1 | 1 | 1 car. | **Cancelada** | Rechazada (cita cancelada) |
+| 12 | 1 | 1 | 1 car. | **Ya pasada** | Rechazada (cita ya pasada) |
+| 13 | 1 | 1 | 1 car. | **De otro paciente** | Rechazada (no pertenece al paciente) |
 
+**Pruebas que implementan estos casos**
+
+| Casos | Prueba |
+|---|---|
+| 1 a 4 | `testSolicitarCambioPairwiseValido` (`GestionCitasPacienteServiceTest`, parametrizada, 4 ejecuciones) |
+| 5 y 6 | `testSolicitarCambioIdsNoValidos` (`GestionMisCitasServiceTest`) |
+| 7 y 8 | `testSolicitarCambioSinMotivo` (`GestionMisCitasServiceTest` y `GestionCitasPacienteServiceTest`) |
+| 9 | `testSolicitarCambioMotivoDemasiadoLargo` |
+| 10 | `testSolicitarCambioDosVeces` |
+| 11 | `testSolicitarCambioCitaCancelada` |
+| 12 | `testSolicitarCambioCitaPasada` |
+| 13 | `testSolicitarCambioCitaDeOtroPaciente` |
 
 
 ### Diseño de casos de prueba
 
-Las pruebas se han diseñado utilizando clases de equivalencia, análisis de valores límite y conjetura de errores.
+Casos diseñados con clases de equivalencia, valores límite y conjetura de errores. Corresponden a las pruebas implementadas; los casos pairwise se relacionan con ellas en la tabla anterior. 
 
 Se comprueban situaciones válidas e incorrectas, incluyendo identificadores negativos, datos nulos, motivos vacíos, límites de longitud y errores de conexión.
 
-Las siguientes tablas resumen escenarios de prueba representativos. Para documentar los 164 casos individualmente, se deben completar y contrastar con los métodos JUnit del repositorio.
+Las siguientes tablas resumen escenarios de prueba representativos. Para documentar los 222 casos individualmente, se deben completar y contrastar con los métodos JUnit del repositorio.
 
 ### Servidor — GestionMisCitasServiceTest
 
@@ -423,7 +436,7 @@ La ejecución del comando `mvn clean verify` ha finalizado con `BUILD SUCCESS`.
 
 Los módulos servidor y cliente se han compilado correctamente.
 
-El proyecto completo ha superado 519 pruebas automatizadas, de las cuales 164 corresponden a la Iteración 9.
+
 
 ---
 
