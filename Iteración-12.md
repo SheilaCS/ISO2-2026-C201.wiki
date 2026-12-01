@@ -202,14 +202,18 @@ Después se seleccionan los **valores límite** de cada clase, con la variante l
 
 En las tablas, *(v. límite)* indica un valor límite y *(conjetura)* un valor propuesto por conjetura de errores; los demás valores representan su clase.
 
+
 | Parámetro | Clases de equivalencia | Valores seleccionados |
 |---|---|---|
 | `usuario` | Texto no vacío<br>Vacío | "paciente1"<br>"a" *(v. límite)*<br>"" *(v. límite)*<br>"   " *(conjetura)* |
 | `clave` | Longitud ≥ 1<br>Longitud 0 | "clave123"<br>"x" *(v. límite)*<br>"" *(v. límite)*<br>`null` *(conjetura)* |
-| `idPaciente` (longitud) | Longitud 0<br>Longitud [1, 50]<br>Longitud [51, +∞) | "" *(v. límite)*<br>"a" *(v. límite)*<br>"pac-01"<br>50 caracteres *(v. límite)*<br>51 caracteres *(v. límite)* |
-| `idPaciente` (caracteres) | Letras, números, `.`, `-` y `_`<br>Cualquier otro carácter | "Pac_01.a-2"<br>"pac 1" (espacio) *(conjetura)*<br>"pac@1" *(conjetura)*<br>"../x" *(conjetura)*<br>`null` *(conjetura)* |
-| Rol y sesión (servidor) | `PACIENTE`<br>`MEDICO`<br>Otro rol<br>Sin sesión | Paciente<br>Médico<br>Administrativo<br>Sesión nula *(conjetura)* |
-| `this` (acceso al historial) | Paciente consulta el suyo<br>Paciente consulta el de otro<br>Médico con vínculo<br>Médico sin vínculo | Su propio ID<br>ID distinto al suyo<br>Médico vinculado<br>Médico no vinculado |
+| `idPaciente` (cliente: longitud) | Longitud 0<br>Longitud [1, 50]<br>Longitud [51, +∞) | "" *(v. límite)*<br>"a" *(v. límite)*<br>"pac-01"<br>50 caracteres *(v. límite)*<br>51 caracteres *(v. límite)* |
+| `idPaciente` (cliente: caracteres) | Letras, números, `.`, `-` y `_`<br>Cualquier otro carácter | "Pac_01.a-2"<br>"pac 1" (espacio) *(conjetura)*<br>"pac@1" *(conjetura)*<br>"../x" *(conjetura)*<br>`null` *(conjetura)* |
+| `idPaciente` (servidor) | Texto no vacío<br>Vacío o solo espacios | "pac-01"<br>"" *(v. límite)*<br>"   " *(conjetura)*<br>`null` *(conjetura)* |
+| Rol y sesión (servidor) | `PACIENTE`<br>`MEDICO`<br>Otro rol<br>Sin sesión | Paciente<br>Médico<br>Administrativo (se rechaza como prohibido)<br>Sesión nula *(conjetura)* |
+| `this` (acceso al historial) | Paciente con paciente asociado que consulta el suyo<br>Paciente que consulta el de otro<br>Paciente sin paciente asociado<br>Médico (consulta cualquier paciente)<br>Servicio de pruebas no disponible | Su propio ID<br>ID distinto al suyo<br>Usuario paciente sin vínculo *(conjetura)*<br>Médico consulta un paciente<br>Fallo del proveedor *(conjetura)* |
+
+
 
 ### Diseño de casos de prueba
 
