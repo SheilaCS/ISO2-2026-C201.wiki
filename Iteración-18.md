@@ -223,13 +223,13 @@ Los resultados de la ejecución se recogen en la siguiente tabla:
 
 | Clase de pruebas | Pruebas | Fallos | Errores | Omitidas |
 |---|---:|---:|---:|---:|
-| `GestionEncuestasServiceImplTest` | 20 | 0 | 0 | 0 |
+| `GestionEncuestasServiceImplTest` | 29 | 0 | 0 | 0 |
 | `GestionEncuestasHttpServerTest` | 19 | 0 | 0 | 0 |
 | `ProveedorEncuestasHttpTest` | 9 | 0 | 0 | 0 |
 | `ValidacionesEncuestasTest` | 24 | 0 | 0 | 0 |
 | `EncuestasHttpClientTest` | 6 | 0 | 0 | 0 |
 | `GestionEncuestasGUITest` | 10 | 0 | 0 | 0 |
-| **Total** | **88** | **0** | **0** | **0** |
+| **Total** | **97** | **0** | **0** | **0** |
 
 
 ### Clases de equivalencia y valores límite
@@ -287,6 +287,18 @@ Para la operación `responderEncuesta`, el producto cartesiano de todos los valo
 | 15 | 1 | 3 | "" | **Propia, prueba sin realizar** | Rechazada (prueba sin realizar) |
 | 16 | 1 | 3 | "" | **Propia, realizada, con encuesta** | Rechazada (ya existe una encuesta) |
 
+**Pruebas que implementan estos casos** (`GestionEncuestasServiceImplTest`)
+
+| Casos | Prueba |
+|---|---|
+| 1 a 9 | `encuestaPairwiseValida` (parametrizada, 9 ejecuciones) |
+| 10 | `encuesta4` |
+| 11 | `encuesta5` |
+| 12 | `encuesta6` |
+| 13 | `encuesta7` |
+| 14 | `encuesta8` |
+| 15 | `encuesta9` |
+| 16 | `duplicada` |
 
 ### Diseño de casos de prueba
 
@@ -311,6 +323,7 @@ Los casos de prueba se diseñan utilizando clases de equivalencia, valores lími
 | 13 | Valor límite | Comentario de 500 y 501 caracteres | Válido / rechazado |
 | 14 | Clase no válida | Segunda encuesta de la misma cita | Rechazada |
 | 15 | Conjetura de errores | Fallo del proveedor de datos | Error gestionado |
+| 16 | Pairwise | Responder la encuesta con las 9 combinaciones válidas de la tabla | Encuesta registrada |
 
 #### Servidor HTTP — `GestionEncuestasHttpServerTest`
 
