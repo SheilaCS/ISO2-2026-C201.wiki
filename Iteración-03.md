@@ -145,6 +145,23 @@ La ejecución confirma estos resultados:
 | `GestionCitasGUITest` | 30 | 0 | 0 | 0 |
 | **Total** | **117** | **0** | **0** | **0** |
 
+
+### Clases de equivalencia y valores límite
+
+Para elegir los valores de prueba se divide el **dominio de entrada** de cada parámetro en conjuntos disjuntos, llamados **clases de equivalencia**, y se asume que el programa se comporta igual para cualquier valor de la misma clase. Cada clase viene condicionada por las reglas de negocio del caso de uso. También se incluye `this`, el estado del sistema, cuando influye en el resultado aunque no sea un parámetro.
+
+Después se seleccionan los **valores límite** de cada clase, con la variante ligera: el valor que está en el extremo de la clase y el valor adyacente de la clase vecina (por ejemplo, 0 y 1 para un identificador que debe ser mayor que 0). Por último se añaden valores por **conjetura de errores**, es decir, valores con los que se intuye que el sistema podría fallar (textos vacíos, formatos incorrectos, caracteres extraños, etc.).
+
+En las tablas, *(v. límite)* indica un valor límite y *(conjetura)* un valor propuesto por conjetura de errores; los demás valores representan su clase.
+
+| Parámetro | Clases de equivalencia | Valores seleccionados |
+|---|---|---|
+| `idSolicitud` | (−∞, 0]<br>[1, +∞) | -5<br>0 *(v. límite)*<br>1 *(v. límite)*<br>25<br>"abc" *(conjetura)*<br>"1.5" *(conjetura)*<br>"" *(conjetura)* |
+| `idPaciente` | (−∞, 0]<br>[1, +∞) | -5<br>0 *(v. límite)*<br>1 *(v. límite)*<br>25<br>"abc" *(conjetura)*<br>"" *(conjetura)* |
+| `fecha` y `hora` | Instante anterior o igual al actual (−∞, ahora]<br>Instante posterior (ahora, +∞) | Ayer a las 10:00<br>Ahora menos 1 minuto *(v. límite)*<br>Ahora más 1 minuto *(v. límite)*<br>Mañana a las 10:00<br>"2026-02-30" *(conjetura)*<br>"01/12/2026" *(conjetura)*<br>Hora "24:00" *(conjetura)*<br>Fecha o hora vacías *(conjetura)* |
+| `this` (citas ya programadas) | Horario sin ninguna cita `PROGRAMADA`<br>Horario con otra cita `PROGRAMADA` | Horario libre<br>Horario ocupado por otra cita<br>Horario liberado por una cita cancelada *(conjetura)* |
+| `idCita` y estado de la cita (reprogramar, cancelar) | Cita existente `PROGRAMADA` o `CONFIRMADA`<br>Cita `CANCELADA`<br>Cita inexistente | Cita programada<br>Cita cancelada<br>`idCita` 999 (no existe)<br>`idCita` 0 *(v. límite)*<br>Reprogramar al mismo horario *(conjetura)* |
+
 ### Diseño de casos de prueba
 
 Casos diseñados con clases de equivalencia, valores límite y conjetura de errores. No se prueban getters ni setters, solo comportamientos.
