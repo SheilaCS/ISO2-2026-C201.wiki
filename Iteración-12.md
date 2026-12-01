@@ -125,9 +125,9 @@ La consulta debe recuperar las pruebas realizadas correspondientes al paciente y
 
 | Operación | Método y ruta | Parámetros | Respuesta correcta | Respuesta si falla |
 |---|---|---|---|---|
-| Comprobar servidor | [CONFIRMAR RUTA] | — | Servidor funcionando | — |
-| Consultar historial | [CONFIRMAR RUTA] | [CONFIRMAR PARÁMETROS] | Historial de pruebas del paciente | Mensaje de error o acceso denegado |
+| Consultar historial | `GET /historial` | `paciente` (único parámetro) | Pruebas realizadas del paciente | 400 datos incorrectos, 401 credenciales, 403 sin permiso, 404 ruta, 405 método, 503 origen no disponible, 500 error interno |
 
+Escucha en `127.0.0.1`, puerto `8088` (configurable con la propiedad `historial.puerto`). Usa autenticación HTTP Basic.
 ### Aplicación Cliente
 
 - **Rama:** feature/cdu12-historial.
@@ -184,14 +184,14 @@ Los resultados de la ejecución se recogen en la siguiente tabla:
 
 | Clase de pruebas | Pruebas | Fallos | Errores | Omitidas |
 |---|---:|---:|---:|---:|
-| `HistorialServiceImplTest` | — | — | — | — |
-| `GestionHistorialHttpServerTest` | — | — | — | — |
-| `ProveedorHistorialRealizacionTest` | — | — | — | — |
-| `VinculoPacienteEnMemoriaTest` | — | — | — | — |
-| `ValidacionesHistorialTest` | — | — | — | — |
-| `HistorialHttpClientTest` | — | — | — | — |
-| `GestionHistorialGUITest` | — | — | — | — |
-| **Total** | — | — | — | — |
+| `HistorialServiceImplTest` | 21 | 0 | 0 | 0 |
+| `GestionHistorialHttpServerTest` | 29 | 0 | 0 | 0 |
+| `ProveedorHistorialRealizacionTest` | 11 | 0 | 0 | 0 |
+| `VinculoPacienteEnMemoriaTest` | 24 | 0 | 0 | 0 |
+| `ValidacionesHistorialTest` | 27 | 0 | 0 | 0 |
+| `HistorialHttpClientTest` | 18 | 0 | 0 | 0 |
+| `GestionHistorialGUITest` | 18 | 0 | 0 | 0 |
+| **Total** | **148** | **0** | **0** | **0** |
 
 
 ### Clases de equivalencia y valores límite
@@ -248,28 +248,41 @@ En esta operación existe una restricción: un paciente no puede consultar el hi
 | 9 | Médico | pac-01 (el suyo) | Sí | **No disponible** | NO_DISPONIBLE |
 
 
+**Pruebas que implementan estos casos** (`HistorialServiceImplTest`)
+
+| Casos | Prueba |
+|---|---|
+| 1 | `pacienteConsultaSuHistorial` |
+| 2 | `medicoConsultaCualquierPaciente` |
+| 3 | `medicoNoNecesitaVinculo` |
+| 4 | `sinSesionSeRechaza` |
+| 5 | `rolesSinPermisoSonRechazados` |
+| 6 | `identificadorIncorrecto` (nulo, vacío y en blanco) |
+| 7 | `pacienteNoConsultaHistorialAjeno` |
+| 8 | `pacienteSinVinculo` |
+| 9 | `origenNoDisponible` |
+
+
 ### Diseño de casos de prueba
-
-Los casos de prueba se diseñan utilizando clases de equivalencia, valores límite y conjetura de errores. Se comprueba el comportamiento de las clases, las validaciones, la comunicación HTTP y las restricciones de acceso al historial.
-
-Los siguientes casos constituyen una propuesta de diseño que deberá contrastarse con las pruebas implementadas.
+Casos diseñados con clases de equivalencia, valores límite y conjetura de errores. Corresponden a las pruebas implementadas; los casos pairwise se relacionan con ellas en la tabla anterior.
 
 #### Servidor — `HistorialServiceImplTest`
 
 | Nº | Técnica | Operación y datos | Resultado esperado |
-|---|---|---|---|
-| 1 | Clase válida | Paciente consulta su propio historial | Historial obtenido correctamente |
-| 2 | Clase válida | Médico autorizado consulta el historial de un paciente | Historial obtenido correctamente |
-| 3 | Clase no válida | Paciente intenta consultar el historial de otro paciente | Acceso rechazado |
-| 4 | Clase no válida | Médico sin vínculo autorizado con el paciente | Acceso rechazado |
-| 5 | Clase no válida | Identificador de paciente negativo | Consulta rechazada |
-| 6 | Valor límite | Identificador de paciente igual a 0 | Consulta rechazada |
-| 7 | Valor límite | Identificador de paciente igual a 1 | Consulta válida si está autorizada |
-| 8 | Clase válida | Paciente sin pruebas realizadas | Historial vacío |
-| 9 | Clase válida | Paciente con varias pruebas realizadas | Historial con sus pruebas |
-| 10 | Conjetura de errores | Usuario con rol no autorizado | Acceso rechazado |
-| 11 | Conjetura de errores | Error al obtener las pruebas del proveedor | Error gestionado |
-
+|---:|---|---|---|
+| 1 | Clase válida | Paciente consulta su historial | CORRECTO, de la prueba más reciente a la más antigua |
+| 2 | Clase válida | Médico consulta el historial de cualquier paciente | CORRECTO |
+| 3 | Clase no válida | Paciente consulta el historial de otro paciente | PROHIBIDO |
+| 4 | Valor límite | Paciente vinculado al número 1 pide "1", "2", "01", "10", "0" o su nombre de usuario | CORRECTO solo con "1"; PROHIBIDO en el resto (6 ejecuciones) |
+| 5 | Conjetura de errores | Identificador con espacios alrededor (" 1 ") | CORRECTO |
+| 6 | Conjetura de errores | Paciente sin paciente asociado | PROHIBIDO y consulta registrada |
+| 7 | Clase válida | Médico consulta sin necesitar vínculo | CORRECTO |
+| 8 | Clase no válida | Rol administrativo o administrador | PROHIBIDO (2 ejecuciones) |
+| 9 | Conjetura de errores | Sin sesión | NO_AUTENTICADO |
+| 10 | Dato nulo / vacío | Identificador nulo, vacío o en blanco | DATOS_INVALIDOS (3 ejecuciones) |
+| 11 | Clase válida | Paciente sin pruebas realizadas | CORRECTO con historial vacío |
+| 12 | Conjetura de errores | Origen de pruebas no disponible | NO_DISPONIBLE |
+| 13 | Clase válida | Consultas aceptadas y rechazadas | Todas quedan anotadas en el registro |
 #### Servidor HTTP — `GestionHistorialHttpServerTest`
 
 | Grupo | Técnica | Casos | Resultado esperado |
@@ -306,16 +319,17 @@ Los siguientes casos constituyen una propuesta de diseño que deberá contrastar
 #### Cliente — `ValidacionesHistorialTest`
 
 | Nº | Técnica | Dato | Resultado esperado |
-|---|---|---|---|
-| 1 | Clase válida | ID numérico positivo | Válido |
-| 2 | Valor límite | ID igual a 1 | Válido |
-| 3 | Valor límite | ID igual a 0 | Rechazado |
-| 4 | Clase no válida | ID negativo | Rechazado |
-| 5 | Clase no válida | ID no numérico | Rechazado |
-| 6 | Clase no válida | ID decimal | Rechazado |
-| 7 | Conjetura de errores | ID vacío | Rechazado |
-| 8 | Dato nulo | ID `null` | Rechazado sin excepción |
-| 9 | Valor límite | ID superior al máximo de un entero | Rechazado |
+|---:|---|---|---|
+| 1 | Clase válida | Usuario con contenido ("medico.demo", "a") | Válido |
+| 2 | Clase no válida | Usuario nulo, vacío o en blanco | Rechazado |
+| 3 | Clase válida | Contraseña con contenido | Válida |
+| 4 | Clase no válida | Contraseña nula o vacía | Rechazada |
+| 5 | Clase válida | ID con letras, números, `.`, `-` y `_` ("paciente.demo", "P-1", "a_b") | Válido |
+| 6 | Valor límite | ID de 1 y de 50 caracteres | Válido |
+| 7 | Valor límite | ID de 51 caracteres | Rechazado |
+| 8 | Conjetura de errores | ID con espacios laterales | Válido (se recortan) |
+| 9 | Clase no válida | ID con espacios interiores o símbolos ("a b", "a;b", "a&b", "<x>", "ñandú") | Rechazado |
+| 10 | Dato nulo / vacío | ID nulo, vacío o en blanco | Rechazado |
 
 #### Cliente — `HistorialHttpClientTest`
 
