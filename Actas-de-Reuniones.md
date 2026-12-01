@@ -390,5 +390,87 @@ La reunión estuvo dirigida por Sheila Calzado Salcedo, quien comenzó explicand
 - Se acordó continuar actualizando la documentación y el seguimiento del proyecto en GitHub.
 - Se estableció como objetivo tener el proyecto prácticamente finalizado para el **14 de diciembre**, dejando margen para realizar las comprobaciones antes de la entrega del día 15.
 
+# 📆 Sexta Acta - 01/12/2026
 
+[Informe de asistencia - 01/12/2026.csv](https://github.com/user-attachments/files/35684536/Meeting.-.Informe.de.asistencia.01-12-2026.csv)
 
+## 👥 Participantes
+
+- SHEILA CALZADO SALCEDO
+- CELIA BARBA GARCÍA
+- MATEO BRETAÑO VILLAMOR
+- TOMÁS RODRÍGUEZ BORDALLO
+
+## 🕑 1. Inicio de la reunión
+
+La reunión estuvo dirigida por Sheila Calzado Salcedo, quien comenzó revisando las indicaciones proporcionadas por el profesorado y los aspectos pendientes de la planificación y documentación del proyecto.
+
+## 📑 2. Temas tratados
+
+**Tarea 1: Seguimiento del desarrollo de las iteraciones**
+
+**💬 Discusión:**
+
+- Se revisó el estado de las iteraciones pendientes y el progreso general del proyecto.
+- Tomás informó de que su grupo tenía dos iteraciones completas pendientes de desarrollar y otras dos cuya documentación en la Wiki todavía debía finalizarse.
+- Se destacó la necesidad de avanzar durante la semana para completar las funcionalidades antes de la fecha de entrega.
+- Se recordó que los integrantes pueden solicitar ayuda al resto del equipo cuando encuentren dificultades o retrasos.
+
+**📌 Conclusiones:**
+
+- Se acordó priorizar las iteraciones pendientes y completar su correspondiente documentación.
+- Se continuará trabajando de forma coordinada para cumplir con los plazos establecidos.
+
+**Tarea 2: Revisión de las desviaciones de la planificación**
+
+**💬 Discusión:**
+
+- Se comentó que la profesora había solicitado reflejar las diferencias entre la planificación inicial y el tiempo real empleado en el desarrollo.
+- Se indicó que algunas iteraciones se habían completado en menos horas de las previstas inicialmente.
+- Se explicó que la Wiki ya recoge las horas estimadas y reales de cada iteración.
+- Se propuso incorporar un apartado específico de desviaciones en la sección de planificación, incluyendo gráficos obtenidos de GitHub cuando se disponga de información suficiente.
+
+**📌 Conclusiones:**
+
+- Se acordó mantener actualizados los datos de duración real de cada iteración.
+- Se elaborará un análisis general de las desviaciones cuando el proyecto esté prácticamente finalizado.
+
+**Tarea 3: Justificación del uso de inteligencia artificial**
+
+**💬 Discusión:**
+
+- Se informó de que el profesorado había solicitado documentar con mayor detalle la utilización de herramientas de inteligencia artificial.
+- Se explicó que en el archivo `DECISIONS.md` debe indicarse qué partes del código y de las pruebas se han realizado con apoyo de IA.
+- Se destacó que también debe especificarse qué tareas han sido realizadas o supervisadas directamente por los integrantes del equipo.
+- Se comentó la necesidad de incluir una estimación del tiempo ahorrado gracias al uso de estas herramientas.
+
+**📌 Conclusiones:**
+
+- Cada grupo deberá completar la documentación de sus iteraciones en `DECISIONS.md`, justificando el uso de inteligencia artificial.
+- Se diferenciarán las tareas realizadas con IA de las realizadas por los integrantes y se incluirá el ahorro de tiempo estimado.
+
+**Tarea 4: Actualización de GitHub y revisión de Pull Requests**
+
+**💬 Discusión:**
+
+- Se recordó la importancia de mantener actualizada la documentación de las iteraciones en la Wiki de GitHub.
+- Se comentó la necesidad de revisar y aprobar las Pull Requests pendientes para facilitar la integración de los cambios.
+- Se indicó que cualquier incidencia relacionada con el código o las solicitudes de integración deberá comunicarse mediante el grupo de mensajería.
+
+**📌 Conclusiones:**
+
+- Se acordó continuar actualizando la Wiki y el repositorio conforme avance el desarrollo.
+- Se revisarán las Pull Requests pendientes para evitar bloqueos en la integración del código.
+
+**Tarea 5: Organización de las tareas pendientes**
+
+**💬 Discusión:**
+
+- Se recordó que durante la semana deben continuar los trabajos correspondientes al segundo proyecto teórico y al desarrollo de las iteraciones.
+- Se comentó la conveniencia de adelantar el trabajo para disponer de más tiempo de revisión durante la siguiente semana.
+- Se destacó la importancia de mantener la comunicación entre los integrantes para resolver posibles dudas.
+
+**📌 Conclusiones:**
+
+- Se acordó avanzar prioritariamente en el trabajo teórico y en las iteraciones pendientes.
+- Se mantendrá la coordinación del equipo para finalizar el proyecto dentro de los plazos establecidos.
