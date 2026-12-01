@@ -75,7 +75,7 @@ El paciente consulta su historial de pruebas realizadas y el médico consulta el
 
 ## Implementación
 
-👤 **Realizado por:Sheila.
+👤 **Realizado por:**Sheila.
 
 El cliente se ha implementado en Java Swing. La pantalla, las validaciones y la comunicación con el servidor se mantienen separadas, y el cliente se comunica con el servidor mediante peticiones HTTP.
 
