@@ -41,7 +41,7 @@ Forma parte de la fase de **Construcción** y está asignado al trío formado po
 
 ### Análisis textual del caso de uso
 
-(captura del análisis textual)
+<img width="922" height="695" alt="Análisis textual del caso de uso" src="https://github.com/user-attachments/assets/702686b9-669c-4252-b408-2a400f8fc16e" />
 
 ---
 
@@ -51,7 +51,7 @@ Forma parte de la fase de **Construcción** y está asignado al trío formado po
 
 ### Aplicación Servidor
 
-(imagen)
+<img width="709" height="340" alt="Clases de análisis del servidor" src="https://github.com/user-attachments/assets/245b0e7e-1872-43f2-9975-d92314eb3260" />
 
 ### Aplicación Cliente
 
