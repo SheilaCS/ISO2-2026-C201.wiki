@@ -217,6 +217,85 @@ La ejecución de las pruebas de la Iteración 10 ha finalizado correctamente, si
 
 ### Diseño de casos de prueba
 
+### Clases de equivalencia
+
+**`cambiarRol(administrador, usuario, nuevoRol)`**
+
+| Parámetro | Clases válidas | Clases no válidas |
+|---|---|---|
+| usuario | Existente (`medico.demo`) · Existente con espacios, valor límite (`"  paciente.demo  "`) | Vacío · Nulo · Inexistente (`nadie.demo`) |
+| administrador | `admin.demo` · `administrativo.demo` | El mismo usuario que se modifica |
+| nuevoRol | `PACIENTE` · `MEDICO` · `ADMINISTRATIVO` · `ADMINISTRADOR` | Nulo |
+| estado | Hay otro administrador | Es el último administrador |
+
+**`concederPermiso` / `retirarPermiso(rol, permiso)`**
+
+| Parámetro | Clases válidas | Clases no válidas |
+|---|---|---|
+| operación | Conceder · Retirar | — |
+| rol | `PACIENTE` · `MEDICO` · `ADMINISTRATIVO` · `ADMINISTRADOR` | Nulo |
+| permiso | El rol ya lo tiene · El rol no lo tiene | Nulo · `GESTIONAR_ROLES` del `ADMINISTRADOR` (al retirar) |
+
+### Combinación de los valores de prueba: pairwise
+
+Se combinan por pairwise los valores válidos (16 combinaciones → 8 casos por operación) y cada valor no válido se prueba por separado.
+
+**`cambiarRol`: casos válidos (pairwise)**
+
+| Nº | usuario | administrador | nuevoRol | Resultado esperado |
+|---|---|---|---|---|
+| CR1 | `medico.demo` | `admin.demo` | PACIENTE | Rol cambiado |
+| CR2 | `"  paciente.demo  "` | `administrativo.demo` | PACIENTE | Rol cambiado |
+| CR3 | `medico.demo` | `administrativo.demo` | MEDICO | Rol cambiado |
+| CR4 | `"  paciente.demo  "` | `admin.demo` | MEDICO | Rol cambiado |
+| CR5 | `medico.demo` | `admin.demo` | ADMINISTRATIVO | Rol cambiado |
+| CR6 | `"  paciente.demo  "` | `administrativo.demo` | ADMINISTRATIVO | Rol cambiado |
+| CR7 | `medico.demo` | `administrativo.demo` | ADMINISTRADOR | Rol cambiado |
+| CR8 | `"  paciente.demo  "` | `admin.demo` | ADMINISTRADOR | Rol cambiado |
+
+**`cambiarRol`: un valor no válido cada vez**
+
+| Nº | usuario | administrador | nuevoRol | Resultado esperado |
+|---|---|---|---|---|
+| CR9 | **`"   "`** | `admin.demo` | MEDICO | Rechazado (datos inválidos) |
+| CR10 | **nulo** | `admin.demo` | MEDICO | Rechazado (datos inválidos) |
+| CR11 | **`nadie.demo`** | `admin.demo` | MEDICO | Rechazado (usuario no encontrado) |
+| CR12 | `medico.demo` | `admin.demo` | **nulo** | Rechazado (datos inválidos) |
+| CR13 | `admin.demo` | **`admin.demo`** | MEDICO | Rechazado (no puede cambiar su propio rol) |
+| CR14 | `admin.demo` | `medico.demo` | MEDICO, **último administrador** | Rechazado (debe quedar un administrador) |
+
+**Permisos: casos válidos (pairwise)**
+
+| Nº | Operación | Rol | Permiso (¿lo tenía?) | Resultado esperado |
+|---|---|---|---|---|
+| PE1 | Conceder | PACIENTE | CONSULTAR_HISTORIAL (sí) | Lo sigue teniendo |
+| PE2 | Retirar | PACIENTE | GESTIONAR_CITAS (no) | Sigue sin tenerlo |
+| PE3 | Conceder | MEDICO | GESTIONAR_AGENDAS (no) | Lo obtiene |
+| PE4 | Retirar | MEDICO | REGISTRAR_REALIZACION (sí) | Lo pierde |
+| PE5 | Conceder | ADMINISTRATIVO | CONSULTAR_AUDITORIA (no) | Lo obtiene |
+| PE6 | Retirar | ADMINISTRATIVO | GESTIONAR_PACIENTES (sí) | Lo pierde |
+| PE7 | Conceder | ADMINISTRADOR | CONFIGURAR_PARAMETROS (sí) | Lo sigue teniendo |
+| PE8 | Retirar | ADMINISTRADOR | SOLICITAR_PRUEBAS (no) | Sigue sin tenerlo |
+
+**Permisos: un valor no válido cada vez**
+
+| Nº | Operación | Rol | Permiso | Resultado esperado |
+|---|---|---|---|---|
+| PE9 | Conceder | **nulo** | GESTIONAR_CITAS | Rechazado (datos inválidos) |
+| PE10 | Retirar | MEDICO | **nulo** | Rechazado (datos inválidos) |
+| PE11 | Retirar | ADMINISTRADOR | **GESTIONAR_ROLES** | Rechazado (operación no permitida) |
+
+**Pruebas que implementan estos casos** (`RolesServiceImplPairwiseTest`)
+
+| Casos | Prueba |
+|---|---|
+| CR1 a CR8 | `cambiarRolPairwiseValido` (parametrizada, 8 ejecuciones) |
+| CR9 a CR12 | `cambiarRolConUnDatoNoValido` (parametrizada, 4 ejecuciones) |
+| CR13 | `cambiarRolPropio` |
+| CR14 | `cambiarRolUltimoAdministrador` |
+| PE1 a PE8 | `permisosPairwiseValido` (parametrizada, 8 ejecuciones) |
+| PE9 a PE11 | `permisosConUnDatoNoValido` (parametrizada, 3 ejecuciones) |
+
 Las pruebas se han diseñado utilizando clases de equivalencia, análisis de valores límite y conjetura de errores.
 
 Se comprueban situaciones válidas e incorrectas, incluyendo usuarios inexistentes, datos nulos o vacíos, roles y permisos inexistentes, credenciales incorrectas, accesos sin permiso y errores de conexión.
