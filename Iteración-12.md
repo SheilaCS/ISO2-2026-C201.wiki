@@ -148,7 +148,7 @@ La clase `HistorialHttpClient` gestiona la comunicación HTTP con el servidor, m
 
 Las clases `PruebaHistorial` y `RespuestaHistorial` representan los datos de las pruebas y el resultado de la consulta, respectivamente.
 
-[Código de la pantalla](https://github.com/SheilaCS/ISO2-2026-C201/blob/b6cf026aa4124f9a47818cfceae114ed7a6c1154/cliente/src/main/java/com/sescam/radiodiagnostico/cliente/historial/GestionHistorialGUI.java.
+[Código de la pantalla](https://github.com/SheilaCS/ISO2-2026-C201/blob/b6cf026aa4124f9a47818cfceae114ed7a6c1154/cliente/src/main/java/com/sescam/radiodiagnostico/cliente/historial/GestionHistorialGUI.java).
 
 [Código de las validaciones](https://github.com/SheilaCS/ISO2-2026-C201/blob/b6cf026aa4124f9a47818cfceae114ed7a6c1154/cliente/src/main/java/com/sescam/radiodiagnostico/cliente/historial/ValidacionesHistorial.java).
 
