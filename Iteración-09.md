@@ -245,6 +245,24 @@ La ejecución de las pruebas de la Iteración 9 ha finalizado correctamente, sin
 | `GestionMisCitasGUITest` | 35 | 0 | 0 | 0 |
 | **TOTAL** | **164** | **0** | **0** | **0** |
 
+
+### Clases de equivalencia y valores límite
+
+Para elegir los valores de prueba se divide el **dominio de entrada** de cada parámetro en conjuntos disjuntos, llamados **clases de equivalencia**, y se asume que el programa se comporta igual para cualquier valor de la misma clase. Cada clase viene condicionada por las reglas de negocio del caso de uso. También se incluye `this`, el estado del sistema, cuando influye en el resultado aunque no sea un parámetro.
+
+Después se seleccionan los **valores límite** de cada clase, con la variante ligera: el valor que está en el extremo de la clase y el valor adyacente de la clase vecina (por ejemplo, 0 y 1 para un identificador que debe ser mayor que 0). Por último se añaden valores por **conjetura de errores**, es decir, valores con los que se intuye que el sistema podría fallar (textos vacíos, formatos incorrectos, caracteres extraños, etc.).
+
+En las tablas, *(v. límite)* indica un valor límite y *(conjetura)* un valor propuesto por conjetura de errores; los demás valores representan su clase.
+
+| Parámetro | Clases de equivalencia | Valores seleccionados |
+|---|---|---|
+| `idPaciente` | (−∞, 0]<br>[1, +∞) | -2<br>0 *(v. límite)*<br>1 *(v. límite)*<br>15<br>"abc" *(conjetura)* |
+| `idCita` | (−∞, 0]<br>[1, +∞) | -2<br>0 *(v. límite)*<br>1 *(v. límite)*<br>40<br>"" *(conjetura)* |
+| `motivo` (solicitar cambio) | Longitud 0 (vacío)<br>Longitud [1, 200]<br>Longitud [201, +∞) | "" *(v. límite)*<br>"a" *(v. límite)*<br>Motivo de 100 caracteres<br>Motivo de 200 caracteres *(v. límite)*<br>Motivo de 201 caracteres *(v. límite)*<br>"   " (solo espacios) *(conjetura)*<br>`null` *(conjetura)* |
+| `this` (estado de la cita) | `PROGRAMADA`<br>`CONFIRMADA`<br>`CAMBIO_SOLICITADO`<br>`CANCELADA`<br>Cita ya pasada | Cita programada: confirmar y cambiar son válidos<br>Cita confirmada: confirmar se rechaza<br>Cita con cambio solicitado: confirmar y cambiar se rechazan<br>Cita cancelada: se rechaza<br>Cita de hace una hora *(v. límite)* |
+| Pertenencia de la cita | La cita es del paciente<br>La cita es de otro paciente o no existe | Cita propia<br>Cita de otro paciente<br>Cita inexistente |
+
+
 ### Diseño de casos de prueba
 
 Las pruebas se han diseñado utilizando clases de equivalencia, análisis de valores límite y conjetura de errores.
