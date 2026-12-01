@@ -149,6 +149,25 @@ La ejecución confirma estos resultados:
 | `GestionAgendasGUITest` | 21 | 0 | 0 | 0 |
 | **Total** | **122** | **0** | **0** | **0** |
 
+
+### Clases de equivalencia y valores límite
+
+Para elegir los valores de prueba se divide el **dominio de entrada** de cada parámetro en conjuntos disjuntos, llamados **clases de equivalencia**, y se asume que el programa se comporta igual para cualquier valor de la misma clase. Cada clase viene condicionada por las reglas de negocio del caso de uso. También se incluye `this`, el estado del sistema, cuando influye en el resultado aunque no sea un parámetro.
+
+Después se seleccionan los **valores límite** de cada clase, con la variante ligera: el valor que está en el extremo de la clase y el valor adyacente de la clase vecina (por ejemplo, 0 y 1 para un identificador que debe ser mayor que 0). Por último se añaden valores por **conjetura de errores**, es decir, valores con los que se intuye que el sistema podría fallar (textos vacíos, formatos incorrectos, caracteres extraños, etc.).
+
+En las tablas, *(v. límite)* indica un valor límite y *(conjetura)* un valor propuesto por conjetura de errores; los demás valores representan su clase.
+
+
+| Parámetro | Clases de equivalencia | Valores seleccionados |
+|---|---|---|
+| `idMedico` | (−∞, 0]<br>[1, +∞) | -3<br>0 *(v. límite)*<br>1 *(v. límite)*<br>7<br>"abc" *(conjetura)*<br>"" *(conjetura)* |
+| `fecha` | Fechas anteriores a hoy (−∞, hoy)<br>Hoy y posteriores [hoy, +∞) | Hace una semana<br>Ayer *(v. límite)*<br>Hoy *(v. límite)*<br>Dentro de un mes<br>"2026-02-30" *(conjetura)*<br>"2026/12/01" *(conjetura)*<br>"" *(conjetura)* |
+| `horaInicio` y `horaFin` | Formato HH:MM entre 00:00 y 23:59<br>Formato o rango incorrecto | "08:30"<br>"00:00" *(v. límite)*<br>"23:59" *(v. límite)*<br>"24:00" *(v. límite)*<br>"12:60" *(conjetura)*<br>"8:30" *(conjetura)*<br>"abc" *(conjetura)* |
+| Rango horario | Inicio anterior al fin<br>Inicio igual o posterior al fin | 08:00-12:00<br>08:00-08:01 *(v. límite)*<br>08:00-08:00 *(v. límite)*<br>12:00-08:00 |
+| `this` (horarios ya creados del médico) | Sin solapamiento<br>Con solapamiento | Horario en otra franja<br>08:00-09:00 y 09:00-10:00, contiguos *(v. límite)*<br>08:00-09:00 y 08:59-10:00, solapan un minuto *(v. límite)*<br>Mismo horario para otro médico *(conjetura)* |
+
+
 ### Diseño de casos de prueba
 
 Casos diseñados con clases de equivalencia, valores límite y conjetura de errores. No se prueban getters ni setters, solo comportamientos.
