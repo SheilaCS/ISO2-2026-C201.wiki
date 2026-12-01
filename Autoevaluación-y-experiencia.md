@@ -68,6 +68,8 @@ Todo lo generado lo he revisado y probado antes de subirlo: he ejecutado los ser
 
 Valoro positivamente mi participación en el proyecto. Me he implicado en todas las iteraciones de nuestra pareja y he asumido la corrección de los errores cuando los detectamos, aunque reconozco que muchos se habrían evitado con una revisión más cuidadosa de los requisitos al inicio. La experiencia me ha servido para entender que el trabajo no termina cuando el código funciona: tiene que cumplir el requisito, estar probado, documentado y reflejado en Git.
 
+**Calificación que me otorgo:** 8/10.
+
 
 ## 👤 Celia Barba García — Pareja C
 
