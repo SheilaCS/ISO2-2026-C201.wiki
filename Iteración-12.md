@@ -193,6 +193,24 @@ Los resultados de la ejecución se recogen en la siguiente tabla:
 | `GestionHistorialGUITest` | — | — | — | — |
 | **Total** | — | — | — | — |
 
+
+### Clases de equivalencia y valores límite
+
+Para elegir los valores de prueba se divide el **dominio de entrada** de cada parámetro en conjuntos disjuntos, llamados **clases de equivalencia**, y se asume que el programa se comporta igual para cualquier valor de la misma clase. Cada clase viene condicionada por las reglas de negocio del caso de uso. También se incluye `this`, el estado del sistema, cuando influye en el resultado aunque no sea un parámetro.
+
+Después se seleccionan los **valores límite** de cada clase, con la variante ligera: el valor que está en el extremo de la clase y el valor adyacente de la clase vecina (por ejemplo, 0 y 1 para un identificador que debe ser mayor que 0). Por último se añaden valores por **conjetura de errores**, es decir, valores con los que se intuye que el sistema podría fallar (textos vacíos, formatos incorrectos, caracteres extraños, etc.).
+
+En las tablas, *(v. límite)* indica un valor límite y *(conjetura)* un valor propuesto por conjetura de errores; los demás valores representan su clase.
+
+| Parámetro | Clases de equivalencia | Valores seleccionados |
+|---|---|---|
+| `usuario` | Texto no vacío<br>Vacío | "paciente1"<br>"a" *(v. límite)*<br>"" *(v. límite)*<br>"   " *(conjetura)* |
+| `clave` | Longitud ≥ 1<br>Longitud 0 | "clave123"<br>"x" *(v. límite)*<br>"" *(v. límite)*<br>`null` *(conjetura)* |
+| `idPaciente` (longitud) | Longitud 0<br>Longitud [1, 50]<br>Longitud [51, +∞) | "" *(v. límite)*<br>"a" *(v. límite)*<br>"pac-01"<br>50 caracteres *(v. límite)*<br>51 caracteres *(v. límite)* |
+| `idPaciente` (caracteres) | Letras, números, `.`, `-` y `_`<br>Cualquier otro carácter | "Pac_01.a-2"<br>"pac 1" (espacio) *(conjetura)*<br>"pac@1" *(conjetura)*<br>"../x" *(conjetura)*<br>`null` *(conjetura)* |
+| Rol y sesión (servidor) | `PACIENTE`<br>`MEDICO`<br>Otro rol<br>Sin sesión | Paciente<br>Médico<br>Administrativo<br>Sesión nula *(conjetura)* |
+| `this` (acceso al historial) | Paciente consulta el suyo<br>Paciente consulta el de otro<br>Médico con vínculo<br>Médico sin vínculo | Su propio ID<br>ID distinto al suyo<br>Médico vinculado<br>Médico no vinculado |
+
 ### Diseño de casos de prueba
 
 Los casos de prueba se diseñan utilizando clases de equivalencia, valores límite y conjetura de errores. Se comprueba el comportamiento de las clases, las validaciones, la comunicación HTTP y las restricciones de acceso al historial.
