@@ -231,6 +231,24 @@ Los resultados de la ejecución se recogen en la siguiente tabla:
 | `GestionEncuestasGUITest` | 10 | 0 | 0 | 0 |
 | **Total** | **88** | **0** | **0** | **0** |
 
+
+### Clases de equivalencia y valores límite
+
+Para elegir los valores de prueba se divide el **dominio de entrada** de cada parámetro en conjuntos disjuntos, llamados **clases de equivalencia**, y se asume que el programa se comporta igual para cualquier valor de la misma clase. Cada clase viene condicionada por las reglas de negocio del caso de uso. También se incluye `this`, el estado del sistema, cuando influye en el resultado aunque no sea un parámetro.
+
+Después se seleccionan los **valores límite** de cada clase, con la variante ligera: el valor que está en el extremo de la clase y el valor adyacente de la clase vecina (por ejemplo, 0 y 1 para un identificador que debe ser mayor que 0). Por último se añaden valores por **conjetura de errores**, es decir, valores con los que se intuye que el sistema podría fallar (textos vacíos, formatos incorrectos, caracteres extraños, etc.).
+
+En las tablas, *(v. límite)* indica un valor límite y *(conjetura)* un valor propuesto por conjetura de errores; los demás valores representan su clase.
+
+| Parámetro | Clases de equivalencia | Valores seleccionados |
+|---|---|---|
+| `idCita` | (−∞, 0]<br>[1, +∞) | -4<br>0 *(v. límite)*<br>1 *(v. límite)*<br>30<br>"abc" *(conjetura)*<br>"1.5" *(conjetura)*<br>"" *(conjetura)* |
+| `descripcion` (incidencia) | Vacía o en blanco<br>Longitud [1, 500]<br>Longitud [501, +∞) | "" *(v. límite)*<br>"   " *(conjetura)*<br>"a" *(v. límite)*<br>Descripción de 100 caracteres<br>500 caracteres *(v. límite)*<br>501 caracteres *(v. límite)* |
+| `puntuacion` | (−∞, 0]<br>[1, 5]<br>[6, +∞) | -1<br>0 *(v. límite)*<br>1 *(v. límite)*<br>3<br>5 *(v. límite)*<br>6 *(v. límite)*<br>"abc" *(conjetura)* |
+| `comentario` (opcional) | Vacío o nulo<br>Longitud [1, 500]<br>Longitud [501, +∞) | `null` *(conjetura)*<br>""<br>"Muy buena atención"<br>500 caracteres *(v. límite)*<br>501 caracteres *(v. límite)* |
+| `this` (cita y prueba) | Cita del paciente autenticado<br>Cita de otro paciente<br>Prueba realizada<br>Prueba sin realizar | Cita propia<br>Cita ajena<br>Prueba realizada<br>Prueba sin realizar |
+| `this` (encuestas ya enviadas) | Cita sin encuesta<br>Cita con encuesta | Primera encuesta de la cita<br>Segunda encuesta de la misma cita |
+
 ### Diseño de casos de prueba
 
 Los casos de prueba se diseñan utilizando clases de equivalencia, valores límite y conjetura de errores. Se comprueban las reglas de negocio, las validaciones, la comunicación HTTP y las restricciones de acceso.
