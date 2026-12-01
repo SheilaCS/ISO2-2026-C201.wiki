@@ -175,6 +175,26 @@ Los informes JUnit almacenados en el repositorio recogen los siguientes resultad
 | `GestionListaEsperaGUITest` | 35 | 0 | 0 | 0 |
 | **Total** | **180** | **0** | **0** | **0** |
 
+
+### Clases de equivalencia y valores límite
+
+Para elegir los valores de prueba se divide el **dominio de entrada** de cada parámetro en conjuntos disjuntos, llamados **clases de equivalencia**, y se asume que el programa se comporta igual para cualquier valor de la misma clase. Cada clase viene condicionada por las reglas de negocio del caso de uso. También se incluye `this`, el estado del sistema, cuando influye en el resultado aunque no sea un parámetro.
+
+Después se seleccionan los **valores límite** de cada clase, con la variante ligera: el valor que está en el extremo de la clase y el valor adyacente de la clase vecina (por ejemplo, 0 y 1 para un identificador que debe ser mayor que 0). Por último se añaden valores por **conjetura de errores**, es decir, valores con los que se intuye que el sistema podría fallar (textos vacíos, formatos incorrectos, caracteres extraños, etc.).
+
+En las tablas, *(v. límite)* indica un valor límite y *(conjetura)* un valor propuesto por conjetura de errores; los demás valores representan su clase.
+
+| Parámetro | Clases de equivalencia | Valores seleccionados |
+|---|---|---|
+| `usuario` y `clave` | Texto no vacío<br>Vacío | "medico1" y "clave123"<br>"" *(v. límite)*<br>"   " *(conjetura)*<br>Clave `null` *(conjetura)* |
+| `fecha` | Fecha AAAA-MM-DD existente<br>Fecha inexistente o con otro formato | "2026-12-01"<br>"2028-02-29" *(v. límite, bisiesto)*<br>"2027-02-29" *(v. límite)*<br>"2026-12-31" *(v. límite)*<br>"2026-12-32" *(v. límite)*<br>"2026-13-01" *(conjetura)*<br>"01/12/2026" *(conjetura)*<br>"" *(conjetura)* |
+| `prioridad` | `URGENTE`<br>`PREFERENTE`<br>`ORDINARIO`<br>Cualquier otro valor | `URGENTE`<br>`PREFERENTE`<br>`ORDINARIO`<br>"urgente" en minúsculas *(conjetura)*<br>"ALTA" *(conjetura)*<br>"" y `null` *(conjetura)* |
+| `idSolicitud` | Solicitud existente en la lista<br>Solicitud inexistente | ID existente<br>ID inexistente (999)<br>ID 0 *(v. límite)* |
+| `this` (huecos y lista de espera) | Hueco libre<br>Hueco ocupado o inexistente<br>Lista de espera con solicitudes<br>Lista vacía | Hueco libre<br>Hueco ya asignado<br>Lista con varias solicitudes de distinta prioridad<br>Lista vacía *(v. límite)* |
+| Datos de asignación (servidor) | `fecha` e `inicio` informados<br>`fecha` o `inicio` nulos | Fecha e inicio correctos<br>`fecha` nula *(conjetura)*<br>`inicio` nulo *(conjetura)* |
+
+
+
 ### Diseño de casos de prueba
 
 Casos diseñados con clases de equivalencia, valores límite y conjetura de errores. Se comprueban los comportamientos del sistema con datos válidos e inválidos.
