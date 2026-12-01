@@ -263,6 +263,42 @@ En las tablas, *(v. límite)* indica un valor límite y *(conjetura)* un valor p
 | Pertenencia de la cita | La cita es del paciente<br>La cita es de otro paciente o no existe | Cita propia<br>Cita de otro paciente<br>Cita inexistente |
 
 
+### Combinación de los valores de prueba: pairwise
+
+Una vez elegidos los valores de cada parámetro, hay que combinarlos en casos de prueba. Probar todas las combinaciones (producto cartesiano) es inviable porque crece muy deprisa, y el criterio *each use* (cada valor en al menos un caso) es muy débil, porque nunca prueba valores de distintos parámetros juntos. Hemos elegido **pairwise (todos los pares)**: los casos se construyen de modo que cada par de valores de dos parámetros cualesquiera aparece al menos una vez. La mayoría de los fallos que dependen de la combinación de datos se deben a la interacción de solo dos parámetros, de modo que se detectan con un conjunto de casos mucho más pequeño. Así se busca el equilibrio entre mantenibilidad y capacidad de detección (*minimax*).
+
+Aplicamos dos reglas:
+
+- Se combinan por pairwise únicamente los valores **válidos**, incluidos los valores límite válidos.
+- Cada valor **no válido** se prueba **por separado**, con el resto de valores válidos, para que un error no enmascare a otro (si hay dos datos incorrectos, el sistema solo informa del primero que comprueba).
+
+Para la operación `solicitarCambioCita`, el producto cartesiano de todos los valores sería de **120 casos**; con este criterio bastan **13 casos** (4 pairwise y 9 de error). Los resultados esperados se derivan de las reglas de negocio del caso de uso.
+
+**Casos con valores válidos (pairwise)**
+
+| Nº | idCita | idPaciente | Motivo | Cita | Resultado esperado |
+|---|---|---|---|---|---|
+| 1 | 40 | 15 | 1 car. | Programada | Cambio registrado |
+| 2 | 40 | 15 | 200 car. | Confirmada | Cambio registrado |
+| 3 | 40 | 15 | 1 car. | Confirmada | Cambio registrado |
+| 4 | 40 | 15 | 200 car. | Programada | Cambio registrado |
+
+**Casos con un valor no válido (se prueba uno cada vez)**
+
+| Nº | idCita | idPaciente | Motivo | Cita | Resultado esperado |
+|---|---|---|---|---|---|
+| 5 | **0** | 15 | 1 car. | Programada | Rechazada (ID no válido) |
+| 6 | 40 | **0** | 1 car. | Programada | Rechazada (ID no válido) |
+| 7 | 40 | 15 | **null** | Programada | Rechazada (motivo obligatorio) |
+| 8 | 40 | 15 | **""** | Programada | Rechazada (motivo obligatorio) |
+| 9 | 40 | 15 | **201 car.** | Programada | Rechazada (motivo demasiado largo) |
+| 10 | 40 | 15 | 1 car. | **Con cambio solicitado** | Rechazada (ya hay un cambio solicitado) |
+| 11 | 40 | 15 | 1 car. | **Cancelada** | Rechazada (cita cancelada) |
+| 12 | 40 | 15 | 1 car. | **Ya pasada** | Rechazada (cita ya pasada) |
+| 13 | 40 | 15 | 1 car. | **De otro paciente** | Rechazada (no pertenece al paciente) |
+
+
+
 ### Diseño de casos de prueba
 
 Las pruebas se han diseñado utilizando clases de equivalencia, análisis de valores límite y conjetura de errores.
