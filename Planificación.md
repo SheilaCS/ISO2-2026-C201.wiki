@@ -129,13 +129,14 @@ Para facilitar el seguimiento y control del proyecto, la siguiente tabla recoge 
 | It7 | Construcción | CDU7 · Registrar realización e incidencias | 19/11 | 24/11 | 25/11 | servidor y cliente 1.6.0 | v1.0.0 (MVP) |
 | It8 | Construcción | CDU8 · Informes e imágenes | 20/11 | 26/11 | 29/11 ³ | servidor y cliente 1.8.0 | v1.0.0 (MVP) |
 | It9 | Construcción | CDU9 · Gestionar mis citas | 23/11 | 25/11 | 21/11 ⁷| servidor y cliente 1.7.0 | v1.0.0 (MVP) |
-| It10 | Construcción | CDU10 · Roles y permisos | 25/11 | 30/11 | 28/11 | servidor y cliente 1.9.0 | v1.0.0 (MVP) ⁴ |
+| It10 | Construcción | CDU10 · Roles y permisos | 25/11 | 30/11 | 28/11 ⁷| servidor y cliente 1.9.0 | v1.0.0 (MVP) ⁴ |
 | It11 | Construcción | CDU11 · Auditoría | 27/11 | 02/12 | 28/11 ³ | servidor y cliente 1.11.0 | v1.0.0 (MVP) ⁴ |
 | It12 | Construcción | CDU12 · Historial de pruebas | 26/11 | 30/11 | 25/11 ⁷| servidor y cliente 1.10.0 | v1.0.0 (MVP) ⁴ |
 | It13 | Construcción | CDU13 · Notificaciones y recordatorios | 01/12 | 04/12 | 30/11 | servidor y cliente 1.12.0 | v1.0.0 (MVP) ⁴ |
 | It14 | Construcción | CDU14 · Estado de solicitudes y agendas | 03/12 | 09/12 | 30/11 | servidor y cliente 1.14.0 | v1.0.0 (MVP) ⁴ |
 | It15 | Construcción | CDU15 · Listas de espera y huecos | 01/12 | 07/12 | 26/11 ⁷| servidor y cliente 1.13.0 | v1.0.0 (MVP) ⁴ |
-| It16 | Construcción | CDU16 · Prescribir seguimientos | 07/12 | 11/12 | 01/12 ⁷ | servidor y cliente 1.15.0 | v1.1.0 (prevista) ⁶ || It17 | Construcción | CDU17 · Consultar seguimiento (paciente) | 10/12 | 11/12 | | servidor y cliente 1.16.0 | v1.1.0 (prevista) ⁶ |
+| It16 | Construcción | CDU16 · Prescribir seguimientos | 07/12 | 11/12 | 01/12 ⁷ | servidor y cliente 1.15.0 | v1.1.0 (prevista) ⁶ |
+| It17 | Construcción | CDU17 · Consultar seguimiento (paciente) | 10/12 | 11/12 | | servidor y cliente 1.16.0 | v1.1.0 (prevista) ⁶ |
 | It18 | Construcción | CDU18 · Incidencias y encuestas | 09/12 | 11/12 | 26/11 ⁷| servidor y cliente 1.17.0 ⁵ | v1.0.0 (MVP) ⁴ |
 | It19 | Construcción | CDU19 · Estadísticas del médico | 14/12 | 17/12 | | servidor y cliente 1.18.0 | v1.2.0 (prevista) |
 | It20 | Construcción | CDU20 · Informes operativos | 14/12 | 17/12 | | servidor y cliente 1.19.0 | v1.2.0 (prevista) |
@@ -180,6 +181,8 @@ Las fechas de la planificación inicial se conservarán durante todo el desarrol
 
 La versión de los módulos cliente y servidor se incrementará con la integración de cada nuevo caso de uso, mientras que la versión del POM padre se actualizará conforme al calendario de releases establecido en el Plan de Gestión de Configuración.
 
+#### 📈 Diagrama de Gantt
+
 ```mermaid
 gantt
     title Plan inicial (barras) y fecha real de integración (rombos grises) de cada iteración
@@ -191,7 +194,7 @@ gantt
     It0 integrada :done, milestone, it0r, 2026-11-06, 0d
     section Elaboración
     It1 · CDU1 Iniciar sesión (previsto) :it1, 2026-11-09, 2026-11-12
-    It1 integrada :done, milestone, it1r, 2026-11-21, 0d
+    It1 integrada :done, milestone, it1r, 2026-11-06, 0d
     It2 · CDU2 Solicitar prueba (previsto) :it2, 2026-11-09, 2026-11-13
     It2 integrada :done, milestone, it2r, 2026-11-28, 0d
     It3 · CDU3 Gestionar citas (previsto) :it3, 2026-11-09, 2026-11-13
@@ -206,11 +209,11 @@ gantt
     It7 · CDU7 Realización (previsto) :it7, 2026-11-19, 2026-11-24
     It7 integrada :done, milestone, it7r, 2026-11-25, 0d
     It8 · CDU8 Informes e imágenes (previsto) :it8, 2026-11-20, 2026-11-26
-    It8 integrada :done, milestone, it8r, 2026-11-30, 0d
+    It8 integrada :done, milestone, it8r, 2026-11-29, 0d
     It9 · CDU9 Mis citas (previsto) :it9, 2026-11-23, 2026-11-25
     It9 integrada :done, milestone, it9r, 2026-11-21, 0d
     It10 · CDU10 Roles y permisos (previsto) :it10, 2026-11-25, 2026-11-30
-    It10 integrada :done, milestone, it10r, 2026-12-02, 0d
+    It10 integrada :done, milestone, it10r, 2026-11-28, 0d
     It11 · CDU11 Auditoría (previsto) :it11, 2026-11-27, 2026-12-02
     It11 integrada :done, milestone, it11r, 2026-11-28, 0d
     It12 · CDU12 Historial (previsto) :it12, 2026-11-26, 2026-11-30
@@ -222,7 +225,7 @@ gantt
     It15 · CDU15 Listas de espera (previsto) :it15, 2026-12-01, 2026-12-07
     It15 integrada :done, milestone, it15r, 2026-11-26, 0d
     It16 · CDU16 Seguimientos (previsto) :it16, 2026-12-07, 2026-12-11
-    It16 integrada :done, milestone, it16r, 2026-12-02, 0d
+    It16 integrada :done, milestone, it16r, 2026-12-01, 0d
     It17 · CDU17 Seguimiento (paciente) (previsto) :it17, 2026-12-10, 2026-12-11
     It18 · CDU18 Incidencias y encuestas (previsto) :it18, 2026-12-09, 2026-12-11
     It18 integrada :done, milestone, it18r, 2026-11-26, 0d
@@ -245,7 +248,7 @@ gantt
     It16 +13 pruebas :crit, hf16, 2026-12-02, 1d
 ```
 
-**Leyenda:** las barras azules son el plan inicial de cada iteración; los rombos grises, la fecha real de la última integración en `develop`; las barras rojas, las pruebas pairwise y de clases de equivalencia añadidas en las ramas de hotfix (01/12 y 02/12).
+**Leyenda:** las barras azules son el plan inicial de cada iteración; los rombos grises, el "Fin real" de la tabla anterior; las barras rojas, las pruebas pairwise y de clases de equivalencia añadidas en las ramas de hotfix (01/12 y 02/12).
 
 ### ⚖️3.4.5. Comparación de escenarios
 
