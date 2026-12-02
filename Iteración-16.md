@@ -37,7 +37,7 @@ Dependencias: esta iteración depende de la Iteración 2 (RF06, CDU2), Solicitar
 
 ### Análisis textual del caso de uso
 
-<!-- Arrastra aquí la imagen cdu16-analisis-textual.png -->
+<img width="1686" height="558" alt="image" src="https://github.com/user-attachments/assets/35c3758c-221e-4522-922a-c3bb15deb5e0" />
 
 ## Análisis
 
@@ -196,7 +196,7 @@ El código se desarrolló en la rama `feature/cdu16-seguimientos` y se integró 
 
 Las pruebas pairwise se añadieron después de la integración en la rama `hotfix/tests-pairwise-cdu16`, que solo añade pruebas y no modifica el código de producción.
 
-**Pull Request de la corrección:** [Añadir número y enlace de la PR].
+**Pull Request de la corrección:** [PR #102](https://github.com/SheilaCS/ISO2-2026-C201/pull/102).
 
 **Commit de integración de la corrección:** [Añadir identificador del commit].
 
@@ -435,16 +435,15 @@ Se han superado 158 pruebas automatizadas, sin fallos, errores ni pruebas omitid
 
 **Servidor (121 pruebas):**
 
-<!-- Arrastra aquí la captura de los resultados del servidor -->
+<img width="886" alt="image" src="https://github.com/user-attachments/assets/de762029-6a17-4004-a4dd-43820381f341" />
 
 **Cliente (37 pruebas):**
 
-<!-- Arrastra aquí la captura de los resultados del cliente -->
+<img width="100%" alt="image" src="https://github.com/user-attachments/assets/0b6e685e-6e4d-4d1b-ade9-507db07f05c2" />
 
 **Cobertura (JaCoCo):**
 
-<!-- Arrastra aquí la captura de la cobertura del paquete seguimientos -->
-
+<img width="100%" alt="image" src="https://github.com/user-attachments/assets/194d4fed-648e-45cd-bd75-53622fb1e159" />
 
 ### Comprobaciones manuales
 
@@ -471,7 +470,7 @@ Los módulos servidor y cliente se han compilado correctamente.
 
 La cobertura del paquete `seguimientos` es del 97 % de líneas y del 94 % de ramas.
 
-El proyecto completo ha superado [X] pruebas automatizadas, de las cuales 158 corresponden a la Iteración 16.
+El proyecto completo ha superado 1654 pruebas automatizadas (976 del servidor y 678 del cliente), de las cuales 158 corresponden a la Iteración 16.
 
 ---
 
@@ -486,4 +485,4 @@ El proyecto completo ha superado [X] pruebas automatizadas, de las cuales 158 co
 | Pruebas | Tomás | Correctas | 158 pruebas JUnit superadas, con clases de equivalencia y pairwise |
 
 **⏱️ Horas previstas:** 23h. **💰 Coste previsto:** 575 €. **📅 Duración prevista:** 4 días laborables.
-**⏱️ Horas reales:** [X]. **📅 Duración real:** [X]. **🔗 Planificación completa:** [Planificación](https://github.com/SheilaCS/ISO2-2026-C201/wiki/Planificaci%C3%B3n).
+**⏱️ Horas reales:** 13h. **📅 Duración real:** 2 días laborables (1 y 2 de diciembre). **🔗 Planificación completa:** [Planificación](https://github.com/SheilaCS/ISO2-2026-C201/wiki/Planificaci%C3%B3n).
