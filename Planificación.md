@@ -210,7 +210,7 @@ gantt
     It9 · CDU9 Mis citas (previsto) :it9, 2026-11-23, 2026-11-25
     It9 integrada :done, milestone, it9r, 2026-11-21, 0d
     It10 · CDU10 Roles y permisos (previsto) :it10, 2026-11-25, 2026-11-30
-    It10 integrada :done, milestone, it10r, 2026-11-28, 0d
+    It10 integrada :done, milestone, it10r, 2026-12-02, 0d
     It11 · CDU11 Auditoría (previsto) :it11, 2026-11-27, 2026-12-02
     It11 integrada :done, milestone, it11r, 2026-11-28, 0d
     It12 · CDU12 Historial (previsto) :it12, 2026-11-26, 2026-11-30
@@ -222,7 +222,7 @@ gantt
     It15 · CDU15 Listas de espera (previsto) :it15, 2026-12-01, 2026-12-07
     It15 integrada :done, milestone, it15r, 2026-11-26, 0d
     It16 · CDU16 Seguimientos (previsto) :it16, 2026-12-07, 2026-12-11
-    It16 integrada :done, milestone, it16r, 2026-12-01, 0d
+    It16 integrada :done, milestone, it16r, 2026-12-02, 0d
     It17 · CDU17 Seguimiento (paciente) (previsto) :it17, 2026-12-10, 2026-12-11
     It18 · CDU18 Incidencias y encuestas (previsto) :it18, 2026-12-09, 2026-12-11
     It18 integrada :done, milestone, it18r, 2026-11-26, 0d
@@ -241,9 +241,9 @@ gantt
     It9 +4 pruebas :crit, hf9, 2026-12-01, 1d
     It15 +4 pruebas :crit, hf15, 2026-12-01, 1d
     It18 +9 pruebas :crit, hf18, 2026-12-01, 1d
+    It10 +25 pruebas :crit, hf10, 2026-12-02, 1d
+    It16 +13 pruebas :crit, hf16, 2026-12-02, 1d
 ```
-
-
 ### ⚖️3.4.5. Comparación de escenarios
 
 Asimismo, comparamos el plan con otros dos escenarios. La Tabla 28 contrapone el plan solapado, en el que los tres grupos trabajan a la vez, con un escenario secuencial en el que solo se realiza una iteración cada vez.
