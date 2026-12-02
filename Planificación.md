@@ -122,22 +122,21 @@ Para facilitar el seguimiento y control del proyecto, la siguiente tabla recoge 
 | It0 | Inicio | Plan del proyecto, estructura Maven e interfaces | 02/11 | 06/11 | 06/11 | servidor y cliente 1.0.0-SNAPSHOT | — ¹ |
 | It1 | Elaboración | CDU1 · Iniciar sesión (SSO) | 09/11 | 12/11 | 06/11 ² | servidor y cliente 1.0.0 | v1.0.0 (MVP) |
 | It2 | Elaboración | CDU2 · Solicitar prueba diagnóstica | 09/11 | 13/11 | 28/11 ³ | servidor y cliente 1.1.0 | v1.0.0 (MVP) |
-| It3 | Elaboración | CDU3 · Gestionar citas | 09/11 | 13/11 | 19/11 | servidor y cliente 1.2.0 | v1.0.0 (MVP) |
+| It3 | Elaboración | CDU3 · Gestionar citas | 09/11 | 13/11 | 19/11 ⁷ | servidor y cliente 1.2.0 | v1.0.0 (MVP) |
 | It4 | Construcción | CDU4 · Gestión de pacientes | 13/11 | 18/11 | 23/11 | servidor y cliente 1.3.0 | v1.0.0 (MVP) |
 | It5 | Construcción | CDU5 · Configurar parámetros | 16/11 | 19/11 | 29/11 ³ | servidor y cliente 1.4.0 | v1.0.0 (MVP) |
-| It6 | Construcción | CDU6 · Gestionar agendas | 16/11 | 20/11 | 19/11 | servidor y cliente 1.5.0 | v1.0.0 (MVP) |
+| It6 | Construcción | CDU6 · Gestionar agendas | 16/11 | 20/11 | 19/11 ⁷| servidor y cliente 1.5.0 | v1.0.0 (MVP) |
 | It7 | Construcción | CDU7 · Registrar realización e incidencias | 19/11 | 24/11 | 25/11 | servidor y cliente 1.6.0 | v1.0.0 (MVP) |
 | It8 | Construcción | CDU8 · Informes e imágenes | 20/11 | 26/11 | 29/11 ³ | servidor y cliente 1.8.0 | v1.0.0 (MVP) |
-| It9 | Construcción | CDU9 · Gestionar mis citas | 23/11 | 25/11 | 21/11 | servidor y cliente 1.7.0 | v1.0.0 (MVP) |
+| It9 | Construcción | CDU9 · Gestionar mis citas | 23/11 | 25/11 | 21/11 ⁷| servidor y cliente 1.7.0 | v1.0.0 (MVP) |
 | It10 | Construcción | CDU10 · Roles y permisos | 25/11 | 30/11 | 28/11 | servidor y cliente 1.9.0 | v1.0.0 (MVP) ⁴ |
 | It11 | Construcción | CDU11 · Auditoría | 27/11 | 02/12 | 28/11 ³ | servidor y cliente 1.11.0 | v1.0.0 (MVP) ⁴ |
-| It12 | Construcción | CDU12 · Historial de pruebas | 26/11 | 30/11 | 25/11 | servidor y cliente 1.10.0 | v1.0.0 (MVP) ⁴ |
+| It12 | Construcción | CDU12 · Historial de pruebas | 26/11 | 30/11 | 25/11 ⁷| servidor y cliente 1.10.0 | v1.0.0 (MVP) ⁴ |
 | It13 | Construcción | CDU13 · Notificaciones y recordatorios | 01/12 | 04/12 | 30/11 | servidor y cliente 1.12.0 | v1.0.0 (MVP) ⁴ |
 | It14 | Construcción | CDU14 · Estado de solicitudes y agendas | 03/12 | 09/12 | 30/11 | servidor y cliente 1.14.0 | v1.0.0 (MVP) ⁴ |
-| It15 | Construcción | CDU15 · Listas de espera y huecos | 01/12 | 07/12 | 26/11 | servidor y cliente 1.13.0 | v1.0.0 (MVP) ⁴ |
-| It16 | Construcción | CDU16 · Prescribir seguimientos | 07/12 | 11/12 | | servidor y cliente 1.15.0 | v1.1.0 (prevista) ⁶ |
-| It17 | Construcción | CDU17 · Consultar seguimiento (paciente) | 10/12 | 11/12 | | servidor y cliente 1.16.0 | v1.1.0 (prevista) ⁶ |
-| It18 | Construcción | CDU18 · Incidencias y encuestas | 09/12 | 11/12 | 26/11 | servidor y cliente 1.17.0 ⁵ | v1.0.0 (MVP) ⁴ |
+| It15 | Construcción | CDU15 · Listas de espera y huecos | 01/12 | 07/12 | 26/11 ⁷| servidor y cliente 1.13.0 | v1.0.0 (MVP) ⁴ |
+| It16 | Construcción | CDU16 · Prescribir seguimientos | 07/12 | 11/12 | 01/12 ⁷ | servidor y cliente 1.15.0 | v1.1.0 (prevista) ⁶ || It17 | Construcción | CDU17 · Consultar seguimiento (paciente) | 10/12 | 11/12 | | servidor y cliente 1.16.0 | v1.1.0 (prevista) ⁶ |
+| It18 | Construcción | CDU18 · Incidencias y encuestas | 09/12 | 11/12 | 26/11 ⁷| servidor y cliente 1.17.0 ⁵ | v1.0.0 (MVP) ⁴ |
 | It19 | Construcción | CDU19 · Estadísticas del médico | 14/12 | 17/12 | | servidor y cliente 1.18.0 | v1.2.0 (prevista) |
 | It20 | Construcción | CDU20 · Informes operativos | 14/12 | 17/12 | | servidor y cliente 1.19.0 | v1.2.0 (prevista) |
 | It21 | Construcción | CDU21 · Estadísticas globales | 14/12 | 17/12 | | servidor y cliente 1.20.0 | v1.2.0 (prevista) |
@@ -162,6 +161,7 @@ La corrección y sus motivos se recogen en `DECISIONS.md` y en el acta correspon
 
 ⁶ El contenido de la v1.1.0 se revisará en la próxima reunión, ya que los casos de uso previstos para ella (CDU10 a CDU15) se publicaron en la v1.0.0. Tras la liberación, `develop` trabaja en `1.1.0-SNAPSHOT` (POM padre) y `1.15.0-SNAPSHOT` (módulos), que corresponde al CDU16.
 
+⁷ Tras la liberación se completaron las pruebas de estas iteraciones con casos pairwise y de clases de equivalencia, en ramas de hotfix que solo añaden pruebas y no modifican el código ni la v1.0.0: `hotfix/tests-pairwise` (It3, It6, It9, It15 e It18; PR #101), `hotfix/tests-pairwise-cdu10` (It10; PR #101) y `hotfix/tests-pairwise-cdu16` (It16; PR #102). No cambian el «Fin real». El detalle está en `DECISIONS.md`.
 #### 📅 Seguimiento de las releases
 
 Debido a la incorporación de las actividades adicionales del Plan de Gestión de la Calidad, se ha realizado una revisión del calendario inicial del proyecto.
@@ -244,6 +244,9 @@ gantt
     It10 +25 pruebas :crit, hf10, 2026-12-02, 1d
     It16 +13 pruebas :crit, hf16, 2026-12-02, 1d
 ```
+
+**Leyenda:** las barras azules son el plan inicial de cada iteración; los rombos grises, la fecha real de la última integración en `develop`; las barras rojas, las pruebas pairwise y de clases de equivalencia añadidas en las ramas de hotfix (01/12 y 02/12).
+
 ### ⚖️3.4.5. Comparación de escenarios
 
 Asimismo, comparamos el plan con otros dos escenarios. La Tabla 28 contrapone el plan solapado, en el que los tres grupos trabajan a la vez, con un escenario secuencial en el que solo se realiza una iteración cada vez.
