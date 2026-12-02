@@ -29,7 +29,7 @@ El proyecto se divide en **tres versiones**:
 
 - **🔄 Versión 1.0.0 (MVP) – 26 de noviembre:** incluye 9 casos de uso: inicio de sesión (RF01), gestión de pacientes (RF12), configuración de parámetros (RF17), gestión de agendas (RF14), solicitud de pruebas (RF06), gestión de citas (RF13), realización de pruebas (RF10), informes e imágenes (RF09) y gestión de citas del paciente (RF02). Sin embargo, teniendo en cuenta los criterios de calidad que hemos seleccionado, hemos recalculado el calendario, planificando nuestra primera versión al 30 de noviembre. 
 
-- **⚙️ Versión 1.1.0 – 9 de diciembre:** incorpora roles y permisos (RF18), auditoría (RF19), historial de pruebas (RF04), notificaciones (RF03), consulta del estado de solicitudes (RF08) y listas de espera (RF15). Lo mismo que sucede con la anterior versión, tenemos está versión el 14 de diciembre.
+- **⚙️ Versión 1.1.0 – 9 de diciembre:** incorpora roles y permisos (RF18), auditoría (RF19), historial de pruebas (RF04), notificaciones (RF03), consulta del estado de solicitudes (RF08) y listas de espera (RF15). Lo mismo que sucede con la anterior versión, tenemos esta versión el 14 de diciembre.
 
 - **📊 Versión 1.2.0 – 24 de diciembre:** añade seguimientos periódicos (RF07 y RF22), incidencias y encuestas (RF05), estadísticas e informes (RF11, RF16 y RF21) y configuración de integraciones (RF20). Finalmente, nuestra última versión acabaría el 5 de enero pero, dado la fecha de entrega, intentaremos acabar todo para antes de 15 de diciembre, sin seguir del todo la planificación, para poder finalizar antes de lo previsto. 
 
@@ -39,7 +39,7 @@ Si el equipo dispone de más tiempo del previsto, RF18 y RF19 serán los primero
 
 ## ⏱️3.3. Esfuerzo por caso de uso
 
-Para estimar el esfuerzo, cada caso de uso se desglosa por disciplinas (r: requisitos, a: análisis, d: diseño, i: implementación y p: pruebas), separando la parte de servidor y la de cliente, y se reparte entre las personas del grupo que lo desarrolla. La suma de cada tabla es el esfuerzo de la iteración, que alimenta la Tabla ??. Las horas de implementación ya incluyen la reducción del 30 % por el uso de agentes de IA, que no se aplica al resto de disciplinas.
+Para estimar el esfuerzo, cada caso de uso se desglosa por disciplinas (r: requisitos, a: análisis, d: diseño, i: implementación y p: pruebas), separando la parte de servidor y la de cliente, y se reparte entre las personas del grupo que lo desarrolla. La suma de cada tabla es el esfuerzo de la iteración. Las horas de implementación ya incluyen la reducción del 30 % por el uso de agentes de IA, que no se aplica al resto de disciplinas.
 
 En cada tabla, la fila Total suma las horas de todas las personas y representa el esfuerzo, del que sale el coste. La duración se calcula aparte: para cada disciplina se toma la persona que más horas dedica (sumando sus horas de servidor y de cliente), porque las demás trabajan a la vez, y se suman esos cinco máximos.
 
@@ -123,7 +123,7 @@ Para facilitar el seguimiento y control del proyecto, la siguiente tabla recoge 
 | It1 | Elaboración | CDU1 · Iniciar sesión (SSO) | 09/11 | 12/11 | 06/11 ² | servidor y cliente 1.0.0 | v1.0.0 (MVP) |
 | It2 | Elaboración | CDU2 · Solicitar prueba diagnóstica | 09/11 | 13/11 | 28/11 ³ | servidor y cliente 1.1.0 | v1.0.0 (MVP) |
 | It3 | Elaboración | CDU3 · Gestionar citas | 09/11 | 13/11 | 19/11 ⁷ | servidor y cliente 1.2.0 | v1.0.0 (MVP) |
-| It4 | Construcción | CDU4 · Gestión de pacientes | 13/11 | 18/11 | 23/11 | servidor y cliente 1.3.0 | v1.0.0 (MVP) |
+| It4 | Construcción | CDU4 · Gestión de pacientes | 13/11 | 18/11 | 24/11 | servidor y cliente 1.3.0 | v1.0.0 (MVP) |
 | It5 | Construcción | CDU5 · Configurar parámetros | 16/11 | 19/11 | 29/11 ³ | servidor y cliente 1.4.0 | v1.0.0 (MVP) |
 | It6 | Construcción | CDU6 · Gestionar agendas | 16/11 | 20/11 | 19/11 ⁷| servidor y cliente 1.5.0 | v1.0.0 (MVP) |
 | It7 | Construcción | CDU7 · Registrar realización e incidencias | 19/11 | 24/11 | 25/11 | servidor y cliente 1.6.0 | v1.0.0 (MVP) |
@@ -131,7 +131,7 @@ Para facilitar el seguimiento y control del proyecto, la siguiente tabla recoge 
 | It9 | Construcción | CDU9 · Gestionar mis citas | 23/11 | 25/11 | 21/11 ⁷| servidor y cliente 1.7.0 | v1.0.0 (MVP) |
 | It10 | Construcción | CDU10 · Roles y permisos | 25/11 | 30/11 | 28/11 ⁷| servidor y cliente 1.9.0 | v1.0.0 (MVP) ⁴ |
 | It11 | Construcción | CDU11 · Auditoría | 27/11 | 02/12 | 28/11 ³ | servidor y cliente 1.11.0 | v1.0.0 (MVP) ⁴ |
-| It12 | Construcción | CDU12 · Historial de pruebas | 26/11 | 30/11 | 25/11 ⁷| servidor y cliente 1.10.0 | v1.0.0 (MVP) ⁴ |
+| It12 | Construcción | CDU12 · Historial de pruebas | 26/11 | 30/11 | 25/11 | servidor y cliente 1.10.0 | v1.0.0 (MVP) ⁴ |
 | It13 | Construcción | CDU13 · Notificaciones y recordatorios | 01/12 | 04/12 | 30/11 | servidor y cliente 1.12.0 | v1.0.0 (MVP) ⁴ |
 | It14 | Construcción | CDU14 · Estado de solicitudes y agendas | 03/12 | 09/12 | 30/11 | servidor y cliente 1.14.0 | v1.0.0 (MVP) ⁴ |
 | It15 | Construcción | CDU15 · Listas de espera y huecos | 01/12 | 07/12 | 26/11 ⁷| servidor y cliente 1.13.0 | v1.0.0 (MVP) ⁴ |
@@ -162,7 +162,8 @@ La corrección y sus motivos se recogen en `DECISIONS.md` y en el acta correspon
 
 ⁶ El contenido de la v1.1.0 se revisará en la próxima reunión, ya que los casos de uso previstos para ella (CDU10 a CDU15) se publicaron en la v1.0.0. Tras la liberación, `develop` trabaja en `1.1.0-SNAPSHOT` (POM padre) y `1.15.0-SNAPSHOT` (módulos), que corresponde al CDU16.
 
-⁷ Tras la liberación se completaron las pruebas de estas iteraciones con casos pairwise y de clases de equivalencia, en ramas de hotfix que solo añaden pruebas y no modifican el código ni la v1.0.0: `hotfix/tests-pairwise` (It3, It6, It9, It15 e It18; PR #101), `hotfix/tests-pairwise-cdu10` (It10; PR #101) y `hotfix/tests-pairwise-cdu16` (It16; PR #102). No cambian el «Fin real». El detalle está en `DECISIONS.md`.
+⁷ Tras la liberación se completaron las pruebas de estas iteraciones con casos pairwise y de clases de equivalencia, en ramas de hotfix que solo añaden pruebas y no modifican el código ni la v1.0.0: `hotfix/tests-pairwise` (It3, It6, It9, It15 e It18; PR #99), `hotfix/tests-pairwise-cdu10` (It10; PR #101) y `hotfix/tests-pairwise-cdu16` (It16; PR #102). No cambian el "Fin real". El detalle está en `DECISIONS.md`.
+
 #### 📅 Seguimiento de las releases
 
 Debido a la incorporación de las actividades adicionales del Plan de Gestión de la Calidad, se ha realizado una revisión del calendario inicial del proyecto.
@@ -201,7 +202,7 @@ gantt
     It3 integrada :done, milestone, it3r, 2026-11-19, 0d
     section Construcción
     It4 · CDU4 Pacientes (previsto) :it4, 2026-11-13, 2026-11-18
-    It4 integrada :done, milestone, it4r, 2026-11-23, 0d
+    It4 integrada :done, milestone, it4r, 2026-11-24, 0d
     It5 · CDU5 Parámetros (previsto) :it5, 2026-11-16, 2026-11-19
     It5 integrada :done, milestone, it5r, 2026-11-29, 0d
     It6 · CDU6 Agendas (previsto) :it6, 2026-11-16, 2026-11-20
