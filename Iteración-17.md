@@ -1,9 +1,5 @@
 # 🔁 Iteración 17
 
-| Iteración | Fase | Caso de uso | Inicio | Fin previsto | Fin real | Versión del módulo | Release |
-|---|---|---|---|---|---|---|---|
-| It17 | Construcción | CDU17 · Consultar seguimiento (paciente) | 10/12 | 11/12 | [dd/mm] | servidor y cliente 1.16.0 | v1.1.0 (prevista) |
-
 ## 📌 ¿Qué se ha realizado en la iteración 17?
 
 El requisito funcional RF22 se realiza mediante el caso de uso CDU17 – Consultar seguimiento (paciente), desarrollado por la pareja B (Miriam Gómez y Yasmine Hamzat). Tiene parte de servidor y parte de cliente, y ambas se han implementado en esta iteración.
