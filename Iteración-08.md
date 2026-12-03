@@ -266,10 +266,5 @@ Para verificar el correcto funcionamiento del módulo de Informes se han desarro
 | Implementación | [Yasmine] | [x] | Código generado y revisado |
 | Pruebas | [Miriam] | [x] | JUnit |
 
-⏱️ **Horas previstas:** 18h  
-💰 **Coste previsto:** 450 € 
-📅 **Duración prevista:** 5 días laborables (16–20 nov) 
-**Horas reales:** 48
-**Duración real:** 48
-
-Planificación completa: [Planificación](https://github.com/SheilaCS/ISO2-2026-C201/wiki/Planificaci%C3%B3n)
+**⏱️ Horas previstas:** 25 h. **💰 Coste previsto:** 625 €. **📅 Inicio:** 20/11. **📅 Fin previsto:** 26/11. **📅 Fin real:** 29/11 (integrada el 24/11, PR #61, rehecha el 29/11, PR #84, y con la cobertura de pruebas mejorada el 30/11, PR #87). **🏷️ Versión del módulo:** 1.8.0.
+**⏱️ Horas reales:** 48 h. **🔗 Planificación completa:** [Planificación](https://github.com/SheilaCS/ISO2-2026-C201/wiki/Planificaci%C3%B3n).
