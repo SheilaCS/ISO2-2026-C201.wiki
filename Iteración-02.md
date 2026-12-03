@@ -282,10 +282,5 @@ Las pruebas verifican la gestión completa de solicitudes diagnósticas, incluye
 | Implementación | [Yasmine] | [x] | Código generado y revisado |
 | Pruebas | [Miriam] | [x] | JUnit |
 
-⏱️ **Horas previstas:** 25 h (requisitos 2, análisis 4, diseño 5, implementación 9, pruebas 5) 
-💰 **Coste previsto:** 625 € 
-📅 **Duración prevista:** 5 días laborables (9–13 nov) 
-**Horas reales:** 12 horas aproximadamente 
-**Duración real:** 4 días laborales (3-6 nov)
-
-Planificación completa: [Planificación](https://github.com/SheilaCS/ISO2-2026-C201/wiki/Planificaci%C3%B3n)
+**⏱️ Horas previstas:** 25 h. **💰 Coste previsto:** 625 €. **📅 Inicio:** 09/11. **📅 Fin previsto:** 13/11. **📅 Fin real:** 28/11 (integrada el 24/11, PR #57, y corregida el 28/11, PR #82). **🏷️ Versión del módulo:** 1.1.0.
+**⏱️ Horas reales:** 12 h. **🔗 Planificación completa:** [Planificación](https://github.com/SheilaCS/ISO2-2026-C201/wiki/Planificaci%C3%B3n).
