@@ -1,6 +1,6 @@
 # 🔁 Iteración 13
 
-📅 **Inicio previsto:** 01/12 · **Fin previsto:** 04/12 · **Fin real:** 30/11 (adelantado)· **Versión:** servidor y cliente 1.12.0 · **Release:** v1.0.0 (MVP)
+📅 **Inicio previsto:** 01/12 · **Fin previsto:** 04/12 · **Fin real:** 02/11 (adelantado)· **Versión:** servidor y cliente 1.12.0 · **Release:** v1.0.0 (MVP)
 
 > La iteración se completó antes de su inicio previsto: el código se integró el 30/11 ([PR #89](https://github.com/SheilaCS/ISO2-2026-C201/pull/89)) y se incluyó en la v1.0.0. Las fechas previstas se mantienen sin cambios, como indica la Planificación.
 
@@ -55,7 +55,7 @@ Forma parte de la fase de **Construcción** y está asignado al trío formado po
 
 ### Aplicación Cliente
 
-(imagen)
+<img width="389" height="91" alt="Clases de análisis del cliente" src="https://github.com/user-attachments/assets/9395f96d-15dc-4d66-b2ab-89bb40edde81" />
 
 ---
 
@@ -65,11 +65,11 @@ Forma parte de la fase de **Construcción** y está asignado al trío formado po
 
 ### Aplicación Servidor
 
-(imagen)
+<img width="1428" height="566" alt="Clase de diseño del servidor" src="https://github.com/user-attachments/assets/efba891b-670b-4a25-92ff-6e49b40e6ba2" />
 
 ### Aplicación Cliente
 
-(imagen)
+<img width="887" height="358" alt="Clase de diseño del cliente" src="https://github.com/user-attachments/assets/503b50f8-59b5-4821-98b7-1cda5703e47f" />
 
 ---
 
@@ -79,13 +79,13 @@ Forma parte de la fase de **Construcción** y está asignado al trío formado po
 
 El servidor autentica la petición y comprueba que el rol sea paciente o médico. Después consulta los módulos de origen mediante `IntegracionNotificaciones`, sincroniza los avisos en `NotificacionesService` y devuelve las notificaciones disponibles del usuario, de la más reciente a la más antigua. Si un origen no responde, devuelve `503` y conserva los avisos anteriores.
 
-(imagen)
+<img width="1626" height="773" alt="Diagrama de secuencia del servidor" src="https://github.com/user-attachments/assets/2cb7925e-4fee-433b-b7fa-c2fc312cea16" />
 
 ### Aplicación Cliente
 
 El usuario introduce sus credenciales y pulsa «Actualizar». La pantalla consulta el servidor en segundo plano mediante `NotificacionesHttpClient` y muestra los avisos en la tabla. Al seleccionar uno y pulsar «Marcar como leída», envía la petición y actualiza la tabla.
 
-(imagen)
+<img width="1595" height="782" alt="Diagrama de secuencia del cliente" src="https://github.com/user-attachments/assets/932f3be2-f7ce-4aed-80b7-a42a91b3c278" />
 
 ---
 
@@ -217,11 +217,11 @@ Esta actividad evalúa **RNF-SEG-02** y **RNF-SEG-04** (confidencialidad) y, en 
 | Pruebas de acceso no autorizado | Trío | Realizadas | RNF-SEG-02, RNF-SEG-04 y RNF-SEG-05. |
 | Revisión e integración | Sheila | Realizada | PR #89 aprobada con checks correctos. |
 
-⏱️ **Horas previstas — planificación base:** XX h.  
-💰 **Coste previsto — planificación base:** XX €.  
+⏱️ **Horas previstas — planificación base:** 26 h.  
+💰 **Coste previsto — planificación base:** 650 €.  
 📅 **Duración prevista — planificación base:** 4 días laborables.  
-**Horas reales:** por completar.  
-**Duración real:** por completar.
+**Horas reales:14 h.  
+**Duración real:3 días laborables.
 
 **Seguimiento:** [Issue #22 — Entregar Iteración 13](https://github.com/SheilaCS/ISO2-2026-C201/issues/22).
 
