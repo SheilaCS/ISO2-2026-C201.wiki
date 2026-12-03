@@ -275,10 +275,5 @@ Las pruebas validan la interfaz gráfica de configuración de parámetros, la co
 | Implementación | Yasmine | Hecho | Código generado y revisado |
 | Pruebas | Miriam | Pendiente | JUnit (en proceso) |
 
-⏱️ **Horas previstas:** 23 h (requisitos 2, análisis 3, diseño 5, implementación 8, pruebas 5) 
-💰 **Coste previsto:** 575 € 
-📅 **Duración prevista:** 5 días laborables (16–20 nov)
-**Horas reales:** 16 horas (aproximadamente)
-**Duración real:** 3 días
-
-Planificación completa: [Planificación](https://github.com/SheilaCS/ISO2-2026-C201/wiki/Planificaci%C3%B3n)
+**⏱️ Horas previstas:** 20 h. **💰 Coste previsto:** 500 €. **📅 Inicio:** 16/11. **📅 Fin previsto:** 19/11. **📅 Fin real:** 29/11 (integrada el 24/11, PR #60, y corregida el 29/11, PR #83). **🏷️ Versión del módulo:** 1.4.0.
+**⏱️ Horas reales:** 16 h. **🔗 Planificación completa:** [Planificación](https://github.com/SheilaCS/ISO2-2026-C201/wiki/Planificaci%C3%B3n).
