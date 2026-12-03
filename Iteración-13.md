@@ -1,6 +1,6 @@
 # 🔁 Iteración 13
 
-📅 **Inicio previsto:** 01/12 · **Fin previsto:** 04/12 · **Fin real:** 02/11 (adelantado)· **Versión:** servidor y cliente 1.12.0 · **Release:** v1.0.0 (MVP)
+📅 **Inicio previsto:** 01/12 · **Fin previsto:** 04/12 · **Fin real:** 02/11 (adelantado) · **Versión:** servidor y cliente 1.12.0 · **Release:** v1.0.0 (MVP)
 
 > La iteración se completó antes de su inicio previsto: el código se integró el 30/11 ([PR #89](https://github.com/SheilaCS/ISO2-2026-C201/pull/89)) y se incluyó en la v1.0.0. Las fechas previstas se mantienen sin cambios, como indica la Planificación.
 
@@ -83,7 +83,7 @@ El servidor autentica la petición y comprueba que el rol sea paciente o médico
 
 ### Aplicación Cliente
 
-El usuario introduce sus credenciales y pulsa «Actualizar». La pantalla consulta el servidor en segundo plano mediante `NotificacionesHttpClient` y muestra los avisos en la tabla. Al seleccionar uno y pulsar «Marcar como leída», envía la petición y actualiza la tabla.
+El usuario introduce sus credenciales y pulsa «Actualizar». Si faltan credenciales, se le avisa; si no, la pantalla vacía la tabla, consulta el servidor mediante NotificacionesHttpClient y muestra los avisos o el error recibido.
 
 <img width="1595" height="782" alt="Diagrama de secuencia del cliente" src="https://github.com/user-attachments/assets/932f3be2-f7ce-4aed-80b7-a42a91b3c278" />
 
@@ -141,7 +141,7 @@ Para ejecutarla: arrancar los servidores de origen (citas 8080, solicitudes 8083
 | `IntegracionNotificacionesTest` | 7 | 0 | 0 | 0 |
 | **Total** | **29** | **0** | **0** | **0** |
 
-<img width="913" height="219" alt="image" src="https://github.com/user-attachments/assets/4251d5fe-a4ee-4e2b-bf40-74878da53f47" />
+<img width="913" height="219" alt="Pruebas del servidor" src="https://github.com/user-attachments/assets/4251d5fe-a4ee-4e2b-bf40-74878da53f47" />
 
 Las pruebas del servicio comprueban los tipos admitidos, que no se dupliquen eventos, la separación por destinatario, la fecha de disponibilidad, el orden, el marcado como leído y que una sincronización incorrecta no deje cambios parciales. Las de integración comprueban la generación de los cuatro tipos de aviso, la retirada de recordatorios al reprogramar o cancelar y el rechazo de respuestas ajenas o mal formadas.
 
@@ -154,7 +154,7 @@ Las pruebas del servicio comprueban los tipos admitidos, que no se dupliquen eve
 | Cobertura de instrucciones | **94 %** |
 | Cobertura de ramas | **89,08 %** |
 
-<img width="1093" height="241" alt="image" src="https://github.com/user-attachments/assets/105d61d1-d4c5-4252-803d-82315b5e41de" />
+<img width="1093" height="241" alt="Cobertura JaCoCo del servidor" src="https://github.com/user-attachments/assets/105d61d1-d4c5-4252-803d-82315b5e41de" />
 
 ### Aplicación Cliente
 
@@ -164,7 +164,7 @@ Las pruebas del servicio comprueban los tipos admitidos, que no se dupliquen eve
 | `NotificacionesGUITest` | 7 | 0 | 0 | 0 |
 | **Total** | **17** | **0** | **0** | **0** |
 
-<img width="881" height="186" alt="image" src="https://github.com/user-attachments/assets/a75c52ef-9c8e-4d03-81cb-635c53cee60e" />
+<img width="881" height="186" alt="Pruebas del cliente" src="https://github.com/user-attachments/assets/a75c52ef-9c8e-4d03-81cb-635c53cee60e" />
 
 #### Cobertura con JaCoCo
 
@@ -175,7 +175,7 @@ Las pruebas del servicio comprueban los tipos admitidos, que no se dupliquen eve
 | Cobertura de instrucciones | **96 %** |
 | Cobertura de ramas | **95,24 %** |
 
-<img width="1246" height="248" alt="image" src="https://github.com/user-attachments/assets/2dc4616e-bea1-4eac-b048-50ed77018540" />
+<img width="1246" height="248" alt="Cobertura JaCoCo del cliente" src="https://github.com/user-attachments/assets/2dc4616e-bea1-4eac-b048-50ed77018540" />
 
 ### Pruebas de acceso no autorizado
 
@@ -192,11 +192,11 @@ Esta actividad evalúa **RNF-SEG-02** y **RNF-SEG-04** (confidencialidad) y, en 
 
 **Prueba unitaria:** `NotificacionesHttpServerTest` («Los roles no destinatarios reciben 403 sin modificar datos» y «El médico no ve ni marca el aviso de otro destinatario»).
 
-<img width="879" height="152" alt="image" src="https://github.com/user-attachments/assets/7a46bf5f-49e9-4546-af78-e87bd7d04c1b" />
+<img width="879" height="152" alt="Prueba unitaria de acceso no autorizado" src="https://github.com/user-attachments/assets/7a46bf5f-49e9-4546-af78-e87bd7d04c1b" />
 
 **Comprobación manual:** desde la pantalla, con el usuario `administrativo.demo`, «Actualizar» muestra el aviso de acceso denegado.
 
-<img width="981" height="488" alt="image" src="https://github.com/user-attachments/assets/0eb5c1b2-3f8b-4339-ae37-2fd23d74e62c" />
+<img width="981" height="488" alt="Comprobación manual de acceso no autorizado" src="https://github.com/user-attachments/assets/0eb5c1b2-3f8b-4339-ae37-2fd23d74e62c" />
 
 ### Revisión independiente
 
@@ -220,8 +220,8 @@ Esta actividad evalúa **RNF-SEG-02** y **RNF-SEG-04** (confidencialidad) y, en 
 ⏱️ **Horas previstas — planificación base:** 26 h.  
 💰 **Coste previsto — planificación base:** 650 €.  
 📅 **Duración prevista — planificación base:** 4 días laborables.  
-**Horas reales:14 h.  
-**Duración real:3 días laborables.
+⏱️ **Horas reales:14 h.  
+📅 **Duración real:3 días laborables.
 
 **Seguimiento:** [Issue #22 — Entregar Iteración 13](https://github.com/SheilaCS/ISO2-2026-C201/issues/22).
 
