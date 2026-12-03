@@ -164,5 +164,5 @@ Las pruebas unitarias y de integración se han implementado mediante JUnit y se 
 | Implementación | Yasmine | Implementada | Cliente y servidor HTTP |
 | Pruebas | Miriam | [Pendiente] | Pruebas JUnit y de acceso no autorizado |
 
-**⏱️ Horas previstas:** [X]. **💰 Coste previsto:** [X] €. **📅 Inicio:** 10/12. **📅 Fin previsto:** 11/12. **📅 Fin real:** [dd/mm]. **🏷️ Versión del módulo:** 1.16.0.
-**⏱️ Horas reales:** [X]. **🔗 Planificación completa:** [Planificación](https://github.com/SheilaCS/ISO2-2026-C201/wiki/Planificaci%C3%B3n).
+**⏱️ Horas previstas:** 12 h. **💰 Coste previsto:** 300 €. **📅 Inicio:** 10/12. **📅 Fin previsto:** 11/12. **📅 Fin real:** [dd/mm] (adelantada; implementada el 03/12). **🏷️ Versión del módulo:** 1.16.0.
+**⏱️ Horas reales:** [X] h. **🔗 Planificación completa:** [Planificación](https://github.com/SheilaCS/ISO2-2026-C201/wiki/Planificaci%C3%B3n).
