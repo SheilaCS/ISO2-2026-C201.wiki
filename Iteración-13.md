@@ -83,7 +83,7 @@ El servidor autentica la petición y comprueba que el rol sea paciente o médico
 
 ### Aplicación Cliente
 
-El usuario introduce sus credenciales y pulsa «Actualizar». Si faltan credenciales, se le avisa; si no, la pantalla vacía la tabla, consulta el servidor mediante NotificacionesHttpClient y muestra los avisos o el error recibido.
+El usuario introduce sus credenciales y pulsa «Actualizar». Si faltan credenciales, se le avisa; si no, la pantalla vacía la tabla, consulta el servidor mediante `NotificacionesHttpClient` y muestra los avisos o el error recibido.
 
 <img width="1595" height="782" alt="Diagrama de secuencia del cliente" src="https://github.com/user-attachments/assets/932f3be2-f7ce-4aed-80b7-a42a91b3c278" />
 
@@ -220,8 +220,8 @@ Esta actividad evalúa **RNF-SEG-02** y **RNF-SEG-04** (confidencialidad) y, en 
 ⏱️ **Horas previstas — planificación base:** 26 h.  
 💰 **Coste previsto — planificación base:** 650 €.  
 📅 **Duración prevista — planificación base:** 4 días laborables.  
-⏱️ **Horas reales:14 h.  
-📅 **Duración real:3 días laborables.
+⏱️ **Horas reales:** 14 h.  
+📅 **Duración real:** 3 días laborables.
 
 **Seguimiento:** [Issue #22 — Entregar Iteración 13](https://github.com/SheilaCS/ISO2-2026-C201/issues/22).
 
