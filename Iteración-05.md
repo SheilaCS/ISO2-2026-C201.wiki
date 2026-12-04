@@ -119,6 +119,143 @@ Para ejecutarla: primero `ParametroHttpHandler` (método `main`) y después `Par
 
 👤 **Realizado por: [Miriam Gómez]**
 
+### Clases de equivalencia
+
+Para el diseño de las pruebas del CDU5 se han identificado las clases de equivalencia de los parámetros de entrada utilizados tanto en la interfaz cliente como en los servicios y controladores HTTP del servidor.
+Esta técnica permite agrupar valores que se espera que produzcan un comportamiento equivalente, reduciendo el número de pruebas necesarias sin disminuir significativamente la capacidad de detección de defectos. Para cada clase se han seleccionado uno o varios valores representativos.
+Además, se han incluido valores límite, correspondientes a los extremos de los rangos válidos, y valores obtenidos mediante conjetura de errores, orientados a detectar fallos habituales como campos vacíos, valores nulos, categorías inexistentes, credenciales incorrectas o códigos de respuesta inesperados.
+
+La siguiente tabla muestra las clases de equivalencia identificadas y los valores seleccionados para el diseño de los casos de prueba automatizados.
+
+| Parámetro | Clases de equivalencia | Valores seleccionados |
+|------------|-----------------------|----------------------|
+| usuario | Texto válido <br> Vacío | "admin" <br> "admin.demo" <br> "" (v. límite) |
+| contraseña | Texto válido <br> Vacía | "demo" <br> "" (v. límite) |
+| categoria | Categoría válida <br> Categoría inválida | "TIPO_PRUEBA" <br> "PRIORIDAD" <br> "prioridad" (v. límite) <br> "" (v. límite) <br> null (conjetura) <br> "XXXX" (conjetura) |
+| claveParametro | Texto válido <br> Texto vacío o nulo | "RM" <br> "A" <br> "B" <br> "clave" <br> "NO_EXISTE" <br> "" (v. límite) <br> " " (conjetura) <br> null (conjetura) |
+| valor | Texto válido <br> Texto vacío o nulo | "Resonancia" <br> "Valor1" <br> "Valor2" <br> "1" <br> "2" <br> "x" <br> "" (v. límite) <br> " " (conjetura) <br> null (conjetura) |
+| texto | Texto válido <br> Texto vacío o nulo | "Resonancia" <br> "" (v. límite) <br> "   " (conjetura) <br> null (conjetura) |
+| credenciales | Usuario y contraseña válidos <br> Credenciales nulas o ausentes | ("admin.demo","demo") <br> (null,null) (conjetura) <br> Sin cabecera Authorization (conjetura) |
+| permisos | Usuario autorizado <br> Usuario sin permiso | true <br> false (conjetura) |
+| rutaHTTP | Ruta válida <br> Ruta inexistente | "/parametros" <br> "/parametros/guardar" <br> "/parametros/consultar" <br> "/parametros/listar" <br> "/parametros/x" (conjetura) |
+| codigoHTTP | [200,299] <br> Fuera de [200,299] | 200 (v. límite) <br> 299 (v. límite) <br> 300 (v. límite) <br> 400 <br> 401 <br> 403 <br> 404 <br> 500 |
+| existenciaParametro | Parámetro existente <br> Parámetro inexistente | "RM" existente <br> "NO_EXISTE" (conjetura) |
+| listadoCategoria | Categoría con parámetros <br> Categoría sin parámetros <br> Categoría nula | {RM=Resonancia,TAC=Tomografia} <br> {} (v. límite) <br> null (conjetura) |
+
+### Combinación de casos: Pairwise
+#### Guardar parámetro
+##### Casos con valores válidos
+
+| Nº | Usuario | Categoría | Clave | Valor | Resultado esperado |
+|----|----------|----------|----------|----------|----------|
+| 1 | admin | TIPO_PRUEBA | RM | Resonancia | Parámetro guardado correctamente |
+| 2 | admin | PRIORIDAD | A | 1 | Parámetro guardado correctamente |
+| 3 | admin.demo | TIPO_PRUEBA | B | 2 | Parámetro guardado correctamente |
+| 4 | admin.demo | PRIORIDAD | clave | Valor1 | Parámetro guardado correctamente |
+
+##### Casos con un valor no válido
+
+| Nº | Usuario | Categoría | Clave | Valor | Resultado esperado |
+|----|----------|----------|----------|----------|----------|
+| 5 | **""** | TIPO_PRUEBA | RM | Resonancia | Solicitud de credenciales |
+| 6 | admin | TIPO_PRUEBA | RM | Resonancia | Contraseña obligatoria |
+| 7 | admin | **null** | RM | Resonancia | Categoría no válida |
+| 8 | admin | **""** | RM | Resonancia | Categoría no válida |
+| 9 | admin | **XXXX** | RM | Resonancia | Categoría no válida |
+| 10 | admin | TIPO_PRUEBA | **null** | Resonancia | Clave no válida |
+| 11 | admin | TIPO_PRUEBA | **""** | Resonancia | Clave no válida |
+| 12 | admin | TIPO_PRUEBA | **" "** | Resonancia | Clave no válida |
+| 13 | admin | TIPO_PRUEBA | RM | **null** | Valor no válido |
+| 14 | admin | TIPO_PRUEBA | RM | **""** | Valor no válido |
+| 15 | admin | TIPO_PRUEBA | RM | **" "** | Valor no válido |
+| 16 | admin | TIPO_PRUEBA | RM | Resonancia | Error HTTP 400 |
+| 17 | admin | TIPO_PRUEBA | RM | Resonancia | Error de conexión |
+
+##### Pruebas que implementan estos casos
+
+| Casos | Prueba |
+|---------|---------|
+| 1-4 | `testGuardarCorrecto`, `testGuardarParametro`, `testActualizarParametro` |
+| 5 | `testUsuarioVacio` |
+| 6 | `testClaveAccesoVacia` |
+| 7 | `testCategoriaNula` |
+| 8-9 | `testCategoriaVacia`, `testCategoriaIncorrecta` |
+| 10 | `testClaveNula` |
+| 11 | `testClaveVacia`, `testConsultarClaveVacia` |
+| 12 | `testClaveVacia` |
+| 13 | `testValorNulo` |
+| 14 | `testValorVacio` |
+| 15 | `testValorVacio` |
+| 16 | `testGuardarErrorHttp`, `testGuardarErrorValidacion` |
+| 17 | `testGuardarErrorConexion` |
+
+#### Consultar parámetro
+##### Casos con valores válidos
+
+| Nº | Categoría | Clave | Existencia | Resultado esperado |
+|----|----------|----------|----------|----------|
+| 1 | TIPO_PRUEBA | RM | Existe | Valor recuperado correctamente |
+| 2 | PRIORIDAD | A | Existe | Valor recuperado correctamente |
+| 3 | TIPO_PRUEBA | NO_EXISTE | No existe | Optional vacío |
+| 4 | PRIORIDAD | clave | Existe | Valor recuperado correctamente |
+
+##### Casos con un valor no válido
+
+| Nº | Categoría | Clave | Existencia | Resultado esperado |
+|----|----------|----------|----------|----------|
+| 5 | null | RM | - | Optional vacío |
+| 6 | TIPO_PRUEBA | "" | - | Optional vacío |
+| 7 | "" | RM | - | Categoría no válida |
+| 8 | XXXX | RM | - | Categoría no válida |
+| 9 | TIPO_PRUEBA | RM | Existe | Error HTTP 404 |
+| 10 | TIPO_PRUEBA | RM | Existe | Error de conexión |
+
+##### Pruebas que implementan estos casos
+
+| Casos | Prueba |
+|---------|---------|
+| 1-4 | `testConsultarCorrecto`, `testConsultarParametro`, `testObtenerParametroExistente`, `testParametroInexistente` |
+| 5 | `testObtenerCategoriaNula` |
+| 6 | `testObtenerClaveVacia`, `testConsultarClaveVacia` |
+| 7-8 | `testCategoriaVacia`, `testCategoriaIncorrecta` |
+| 9 | `testConsultarErrorHttp`, `testConsultarInexistente` |
+| 10 | `testConsultarErrorConexion` |
+
+#### Listar parámetros
+##### Casos con valores válidos
+
+| Nº | Categoría | Contenido categoría | Resultado esperado |
+|----|----------|----------|----------|
+| 1 | TIPO_PRUEBA | {RM=Resonancia} | Lista mostrada correctamente |
+| 2 | PRIORIDAD | {A=1,B=2} | Lista mostrada correctamente |
+| 3 | TIPO_PRUEBA | {RM=Resonancia,TAC=Tomografia} | Lista mostrada correctamente |
+| 4 | TIPO_PRUEBA | {} | Lista vacía |
+
+##### Casos con un valor no válido
+
+| Nº | Categoría | Contenido categoría | Resultado esperado |
+|----|----------|----------|----------|
+| 5 | null | - | Lista vacía |
+| 6 | XXXX | - | Categoría no válida |
+| 7 | TIPO_PRUEBA | - | Error HTTP 500 |
+| 8 | TIPO_PRUEBA | - | Error de conexión |
+| 9 | TIPO_PRUEBA | - | HTTP 401 |
+| 10 | TIPO_PRUEBA | - | HTTP 403 |
+| 11 | /parametros/x | - | HTTP 404 |
+
+##### Pruebas que implementan estos casos
+
+| Casos | Prueba |
+|---------|---------|
+| 1-4 | `testListarCorrecto`, `testListarParametros`, `testListarVacia`, `testListarOrdenados` |
+| 5 | `testListarCategoriaNula` |
+| 6 | `testCategoriaIncorrecta` |
+| 7 | `testListarErrorHttp` |
+| 8 | `testListarErrorConexion` |
+| 9 | `testSinCredenciales` |
+| 10 | `testSinPermiso` |
+| 11 | `testRutaDesconocida` |
+
 ### Diseño de casos de prueba
 
 #### Cliente – ParametroGUITest
