@@ -233,7 +233,7 @@ Para verificar el correcto funcionamiento del módulo de Informes se han desarro
 | InformesHttpClientTest | 11 | 100% |
 | ValidacionesInformesTest | 12 | 100% |
 
-**Total servidor: 47 pruebas**
+**Total cliente: 47 pruebas**
 
 <img width="1366" height="257" alt="image" src="https://github.com/user-attachments/assets/ff91439d-ae88-4392-9639-ab84b88381c5" />
 <img width="1422" height="131" alt="image" src="https://github.com/user-attachments/assets/c2b15176-f015-4f93-9c5a-874360423b9f" />
