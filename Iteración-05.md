@@ -142,7 +142,20 @@ La siguiente tabla muestra las clases de equivalencia identificadas y los valore
 | existenciaParametro | Parámetro existente <br> Parámetro inexistente | "RM" existente <br> "NO_EXISTE" (conjetura) |
 | listadoCategoria | Categoría con parámetros <br> Categoría sin parámetros <br> Categoría nula | {RM=Resonancia,TAC=Tomografia} <br> {} (v. límite) <br> null (conjetura) |
 
-### Combinación de casos: Pairwise
+### Combinación de valores de prueba: Pairwise
+Una vez identificadas las clases de equivalencia y seleccionados los valores representativos de cada parámetro, es necesario combinarlos para construir los casos de prueba. Probar todas las combinaciones posibles mediante producto cartesiano generaría un número elevado de escenarios, muchos de ellos redundantes, dificultando el mantenimiento de las pruebas sin aportar una mejora significativa en la detección de defectos.
+
+Para reducir el número de casos sin perder efectividad se ha aplicado la técnica pairwise (todos los pares). Esta técnica garantiza que cada combinación posible de valores entre cualquier pareja de parámetros aparezca al menos una vez durante las pruebas. Diversos estudios muestran que una gran parte de los defectos se producen por la interacción entre dos parámetros, por lo que esta estrategia permite obtener una buena cobertura con un conjunto reducido de casos.
+
+Se han aplicado las siguientes reglas:
+
+* Los valores válidos y los valores límite válidos se combinan mediante pairwise.
+* Los valores no válidos se prueban individualmente, manteniendo el resto de parámetros con valores válidos.
+* Cada caso de error contiene un único valor incorrecto para evitar que distintos fallos puedan ocultarse entre sí.
+* Los resultados esperados se obtienen a partir de las reglas funcionales definidas para la gestión de parámetros de configuración.
+
+Las siguientes tablas muestran los casos diseñados para las operaciones de guardar, consultar y listar parámetros.
+
 #### Guardar parámetro
 ##### Casos con valores válidos
 
