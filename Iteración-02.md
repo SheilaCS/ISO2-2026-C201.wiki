@@ -118,6 +118,71 @@ Para ejecutarla: primero `SolicitudHttpHandler` (método `main`) y después `Sol
 
 👤 **Realizado por: [Miriam Gómez]**
 
+# Clases de equivalencia
+
+## Cliente - SolicitudGUITest
+
+| Parámetro | Clases de equivalencia | Valores seleccionados |
+|------------|-----------------------|----------------------|
+| usuario | Texto válido / Vacío | "medico" <br> "" (v. límite) |
+| contraseña | Texto válido / Vacía | "demo" <br> "" (v. límite) |
+| idPaciente | (-∞,0] <br> [1,+∞) | -1 (v. límite) <br> 0 (v. límite) <br> 1 (v. límite) <br> 5 <br> "abc" (conjetura) |
+| tipoPrueba | Texto válido / Vacío | "TAC" <br> "" (v. límite) <br> " " (conjetura) |
+| indicacionClinica | Texto válido / Vacía | "Dolor lumbar" <br> "" (v. límite) <br> " " (conjetura) |
+| justificacion | Texto válido / Vacía | "Control" <br> "" (v. límite) <br> " " (conjetura) |
+| prioridad | {URGENTE, PREFERENTE, ORDINARIO} <br> Valor inválido | "URGENTE" <br> "" (v. límite) <br> null (conjetura) |
+| idSolicitud | (-∞,0] <br> [1,+∞) | -1 (v. límite) <br> 0 (v. límite) <br> 1 (v. límite) <br> 3 <br> "abc" (conjetura) |
+| conexión servidor | Disponible / No disponible | Conexión correcta <br> RuntimeException("Servidor no disponible") (conjetura) |
+| respuesta HTTP | Operación correcta / Operación errónea | 200 <br> 201 <br> 400 (conjetura) <br> 404 (conjetura) |
+
+## Cliente - SolicitudHttpClientTest
+
+| Parámetro | Clases de equivalencia | Valores seleccionados |
+|------------|-----------------------|----------------------|
+| URL servidor | URL válida | http://localhost:{puerto}/solicitudes |
+| credenciales | Válidas / Nulas | ("usuario","clave") <br> (null,null) (conjetura) |
+| cabecera Authorization | Presente / Ausente | "Basic ..." <br> null (conjetura) |
+| código HTTP | [200,299] <br> Fuera de [200,299] | 200 (v. límite) <br> 201 <br> 401 <br> 404 |
+| Respuesta.correcta() | Código 2xx / Código no 2xx | 200 <br> 404 |
+| idSolicitud | [1,+∞) | 5 <br> 123 |
+| idPaciente | [1,+∞) | 1 |
+
+## Cliente - ValidacionesSolicitudesTest
+
+| Parámetro | Clases de equivalencia | Valores seleccionados |
+|------------|-----------------------|----------------------|
+| id | (-∞,0] <br> [1,+∞) | -1 (v. límite) <br> 0 (v. límite) <br> 1 (v. límite) <br> 5 <br> "abc" (conjetura) <br> null (conjetura) |
+| texto | No vacío <br> Vacío o nulo | "RX" <br> "" (v. límite) <br> " " (conjetura) <br> null (conjetura) |
+| prioridad | URGENTE <br> PREFERENTE <br> ORDINARIO <br> Inválida | "URGENTE" <br> "PREFERENTE" <br> "ORDINARIO" <br> "" (v. límite) <br> "LOQUESEA" (conjetura) <br> null (conjetura) |
+
+## Servidor - SolicitudServiceImplTest
+
+| Parámetro | Clases de equivalencia | Valores seleccionados |
+|------------|-----------------------|----------------------|
+| medico | Texto válido / Vacío | "medico.demo" <br> "medico" <br> "" (v. límite) |
+| idPaciente | (-∞,0] <br> [1,+∞) | -1 (v. límite) <br> 0 (v. límite) <br> 1 (v. límite) <br> 12 <br> "abc" (conjetura) |
+| tipoPrueba | Texto válido / Vacío | "RM" <br> "TAC" <br> "" (v. límite) |
+| indicacionClinica | Texto válido / Vacía | "Dolor lumbar" <br> "I" <br> "" (v. límite) |
+| justificacion | Texto válido / Vacía | "Control" <br> "J" <br> "" (v. límite) |
+| prioridad | URGENTE/PREFERENTE/ORDINARIO <br> Inválida | "URGENTE" <br> "PREFERENTE" <br> "urgente" (v. límite) <br> "" (v. límite) <br> "ALTA" (conjetura) |
+| idSolicitud | Solicitud existente / Inexistente | ID generado automáticamente <br> 999 (conjetura) |
+
+## Servidor - SolicitudHttpHandlerTest
+
+| Parámetro | Clases de equivalencia | Valores seleccionados |
+|------------|-----------------------|----------------------|
+| ruta HTTP | Ruta válida <br> Ruta inexistente | "/solicitudes" <br> "/solicitudes/crear" <br> "/solicitudes/consultar" <br> "/solicitudes/x" (conjetura) |
+| Authorization | Basic válido <br> No Basic <br> Ausente | "Basic ..." <br> "Bearer token" (conjetura) <br> null (conjetura) |
+| Base64 | Válido <br> Inválido | Token correcto <br> "####" (conjetura) |
+| credenciales decodificadas | usuario:clave <br> Formato inválido | "medico.demo:demo" <br> "medicodemo" (conjetura) |
+| autenticación | Autenticado / No autenticado | Sesión válida <br> Optional.empty() (conjetura) |
+| permisos | Permitido / Denegado | true <br> false (conjetura) |
+| id consulta | (-∞,0] <br> [1,+∞) | -1 (v. límite) <br> 0 (v. límite) <br> 1 (v. límite) <br> 5 <br> "abc" (conjetura) |
+| parámetro id | Presente válido <br> Ausente <br> Incompleto | "?id=1" <br> "?id=5" <br> sin parámetro (conjetura) <br> "?id" (conjetura) |
+| cuerpo POST | Completo <br> Vacío | Datos válidos <br> "" (conjetura) |
+| servicio interno | Correcto <br> Error validación <br> Error interno | Solicitud válida <br> IllegalArgumentException (conjetura) <br> RuntimeException (conjetura) |
+| código HTTP esperado | Respuesta satisfactoria / Error | 200 <br> 201 <br> 400 <br> 401 <br> 403 <br> 404 <br> 500 |
+
 # Diseño de casos de prueba
 
 ## Cliente – SolicitudGUITest
