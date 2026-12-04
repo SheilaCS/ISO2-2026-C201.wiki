@@ -199,7 +199,103 @@ Los enlaces al código permiten consultar las clases implementadas en el reposit
 | consultaAuditoria | Permitida <br> Denegada | usuario="admin" <br> usuario="usuario" <br> usuario="" <br> usuario=" " <br> usuario=null |
 
 ### Combinación de valores de prueba: pairwise
+Las siguientes tablas muestran los casos diseñados para las operaciones de registro de acciones de auditoría y consulta de registros de actividad, aplicando la técnica pairwise sobre los valores válidos y evaluando de forma independiente los escenarios de error.
+
 #### Registrar acción
+##### Casos con valores válidos
+
+| Nº | Usuario | Acción | Detalles | Resultado esperado |
+|----|----------|----------|----------|----------|
+| 1 | admin | LOGIN | correcto | Acción registrada correctamente |
+| 2 | admin.demo | LOGIN | ok | Acción registrada correctamente |
+| 3 | desconocido | LOGIN | correcto | Acción registrada correctamente |
+| 4 | admin | LOGIN | null | Acción registrada correctamente |
+
+##### Casos de valores no válidos
+
+| Nº | Usuario | Acción | Detalles | Resultado esperado |
+|----|----------|----------|----------|----------|
+| 5 | null | LOGIN | ok | Registro rechazado |
+| 6 | "" | LOGIN | ok | Registro rechazado |
+| 7 | " " | LOGIN | ok | Registro rechazado |
+| 8 | admin | null | ok | Registro rechazado |
+| 9 | admin | "" | ok | Registro rechazado |
+| 10 | admin | " " | ok | Registro rechazado |
+| 11 | admin | LOGIN | ok | Error de conexión |
+| 12 | admin | LOGIN | ok | Error interno del servicio |
+| 13 | admin | LOGIN | ok | HTTP 400 |
+
+##### Pruebas que implementan estos casos
+
+| Casos | Prueba |
+|---------|---------|
+| 1-4 | `registrarCorrectamente`, `testRegistrarCorrectamente`, `registrarAccion` |
+| 5 | `usuarioNull` |
+| 6-7 | `usuarioVacio` |
+| 8 | `accionNull` |
+| 9-10 | `accionVacia`, `accionEspacios` |
+| 11 | `errorConexionRegistrar` |
+| 12 | `testErrorInterno` |
+| 13 | `testRegistrarSinAccion` |
+
+#### Consultar auditoría
+##### Casos con valores válidos
+
+| Nº | Usuario | Permiso CONSULTAR_AUDITORIA | Registros | Resultado esperado |
+|----|----------|----------|----------|----------|
+| 1 | admin | Sí | LOG 1 | Logs recuperados correctamente |
+| 2 | admin | Sí | Vacío | Mensaje informativo |
+| 3 | admin.demo | Sí | LOG 1 | Logs recuperados correctamente |
+| 4 | admin | Sí | Varios registros | Logs recuperados correctamente |
+
+##### Casos con valores no válidos
+
+| Nº | Usuario | Permiso CONSULTAR_AUDITORIA | Registros | Resultado esperado |
+|----|----------|----------|----------|----------|
+| 5 | null | No | - | Acceso denegado |
+| 6 | "" | No | - | Acceso denegado |
+| 7 | " " | No | - | Acceso denegado |
+| 8 | usuario | No | - | Acceso denegado |
+| 9 | Sin autenticación | - | - | HTTP 401 |
+| 10 | Credenciales incorrectas | - | - | HTTP 401 |
+| 11 | Base64 inválido | - | - | HTTP 401 |
+| 12 | Sin separador ":" | - | - | HTTP 401 |
+| 13 | Usuario autenticado sin permiso | No | - | HTTP 403 |
+| 14 | Error interno del servicio | - | - | HTTP 500 |
+
+##### Pruebas que implementan estos casos
+
+| Casos | Prueba |
+|---------|---------|
+| 1-4 | `puedeConsultar`, `testConsultarLogsPermitido`, `logsConContenido`, `consultarLogsVacios` |
+| 5 | `usuarioNullConsultar` |
+| 6-7 | `usuarioVacioConsultar` |
+| 8 | `noPuedeConsultar` |
+| 9 | `testSinAutenticacion` |
+| 10 | `testAutenticacionIncorrecta` |
+| 11 | `cabeceraBase64Invalida` |
+| 12 | `credencialesSinSeparador` |
+| 13 | `testConsultarLogsDenegado` |
+| 14 | `testErrorInterno` |
+
+#### Casos de infraestructura HTTP
+
+| Nº | Ruta | Autenticación | Resultado esperado |
+|----|----------|----------|----------|
+| 1 | /seguridad | No requerida | HTTP 200 |
+| 2 | /seguridad/registrar | Correcta | HTTP 200 |
+| 3 | /seguridad/logs | Correcta | HTTP 200 |
+| 4 | /seguridad/ruta | Correcta | HTTP 404 |
+
+##### Pruebas que implementan estos casos
+
+| Casos | Prueba |
+|---------|---------|
+| 1 | `testServidorActivo` |
+| 2 | `testRegistrarCorrectamente` |
+| 3 | `testConsultarLogsPermitido` |
+| 4 | `testRutaNoEncontrada` |
+
 ### Diseño de casos de prueba
 
 **Cliente – SeguridadGUITest**
