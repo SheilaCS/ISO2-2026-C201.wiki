@@ -180,6 +180,26 @@ Los enlaces al código permiten consultar las clases implementadas en el reposit
 
 👤 **Realizado por: [Miriam Gómez]** 
 
+### Clases de equivalencia
+
+| Parámetro | Clases de equivalencia | Valores seleccionados |
+|------------|-----------------------|----------------------|
+| usuario | Texto válido <br> Vacío o nulo | "admin" <br> "admin.demo" <br> "usuario" <br> "desconocido" <br> "" (v. límite) <br> " " (conjetura) <br> null (conjetura) |
+| contraseña | Texto válido <br> Vacía o nula | "demo" <br> "" (v. límite) <br> null (conjetura) |
+| accion | Texto válido <br> Vacía o nula | "LOGIN" <br> "" (v. límite) <br> null (conjetura) |
+| detalles | Texto válido <br> Nulo | "correcto" <br> "ok" <br> null (v. límite) |
+| credenciales | Válidas <br> Con espacios <br> Nulas o ausentes | ("admin.demo","demo") <br> (" admin.demo ","demo") (v. límite) <br> (null,null) (conjetura) <br> Sin cabecera Authorization (conjetura) |
+| Authorization | Basic válida <br> Basic inválida <br> Ausente | "Basic ..." <br> "Basic ####" (conjetura) <br> Sin cabecera (conjetura) |
+| token decodificado | usuario:clave <br> Formato incorrecto | "admin.demo:demo" <br> "textoSinDosPuntos" (conjetura) |
+| permisos | Permitido <br> Denegado | true <br> false (conjetura) |
+| rutaHTTP | Ruta válida <br> Ruta inexistente | "/seguridad" <br> "/seguridad/registrar" <br> "/seguridad/logs" <br> "/seguridad/ruta" (conjetura) |
+| codigoHTTP | [200,299] <br> Fuera de [200,299] | 200 (v. límite) <br> 299 (v. límite) <br> 300 (v. límite) <br> 400 <br> 401 <br> 403 <br> 404 <br> 500 |
+| registrosAuditoria | Sin registros <br> Con registros | [] (v. límite) <br> ["LOG 1"] |
+| rolUsuario | Rol conocido <br> Rol desconocido | ADMINISTRADOR <br> DESCONOCIDO |
+| consultaAuditoria | Permitida <br> Denegada | usuario="admin" <br> usuario="usuario" <br> usuario="" <br> usuario=" " <br> usuario=null |
+
+### Combinación de valores de prueba: pairwise
+#### Registrar acción
 ### Diseño de casos de prueba
 
 **Cliente – SeguridadGUITest**
