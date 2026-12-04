@@ -206,6 +206,79 @@ Todas las pruebas usan `@DisplayName` en español y siguen la estructura prepara
 
 Se han eliminado `ServicioAutenticacionSimulado` y su clase de pruebas, con tres tests, porque la pantalla ya utiliza el adaptador `ServicioAutenticacionServidor`.
 
+### Clases de equivalencia
+
+La autenticación recibe dos entradas: usuario y contraseña. Las clases se definen según el comportamiento del servicio de demostración.
+
+| Entrada | Clase | Valores representativos | Resultado esperado |
+|---|---|---|---|
+| Usuario | Válido: paciente | `paciente.demo` | Sesión con rol PACIENTE, si la clave es correcta |
+| Usuario | Válido: médico | `medico.demo` | Sesión con rol MEDICO, si la clave es correcta |
+| Usuario | Válido: administrativo | `administrativo.demo` | Sesión con rol ADMINISTRATIVO, si la clave es correcta |
+| Usuario | Válido: administrador | `admin.demo` | Sesión con rol ADMINISTRADOR, si la clave es correcta |
+| Usuario | No válido: no reconocido | `desconocido`, `MEDICO.DEMO`, `" medico.demo"` | Acceso rechazado |
+| Usuario | No válido: vacío | `""` | Acceso rechazado |
+| Usuario | No válido: nulo | `null` | Acceso rechazado sin excepción |
+| Contraseña | Válida | `demo` | Sesión, si el usuario es válido |
+| Contraseña | No válida: distinta de la esperada | `mal`, `dem`, `demo1`, `DEMO` | Acceso rechazado |
+| Contraseña | No válida: vacía | `char[0]` | Acceso rechazado |
+| Contraseña | No válida: nula | `null` | Acceso rechazado sin excepción |
+
+Los cuatro usuarios válidos se distinguen porque producen roles diferentes. Los valores con mayúsculas o espacios se prueban como variantes de usuario no reconocido: el servidor exige coincidencia exacta.
+
+Las claves `dem` y `demo1` comprueban alteraciones de la contraseña esperada; no representan una regla general de longitud mínima o máxima.
+
+### Combinaciones pairwise
+
+Se combinan los cuatro usuarios válidos con la única contraseña válida del servicio de demostración.
+
+Al existir solo dos entradas, cubrir todos los pares equivale a ejecutar el producto completo: **4 usuarios × 1 contraseña = 4 casos**. En este caso pairwise no reduce el número de combinaciones.
+
+| Caso | Usuario | Contraseña | Resultado esperado | Prueba |
+|---|---|---|---|---|
+| PW1 | `paciente.demo` | `demo` | Sesión PACIENTE | `combinacionesValidas`, ejecución 1 |
+| PW2 | `medico.demo` | `demo` | Sesión MEDICO | `combinacionesValidas`, ejecución 2 |
+| PW3 | `administrativo.demo` | `demo` | Sesión ADMINISTRATIVO | `combinacionesValidas`, ejecución 3 |
+| PW4 | `admin.demo` | `demo` | Sesión ADMINISTRADOR | `combinacionesValidas`, ejecución 4 |
+
+Estos casos se ejecutan mediante `@ParameterizedTest` y `@CsvSource` en `AutenticacionServiceImplPairwiseTest`. Comprueban el identificador, el rol y que la contraseña recibida no se modifica.
+
+### Pruebas de clases no válidas
+
+Cada entrada no válida se prueba manteniendo válida la otra, para evitar que un error oculte otro.
+
+| Caso | Usuario | Contraseña | Método de `AutenticacionServiceImplTest` |
+|---|---|---|---|
+| NV1 | `medico.demo` | `mal` | `claveIncorrectaSeRechaza` |
+| NV2 | `medico.demo` | `dem` | `claveConUnCaracterMenosSeRechaza` |
+| NV3 | `medico.demo` | `demo1` | `claveConUnCaracterMasSeRechaza` |
+| NV4 | `medico.demo` | Vacía | `claveVaciaSeRechaza` |
+| NV5 | `medico.demo` | `DEMO` | `claveEnMayusculasSeRechaza` |
+| NV6 | `desconocido` | `demo` | `usuarioDesconocidoSeRechaza` |
+| NV7 | `MEDICO.DEMO` | `demo` | `usuarioEnMayusculasSeRechaza` |
+| NV8 | `" medico.demo"` | `demo` | `usuarioConEspacioSeRechaza` |
+| NV9 | Vacío | `demo` | `usuarioVacioSeRechaza` |
+| NV10 | Nulo | `demo` | `usuarioNuloSeRechaza` |
+| NV11 | `medico.demo` | Nula | `claveNulaSeRechaza` |
+
+**Resultado esperado en todos los casos:** sesión ausente (`Optional.empty()`).
+
+### Corrección del diseño de pruebas
+
+Las combinaciones válidas ya se comprobaban repartidas en las pruebas anteriores. Se han añadido cuatro ejecuciones parametrizadas para hacer explícita su correspondencia con la matriz pairwise.
+
+La corrección se realiza en la rama `hotfix/tests-pairwise-cdu01`. No modifica el código de producción.
+
+### Resultados actualizados del servidor
+
+| Clase | Pruebas | Fallos | Errores | Omitidas |
+|---|---:|---:|---:|---:|
+| `AutenticacionServiceImplTest` | 14 | 0 | 0 | 0 |
+| `AutenticacionServiceImplPairwiseTest` | 4 | 0 | 0 | 0 |
+| **Total servidor** | **18** | **0** | **0** | **0** |
+
+[Insertar captura de la ejecución actualizada del servidor]
+
 ### Resultados JUnit — Servidor
 
 14 pruebas superadas, sin fallos, errores ni omisiones.
