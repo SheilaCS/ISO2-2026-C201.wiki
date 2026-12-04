@@ -10,19 +10,6 @@ Implementación: el servidor expone la interfaz `IAutenticacionService`, impleme
 
 Dependencias: la integración con el SSO real corresponde a RF20. En esta primera implementación utilizamos usuarios de demostración y cuatro roles predefinidos.
 
-| Dato | Planificación y seguimiento |
-|---|---|
-| Caso de uso | CDU1 – Iniciar sesión |
-| Inicio previsto | 09/11/2026 |
-| Fin previsto | 12/11/2026 |
-| Inicio real | Pendiente de concretar |
-| Integración inicial | 06/11/2026 |
-| Fin real | Pendiente de concretar |
-| Versión de los módulos asociada en la planificación | Servidor 1.0.0 y cliente 1.0.0 |
-| Release | v1.0.0 – MVP |
-
-La implementación inicial se integró antes del inicio previsto. Conservamos las fechas previstas y recogemos las reales por separado.
-
 ## ℹ️ Índice
 
 1. [Requisitos](#requisitos)
@@ -98,7 +85,7 @@ El cliente se ha implementado en Java Swing. La pantalla y la comprobación de c
 - **Implementación:** `AutenticacionServiceImpl`.
 - **Clases de datos:** `Sesion` y `Rol`.
 
-El servidor comprueba las credenciales de demostración. Si son correctas, devuelve un `Optional<Sesion>` con el identificador y el rol. Si las credenciales son incorrectas o alguno de los datos es nulo, devuelve `Optional.empty()`.
+El servicio comprueba las credenciales de demostración. Si son correctas, devuelve un `Optional<Sesion>` con el identificador y el rol. Si las credenciales son incorrectas o alguno de los datos es nulo, devuelve `Optional.empty()`.
 
 #### Clases auxiliares
 
@@ -112,16 +99,16 @@ El servidor comprueba las credenciales de demostración. Si son correctas, devue
 - El usuario debe coincidir con uno de los usuarios de demostración.
 - La contraseña debe coincidir exactamente con `demo`.
 - La comprobación distingue mayúsculas y minúsculas.
-- El servicio no elimina los espacios del usuario.
+- El servicio exige coincidencia exacta del usuario, incluidos los espacios.
 - Los datos nulos o las credenciales incorrectas no generan una sesión.
 - Cada usuario obtiene únicamente su rol correspondiente.
 - El servicio no modifica el array de contraseña recibido.
 
 #### Control de acceso
 
-El CDU1 identifica al usuario y devuelve su rol. La autorización para realizar operaciones concretas se comprueba en los casos de uso correspondientes.
+El CDU1 identifica al usuario y devuelve su rol. Los permisos para realizar operaciones concretas se comprueban en los casos de uso correspondientes.
 
-En esta implementación no hay un servidor HTTP de autenticación ni respuestas 401 o 403. El resultado se comunica mediante una sesión o un `Optional.empty()`.
+El servicio devuelve una sesión cuando acepta las credenciales y `Optional.empty()` cuando las rechaza. La autenticación de esta iteración no utiliza HTTP.
 
 [Código del servicio de autenticación](https://github.com/SheilaCS/ISO2-2026-C201/blob/4266049cfa11bae5b27b51d451cacb8066ca510a/servidor/src/main/java/com/sescam/radiodiagnostico/autenticacion/AutenticacionServiceImpl.java).
 
@@ -138,7 +125,7 @@ La pantalla permite introducir el usuario y la contraseña y solicitar el inicio
 
 Antes de llamar al servicio, comprueba los campos vacíos y elimina los espacios alrededor del usuario. Si el acceso es correcto, guarda la sesión y muestra el identificador y el rol. Si se rechaza, muestra el mensaje «Usuario o contraseña incorrectos.».
 
-El adaptador convierte la sesión del servidor en `SesionUsuario`, o devuelve `null` si el servicio rechaza el acceso.
+El adaptador convierte la sesión del servidor en `SesionUsuario`, o devuelve `null` cuando el acceso se rechaza.
 
 Al finalizar el intento, la pantalla limpia el array utilizado y vacía el campo de contraseña.
 
@@ -163,9 +150,9 @@ Los enlaces anteriores apuntan al commit de la integración inicial para conserv
 | `administrativo.demo` | `demo` | `ADMINISTRATIVO` |
 | `admin.demo` | `demo` | `ADMINISTRADOR` |
 
-Para abrir la aplicación se ejecuta el método `main` de `LoginGUI`. No es necesario iniciar un proceso de servidor independiente, ya que el adaptador llama al servicio de autenticación dentro del mismo proceso.
+Para abrir la aplicación se ejecuta el método `main` de `LoginGUI`. El adaptador llama al servicio de autenticación dentro del mismo proceso.
 
-**Limitación conocida:** la autenticación utiliza usuarios de demostración. La conexión con el SSO corporativo queda fuera de esta implementación.
+**Limitación conocida:** utilizamos usuarios de demostración. La conexión con el SSO corporativo queda fuera de esta implementación.
 
 ---
 
@@ -179,20 +166,9 @@ Las pruebas se realizan mediante JUnit. La construcción y verificación complet
 mvn clean verify
 ```
 
-La ejecución inicial documentada contiene estos resultados:
-
-| Clase de pruebas | Pruebas | Fallos | Errores | Omitidas |
-|---|---:|---:|---:|---:|
-| `AutenticacionServiceImplTest` | 14 | 0 | 0 | 0 |
-| `ServicioAutenticacionServidorTest` | 4 | 0 | 0 | 0 |
-| `LoginGUITest` | 8 | 0 | 0 | 0 |
-| **Total inicial** | **26** | **0** | **0** | **0** |
-
 ### Clases de equivalencia y valores de prueba
 
 Hemos dividido las entradas según el comportamiento del servicio de autenticación. Distinguimos los cuatro usuarios válidos porque producen roles diferentes.
-
-También comprobamos datos vacíos, nulos y alteraciones de las credenciales.
 
 | Parámetro | Clases de equivalencia | Valores seleccionados |
 |---|---|---|
@@ -219,11 +195,11 @@ Por conjetura de errores también hemos seleccionado:
 | Contraseña | `dem` | Se rechaza una contraseña incompleta |
 | Contraseña | `demo1` | Se rechaza una contraseña con un carácter añadido |
 
-Las claves `dem` y `demo1` son alteraciones de la contraseña esperada. No representan límites de una política de longitud mínima o máxima, porque esa regla no existe en el servicio de demostración.
+Las claves `dem` y `demo1` son alteraciones de la contraseña esperada. No representan límites de longitud, ya que el servicio comprueba una contraseña fija y no establece una política general de longitud mínima o máxima.
 
 ### Combinación de los valores de prueba: pairwise
 
-Hemos aplicado estas reglas:
+Aplicamos dos reglas:
 
 - Combinamos las clases válidas del usuario y de la contraseña.
 - Probamos cada entrada no válida por separado, manteniendo válida la otra entrada para que un error no oculte otro.
@@ -272,7 +248,7 @@ Tenemos cuatro usuarios válidos y una única contraseña válida. Al haber dos 
 | 14 | `AutenticacionServiceImplTest.usuarioNuloSeRechaza` |
 | 15 | `AutenticacionServiceImplTest.claveNulaSeRechaza` |
 
-Las cuatro combinaciones válidas ya estaban comprobadas en las pruebas iniciales. Hemos añadido la clase parametrizada para relacionar directamente cada combinación de la tabla con su ejecución.
+Las cuatro combinaciones válidas ya se comprobaban en las pruebas iniciales. Hemos añadido la clase parametrizada para relacionar directamente cada combinación de la tabla con su ejecución.
 
 Esta ampliación se ha realizado en `hotfix/tests-pairwise-cdu01`, sin modificar el código de producción.
 
@@ -346,13 +322,9 @@ mvn -pl servidor "-Dtest=AutenticacionServiceImplTest,AutenticacionServiceImplPa
 
 [Insertar captura de las 18 pruebas del servidor]
 
-La siguiente captura corresponde a las 14 pruebas iniciales, antes de añadir la clase parametrizada:
-
-<img width="940" height="149" alt="Resultados iniciales del servidor" src="https://github.com/user-attachments/assets/33d756d9-3cdd-4d60-8432-49d19ff3334a" />
-
 #### Aplicación Cliente
 
-La ejecución documentada del cliente contiene 12 pruebas superadas:
+La ejecución documentada del cliente contiene estos resultados:
 
 | Clase de pruebas | Pruebas | Fallos | Errores | Omitidas |
 |---|---:|---:|---:|---:|
@@ -362,7 +334,7 @@ La ejecución documentada del cliente contiene 12 pruebas superadas:
 
 <img width="1034" height="199" alt="Resultados del cliente" src="https://github.com/user-attachments/assets/080d4ce2-5824-4242-82f0-5ba8f1536df2" />
 
-Con la ampliación, el conjunto del CDU1 contiene **30 ejecuciones de prueba: 18 del servidor y 12 del cliente**. La evidencia del cliente corresponde a su ejecución anterior; sus pruebas no se han modificado.
+El conjunto del CDU1 contiene **30 ejecuciones de prueba: 18 del servidor y 12 del cliente**. La evidencia del cliente corresponde a su ejecución anterior; sus pruebas no se han modificado en la ampliación.
 
 ### Pruebas de acceso no autorizado
 
@@ -400,13 +372,15 @@ La construcción y verificación del proyecto se realiza mediante Maven y GitHub
 
 La [ejecución asociada a la integración de las pruebas de la pantalla](https://github.com/SheilaCS/ISO2-2026-C201/actions/runs/44925390464) terminó correctamente.
 
+#### Revisión independiente
+
 | PR | Contenido | Revisada por |
 |---|---|---|
 | [#37](https://github.com/SheilaCS/ISO2-2026-C201/pull/37) | Revisión de pruebas y eliminación del simulador | Juan Manuel |
 | [#40](https://github.com/SheilaCS/ISO2-2026-C201/pull/40) | Ampliación de casos de prueba | Mateo |
 | [#50](https://github.com/SheilaCS/ISO2-2026-C201/pull/50) | Pruebas de la pantalla | Sheila |
 
-La ampliación pairwise está comprobada en local y queda pendiente de revisión e integración mediante PR.
+La ampliación pairwise está subida en una PR y comprobada en local. Su revisión e integración quedan pendientes.
 
 ### Uso de IA
 
@@ -416,12 +390,12 @@ Hemos utilizado IA como apoyo para preparar la prueba parametrizada y redactar l
 
 | Fase | Responsables | Estado | Observaciones |
 |---|---|---|---|
-| Requisitos | Juan Manuel, Mateo y Tomás | Hecho | Análisis textual del caso de uso |
+| Requisitos | Juan Manuel, Mateo y Tomás | Hecho | Análisis textual |
 | Análisis | Tomás, con revisión conjunta | Hecho | Clases de análisis del servidor y del cliente |
 | Diseño | Tomás, Juan Manuel y Mateo | Hecho | Clases y secuencias de diseño |
 | Implementación | Juan Manuel y Mateo | Hecho | Cliente y servidor integrados en develop mediante PR #35 |
 | Pruebas iniciales | Juan Manuel y Mateo | Hecho | 26 pruebas JUnit: 14 del servidor y 12 del cliente |
-| Ampliación pairwise | Mateo | Probada en local | 4 ejecuciones adicionales; pendiente de revisión e integración |
+| Ampliación pairwise | Mateo | Probada; revisión pendiente | 4 ejecuciones adicionales y 18 pruebas del servidor superadas |
 | Acceso no autorizado | Juan Manuel y Mateo | Hecho | Rechazo de credenciales incorrectas y comprobación de roles |
 
 ⏱️ **Horas previstas:** 25 h.  
@@ -432,8 +406,6 @@ Hemos utilizado IA como apoyo para preparar la prueba parametrizada y redactar l
 **Duración real registrada:** 6 días.
 
 El tiempo dedicado a las correcciones posteriores se contabiliza por separado.
-
-**Pendientes de la ampliación:** incorporar la captura de las 18 pruebas del servidor, registrar la decisión en `DECISIONS.md` y completar la revisión e integración de la PR.
 
 **Seguimiento:** [Issue #9](https://github.com/SheilaCS/ISO2-2026-C201/issues/9).
 
