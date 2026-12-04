@@ -2,27 +2,26 @@
 
 ## 📌 ¿Qué se ha realizado en la iteración 1?
 
-En esta iteración hemos desarrollado el **CDU1 — Iniciar sesión**, asociado al requisito funcional **RF01**. Es una de las primeras iteraciones del proyecto y forma parte de la fase de **Elaboración**.
+El requisito funcional RF01 se realiza mediante el caso de uso **CDU1 – Iniciar sesión**, desarrollado por el trío formado por Juan Manuel Ferrero, Mateo Bretaño y Tomás Rodríguez. Tiene parte de servidor y parte de cliente, ambas implementadas en esta iteración.
 
-Hemos trabajado Juan Manuel Ferrero, Mateo Bretaño y Tomás Rodríguez. Juan Manuel se ha encargado del servidor, Mateo del cliente y Tomás de los diagramas, con revisión conjunta.
+RF01: iniciar sesión mediante SSO corporativo. Actores: paciente, médico, personal administrativo y administrador. Forma parte de la fase de Elaboración y permite identificar al usuario y obtener su rol.
 
-**RF01:** iniciar sesión mediante SSO corporativo. Los actores son el paciente, el médico, el personal administrativo y el administrador.
+Implementación: el servidor expone la interfaz `IAutenticacionService`, implementada por `AutenticacionServiceImpl`. El cliente es una ventana Swing (`LoginGUI`) que utiliza el adaptador `ServicioAutenticacionServidor`. La comunicación se realiza mediante llamadas Java locales dentro del mismo proceso.
 
-En esta primera implementación hemos utilizado usuarios de demostración con cuatro roles predefinidos. La integración con el SSO real corresponde a RF20.
+Dependencias: la integración con el SSO real corresponde a RF20. En esta primera implementación utilizamos usuarios de demostración y cuatro roles predefinidos.
 
-| Dato | Seguimiento |
+| Dato | Planificación y seguimiento |
 |---|---|
-| Caso de uso | CDU1 — Iniciar sesión |
-| Requisito | RF01 |
+| Caso de uso | CDU1 – Iniciar sesión |
 | Inicio previsto | 09/11/2026 |
 | Fin previsto | 12/11/2026 |
-| Inicio real | Pendiente de concretar en el seguimiento |
+| Inicio real | Pendiente de concretar |
 | Integración inicial | 06/11/2026 |
-| Fin real de la iteración | Pendiente de concretar en el seguimiento |
+| Fin real | Pendiente de concretar |
 | Versión de los módulos asociada en la planificación | Servidor 1.0.0 y cliente 1.0.0 |
-| Release que incluye la funcionalidad | v1.0.0 — MVP |
+| Release | v1.0.0 – MVP |
 
-El código se integró antes del inicio previsto. Conservamos las fechas previstas y recogemos las reales por separado.
+La implementación inicial se integró antes del inicio previsto. Conservamos las fechas previstas y recogemos las reales por separado.
 
 ## ℹ️ Índice
 
@@ -31,25 +30,11 @@ El código se integró antes del inicio previsto. Conservamos las fechas previst
 3. [Diseño](#diseño)
 4. [Implementación](#implementación)
 5. [Pruebas](#pruebas)
-6. [Resumen](#resumen-de-la-iteración-1)
-7. [Horas y costes](#horas-y-costes)
+6. [Resumen](#-resumen-de-la-iteración-1)
 
 ## Requisitos
 
-👤 **Responsables:** Juan Manuel, Mateo y Tomás.
-
-### Especificación del caso de uso
-
-- **Identificador:** CDU1.
-- **Requisito asociado:** RF01.
-- **Actores:** paciente, médico, personal administrativo y administrador.
-- **Objetivo:** identificar al usuario y obtener su rol para establecer una sesión.
-- **Precondición:** la pantalla de inicio de sesión está disponible y el servicio de autenticación de demostración está accesible.
-- **Flujo principal:** el usuario introduce sus credenciales, la pantalla valida los campos y el servicio comprueba los datos. Si son correctos, devuelve una sesión que el cliente guarda y muestra junto con el identificador y el rol.
-- **Alternativas:** si faltan datos, la pantalla muestra un aviso sin llamar al servicio. Si las credenciales son incorrectas o el usuario es desconocido, se rechaza el acceso. Si el servicio recibe datos nulos, devuelve `Optional.empty()`.
-- **Postcondición de éxito:** el cliente dispone de una sesión con identificador y rol.
-- **Postcondición de rechazo:** el intento no crea una nueva sesión.
-- **Tratamiento de la contraseña:** el cliente limpia el array utilizado y vacía el campo de contraseña al finalizar el intento.
+👤 **Realizado por:** Juan Manuel, Mateo y Tomás.
 
 ### Análisis textual del caso de uso
 
@@ -57,9 +42,9 @@ El código se integró antes del inicio previsto. Conservamos las fechas previst
 
 ## Análisis
 
-👤 **Diagramas:** Tomás, con revisión de Juan Manuel y Mateo.
+👤 **Realizado por:** Tomás, con revisión de Juan Manuel y Mateo.
 
-### Vista estática — Diagramas de clases de análisis
+### Vista estática – Diagrama de clases de análisis
 
 #### Aplicación Servidor
 
@@ -71,9 +56,9 @@ El código se integró antes del inicio previsto. Conservamos las fechas previst
 
 ## Diseño
 
-👤 **Responsables:** Tomás, Juan Manuel y Mateo.
+👤 **Realizado por:** Tomás, Juan Manuel y Mateo.
 
-### Vista estática — Diagramas de clases de diseño
+### Vista estática – Diagrama de clases de diseño
 
 #### Aplicación Servidor
 
@@ -83,35 +68,27 @@ El código se integró antes del inicio previsto. Conservamos las fechas previst
 
 <img width="2048" height="768" alt="Clases de diseño del cliente" src="https://github.com/user-attachments/assets/c798aca3-f75e-413a-8963-74181776c477" />
 
-### Vista dinámica — Diagramas de secuencia de diseño
+### Vista dinámica – Diagrama de secuencia de diseño
 
 Los diagramas representan la validación de los datos, la aceptación o el rechazo del acceso y la limpieza de la contraseña.
 
-Los hemos obtenido mediante ingeniería inversa en Visual Paradigm a partir de una copia simplificada del código para representar las alternativas. El código del proyecto conserva los bloques `try/finally`, que permiten realizar la limpieza también cuando se producen excepciones.
+Los hemos obtenido mediante ingeniería inversa en Visual Paradigm a partir de una copia simplificada del código para representar las alternativas. El código del proyecto conserva los bloques `try/finally` para realizar la limpieza también cuando se producen excepciones.
 
 #### Aplicación Servidor
-
-El servicio recibe el usuario y la contraseña. Si alguno es nulo, devuelve `Optional.empty()`. En caso contrario, consulta el rol y comprueba las credenciales de demostración.
-
-Si son correctas, crea una sesión con el identificador y el rol. Si son incorrectas, devuelve `Optional.empty()`. Al terminar la comprobación, limpia el array de contraseña esperado.
 
 <img width="1372" height="778" alt="Secuencia de diseño del servidor" src="https://github.com/user-attachments/assets/8349cdc8-d1e7-48b5-b219-080963621fe4" />
 
 #### Aplicación Cliente
 
-La pantalla obtiene el usuario y la contraseña y comprueba que los campos estén completos. Si falta alguno, muestra un aviso sin solicitar la autenticación.
-
-Cuando están completos, llama al servicio mediante `ServicioAutenticacion`. Si el acceso se rechaza, muestra un error. Si se acepta, guarda la sesión y muestra el identificador y el rol.
-
-Finalmente, limpia el array de contraseña y vacía el campo de la pantalla.
-
 <img width="1432" height="787" alt="Secuencia de diseño del cliente" src="https://github.com/user-attachments/assets/c6918e67-3a59-4001-80d7-da81300edd90" />
+
+---
 
 ## Implementación
 
-👤 **Responsables:** Juan Manuel, servidor; Mateo, cliente.
+👤 **Realizado por:** Juan Manuel, servidor; Mateo, cliente.
 
-Hemos separado la pantalla de la comprobación de credenciales mediante interfaces y un adaptador. La comunicación entre ambas partes se realiza mediante llamadas Java locales dentro del mismo proceso.
+El cliente se ha implementado en Java Swing. La pantalla y la comprobación de credenciales se mantienen separadas mediante interfaces y un adaptador.
 
 ### Aplicación Servidor
 
@@ -119,8 +96,32 @@ Hemos separado la pantalla de la comprobación de credenciales mediante interfac
 - **Paquete:** `com.sescam.radiodiagnostico.autenticacion`.
 - **Interfaz:** `IAutenticacionService`.
 - **Implementación:** `AutenticacionServiceImpl`.
+- **Clases de datos:** `Sesion` y `Rol`.
 
-El servicio comprueba las credenciales de demostración y devuelve un `Optional<Sesion>` con el identificador y el rol cuando el acceso es correcto. Si rechaza el acceso, devuelve `Optional.empty()`.
+El servidor comprueba las credenciales de demostración. Si son correctas, devuelve un `Optional<Sesion>` con el identificador y el rol. Si las credenciales son incorrectas o alguno de los datos es nulo, devuelve `Optional.empty()`.
+
+#### Clases auxiliares
+
+| Clase | Descripción |
+|---|---|
+| `Sesion` | Contiene el identificador y el rol del usuario autenticado. |
+| `Rol` | Define los roles `PACIENTE`, `MEDICO`, `ADMINISTRATIVO` y `ADMINISTRADOR`. |
+
+#### Reglas de negocio
+
+- El usuario debe coincidir con uno de los usuarios de demostración.
+- La contraseña debe coincidir exactamente con `demo`.
+- La comprobación distingue mayúsculas y minúsculas.
+- El servicio no elimina los espacios del usuario.
+- Los datos nulos o las credenciales incorrectas no generan una sesión.
+- Cada usuario obtiene únicamente su rol correspondiente.
+- El servicio no modifica el array de contraseña recibido.
+
+#### Control de acceso
+
+El CDU1 identifica al usuario y devuelve su rol. La autorización para realizar operaciones concretas se comprueba en los casos de uso correspondientes.
+
+En esta implementación no hay un servidor HTTP de autenticación ni respuestas 401 o 403. El resultado se comunica mediante una sesión o un `Optional.empty()`.
 
 [Código del servicio de autenticación](https://github.com/SheilaCS/ISO2-2026-C201/blob/4266049cfa11bae5b27b51d451cacb8066ca510a/servidor/src/main/java/com/sescam/radiodiagnostico/autenticacion/AutenticacionServiceImpl.java).
 
@@ -131,10 +132,15 @@ El servicio comprueba las credenciales de demostración y devuelve un `Optional<
 - **Pantalla:** `LoginGUI`.
 - **Interfaz:** `ServicioAutenticacion`.
 - **Adaptador:** `ServicioAutenticacionServidor`.
+- **Clase de datos:** `SesionUsuario`.
 
-Hemos implementado la pantalla con Java Swing. Comprueba los campos vacíos, solicita la autenticación y muestra el resultado.
+La pantalla permite introducir el usuario y la contraseña y solicitar el inicio de sesión.
 
-El adaptador convierte la sesión del servidor en `SesionUsuario`, o devuelve `null` cuando el acceso se rechaza.
+Antes de llamar al servicio, comprueba los campos vacíos y elimina los espacios alrededor del usuario. Si el acceso es correcto, guarda la sesión y muestra el identificador y el rol. Si se rechaza, muestra el mensaje «Usuario o contraseña incorrectos.».
+
+El adaptador convierte la sesión del servidor en `SesionUsuario`, o devuelve `null` si el servicio rechaza el acceso.
+
+Al finalizar el intento, la pantalla limpia el array utilizado y vacía el campo de contraseña.
 
 [Código de la pantalla](https://github.com/SheilaCS/ISO2-2026-C201/blob/4266049cfa11bae5b27b51d451cacb8066ca510a/cliente/src/main/java/com/sescam/radiodiagnostico/cliente/autenticacion/LoginGUI.java).
 
@@ -142,9 +148,13 @@ El adaptador convierte la sesión del servidor en `SesionUsuario`, o devuelve `n
 
 ### Integración
 
-Hemos reunido ambas partes en `feature/CU01-integracion` y las hemos incorporado a `develop` mediante la PR [#35](https://github.com/SheilaCS/ISO2-2026-C201/pull/35), con el commit `4266049`.
+La implementación inicial del cliente y del servidor se encuentra integrada en `develop`.
 
-Los enlaces anteriores apuntan a ese commit para conservar la referencia de la implementación inicial.
+- **Rama de integración:** `feature/CU01-integracion`.
+- **Pull Request:** [#35](https://github.com/SheilaCS/ISO2-2026-C201/pull/35).
+- **Commit de referencia:** `4266049`.
+
+Los enlaces anteriores apuntan al commit de la integración inicial para conservar la referencia del código.
 
 | Usuario | Contraseña | Rol |
 |---|---|---|
@@ -153,106 +163,174 @@ Los enlaces anteriores apuntan a ese commit para conservar la referencia de la i
 | `administrativo.demo` | `demo` | `ADMINISTRATIVO` |
 | `admin.demo` | `demo` | `ADMINISTRADOR` |
 
+Para abrir la aplicación se ejecuta el método `main` de `LoginGUI`. No es necesario iniciar un proceso de servidor independiente, ya que el adaptador llama al servicio de autenticación dentro del mismo proceso.
+
+**Limitación conocida:** la autenticación utiliza usuarios de demostración. La conexión con el SSO corporativo queda fuera de esta implementación.
+
+---
+
 ## Pruebas
 
-👤 **Responsables:** Juan Manuel y Mateo.
+👤 **Código de pruebas:** Juan Manuel y Mateo.
 
-Hemos organizado las pruebas a partir de las clases de equivalencia de las entradas. Comprobamos las combinaciones válidas y probamos cada entrada incorrecta manteniendo válida la otra.
+Las pruebas se realizan mediante JUnit. La construcción y verificación completa del proyecto se ejecuta desde la raíz mediante:
 
-### Clases de equivalencia
+```bash
+mvn clean verify
+```
 
-| Entrada | Clase | Valores representativos | Resultado esperado |
-|---|---|---|---|
-| Usuario | Válido: paciente | `paciente.demo` | Sesión con rol `PACIENTE`, con clave correcta |
-| Usuario | Válido: médico | `medico.demo` | Sesión con rol `MEDICO`, con clave correcta |
-| Usuario | Válido: administrativo | `administrativo.demo` | Sesión con rol `ADMINISTRATIVO`, con clave correcta |
-| Usuario | Válido: administrador | `admin.demo` | Sesión con rol `ADMINISTRADOR`, con clave correcta |
-| Usuario | No reconocido | `desconocido`, `MEDICO.DEMO`, `" medico.demo"` | Acceso rechazado |
-| Usuario | Vacío | `""` | Acceso rechazado |
-| Usuario | Nulo | `null` | Acceso rechazado sin excepción |
-| Contraseña | Correcta | `demo` | Sesión, con usuario válido |
-| Contraseña | Incorrecta | `mal`, `dem`, `demo1`, `DEMO` | Acceso rechazado |
-| Contraseña | Vacía | `char[0]` | Acceso rechazado |
-| Contraseña | Nula | `null` | Acceso rechazado sin excepción |
+La ejecución inicial documentada contiene estos resultados:
 
-Distinguimos los cuatro usuarios válidos porque cada uno obtiene un rol diferente.
+| Clase de pruebas | Pruebas | Fallos | Errores | Omitidas |
+|---|---:|---:|---:|---:|
+| `AutenticacionServiceImplTest` | 14 | 0 | 0 | 0 |
+| `ServicioAutenticacionServidorTest` | 4 | 0 | 0 | 0 |
+| `LoginGUITest` | 8 | 0 | 0 | 0 |
+| **Total inicial** | **26** | **0** | **0** | **0** |
 
-El servidor exige que el usuario coincida exactamente, incluyendo mayúsculas y espacios. La pantalla elimina los espacios alrededor del usuario antes de enviarlo al servicio.
+### Clases de equivalencia y valores de prueba
 
-Las contraseñas `dem` y `demo1` comprueban alteraciones de la clave esperada. No representan una política de longitud mínima o máxima.
+Hemos dividido las entradas según el comportamiento del servicio de autenticación. Distinguimos los cuatro usuarios válidos porque producen roles diferentes.
 
-### Combinaciones pairwise
+También comprobamos datos vacíos, nulos y alteraciones de las credenciales.
 
-Hemos combinado los cuatro usuarios válidos con la contraseña correcta.
-
-Los factores son el usuario y la contraseña. Para las clases válidas seleccionadas, cubrir todos los pares supone ejecutar **4 usuarios × 1 contraseña = 4 combinaciones**. En este caso no hay reducción respecto al producto completo.
-
-| Caso | Usuario | Contraseña | Resultado esperado | Prueba |
-|---|---|---|---|---|
-| PW1 | `paciente.demo` | `demo` | Sesión `PACIENTE` | `combinacionesValidas`, ejecución 1 |
-| PW2 | `medico.demo` | `demo` | Sesión `MEDICO` | `combinacionesValidas`, ejecución 2 |
-| PW3 | `administrativo.demo` | `demo` | Sesión `ADMINISTRATIVO` | `combinacionesValidas`, ejecución 3 |
-| PW4 | `admin.demo` | `demo` | Sesión `ADMINISTRADOR` | `combinacionesValidas`, ejecución 4 |
-
-Estas combinaciones se ejecutan en `AutenticacionServiceImplPairwiseTest` mediante `@ParameterizedTest` y `@CsvSource`.
-
-En cada ejecución comprobamos que se obtiene una sesión, que el identificador y el rol son correctos y que el servicio no modifica la contraseña recibida.
-
-### Pruebas de entradas no válidas
-
-Cada caso mantiene válida la otra entrada. Todos deben devolver `Optional.empty()`.
-
-| Caso | Usuario | Contraseña | Método de `AutenticacionServiceImplTest` |
-|---|---|---|---|
-| NV1 | `medico.demo` | `mal` | `claveIncorrectaSeRechaza` |
-| NV2 | `medico.demo` | `dem` | `claveConUnCaracterMenosSeRechaza` |
-| NV3 | `medico.demo` | `demo1` | `claveConUnCaracterMasSeRechaza` |
-| NV4 | `medico.demo` | Vacía | `claveVaciaSeRechaza` |
-| NV5 | `medico.demo` | `DEMO` | `claveEnMayusculasSeRechaza` |
-| NV6 | `desconocido` | `demo` | `usuarioDesconocidoSeRechaza` |
-| NV7 | `MEDICO.DEMO` | `demo` | `usuarioEnMayusculasSeRechaza` |
-| NV8 | `" medico.demo"` | `demo` | `usuarioConEspacioSeRechaza` |
-| NV9 | Vacío | `demo` | `usuarioVacioSeRechaza` |
-| NV10 | Nulo | `demo` | `usuarioNuloSeRechaza` |
-| NV11 | `medico.demo` | Nula | `claveNulaSeRechaza` |
-
-Además, `AutenticacionServiceImplTest` comprueba el acceso de los usuarios válidos, sus roles y que la contraseña recibida no se modifica.
-
-### Pruebas del adaptador del cliente
-
-En `ServicioAutenticacionServidorTest` utilizamos una implementación falsa del servicio para comprobar la conversión de resultados.
-
-| Caso | Situación | Resultado esperado |
+| Parámetro | Clases de equivalencia | Valores seleccionados |
 |---|---|---|
-| A1 | El servicio devuelve una sesión de médico | `SesionUsuario` con identificador y rol correctos |
-| A2 | El servicio devuelve cada uno de los cuatro roles | El rol se convierte a su nombre |
-| A3 | El servicio rechaza el acceso | El adaptador devuelve `null` |
-| A4 | El cliente envía usuario y contraseña | El servicio recibe los mismos datos |
+| `usuario` | Válido: paciente | `paciente.demo` |
+| `usuario` | Válido: médico | `medico.demo` |
+| `usuario` | Válido: administrativo | `administrativo.demo` |
+| `usuario` | Válido: administrador | `admin.demo` |
+| `usuario` | No reconocido | `desconocido` |
+| `usuario` | Vacío | `""` |
+| `usuario` | Nulo | `null` |
+| `contraseña` | Correcta | `demo` |
+| `contraseña` | Incorrecta | `mal` |
+| `contraseña` | Vacía | `char[0]` |
+| `contraseña` | Nula | `null` |
 
-### Pruebas de la pantalla
+Por conjetura de errores también hemos seleccionado:
 
-En `LoginGUITest` utilizamos un servicio de autenticación falso para comprobar el comportamiento de la interfaz.
-
-| Caso | Entrada o situación | Resultado esperado |
+| Entrada | Valor seleccionado | Comprobación |
 |---|---|---|
-| L1 | `medico.demo` / `demo` | Muestra el acceso correcto con identificador y rol |
-| L2 | `medico.demo` / `mal` | Muestra «Usuario o contraseña incorrectos.» |
-| L3 | Usuario vacío | Pide completar los campos y no llama al servicio |
-| L4 | Contraseña vacía | Pide completar los campos y no llama al servicio |
-| L5 | Usuario con espacios alrededor | Elimina los espacios antes de autenticar |
-| L6 | Finaliza el intento de acceso | Vacía el campo de contraseña |
-| L7 | Se crea la ventana | El título es «SESCAM - Inicio de sesión» |
-| L8 | Se ejecuta `main` | La pantalla queda visible |
+| Usuario | `MEDICO.DEMO` | El servicio distingue mayúsculas y minúsculas |
+| Usuario | `" medico.demo"` | El servicio exige coincidencia exacta |
+| Usuario en la pantalla | `"  medico.demo  "` | La pantalla elimina los espacios alrededor |
+| Contraseña | `DEMO` | La contraseña distingue mayúsculas y minúsculas |
+| Contraseña | `dem` | Se rechaza una contraseña incompleta |
+| Contraseña | `demo1` | Se rechaza una contraseña con un carácter añadido |
 
-Las pruebas siguen la estructura preparar, ejecutar y comprobar. Utilizamos `@DisplayName` en español y `assertAll` para agrupar comprobaciones relacionadas.
+Las claves `dem` y `demo1` son alteraciones de la contraseña esperada. No representan límites de una política de longitud mínima o máxima, porque esa regla no existe en el servicio de demostración.
 
-### Ampliación del diseño de pruebas
+### Combinación de los valores de prueba: pairwise
 
-Las combinaciones válidas ya estaban comprobadas en las pruebas iniciales. Hemos añadido cuatro ejecuciones parametrizadas para que cada fila de la tabla pairwise tenga una correspondencia directa con una prueba.
+Hemos aplicado estas reglas:
 
-Hemos realizado esta ampliación en `hotfix/tests-pairwise-cdu01`, sin modificar el código de producción.
+- Combinamos las clases válidas del usuario y de la contraseña.
+- Probamos cada entrada no válida por separado, manteniendo válida la otra entrada para que un error no oculte otro.
 
-### Resultados del servidor
+Tenemos cuatro usuarios válidos y una única contraseña válida. Al haber dos factores, cubrir todos los pares supone ejecutar el producto completo: **4 × 1 = 4 combinaciones**. En este caso pairwise no reduce el número de casos.
+
+**Casos con valores válidos**
+
+| Nº | Usuario | Contraseña | Resultado esperado |
+|---|---|---|---|
+| 1 | `paciente.demo` | `demo` | Sesión con rol `PACIENTE` |
+| 2 | `medico.demo` | `demo` | Sesión con rol `MEDICO` |
+| 3 | `administrativo.demo` | `demo` | Sesión con rol `ADMINISTRATIVO` |
+| 4 | `admin.demo` | `demo` | Sesión con rol `ADMINISTRADOR` |
+
+**Casos con una entrada no válida**
+
+| Nº | Usuario | Contraseña | Resultado esperado |
+|---|---|---|---|
+| 5 | `medico.demo` | `mal` | Acceso rechazado |
+| 6 | `medico.demo` | `dem` | Acceso rechazado |
+| 7 | `medico.demo` | `demo1` | Acceso rechazado |
+| 8 | `medico.demo` | Vacía | Acceso rechazado |
+| 9 | `medico.demo` | `DEMO` | Acceso rechazado |
+| 10 | `desconocido` | `demo` | Acceso rechazado |
+| 11 | `MEDICO.DEMO` | `demo` | Acceso rechazado |
+| 12 | `" medico.demo"` | `demo` | Acceso rechazado |
+| 13 | Vacío | `demo` | Acceso rechazado |
+| 14 | Nulo | `demo` | Acceso rechazado sin excepción |
+| 15 | `medico.demo` | Nula | Acceso rechazado sin excepción |
+
+**Pruebas que implementan estos casos**
+
+| Casos | Clase y prueba |
+|---|---|
+| 1 a 4 | `AutenticacionServiceImplPairwiseTest.combinacionesValidas`, parametrizada con 4 ejecuciones |
+| 5 | `AutenticacionServiceImplTest.claveIncorrectaSeRechaza` |
+| 6 | `AutenticacionServiceImplTest.claveConUnCaracterMenosSeRechaza` |
+| 7 | `AutenticacionServiceImplTest.claveConUnCaracterMasSeRechaza` |
+| 8 | `AutenticacionServiceImplTest.claveVaciaSeRechaza` |
+| 9 | `AutenticacionServiceImplTest.claveEnMayusculasSeRechaza` |
+| 10 | `AutenticacionServiceImplTest.usuarioDesconocidoSeRechaza` |
+| 11 | `AutenticacionServiceImplTest.usuarioEnMayusculasSeRechaza` |
+| 12 | `AutenticacionServiceImplTest.usuarioConEspacioSeRechaza` |
+| 13 | `AutenticacionServiceImplTest.usuarioVacioSeRechaza` |
+| 14 | `AutenticacionServiceImplTest.usuarioNuloSeRechaza` |
+| 15 | `AutenticacionServiceImplTest.claveNulaSeRechaza` |
+
+Las cuatro combinaciones válidas ya estaban comprobadas en las pruebas iniciales. Hemos añadido la clase parametrizada para relacionar directamente cada combinación de la tabla con su ejecución.
+
+Esta ampliación se ha realizado en `hotfix/tests-pairwise-cdu01`, sin modificar el código de producción.
+
+### Diseño de casos de prueba
+
+Comprobamos la aceptación y el rechazo de credenciales, la asignación del rol, la conversión de sesiones y el comportamiento de la pantalla.
+
+#### Servidor — `AutenticacionServiceImplTest`
+
+| Nº | Técnica | Caso | Resultado esperado |
+|---|---|---|---|
+| 1 | Clase válida | Médico con contraseña correcta | Sesión con rol `MEDICO` |
+| 2 | Clases válidas | Paciente, administrativo y administrador | Cada usuario obtiene su rol |
+| 3 | Clase no válida | Contraseña incorrecta | Acceso rechazado |
+| 4 | Conjetura de errores | Contraseña con un carácter menos o más | Acceso rechazado |
+| 5 | Clase no válida | Contraseña vacía o nula | Acceso rechazado sin excepción |
+| 6 | Conjetura de errores | Contraseña en mayúsculas | Acceso rechazado |
+| 7 | Clase no válida | Usuario desconocido | Acceso rechazado |
+| 8 | Conjetura de errores | Usuario en mayúsculas o con espacios | Acceso rechazado |
+| 9 | Clase no válida | Usuario vacío o nulo | Acceso rechazado sin excepción |
+| 10 | Comprobación adicional | Array de contraseña recibido | No se modifica |
+
+#### Servidor — `AutenticacionServiceImplPairwiseTest`
+
+| Grupo | Técnica | Casos | Resultado esperado |
+|---|---|---|---|
+| Combinaciones válidas | Pairwise | Los cuatro usuarios con `demo` | Sesión con identificador y rol correctos |
+| Contraseña recibida | Comprobación adicional | Array utilizado en cada combinación | No se modifica |
+
+#### Cliente — `ServicioAutenticacionServidorTest`
+
+Utilizamos una implementación falsa del servicio para comprobar el adaptador.
+
+| Nº | Técnica | Caso | Resultado esperado |
+|---|---|---|---|
+| A1 | Clase válida | El servicio devuelve una sesión de médico | Conversión correcta a `SesionUsuario` |
+| A2 | Clases válidas | El servicio devuelve los cuatro roles | Cada rol llega con su nombre |
+| A3 | Clase no válida | El servicio rechaza el acceso | El adaptador devuelve `null` |
+| A4 | Comprobación adicional | Se envían usuario y contraseña | El servicio recibe los mismos datos |
+
+#### Cliente — `LoginGUITest`
+
+Utilizamos un servicio de autenticación falso para comprobar la interfaz.
+
+| Nº | Técnica | Caso | Resultado esperado |
+|---|---|---|---|
+| L1 | Clase válida | `medico.demo` / `demo` | Mensaje de acceso correcto con identificador y rol |
+| L2 | Clase no válida | `medico.demo` / `mal` | Mensaje de credenciales incorrectas |
+| L3 | Clase no válida | Usuario vacío | Aviso sin llamar al servicio |
+| L4 | Clase no válida | Contraseña vacía | Aviso sin llamar al servicio |
+| L5 | Conjetura de errores | Usuario con espacios alrededor | Se eliminan antes de autenticar |
+| L6 | Comprobación adicional | Finaliza el intento | Campo de contraseña vacío |
+| L7 | Comprobación de interfaz | Título de la ventana | «SESCAM - Inicio de sesión» |
+| L8 | Comprobación de interfaz | Ejecución de `main` | Pantalla visible |
+
+### Resultados JUnit
+
+#### Aplicación Servidor
 
 Hemos ejecutado las dos clases mediante:
 
@@ -260,120 +338,102 @@ Hemos ejecutado las dos clases mediante:
 mvn -pl servidor "-Dtest=AutenticacionServiceImplTest,AutenticacionServiceImplPairwiseTest" test
 ```
 
-| Clase | Pruebas | Fallos | Errores | Omitidas |
+| Clase de pruebas | Pruebas | Fallos | Errores | Omitidas |
 |---|---:|---:|---:|---:|
 | `AutenticacionServiceImplTest` | 14 | 0 | 0 | 0 |
 | `AutenticacionServiceImplPairwiseTest` | 4 | 0 | 0 | 0 |
 | **Total servidor** | **18** | **0** | **0** | **0** |
 
-<img width="802" height="170" alt="image" src="https://github.com/user-attachments/assets/95bf52b7-f501-479e-9096-b47a8676a708" />
+[Insertar captura de las 18 pruebas del servidor]
 
+La siguiente captura corresponde a las 14 pruebas iniciales, antes de añadir la clase parametrizada:
 
-La siguiente captura corresponde a las 14 pruebas del servidor anteriores a la ampliación:
+<img width="940" height="149" alt="Resultados iniciales del servidor" src="https://github.com/user-attachments/assets/33d756d9-3cdd-4d60-8432-49d19ff3334a" />
 
-<img width="940" height="149" alt="Resultados iniciales de las pruebas del servidor" src="https://github.com/user-attachments/assets/33d756d9-3cdd-4d60-8432-49d19ff3334a" />
+#### Aplicación Cliente
 
-### Resultados del cliente
+La ejecución documentada del cliente contiene 12 pruebas superadas:
 
-La ejecución documentada del cliente contiene estos resultados:
-
-| Clase | Pruebas | Fallos | Errores | Omitidas |
+| Clase de pruebas | Pruebas | Fallos | Errores | Omitidas |
 |---|---:|---:|---:|---:|
 | `ServicioAutenticacionServidorTest` | 4 | 0 | 0 | 0 |
 | `LoginGUITest` | 8 | 0 | 0 | 0 |
 | **Total cliente** | **12** | **0** | **0** | **0** |
 
-<img width="1034" height="199" alt="Resultados de las pruebas del cliente" src="https://github.com/user-attachments/assets/080d4ce2-5824-4242-82f0-5ba8f1536df2" />
+<img width="1034" height="199" alt="Resultados del cliente" src="https://github.com/user-attachments/assets/080d4ce2-5824-4242-82f0-5ba8f1536df2" />
 
-Con la ampliación, el CDU1 dispone de **30 ejecuciones de prueba: 18 del servidor y 12 del cliente**. La captura del cliente corresponde a su ejecución anterior, ya que no hemos modificado sus pruebas.
+Con la ampliación, el conjunto del CDU1 contiene **30 ejecuciones de prueba: 18 del servidor y 12 del cliente**. La evidencia del cliente corresponde a su ejecución anterior; sus pruebas no se han modificado.
 
 ### Pruebas de acceso no autorizado
 
-Hemos comprobado los intentos de acceso incorrectos y la asignación del rol correspondiente a cada usuario. Estas comprobaciones contribuyen a evaluar **RNF-SEG-02** y **RNF-SEG-04**.
+Estas comprobaciones contribuyen a evaluar **RNF-SEG-02** y **RNF-SEG-04**.
 
 | Intento | Resultado esperado | Resultado obtenido |
 |---|---|---|
 | Usuario válido con contraseña incorrecta | Acceso rechazado | Rechazado |
-| Contraseña incompleta, con un carácter de más o en mayúsculas | Acceso rechazado | Rechazado |
-| Usuario desconocido o con diferencias en mayúsculas o espacios | Acceso rechazado por el servicio | Rechazado |
+| Contraseña incompleta, con un carácter añadido o en mayúsculas | Acceso rechazado | Rechazado |
+| Usuario desconocido, en mayúsculas o con espacios | Acceso rechazado por el servicio | Rechazado |
 | Usuario o contraseña vacíos o nulos | Acceso rechazado sin excepción | Rechazado |
-| Cada usuario de demostración con su contraseña | Sesión con su propio rol | Rol correcto |
+| Cada usuario con su contraseña correcta | Sesión con su propio rol | Rol correcto |
 
-El CDU1 identifica al usuario y devuelve su rol. Los permisos para realizar acciones concretas se comprueban en los casos de uso correspondientes.
-
-**Evidencia de las pruebas automatizadas:**
+**Prueba automatizada:**
 
 <img width="924" height="166" alt="Pruebas de acceso no autorizado" src="https://github.com/user-attachments/assets/3393a66d-740f-47e6-942a-71b799532303" />
 
 **Comprobación de rechazo en la pantalla:**
 
-Con `medico.demo` y una contraseña incorrecta se muestra «Usuario o contraseña incorrectos.» y no se crea una nueva sesión.
+Al introducir `medico.demo` con una contraseña incorrecta, la pantalla muestra «Usuario o contraseña incorrectos.» y no se crea una nueva sesión.
 
-<img width="494" height="217" alt="Rechazo de credenciales incorrectas en la pantalla" src="https://github.com/user-attachments/assets/986cbb8f-0991-4ebb-b848-26f98e8a17c5" />
-
-### Construcción y revisión
-
-La construcción inicial se ha comprobado mediante:
-
-```bash
-mvn clean verify
-```
-
-La [ejecución de GitHub Actions asociada a la integración de las pruebas de la pantalla](https://github.com/SheilaCS/ISO2-2026-C201/actions/runs/44925390464) terminó correctamente.
-
-| PR | Contenido | Revisión |
-|---|---|---|
-| [#37](https://github.com/SheilaCS/ISO2-2026-C201/pull/37) | Revisión de pruebas y eliminación del simulador | Juan Manuel |
-| [#40](https://github.com/SheilaCS/ISO2-2026-C201/pull/40) | Ampliación de casos de prueba | Mateo |
-| [#50](https://github.com/SheilaCS/ISO2-2026-C201/pull/50) | Pruebas de la pantalla de inicio de sesión | Sheila |
-
-La revisión e integración de la ampliación pairwise quedan pendientes de su PR.
+<img width="494" height="217" alt="Rechazo de credenciales incorrectas" src="https://github.com/user-attachments/assets/986cbb8f-0991-4ebb-b848-26f98e8a17c5" />
 
 ### Cobertura con JaCoCo
 
 Los informes de la implementación inicial recogen un **100 % de cobertura de líneas y ramas** del código de autenticación del servidor y del cliente.
 
-Las capturas están en [Informes de Pruebas](https://github.com/SheilaCS/ISO2-2026-C201/wiki/Informes-de-Pruebas).
+El detalle y las capturas están en [Informes de Pruebas](https://github.com/SheilaCS/ISO2-2026-C201/wiki/Informes-de-Pruebas).
 
-La selección de los casos se basa en las entradas y los resultados esperados. La cobertura complementa estas comprobaciones.
+Los casos se han seleccionado según las clases de equivalencia y los resultados esperados. La cobertura se utiliza como comprobación complementaria.
+
+### Construcción y verificación
+
+La construcción y verificación del proyecto se realiza mediante Maven y GitHub Actions.
+
+La [ejecución asociada a la integración de las pruebas de la pantalla](https://github.com/SheilaCS/ISO2-2026-C201/actions/runs/44925390464) terminó correctamente.
+
+| PR | Contenido | Revisada por |
+|---|---|---|
+| [#37](https://github.com/SheilaCS/ISO2-2026-C201/pull/37) | Revisión de pruebas y eliminación del simulador | Juan Manuel |
+| [#40](https://github.com/SheilaCS/ISO2-2026-C201/pull/40) | Ampliación de casos de prueba | Mateo |
+| [#50](https://github.com/SheilaCS/ISO2-2026-C201/pull/50) | Pruebas de la pantalla | Sheila |
+
+La ampliación pairwise está comprobada en local y queda pendiente de revisión e integración mediante PR.
 
 ### Uso de IA
 
-Hemos utilizado IA como apoyo para redactar la documentación y preparar la prueba parametrizada. Mateo ha incorporado la clase y ha ejecutado las pruebas del servidor para comprobar su resultado.
+Hemos utilizado IA como apoyo para preparar la prueba parametrizada y redactar la documentación. Mateo ha incorporado la clase y ha ejecutado las pruebas del servidor para comprobar el resultado.
 
-## Resumen de la Iteración 1
+## 📊 Resumen de la Iteración 1
 
 | Fase | Responsables | Estado | Observaciones |
 |---|---|---|---|
-| Requisitos | Juan Manuel, Mateo y Tomás | Realizado | Especificación y análisis textual |
-| Análisis | Tomás, con revisión conjunta | Realizado | Clases de análisis del servidor y del cliente |
-| Diseño | Tomás, Juan Manuel y Mateo | Realizado | Clases y secuencias |
-| Implementación del servidor | Juan Manuel | Integrado | Servicio de autenticación de demostración |
-| Implementación del cliente | Mateo | Integrado | Pantalla Swing y adaptador |
-| Pruebas iniciales | Juan Manuel y Mateo | Superadas | 14 pruebas del servidor y 12 del cliente |
-| Ampliación pairwise | Mateo | Probada en local | 4 ejecuciones parametrizadas; 18 pruebas del servidor superadas |
-| Acceso no autorizado | Juan Manuel y Mateo | Comprobado | Rechazo de credenciales incorrectas y asignación del rol correcto |
-| Revisión de la ampliación | Otro integrante | Pendiente | Revisión e integración mediante PR |
+| Requisitos | Juan Manuel, Mateo y Tomás | Hecho | Análisis textual del caso de uso |
+| Análisis | Tomás, con revisión conjunta | Hecho | Clases de análisis del servidor y del cliente |
+| Diseño | Tomás, Juan Manuel y Mateo | Hecho | Clases y secuencias de diseño |
+| Implementación | Juan Manuel y Mateo | Hecho | Cliente y servidor integrados en develop mediante PR #35 |
+| Pruebas iniciales | Juan Manuel y Mateo | Hecho | 26 pruebas JUnit: 14 del servidor y 12 del cliente |
+| Ampliación pairwise | Mateo | Probada en local | 4 ejecuciones adicionales; pendiente de revisión e integración |
+| Acceso no autorizado | Juan Manuel y Mateo | Hecho | Rechazo de credenciales incorrectas y comprobación de roles |
 
-## Horas y costes
-
-⏱️ **Horas previstas:** 25 horas.  
+⏱️ **Horas previstas:** 25 h.  
 💰 **Coste previsto:** 625 € (25 h × 25 €/h).  
 📅 **Duración prevista:** 4 días laborables.  
-**Horas reales registradas de la iteración inicial:** 15 horas entre los tres integrantes.  
-**Coste real de personal registrado:** 375 € (15 h × 25 €/h).  
+**Horas reales registradas de la iteración inicial:** 15 h entre los tres integrantes.  
+**Coste real registrado:** 375 € (15 h × 25 €/h).  
 **Duración real registrada:** 6 días.
-
-El esfuerzo registrado fue 10 horas inferior al previsto, con una diferencia de coste de 250 €. Las horas representan el esfuerzo del equipo; los días representan la duración de la iteración.
 
 El tiempo dedicado a las correcciones posteriores se contabiliza por separado.
 
-**Pendientes de documentación y cierre de la ampliación:**
-
-- Incorporar la captura de las 18 pruebas del servidor.
-- Registrar el cambio en `DECISIONS.md`.
-- Completar la revisión y la integración de la PR.
-- Concretar el inicio y el fin reales en el seguimiento del calendario.
+**Pendientes de la ampliación:** incorporar la captura de las 18 pruebas del servidor, registrar la decisión en `DECISIONS.md` y completar la revisión e integración de la PR.
 
 **Seguimiento:** [Issue #9](https://github.com/SheilaCS/ISO2-2026-C201/issues/9).
 
