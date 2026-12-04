@@ -119,6 +119,11 @@ Para ejecutarla: primero `SolicitudHttpHandler` (método `main`) y después `Sol
 👤 **Realizado por: [Miriam Gómez]**
 
 # Clases de equivalencia
+Antes de construir los casos de prueba se identifican las clases de equivalencia de cada parámetro de entrada. Esta técnica consiste en dividir el conjunto de posibles valores en grupos que se espera que sean tratados de la misma forma por el sistema. De este modo, es suficiente seleccionar uno o varios representantes de cada clase para validar su comportamiento, reduciendo el número de pruebas necesarias sin disminuir significativamente su capacidad de detección de errores.
+
+Además de los valores representativos de cada clase, se incluyen valores límite, ya que los errores suelen concentrarse en los extremos de los rangos válidos, y valores de conjetura de errores, seleccionados a partir de situaciones que habitualmente provocan fallos, como campos vacíos, formatos incorrectos o valores nulos.
+
+Las siguientes tablas muestran las clases de equivalencia identificadas para cada parámetro y los valores seleccionados para el diseño de las pruebas automatizadas.
 
 ## Cliente - SolicitudGUITest
 
@@ -182,6 +187,94 @@ Para ejecutarla: primero `SolicitudHttpHandler` (método `main`) y después `Sol
 | cuerpo POST | Completo <br> Vacío | Datos válidos <br> "" (conjetura) |
 | servicio interno | Correcto <br> Error validación <br> Error interno | Solicitud válida <br> IllegalArgumentException (conjetura) <br> RuntimeException (conjetura) |
 | código HTTP esperado | Respuesta satisfactoria / Error | 200 <br> 201 <br> 400 <br> 401 <br> 403 <br> 404 <br> 500 |
+
+# Combinación de los valores de prueba: pairwise
+Una vez identificadas las clases de equivalencia, valores límite y valores de conjetura de errores, es necesario combinarlos para construir los casos de prueba.
+Probar todas las combinaciones posibles mediante producto cartesiano sería poco eficiente debido al elevado número de parámetros implicados en la gestión de solicitudes. Por ello se ha utilizado el criterio pairwise, que garantiza que cada combinación posible de valores entre cualquier pareja de parámetros aparezca al menos una vez.
+La experiencia demuestra que la mayoría de defectos se producen por la interacción entre dos parámetros, por lo que esta estrategia proporciona una elevada capacidad de detección de errores con un número reducido de casos.
+Se aplican las siguientes reglas:
+
+* Los valores válidos y los valores límite válidos se combinan mediante pairwise.
+* Los valores no válidos se prueban individualmente, manteniendo el resto de parámetros con valores válidos.
+* Cada caso de error verifica una única condición incorrecta para evitar que un fallo oculte otro.
+
+## Crear Solicitud
+### Casos con valores válidos
+
+| Nº | Usuario | ID Paciente | Tipo Prueba | Prioridad | Resultado esperado |
+|----|----------|----------|----------|----------|----------|
+| 1 | medico | 1 | RM | URGENTE | Solicitud creada correctamente |
+| 2 | medico | 5 | TAC | PREFERENTE | Solicitud creada correctamente |
+| 3 | medico.demo | 12 | RM | ORDINARIO | Solicitud creada correctamente |
+| 4 | medico.demo | 1 | TAC | URGENTE | Solicitud creada correctamente |
+
+### Casos con un valor no válido
+
+| Nº | Usuario | ID Paciente | Tipo Prueba | Prioridad | Resultado esperado |
+|----|----------|----------|----------|----------|----------|
+| 5 | **""** | 1 | RM | URGENTE | Error de autenticación |
+| 6 | medico | **0** | RM | URGENTE | ID de paciente no válido |
+| 7 | medico | **-1** | RM | URGENTE | ID de paciente no válido |
+| 8 | medico | **"abc"** | RM | URGENTE | ID de paciente no válido |
+| 9 | medico | 1 | **""** | URGENTE | Tipo de prueba obligatorio |
+| 10 | medico | 1 | **" "** | URGENTE | Tipo de prueba obligatorio |
+| 11 | medico | 1 | RM | **""** | Prioridad no válida |
+| 12 | medico | 1 | RM | **"ALTA"** | Prioridad no válida |
+| 13 | medico | 1 | RM | **null** | Prioridad no válida |
+| 14 | medico | 1 | RM | URGENTE | Error de conexión con el servidor |
+| 15 | medico | 1 | RM | URGENTE | Error HTTP 400 |
+
+### Pruebas que implementan estos casos
+| Casos | Prueba |
+|---------|---------|
+| 1-4 | `testCrearCorrecto`, `testCrearArgumentos`, `testCrearCorrecto()` |
+| 5 | `testUsuarioVacio` |
+| 6-8 | `testCrearIdPacienteIncorrecto`, `validarIdCero`, `validarIdNegativo`, `testPacienteIncorrecto` |
+| 9-10 | `testTipoVacio`, `validarTextoVacio`, `validarTextoEspacios` |
+| 11-13 | `testPrioridadVacia`, `testPrioridadIncorrecta`, `prioridadNull`, `prioridadInvalida` |
+| 14 | `testCrearErrorConexion` |
+| 15 | `testCrearRespuestaError`, `testCrearErrorValidacion` |
+
+## Consultar solicitud
+### Casos con valores válidos
+| Nº | Credenciales | ID Solicitud | Solicitud existente | Resultado esperado |
+|----|----|----|----|----|
+| 1 | Válidas | 1 | Sí | Datos recuperados |
+| 2 | Válidas | 3 | Sí | Datos recuperados |
+| 3 | Válidas | 5 | Sí | Datos recuperados |
+| 4 | Válidas | 999 | No | Solicitud no encontrada |
+
+### Casos con un valor no válido
+| Nº | Credenciales | ID Solicitud | Solicitud existente | Resultado esperado |
+|----|----|----|----|----|
+| 5 | Ausentes | 1 | Sí | HTTP 401 |
+| 6 | Incorrectas | 1 | Sí | HTTP 401 |
+| 7 | Bearer token | 1 | Sí | HTTP 401 |
+| 8 | Base64 inválido | 1 | Sí | HTTP 401 |
+| 9 | Sin carácter ":" | 1 | Sí | HTTP 401 |
+| 10 | Válidas | **0** | - | ID no válido |
+| 11 | Válidas | **-1** | - | ID no válido |
+| 12 | Válidas | **"abc"** | - | ID no válido |
+| 13 | Válidas | Parámetro ausente | - | HTTP 400 |
+| 14 | Válidas | Parámetro incompleto | - | HTTP 400 |
+| 15 | Válidas | 1 | Sí | Error interno (HTTP 500) |
+| 16 | Válidas | 1 | Sí | Acceso denegado (HTTP 403) |
+
+### Pruebas que implementan estos casos
+
+| Casos | Prueba |
+|---------|---------|
+| 1-4 | `testConsultarCorrecto`, `testConsultarExistente`, `testConsultarInexistente` |
+| 5 | `testSinCredenciales` |
+| 6 | `testCredencialesIncorrectas` |
+| 7 | `testAuthorizationNoBasic` |
+| 8 | `testBase64Invalido` |
+| 9 | `testCredencialesSinDosPuntos` |
+| 10-12 | `testConsultarIdIncorrecto`, `validarIdCero`, `validarIdNegativo` |
+| 13 | `testConsultarSinParametroId` |
+| 14 | `testParametroSinValor` |
+| 15 | `testErrorInterno` |
+| 16 | `testSinPermiso` |
 
 # Diseño de casos de prueba
 
