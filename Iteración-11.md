@@ -182,6 +182,11 @@ Los enlaces al código permiten consultar las clases implementadas en el reposit
 
 ### Clases de equivalencia
 
+Para el diseño de las pruebas del CDU11 se han identificado las clases de equivalencia asociadas a los parámetros utilizados en las operaciones de auditoría y registro de actividad del sistema. Esta técnica permite agrupar valores de entrada que previsiblemente producirán el mismo comportamiento, reduciendo el número de casos necesarios para validar la funcionalidad sin disminuir significativamente la cobertura de pruebas.
+Para cada clase se han seleccionado valores representativos que permiten verificar el comportamiento esperado del sistema. Además, se han considerado valores límite, especialmente en los casos de credenciales, códigos de respuesta HTTP y registros vacíos, así como valores de conjetura de errores, orientados a detectar fallos habituales relacionados con usuarios inexistentes, acciones vacías, autenticación incorrecta o cabeceras HTTP mal formadas.
+
+Las siguientes tablas muestran las clases de equivalencia identificadas para cada parámetro y los valores seleccionados que posteriormente se utilizarán para construir los casos de prueba mediante la técnica de combinación pairwise.
+
 | Parámetro | Clases de equivalencia | Valores seleccionados |
 |------------|-----------------------|----------------------|
 | usuario | Texto válido <br> Vacío o nulo | "admin" <br> "admin.demo" <br> "usuario" <br> "desconocido" <br> "" (v. límite) <br> " " (conjetura) <br> null (conjetura) |
