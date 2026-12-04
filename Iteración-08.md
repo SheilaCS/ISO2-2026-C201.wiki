@@ -121,8 +121,142 @@ Para ejecutarla: primero `InformeHttpHandler` (método `main`) y después `Infor
 
 👤 **Realizado por: [Miriam Gómez]**
 
-
 Para verificar el correcto funcionamiento del módulo de Informes se han desarrollado y ejecutado pruebas unitarias e integración tanto en el cliente como en el servidor.
+
+### Clases de equivalencia
+
+Para el diseño de las pruebas del CDU8 se han identificado las clases de equivalencia de los parámetros de entrada utilizados en la creación y consulta de informes clínicos. Esta técnica permite agrupar los posibles valores de entrada en conjuntos que se espera que produzcan un comportamiento similar, reduciendo el número de casos necesarios para obtener una cobertura adecuada.
+Para cada clase se han seleccionado uno o varios valores representativos. Además, se han considerado valores límite, ya que los errores suelen aparecer en los extremos de los rangos válidos, y valores de conjetura de errores, obtenidos a partir de situaciones que habitualmente provocan fallos, como identificadores no numéricos, campos vacíos, valores nulos, referencias de imágenes incorrectas o credenciales inválidas.
+
+Las siguientes tablas muestran las clases de equivalencia identificadas para cada parámetro y los valores seleccionados que posteriormente se utilizarán para construir los casos de prueba mediante la técnica de combinación pairwise.
+
+| Parámetro | Clases de equivalencia | Valores seleccionados |
+|------------|-----------------------|----------------------|
+| usuario | Texto válido <br> Vacío o nulo | "medico" <br> "med" <br> "medico.demo" <br> "" (v. límite) <br> null (conjetura) |
+| contraseña | Texto válido <br> Vacía | "demo" <br> "" (v. límite) |
+| idPaciente | (-∞,0] <br> [1,+∞) | -1 (v. límite) <br> 0 (v. límite) <br> 1 (v. límite) <br> 5 <br> 7 <br> 10 <br> "abc" (conjetura) |
+| idPrueba | (-∞,0] <br> [1,+∞) | -1 (v. límite) <br> 0 (v. límite) <br> 1 (v. límite) <br> 2 <br> 10 <br> 20 <br> "abc" (conjetura) |
+| idInforme | (-∞,0] <br> [1,+∞) | -1 (v. límite) <br> 0 (v. límite) <br> 1 (v. límite) <br> 7 <br> 999 <br> "abc" (conjetura) |
+| tipoPrueba | Texto válido <br> Vacío | "RX" <br> "TAC" <br> "" (v. límite) |
+| contenido | Texto válido <br> Vacío o nulo | "Informe" <br> "Informe correcto" <br> "Normal" <br> "Texto" <br> "Uno" <br> "Dos" <br> "OK" <br> "" (v. límite) <br> null (conjetura) |
+| imagenes | Lista válida <br> Lista vacía <br> Lista inválida | "img1" <br> "img1,img2" <br> "img1,img2,img3" <br> "" (v. límite) <br> null (v. límite) <br> "img1,,img3" (conjetura) <br> "img1,,img2" (conjetura) |
+| texto | Texto válido <br> Texto vacío o nulo | "Informe" <br> "" (v. límite) <br> null (conjetura) |
+| credenciales | Válidas <br> Nulas o ausentes | ("medico.demo","demo") <br> (null,null) (conjetura) <br> Sin cabecera Authorization (conjetura) |
+| Authorization | Basic válida <br> Basic inválida <br> Ausente | "Basic ..." <br> "Basic ####" (conjetura) <br> Sin cabecera (conjetura) |
+| token decodificado | usuario:clave <br> Formato incorrecto | "medico.demo:demo" <br> "textoSinDosPuntos" (conjetura) |
+| permisos | Permitido <br> Denegado | true <br> false (conjetura) |
+| rutaHTTP | Ruta válida <br> Ruta inexistente | "/informes" <br> "/informes/crear" <br> "/informes/consultar" <br> "/informes/paciente" <br> "/informes/x" (conjetura) |
+| codigoHTTP | [200,299] <br> Fuera de [200,299] | 200 (v. límite) <br> 201 <br> 299 (v. límite) <br> 300 (v. límite) <br> 400 <br> 401 <br> 403 <br> 404 <br> 500 |
+| existenciaInforme | Informe existente <br> Informe inexistente | ID=1 <br> ID=7 <br> ID=999 (conjetura) |
+| informesPaciente | Paciente con informes <br> Paciente sin informes | paciente=1 <br> paciente=5 <br> paciente=7 |
+
+### Combinación de valores de prueba: pairwise
+Las siguientes tablas muestran los casos diseñados para las operaciones de creación de informes, consulta de informes y consulta de informes de un paciente.
+
+#### Crear informe
+##### Casos con valores válidos
+
+| Nº | Usuario | ID Paciente | ID Prueba | Tipo Prueba | Imágenes | Resultado esperado |
+|----|----------|----------|----------|----------|----------|----------|
+| 1 | medico | 1 | 1 | RX | img1 | Informe creado correctamente |
+| 2 | medico | 10 | 20 | TAC | img1,img2 | Informe creado correctamente |
+| 3 | medico.demo | 1 | 10 | RX | img1,img2,img3 | Informe creado correctamente |
+| 4 | medico.demo | 5 | 1 | TAC | (vacío) | Informe creado correctamente |
+
+##### Casos con un valor no válidos
+
+| Nº | Usuario | ID Paciente | ID Prueba | Tipo Prueba | Imágenes | Resultado esperado |
+|----|----------|----------|----------|----------|----------|----------|
+| 5 | **null** | 1 | 1 | RX | img1 | Médico obligatorio |
+| 6 | medico | **0** | 1 | RX | img1 | ID de paciente inválido |
+| 7 | medico | **-1** | 1 | RX | img1 | ID de paciente inválido |
+| 8 | medico | **abc** | 1 | RX | img1 | ID de paciente inválido |
+| 9 | medico | 1 | **0** | RX | img1 | ID de prueba inválido |
+| 10 | medico | 1 | **-1** | RX | img1 | ID de prueba inválido |
+| 11 | medico | 1 | **abc** | RX | img1 | ID de prueba inválido |
+| 12 | medico | 1 | 1 | **""** | img1 | Tipo de prueba obligatorio |
+| 13 | medico | 1 | 1 | RX | img1 | Contenido obligatorio |
+| 14 | medico | 1 | 1 | RX | **img1,,img2** | Referencia de imagen inválida |
+| 15 | medico | 1 | 1 | RX | img1 | Error interno del servicio |
+
+##### Pruebas que implementan estos caso
+
+| Casos | Prueba |
+|---------|---------|
+| 1-4 | `crearInformeCorrectamente`, `crearInformeCorrecto`, `crearInforme` |
+| 5 | `medicoNull` |
+| 6-8 | `idPacienteInvalido`, `validarIdCero`, `validarIdNegativo`, `crearInformePacienteInvalido` |
+| 9-11 | `idPruebaCero`, `idPruebaInvalido`, `crearInformePruebaInvalida` |
+| 12 | `tipoPruebaVacio`, `crearInformeTipoPruebaVacio` |
+| 13 | `contenidoVacio`, `crearInformeContenidoVacio` |
+| 14 | `imagenVacia`, `crearInformeImagenesInvalidas` |
+| 15 | `crearInformeErrorServidor`, `errorInternoServicio` |
+
+#### Consultar informe
+##### Casos con valores válidos
+
+| Nº | Credenciales | ID Informe | Existencia | Resultado esperado |
+|----|----|----|----|----|
+| 1 | Válidas | 1 | Existe | Informe recuperado |
+| 2 | Válidas | 7 | Existe | Informe recuperado |
+| 3 | Válidas | 999 | No existe | Informe no encontrado |
+| 4 | Válidas | 1 | Existe | Informe mostrado correctamente |
+
+##### Casos con un valor no válidos
+
+| Nº | Credenciales | ID Informe | Existencia | Resultado esperado |
+|----|----|----|----|----|
+| 5 | Ausentes | 1 | Existe | HTTP 401 |
+| 6 | Base64 inválido | 1 | Existe | HTTP 401 |
+| 7 | Sin separador ":" | 1 | Existe | HTTP 401 |
+| 8 | Válidas | **0** | - | ID inválido |
+| 9 | Válidas | **-1** | - | ID inválido |
+| 10 | Válidas | **abc** | - | ID inválido |
+| 11 | Válidas | 1 | Existe | HTTP 403 |
+| 12 | Válidas | 1 | Existe | Error de comunicación |
+
+##### Pruebas que implementan estos casos
+
+| Casos | Prueba |
+|---------|---------|
+| 1-4 | `consultarInformeExistente`, `consultarInformeCorrecto`, `consultarInforme`, `consultarInexistente` |
+| 5 | `sinAutenticacion` |
+| 6 | `base64Invalido` |
+| 7 | `credencialesSinSeparador` |
+| 8-10 | `consultarInformeCero`, `consultarInformeNegativo`, `consultarInformeInvalido`, `consultarIdInvalido` |
+| 11 | `sinPermiso` |
+| 12 | `consultarInformeErrorServidor` |
+
+#### Consultar informes de paciente
+##### Casos con valores válidos
+
+| Nº | Credenciales | ID Paciente | Situación | Resultado esperado |
+|----|----|----|----|----|
+| 1 | Válidas | 1 | Tiene informes | Lista recuperada |
+| 2 | Válidas | 5 | Sin informes | Lista vacía |
+| 3 | Válidas | 7 | Sin informes almacenados | Lista vacía |
+| 4 | Válidas | 10 | Tiene informes | Lista recuperada |
+
+##### Casos con un valor no válidos
+
+| Nº | Credenciales | ID Paciente | Situación | Resultado esperado |
+|----|----|----|----|----|
+| 5 | Válidas | **0** | - | ID inválido |
+| 6 | Válidas | **-1** | - | ID inválido |
+| 7 | Válidas | **abc** | - | ID inválido |
+| 8 | Ausentes | 1 | Tiene informes | HTTP 401 |
+| 9 | Válidas | 1 | Tiene informes | HTTP 403 |
+| 10 | Válidas | 1 | Tiene informes | Error de comunicación |
+
+##### Pruebas que implementan estos casos
+
+| Casos | Prueba |
+|---------|---------|
+| 1-4 | `consultarInformesPaciente`, `consultarPacienteCorrecto`, `consultarInformesPacienteSinInformes`, `informesPacienteVacios` |
+| 5-7 | `validarIdCero`, `validarIdNegativo`, `pacienteInvalido`, `pacienteIdInvalido` |
+| 8 | `sinAutenticacion` |
+| 9 | `sinPermiso` |
+| 10 | `consultarPacienteErrorServidor` |
 
 ### Diseño de casos de prueba
 #### Servidor – InformeServiceImplTest
