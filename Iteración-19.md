@@ -380,7 +380,7 @@ También se comprobó la validación del periodo: con «Desde» `2026-12-10` y �
 | Pruebas de acceso no autorizado | Juan Manuel | Realizadas | RNF-SEG-02 y RNF-SEG-04. |
 | Revisión e integración | Mateo | Realizada | PR #103 aprobada con checks correctos. |
 
-**⏱️ Horas previstas:** 30 h. **💰 Coste previsto:** 575 €. **📅 Duración prevista:** 4 días laborables.  
+**⏱️ Horas previstas:** 23 h. **💰 Coste previsto:** 575 €. **📅 Duración prevista:** 4 días laborables.  
 **⏱️ Horas reales:** 22 h. **📅 Duración real:** 2 días laborables (3 y 4 de diciembre).
 
 **Seguimiento:** [Issue #28 — Entregar Iteración 19 (RF11)](https://github.com/SheilaCS/ISO2-2026-C201/issues/28).
