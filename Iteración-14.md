@@ -260,6 +260,47 @@ Los valores válidos y los valores límite válidos se han combinado utilizando 
 | 14 | medico | 1 | Error interno (HTTP 500) |
 | 15 | medico | 1 | Servicio no disponible (HTTP 503) |
 
+##### Pruebas que implementan estos casos
+
+| Casos | Prueba |
+|---------|---------|
+| 1-4 | `consultarAgendaCorrecta`, `consultarAgendaCorrecto`, `consultarAgenda`, `agenda` |
+| 5 | `consultarEstadoUsuarioVacio` |
+| 6-8 | `agendaInvalida`, `agendaIdCero`, `agendaIdNegativo`, `consultarAgendaIdInvalido`, `validarIdTexto` |
+| 9 | `sinAutenticacion` |
+| 10 | `sinPermiso` |
+| 11 | `base64Invalido` |
+| 12 | `credencialesSinSeparador` |
+| 13 | `autenticacionNoBasic` |
+| 14 | `errorInterno` |
+| 15 | `servicioNoDisponible` |
+
+#### Casos de infraestructura y comunicación
+
+| Nº | Elemento | Situación | Resultado esperado |
+|----|----------|----------|----------|
+| 1 | Servidor | Funcionamiento normal | HTTP 200 |
+| 2 | Ruta | Ruta inexistente | HTTP 404 |
+| 3 | Solicitud externa | Respuesta válida | Información recuperada |
+| 4 | Solicitud externa | Respuesta mal formada | Excepción |
+| 5 | Realización | Registro existente | Información recuperada |
+| 6 | Realización | Registro inexistente | Optional vacío |
+| 7 | Formulario HTTP | Formato válido | Datos interpretados |
+| 8 | Formulario HTTP | Formato inválido | Mapa vacío |
+
+##### Pruebas que implementan estos casos
+
+| Casos | Prueba |
+|---------|---------|
+| 1 | `servidorActivo` |
+| 2 | `rutaNoEncontrada` |
+| 3 | `consultarSolicitud`, `citasPaciente`, `agenda` |
+| 4 | `consultarSolicitudRespuestaInvalida` |
+| 5 | `realizacion` |
+| 6 | `realizacionNoExiste` |
+| 7 | `consultarSolicitudAutorizacionVacia` |
+| 8 | `leerFormularioEntradaInvalida` |
+
 ### Casos de uso de las pruebas
 #### Cliente – EstadoSolicitudesGUITest
 
