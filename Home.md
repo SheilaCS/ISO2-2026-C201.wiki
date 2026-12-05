@@ -120,6 +120,7 @@ gantt
     It18 · CDU18 Incidencias y encuestas (previsto) :it18, 2026-12-09, 2026-12-11
     It18 integrada :done, milestone, it18r, 2026-11-26, 0d
     It19 · CDU19 Estadísticas médico (previsto) :it19, 2026-12-14, 2026-12-17
+    It19 integrada :done, milestone, it19r, 2026-12-04, 0d
     It20 · CDU20 Informes operativos (previsto) :it20, 2026-12-14, 2026-12-17
     It21 · CDU21 Estadísticas globales (previsto) :it21, 2026-12-14, 2026-12-17
     It22 · CDU22 Integraciones (previsto) :it22, 2026-12-18, 2026-12-24
