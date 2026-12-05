@@ -322,7 +322,7 @@ mvn -pl servidor "-Dtest=AutenticacionServiceImplTest,AutenticacionServiceImplPa
 | `AutenticacionServiceImplPairwiseTest` | 4 | 0 | 0 | 0 |
 | **Total servidor** | **18** | **0** | **0** | **0** |
 
-[Insertar o conservar la captura de las 18 pruebas del servidor]
+<img width="802" height="170" alt="Captura de pantalla 2026-12-04 193736" src="https://github.com/user-attachments/assets/5887ca95-2c5d-4e57-9cf8-5bd49179a124" />
 
 #### Aplicación Cliente
 
