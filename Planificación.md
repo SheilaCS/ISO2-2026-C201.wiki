@@ -138,7 +138,7 @@ Para facilitar el seguimiento y control del proyecto, la siguiente tabla recoge 
 | It16 | Construcción | CDU16 · Prescribir seguimientos | 07/12 | 11/12 | 01/12 ⁷ | servidor y cliente 1.15.0 | v1.1.0 (prevista) ⁶ |
 | It17 | Construcción | CDU17 · Consultar seguimiento (paciente) | 10/12 | 11/12 | | servidor y cliente 1.16.0 | v1.1.0 (prevista) ⁶ |
 | It18 | Construcción | CDU18 · Incidencias y encuestas | 09/12 | 11/12 | 26/11 ⁷| servidor y cliente 1.17.0 ⁵ | v1.0.0 (MVP) ⁴ |
-| It19 | Construcción | CDU19 · Estadísticas del médico | 14/12 | 17/12 | | servidor y cliente 1.18.0 | v1.2.0 (prevista) |
+| It19 | Construcción | CDU19 · Estadísticas del médico | 14/12 | 17/12 | 04/12 | servidor y cliente 1.18.0 | v1.2.0 (prevista) |
 | It20 | Construcción | CDU20 · Informes operativos | 14/12 | 17/12 | | servidor y cliente 1.19.0 | v1.2.0 (prevista) |
 | It21 | Construcción | CDU21 · Estadísticas globales | 14/12 | 17/12 | | servidor y cliente 1.20.0 | v1.2.0 (prevista) |
 | It22 | Construcción | CDU22 · Configurar integraciones | 18/12 | 24/12 | | servidor y cliente 1.21.0 | v1.2.0 (prevista) |
@@ -231,6 +231,7 @@ gantt
     It18 · CDU18 Incidencias y encuestas (previsto) :it18, 2026-12-09, 2026-12-11
     It18 integrada :done, milestone, it18r, 2026-11-26, 0d
     It19 · CDU19 Estadísticas médico (previsto) :it19, 2026-12-14, 2026-12-17
+    It19 integrada :done, milestone, it19r, 2026-12-04, 0d
     It20 · CDU20 Informes operativos (previsto) :it20, 2026-12-14, 2026-12-17
     It21 · CDU21 Estadísticas globales (previsto) :it21, 2026-12-14, 2026-12-17
     It22 · CDU22 Integraciones (previsto) :it22, 2026-12-18, 2026-12-24
