@@ -153,6 +153,31 @@ Para ejecutar la aplicación, se inician el servidor de citas (`GestionCitasHttp
 
 Las pruebas unitarias y de integración se han implementado mediante JUnit y se ejecutan con `mvn clean verify`.
 
+### Clases de equivalencia
+Para el diseño de las pruebas del CDU20 se han identificado las clases de equivalencia de los parámetros de entrada utilizados tanto en la interfaz cliente como en los servicios de generación de informes operativos y en los servicios HTTP asociados.
+
+Esta técnica permite agrupar valores que se espera que produzcan un comportamiento equivalente, reduciendo el número de casos necesarios sin disminuir significativamente la capacidad de detección de defectos.
+
+Además de las clases válidas e inválidas, se han incluido valores límite y valores obtenidos mediante conjetura de errores para detectar fallos habituales relacionados con fechas incorrectas, listas de médicos inválidas, credenciales ausentes, errores de comunicación y respuestas HTTP inesperadas.
+
+La siguiente tabla resume las clases de equivalencia identificadas.
+
+Parámetro | Clases de equivalencia | Valores seleccionados
+-- | -- | --
+usuario | Usuario válido  Usuario vacío o nulo | "admin"  "administrativo.demo"  "" (v. límite)  null (conjetura)
+contraseña | Contraseña válida  Contraseña vacía o nula | "demo"  "" (v. límite)  null (conjetura)
+credenciales | Credenciales válidas  Credenciales inválidas  Credenciales ausentes | ("admin","demo")  ("admin.demo","mal") (conjetura)  (null,null) (conjetura)  Sin cabecera Authorization (conjetura)
+fecha | Fecha válida  Fecha inválida | "2026-01-01"  "2026-12-31"  "01/01/2026" (conjetura)  "hola" (conjetura)  null (conjetura)
+periodo | Periodo válido  Fecha inicial igual a final  Fecha final anterior a inicial  Periodo superior a un año | "2026-01-01" / "2026-12-31"  "2026-01-01" / "2026-01-01" (v. límite)  "2026-12-31" / "2026-01-01" (v. límite)  "2026-01-01" / "2027-01-01" (v. límite)  "2026-01-01" / "2028-01-01"
+medicos | Lista válida  Lista inválida | "1"  "1,2,3"  20 médicos (v. límite)  21 médicos (v. límite)  "0" (v. límite)  "-1" (conjetura)  "abc" (conjetura)  "" (v. límite)  null (conjetura)
+tipoInforme | Tipo válido  Ruta inexistente | "ocupacion"  "esperas"  "cancelaciones"  "completo"  "inventado" (conjetura)
+estadoCita | Activa  Cancelada  Cambio solicitado  Estado desconocido | "CONFIRMADA"  "CANCELADA"  "CAMBIO_SOLICITADO"  "XXXX" (conjetura)
+autorizacion | Cabecera válida  Cabecera ausente | "Basic usuario:clave"  Sin cabecera Authorization (conjetura)
+permisos | Usuario autorizado  Usuario sin permiso | true  false (conjetura)
+codigoHTTP | [200,299]  Fuera de [200,299] | 200 (v. límite)  299 (v. límite)  300 (v. límite)  401  403  404  500
+disponibilidadServidor | Servicio disponible  Servicio no disponible | Servidor activo  IOException (conjetura)  IllegalStateException (conjetura)
+listaEspera | Con solicitudes  Sin solicitudes | {Solicitud}  {} (v. límite)
+ocupacionMedico | Horarios disponibles  Sin horarios | (10,5)  (20,10)  (0,0) (v. límite)
 
 ---
 
