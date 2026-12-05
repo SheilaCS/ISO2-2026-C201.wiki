@@ -138,10 +138,12 @@ Al finalizar el intento, la pantalla limpia el array utilizado y vacía el campo
 La implementación inicial del cliente y del servidor se encuentra integrada en `develop`.
 
 - **Rama de integración:** `feature/CU01-integracion`.
-- **Pull Request:** [#35](https://github.com/SheilaCS/ISO2-2026-C201/pull/35).
+- **Pull Request inicial:** [#35](https://github.com/SheilaCS/ISO2-2026-C201/pull/35).
 - **Commit de referencia:** `4266049`.
 
 Los enlaces anteriores apuntan al commit de la integración inicial para conservar la referencia del código.
+
+La ampliación de las pruebas pairwise también está integrada en `develop` mediante la [PR #107](https://github.com/SheilaCS/ISO2-2026-C201/pull/107).
 
 | Usuario | Contraseña | Rol |
 |---|---|---|
@@ -250,7 +252,7 @@ Tenemos cuatro usuarios válidos y una única contraseña válida. Al haber dos 
 
 Las cuatro combinaciones válidas ya se comprobaban en las pruebas iniciales. Hemos añadido la clase parametrizada para relacionar directamente cada combinación de la tabla con su ejecución.
 
-Esta ampliación se ha realizado en `hotfix/tests-pairwise-cdu01`, sin modificar el código de producción.
+La ampliación se ha realizado en `hotfix/tests-pairwise-cdu01`, sin modificar el código de producción, y se ha integrado mediante la [PR #107](https://github.com/SheilaCS/ISO2-2026-C201/pull/107).
 
 ### Diseño de casos de prueba
 
@@ -320,7 +322,7 @@ mvn -pl servidor "-Dtest=AutenticacionServiceImplTest,AutenticacionServiceImplPa
 | `AutenticacionServiceImplPairwiseTest` | 4 | 0 | 0 | 0 |
 | **Total servidor** | **18** | **0** | **0** | **0** |
 
-[Insertar captura de las 18 pruebas del servidor]
+[Insertar o conservar la captura de las 18 pruebas del servidor]
 
 #### Aplicación Cliente
 
@@ -334,7 +336,7 @@ La ejecución documentada del cliente contiene estos resultados:
 
 <img width="1034" height="199" alt="Resultados del cliente" src="https://github.com/user-attachments/assets/080d4ce2-5824-4242-82f0-5ba8f1536df2" />
 
-El conjunto del CDU1 contiene **30 ejecuciones de prueba: 18 del servidor y 12 del cliente**. La evidencia del cliente corresponde a su ejecución anterior; sus pruebas no se han modificado en la ampliación.
+El conjunto del CDU1 contiene **30 ejecuciones de prueba: 18 del servidor y 12 del cliente**. Las pruebas del cliente no se han modificado en la ampliación pairwise.
 
 ### Pruebas de acceso no autorizado
 
@@ -372,15 +374,16 @@ La construcción y verificación del proyecto se realiza mediante Maven y GitHub
 
 La [ejecución asociada a la integración de las pruebas de la pantalla](https://github.com/SheilaCS/ISO2-2026-C201/actions/runs/44925390464) terminó correctamente.
 
-#### Revisión independiente
+#### Revisión e integración
 
-| PR | Contenido | Revisada por |
+| PR | Contenido | Revisión o integración |
 |---|---|---|
-| [#37](https://github.com/SheilaCS/ISO2-2026-C201/pull/37) | Revisión de pruebas y eliminación del simulador | Juan Manuel |
-| [#40](https://github.com/SheilaCS/ISO2-2026-C201/pull/40) | Ampliación de casos de prueba | Mateo |
-| [#50](https://github.com/SheilaCS/ISO2-2026-C201/pull/50) | Pruebas de la pantalla | Sheila |
+| [#37](https://github.com/SheilaCS/ISO2-2026-C201/pull/37) | Revisión de pruebas y eliminación del simulador | Revisada por Juan Manuel |
+| [#40](https://github.com/SheilaCS/ISO2-2026-C201/pull/40) | Ampliación de casos de prueba | Revisada por Mateo |
+| [#50](https://github.com/SheilaCS/ISO2-2026-C201/pull/50) | Pruebas de la pantalla | Revisada por Sheila |
+| [#107](https://github.com/SheilaCS/ISO2-2026-C201/pull/107) | Cuatro ejecuciones parametrizadas de autenticación | Integrada en `develop` |
 
-La ampliación pairwise está subida en una PR y comprobada en local. Su revisión e integración quedan pendientes.
+La ampliación pairwise está integrada mediante la PR #107. Las 18 pruebas del servidor han terminado sin fallos, errores ni omisiones.
 
 ### Uso de IA
 
@@ -393,9 +396,9 @@ Hemos utilizado IA como apoyo para preparar la prueba parametrizada y redactar l
 | Requisitos | Juan Manuel, Mateo y Tomás | Hecho | Análisis textual |
 | Análisis | Tomás, con revisión conjunta | Hecho | Clases de análisis del servidor y del cliente |
 | Diseño | Tomás, Juan Manuel y Mateo | Hecho | Clases y secuencias de diseño |
-| Implementación | Juan Manuel y Mateo | Hecho | Cliente y servidor integrados en develop mediante PR #35 |
-| Pruebas iniciales | Juan Manuel y Mateo | Hecho | 26 pruebas JUnit: 14 del servidor y 12 del cliente |
-| Ampliación pairwise | Mateo | Probada; revisión pendiente | 4 ejecuciones adicionales y 18 pruebas del servidor superadas |
+| Implementación | Juan Manuel y Mateo | Hecho | Cliente y servidor integrados mediante PR #35 |
+| Pruebas | Juan Manuel y Mateo | Hecho | 30 ejecuciones: 18 del servidor y 12 del cliente |
+| Ampliación pairwise | Mateo | Hecho | Cuatro ejecuciones adicionales; integrada mediante PR #107 |
 | Acceso no autorizado | Juan Manuel y Mateo | Hecho | Rechazo de credenciales incorrectas y comprobación de roles |
 
 ⏱️ **Horas previstas:** 25 h.  
