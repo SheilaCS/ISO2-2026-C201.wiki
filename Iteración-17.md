@@ -448,7 +448,7 @@ Las siguientes tablas muestran los casos diseñados para las operaciones de cons
 | 14 | Clase válida | Revisión registrada | true |
 | 15 | Clase válida | Revisión no registrada | false |
 
-#### Modelo – SeguimientoPacienteTest
+#### Servidor – SeguimientoPacienteTest
 
 | Nº | Técnica | Caso de prueba | Resultado esperado |
 |----|----------|----------------|-------------------|
@@ -461,14 +461,14 @@ Las siguientes tablas muestran los casos diseñados para las operaciones de cons
 | 7 | Valor límite | Próxima revisión hoy | Optional presente |
 | 8 | Clase válida | Lista de revisiones inmutable | UnsupportedOperationException |
 
-#### Modelo – RevisionPacienteTest
+#### Servidor – RevisionPacienteTest
 
 | Nº | Técnica | Caso de prueba | Resultado esperado |
 |----|----------|----------------|-------------------|
 | 1 | Clase válida | Solicitud registrada | true |
 | 2 | Clase válida | Solicitud no registrada | false |
 
-#### Modelo – SeguimientoPacienteExceptionTest
+#### Servidor – SeguimientoPacienteExceptionTest
 
 | Nº | Técnica | Caso de prueba | Resultado esperado |
 |----|----------|----------------|-------------------|
@@ -476,6 +476,14 @@ Las siguientes tablas muestran los casos diseñados para las operaciones de cons
 | 2 | Clase válida | SIN_PACIENTE | Código recuperado correctamente |
 | 3 | Clase válida | NO_ENCONTRADO | Código recuperado correctamente |
 | 4 | Clase válida | SERVICIO_NO_DISPONIBLE | Código recuperado correctamente |
+
+### Resultados de las pruebas (JUnit)
+
+#### Cliente
+<img width="1440" height="197" alt="image" src="https://github.com/user-attachments/assets/2c5de0f3-e284-4fa8-a215-409d89e86440" />
+
+#### Servidor
+<img width="1438" height="450" alt="image" src="https://github.com/user-attachments/assets/221ef690-f8e2-4769-b81e-c40b4faadb01" />
 
 ---
 
