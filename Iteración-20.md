@@ -261,6 +261,34 @@ Nº | Credenciales | Resultado esperado
 ### Casos de prueba
 #### Cliente – InformesOperativosGUITest
 
+| Nº | Técnica | Caso de prueba | Resultado esperado |
+|----|----------|----------------|-------------------|
+| 1 | Clase válida | Creación de la interfaz mediante constructor | Ventana creada correctamente |
+| 2 | Clase válida | Creación mediante constructor por defecto | Interfaz creada correctamente |
+| 3 | Clase válida | Existencia del área de resultados | Componente inicializado |
+| 4 | Clase no válida | Preparación de credenciales sin datos | Error de validación |
+| 5 | Clase válida | Mostrar respuesta HTTP 200 | Resultado mostrado |
+| 6 | Clase no válida | Mostrar respuesta HTTP 404 | Error mostrado |
+| 7 | Clase no válida | Periodo inválido (validación) | Validación rechazada |
+| 8 | Clase no válida | Médicos inválidos (texto) | Validación rechazada |
+| 9 | Clase no válida | Error de servidor durante consulta | Error mostrado |
+| 10 | Clase válida | Ejecución del método main | Aplicación iniciada |
+| 11 | Clase no válida | Credenciales vacías | Excepción lanzada |
+| 12 | Clase no válida | Médico inválido con texto | Validación rechazada |
+| 13 | Clase no válida | Médico igual a cero | Validación rechazada |
+| 14 | Clase no válida | Error de conexión durante consulta de esperas | Error mostrado |
+| 15 | Clase no válida | Periodo inválido mostrado al usuario | Error mostrado |
+| 16 | Clase no válida | Validación de periodo inválido | Validación rechazada |
+| 17 | Clase no válida | Ejecución con credenciales vacías | Excepción lanzada |
+| 18 | Clase no válida | Validación de texto nulo | Validación rechazada |
+| 19 | Clase no válida | Validación de texto vacío | Validación rechazada |
+| 20 | Clase válida | Validación de texto correcto | Validación correcta |
+| 21 | Clase válida | Ejecución correcta de informe de ocupación | Resultado mostrado |
+| 22 | Clase no válida | Ejecución con periodo incorrecto | Error mostrado |
+| 23 | Clase no válida | Ejecución con médicos inválidos | Error mostrado |
+| 24 | Clase válida | Visualización real de diálogo de error | Diálogo mostrado |
+| 25 | Clase no válida | Error de conexión durante ejecución de ocupación | Error mostrado |
+| 26 | Clase válida | Mostrar respuesta HTTP 299 | Resultado mostrado |
 
 #### Cliente – InformesOperativosHttpClientTest
 | Nº | Técnica | Caso de prueba | Resultado esperado |
@@ -285,6 +313,39 @@ Nº | Credenciales | Resultado esperado
 
 #### Cliente – ValidacionesInformesOperativosTest
 
+| Nº | Técnica | Caso de prueba | Resultado esperado |
+|----|----------|----------------|-------------------|
+| 1 | Clase válida | Texto correcto ("admin") | Validación correcta |
+| 2 | Clase no válida | Texto vacío | Validación rechazada |
+| 3 | Clase no válida | Texto compuesto solo por espacios | Validación rechazada |
+| 4 | Clase no válida | Texto nulo | Validación rechazada |
+| 5 | Clase válida | Fecha válida (2026-01-01) | Validación correcta |
+| 6 | Clase no válida | Fecha con formato incorrecto (01/01/2026) | Validación rechazada |
+| 7 | Clase no válida | Fecha nula | Validación rechazada |
+| 8 | Clase válida | Periodo válido | Validación correcta |
+| 9 | Clase no válida | Fecha final anterior a la inicial | Validación rechazada |
+| 10 | Clase no válida | Periodo superior a un año | Validación rechazada |
+| 11 | Clase válida | Lista válida de médicos (1,2,3) | Validación correcta |
+| 12 | Clase no válida | Médico con identificador cero | Validación rechazada |
+| 13 | Clase no válida | Médico con identificador negativo | Validación rechazada |
+| 14 | Clase no válida | Médico con texto | Validación rechazada |
+| 15 | Clase no válida | Lista de médicos vacía | Validación rechazada |
+| 16 | Clase no válida | Texto nulo (caso adicional) | Validación rechazada |
+| 17 | Clase no válida | Texto vacío (caso adicional) | Validación rechazada |
+| 18 | Clase no válida | Fecha nula (caso adicional) | Validación rechazada |
+| 19 | Clase no válida | Fecha con texto arbitrario | Validación rechazada |
+| 20 | Clase no válida | Periodo superior al máximo permitido (caso adicional) | Validación rechazada |
+| 21 | Clase no válida | Más médicos de los permitidos | Validación rechazada |
+| 22 | Clase no válida | Médicos con texto (caso adicional) | Validación rechazada |
+| 23 | Clase no válida | Médico cero (caso adicional) | Validación rechazada |
+| 24 | Clase no válida | Médico negativo (caso adicional) | Validación rechazada |
+| 25 | Clase no válida | Lista de médicos nula | Validación rechazada |
+| 26 | Clase no válida | Fecha inicial inválida en periodo | Validación rechazada |
+| 27 | Clase no válida | Fecha final inválida en periodo | Validación rechazada |
+| 28 | Clase no válida | Fecha con texto al validar fecha | Validación rechazada |
+| 29 | Clase válida | Número máximo permitido de médicos | Validación correcta |
+| 30 | Clase válida | Periodo de un único día | Validación correcta |
+| 31 | Clase válida | Periodo exactamente de un año | Validación correcta |
 
 #### Servidor – InformesOperativosServiceImplTest
 
@@ -300,7 +361,24 @@ Nº | Credenciales | Resultado esperado
 
 #### Servidor – InformesOperativosHttpServerTest
 
-
+| Nº | Técnica | Caso de prueba | Resultado esperado |
+|----|----------|----------------|-------------------|
+| 1 | Clase válida | Acceso al endpoint principal del servidor | Respuesta HTTP 200 |
+| 2 | Clase no válida | Acceso a ruta inexistente | Respuesta HTTP 404 |
+| 3 | Clase no válida | Solicitud sin credenciales | Respuesta HTTP 401 |
+| 4 | Clase no válida | Credenciales incorrectas | Respuesta HTTP 401 |
+| 5 | Clase no válida | Usuario sin permisos suficientes | Respuesta HTTP 403 |
+| 6 | Clase válida | Solicitud de informe de esperas | Respuesta HTTP 200 |
+| 7 | Clase válida | Solicitud de informe de ocupación | Respuesta HTTP 200 |
+| 8 | Clase válida | Solicitud de informe de cancelaciones | Respuesta HTTP 200 |
+| 9 | Clase válida | Solicitud de informe completo | Respuesta HTTP 200 |
+| 10 | Clase no válida | Solicitud con periodo inválido | Respuesta HTTP 400 |
+| 11 | Clase válida | Conversión correcta de lista de médicos | Lista convertida correctamente |
+| 12 | Clase no válida | Conversión de lista vacía de médicos | Excepción lanzada |
+| 13 | Clase no válida | Conversión de lista de médicos con texto | Excepción lanzada |
+| 14 | Clase válida | Creación explícita del servidor | Servidor creado correctamente |
+| 15 | Clase válida | Creación mediante configuración por defecto | Servidor iniciado correctamente |
+| 16 | Clases válidas/no válidas | Parseo de query nula, vacía, válida y sin valor | Procesamiento correcto de parámetros |
 
 #### Servidor – FuentesOperativasHttpTest
 | Nº | Técnica | Caso de prueba | Resultado esperado |
@@ -317,7 +395,18 @@ Nº | Credenciales | Resultado esperado
 
 #### Servidor – PeriodoInformeTest
 
-
+| Nº | Técnica | Caso de prueba | Resultado esperado |
+|----|----------|----------------|-------------------|
+| 1 | Clase válida | Creación de periodo válido | Objeto creado correctamente |
+| 2 | Clase no válida | Fecha inicial nula | Excepción lanzada |
+| 3 | Clase no válida | Fecha final nula | Excepción lanzada |
+| 4 | Clase no válida | Fecha final anterior a la inicial | Excepción lanzada |
+| 5 | Clase no válida | Periodo superior al límite permitido | Excepción lanzada |
+| 6 | Clase válida | Comprobación de fecha contenida en el periodo | Resultado verdadero |
+| 7 | Clase no válida | Comprobación de fecha fuera del periodo | Resultado falso |
+| 8 | Clase no válida | Conversión desde fecha con formato inválido | Excepción lanzada |
+| 9 | Clase no válida | Lectura de fecha nula o vacía | Excepción lanzada |
+| 10 | Clases válidas/no válidas | Cobertura completa de contiene(): fecha nula, fuera de rango y dentro de rango | Resultados correctos en todos los casos |
 
 #### Servidor – CitaOperativaTest
 | Nº | Técnica | Caso de prueba | Resultado esperado |
@@ -384,10 +473,39 @@ Nº | Credenciales | Resultado esperado
 
 ### Resultados de las pruebas (JUnit)
 #### Cliente
+Se ejecutaron un total de 74 pruebas unitarias sobre las clases del cliente, obteniéndose 0 fallos, 0 errores y 0 pruebas omitidas. Los resultados confirman el correcto funcionamiento de la interfaz gráfica, las comunicaciones HTTP con el servidor y las validaciones de entrada implementadas en el sistema.
+
+Clase de prueba | Tests ejecutados
+-- | --
+InformesOperativosGUITest | 26
+InformesOperativosHttpClientTest | 17
+ValidacionesInformesOperativosTest | 31
+Total | 74
+
+
 <img width="1443" height="197" alt="image" src="https://github.com/user-attachments/assets/5e33fa31-afa8-4705-aaf6-42db72167762" />
+<img width="1437" height="247" alt="image" src="https://github.com/user-attachments/assets/870c216e-fe65-4d37-b6cd-5caadedb3247" />
 
 #### Servidor
+Se ejecutaron un total de 74 pruebas unitarias sobre las clases del servidor, obteniéndose 0 fallos, 0 errores y 0 pruebas omitidas. Los resultados muestran que la lógica de negocio, la generación de informes operativos y los servicios HTTP funcionan correctamente para los escenarios previstos.
+
+Clase de prueba | Tests ejecutados
+-- | --
+CitaOperativaTest | 5
+FuentesOperativasHttpTest | 9
+HorarioAgendaTest | 4
+InformeCancelacionesTest | 6
+InformeEsperasTest | 7
+InformeOcupacionTest | 6
+InformesOperativosHttpServerTest | 16
+InformesOperativosServiceImplTest | 7
+OcupacionMedicoTest | 3
+PeriodoInformeTest | 10
+SolicitudPendienteTest | 1
+Total | 74
+
 <img width="1435" height="530" alt="image" src="https://github.com/user-attachments/assets/859a71bd-8212-4983-aed6-c73ffa901ffa" />
+<img width="1381" height="412" alt="image" src="https://github.com/user-attachments/assets/cca84b48-6191-471d-8281-c9e3f38f384d" />
 
 ---
 
