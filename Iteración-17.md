@@ -151,6 +151,33 @@ Para ejecutar la aplicación, se inician el servidor de solicitudes (`SolicitudH
 
 Las pruebas unitarias y de integración se han implementado mediante JUnit y se ejecutan con `mvn clean verify`.
 
+### Clases de equivalencia
+
+Para el diseño de las pruebas del CDU17 se han identificado las clases de equivalencia de los parámetros de entrada utilizados en la consulta de seguimientos y revisiones de pacientes. Esta técnica permite agrupar los posibles valores de entrada en conjuntos que se espera que produzcan un comportamiento similar, reduciendo el número de casos necesarios para obtener una cobertura adecuada.
+
+Para cada clase se han seleccionado uno o varios valores representativos. Además, se han considerado valores límite, ya que los errores suelen aparecer en los extremos de los rangos válidos, y valores de conjetura de errores obtenidos a partir de situaciones que habitualmente provocan fallos, como identificadores no numéricos, credenciales ausentes, tokens mal formados, pacientes sin vinculación o respuestas incorrectas del servidor.
+
+| Parámetro | Clases de equivalencia | Valores seleccionados |
+|------------|-----------------------|----------------------|
+| usuario | Texto válido<br>Vacío<br>Nulo | "paciente"<br>"paciente.demo"<br>"" (v. límite)<br>null (conjetura) |
+| contraseña | Texto válido<br>Vacía | "demo"<br>"" (v. límite) |
+| idSeguimiento | (-∞,0]<br>[1,+∞) | -1 (v. límite)<br>0 (v. límite)<br>1 (v. límite)<br>7<br>10<br>"abc" (conjetura) |
+| idPaciente | (-∞,0]<br>[1,+∞) | -1 (v. límite)<br>0 (v. límite)<br>1 (v. límite)<br>10<br>20<br>999 |
+| credenciales | Válidas<br>Nulas o ausentes | ("paciente.demo","demo")<br>(null,null) (conjetura)<br>Sin cabecera Authorization (conjetura) |
+| Authorization | Basic válida<br>Basic inválida<br>Formato no Basic<br>Ausente | "Basic ..."<br>"Basic ####" (conjetura)<br>"Bearer token" (conjetura)<br>Sin cabecera (conjetura) |
+| token decodificado | usuario:clave<br>Formato incorrecto | "paciente.demo:demo"<br>"textoSinDosPuntos" (conjetura) |
+| permisos | Permitido<br>Denegado | true<br>false (conjetura) |
+| autenticación | Correcta<br>Incorrecta | Sesión válida<br>Optional.empty() |
+| vinculoPaciente | Existe<br>No existe<br>No numérico<br>Cero | "1"<br>Optional.empty()<br>"abc" (conjetura)<br>"0" (v. límite) |
+| existenciaSeguimiento | Existe<br>No existe | ID=1<br>ID=7<br>ID=999 |
+| listaSeguimientos | Con elementos<br>Vacía | [seguimiento]<br>[] |
+| codigoHTTP | [200,299]<br>Fuera de [200,299] | 200 (v. límite)<br>299 (v. límite)<br>300 (v. límite)<br>400<br>401<br>403<br>404<br>500<br>503 |
+| rutaHTTP | Ruta válida<br>Ruta inexistente | "/seguimiento-paciente"<br>"/seguimiento-paciente/mis-seguimientos"<br>"/seguimiento-paciente/seguimiento?id=1"<br>"/seguimiento-paciente/x" |
+| periodicidad | Válida<br>No reconocida | "cada 1 mes"<br>"cada 6 meses"<br>"desconocida" |
+| fechaRevision | Futura<br>Actual<br>Pasada<br>Inválida | +30 días<br>hoy<br>-1 día<br>"fecha_mal" |
+| solicitudRevision | Registrada<br>Pendiente | 25<br>null |
+| seguimientoActivo | Activo<br>Finalizado | true<br>false |
+
 
 ---
 
