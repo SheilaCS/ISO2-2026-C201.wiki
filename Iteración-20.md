@@ -258,7 +258,7 @@ Nº | Credenciales | Resultado esperado
 6 | Error interno del servicio | HTTP 500
 7 | Servicio externo no disponible | Error de conexión
 
-### Casos de prueba
+### Diseño de casos de prueba
 #### Cliente – InformesOperativosGUITest
 
 | Nº | Técnica | Caso de prueba | Resultado esperado |
