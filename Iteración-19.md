@@ -45,7 +45,7 @@ Forma parte de la fase de **Construcción** del Proceso Unificado de Desarrollo 
 
 ### Análisis textual del caso de uso
 
-[Pega aquí la imagen del análisis textual]
+<img width="925" height="426" alt="CU19 analisis textual" src="https://github.com/user-attachments/assets/8a7713c9-65e4-4b4f-9c67-8f1cc667433e" />
 
 ---
 
@@ -55,11 +55,11 @@ Forma parte de la fase de **Construcción** del Proceso Unificado de Desarrollo 
 
 ### Aplicación Servidor
 
-[Pega aquí la imagen: frontera `EstadisticasHttpServer`, control `EstadisticasServiceImpl` y `FuentesEstadisticasHttp`, entidades `SolicitudMedico`, `CitaMedico`, `RealizacionMedico` y `EstadisticasMedico`]
+<img width="870" height="545" alt="clases de analisis del servidor" src="https://github.com/user-attachments/assets/bfb19a49-4d79-4d70-9de9-a936b3006789" />
 
 ### Aplicación Cliente
 
-[Pega aquí la imagen: frontera `EstadisticasGUI`, control `EstadisticasHttpClient` y `ValidacionesEstadisticas`]
+<img width="416" height="315" alt="clases de analisis del cliente" src="https://github.com/user-attachments/assets/bf3df1de-b241-4e12-a4f3-e3abdb94bf66" />
 
 ---
 
@@ -69,11 +69,11 @@ Forma parte de la fase de **Construcción** del Proceso Unificado de Desarrollo 
 
 ### Aplicación Servidor
 
-[Pega aquí la imagen del diagrama de clases de diseño del servidor]
+<img width="2906" height="1236" alt="clase de diseño servidor" src="https://github.com/user-attachments/assets/e3b75401-8c1e-4ddd-ae7a-84415ca6a24f" />
 
 ### Aplicación Cliente
 
-[Pega aquí la imagen del diagrama de clases de diseño del cliente]
+<img width="1098" height="500" alt="clase de diseño cliente" src="https://github.com/user-attachments/assets/af108da5-8f52-4dda-8714-97e6305221d5" />
 
 ---
 
@@ -83,13 +83,13 @@ Forma parte de la fase de **Construcción** del Proceso Unificado de Desarrollo 
 
 El servidor autentica la petición y comprueba que el usuario tenga el permiso `SOLICITAR_PRUEBAS`. Después lee las fechas del periodo y llama a `EstadisticasServiceImpl`, que pide a `FuentesEstadisticasHttp` las solicitudes del médico, las citas de sus pacientes y las realizaciones, calcula las estadísticas y las devuelve como texto. Responde `401` sin credenciales válidas, `403` sin el permiso, `400` con fechas incorrectas y `503` si un servidor de origen no está disponible.
 
-[Pega aquí la imagen del diagrama de secuencia del servidor]
+<img width="1656" height="1317" alt="CDU19 Seq servidor" src="https://github.com/user-attachments/assets/1f9cc52b-58aa-4a20-aeb4-0792d0bfed98" />
 
 ### Aplicación Cliente
 
 El médico introduce sus credenciales y, si quiere, el periodo, y pulsa «Consultar». La pantalla valida los datos con `ValidacionesEstadisticas`; si son correctos, consulta el servidor mediante `EstadisticasHttpClient` y muestra las estadísticas o el error recibido.
 
-[Pega aquí la imagen del diagrama de secuencia del cliente]
+<img width="1218" height="1422" alt="CDU19 Seq cliente" src="https://github.com/user-attachments/assets/1fe12f26-cd46-4784-910c-aa02012abf07" />
 
 ---
 
