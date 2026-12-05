@@ -122,7 +122,7 @@ El médico introduce sus credenciales y, si quiere, el periodo, y pulsa «Consul
 | Comprobar que el servidor funciona | `GET /estadisticas` |
 | Consultar mis estadísticas | `GET /estadisticas/medico[?desde=AAAA-MM-DD&hasta=AAAA-MM-DD]` |
 
-El servidor escucha en el puerto **8096** (propiedad `estadisticas.puerto`). Utiliza autenticación HTTP Basic con el servicio del CDU1 y el permiso `SOLICITAR_PRUEBAS` del CDU10. Responde `400` ante fechas incorrectas o un periodo invertido, `401` ante credenciales incorrectas, `403` sin el permiso, `503` si un servidor de origen no está disponible y `500` ante un error interno, sin mostrar sus detalles. No admite ningún parámetro para pedir las estadísticas de otro médico.
+El servidor escucha en el puerto **8098** (propiedad `estadisticas.puerto`). Utiliza autenticación HTTP Basic con el servicio del CDU1 y el permiso `SOLICITAR_PRUEBAS` del CDU10. Responde `400` ante fechas incorrectas o un periodo invertido, `401` ante credenciales incorrectas, `403` sin el permiso, `503` si un servidor de origen no está disponible y `500` ante un error interno, sin mostrar sus detalles. No admite ningún parámetro para pedir las estadísticas de otro médico.
 
 | Dato | Servidor de origen | Operación |
 |---|---|---|
@@ -150,7 +150,7 @@ El CDU2 solo permitía consultar una solicitud por su ID. Se añadió la operaci
 
 El cliente y el servidor se integraron en `develop` mediante la [PR #103](https://github.com/SheilaCS/ISO2-2026-C201/pull/103) (commit de integración [`ef21e2a`](https://github.com/SheilaCS/ISO2-2026-C201/commit/ef21e2ad7e873153a34cc9c68db22f2fad818b8d)).
 
-Para ejecutarla: arrancar los servidores de solicitudes (8083), citas (8080) y realización (8086), después `EstadisticasHttpServer` (método `main`, puerto 8096) y por último `EstadisticasGUI`.
+Para ejecutarla: arrancar los servidores de solicitudes (8083), citas (8080) y realización (8086), después `EstadisticasHttpServer` (método `main`, puerto 8098) y por último `EstadisticasGUI`.
 
 ---
 
