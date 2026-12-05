@@ -480,10 +480,34 @@ Las siguientes tablas muestran los casos diseñados para las operaciones de cons
 ### Resultados de las pruebas (JUnit)
 
 #### Cliente
+Se ejecutaron un total de 41 pruebas unitarias sobre las clases del cliente, obteniéndose 0 fallos, 0 errores y 0 pruebas omitidas. Los resultados verifican el correcto funcionamiento de la interfaz de consulta de seguimiento de pacientes, la comunicación con los servicios HTTP y la validación de los datos introducidos por el usuario.
+
+Clase de prueba | Tests ejecutados
+-- | --
+SeguimientoPacienteGUITest | 17
+SeguimientoPacienteHttpClientTest | 12
+ValidacionesSeguimientoPacienteTest | 12
+Total | 41
+
 <img width="1440" height="197" alt="image" src="https://github.com/user-attachments/assets/2c5de0f3-e284-4fa8-a215-409d89e86440" />
+<img width="1440" height="242" alt="image" src="https://github.com/user-attachments/assets/984ce7ae-4fb8-4cad-8593-4ee8461fa7f6" />
 
 #### Servidor
+Se ejecutaron un total de 77 pruebas unitarias sobre las clases del servidor, obteniéndose 0 fallos, 0 errores y 0 pruebas omitidas. Los resultados confirman el correcto funcionamiento de la lógica de negocio relacionada con el seguimiento de pacientes, así como de los servicios HTTP encargados de proporcionar dicha información.
+
+Clase de prueba | Tests ejecutados
+-- | --
+ConsultaSeguimientoHttpServerTest | 29
+ProveedorSeguimientosEnMemoriaTest | 4
+ProveedorSeguimientosHttpTest | 15
+RevisionPacienteTest | 2
+SeguimientoPacienteExceptionTest | 4
+SeguimientoPacienteServiceImplTest | 15
+SeguimientoPacienteTest | 8
+Total | 77
+
 <img width="1438" height="450" alt="image" src="https://github.com/user-attachments/assets/221ef690-f8e2-4769-b81e-c40b4faadb01" />
+<img width="1447" height="381" alt="image" src="https://github.com/user-attachments/assets/9021a4ea-10fb-4275-88ca-6da8869936a5" />
 
 ---
 
