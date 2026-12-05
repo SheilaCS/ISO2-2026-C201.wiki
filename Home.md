@@ -20,8 +20,9 @@
 10. [Inventario](Inventario)
 11. [Liberaciones](Liberaciones)
 12. [Organización del proyecto](Organización-del-proyecto)
-13. [Planificación](Planificación)
-14. [Requisitos y casos de uso](Requisitos-y-casos-de-uso)
+13. [Parte Testing: trabajo 2](Parte-Testing)
+14. [Planificación](Planificación)
+15. [Requisitos y casos de uso](Requisitos-y-casos-de-uso)
 
 ## 🎯 Objetivos
 * Analizar y documentar los requisitos del sistema.
