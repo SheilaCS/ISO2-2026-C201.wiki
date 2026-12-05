@@ -175,5 +175,110 @@ Aunque considero que existen aspectos que puedo mejorar, especialmente en la pla
 
 **Calificación que me otorgo:** 8/10.
 
+
+## 👤 Sheila Calzado Salcedo -Pareja C
+### 🎯 Responsabilidades asumidas
+
+Dentro de la pareja C, junto con Celia Barba García, he participado en las disciplinas de nuestros casos de uso: requisitos, análisis, diseño, implementación y pruebas, respetando la norma del equipo de que quien implementa una parte no la prueba. Hemos estado turnándonos sobre las disciplinas así como con la creación y documentación de las wikis de las iteraciones realizadas. 
+
+
+
+| Iteración | Caso de uso | Requisito | Mi papel |
+|---|---|---|---|
+| It3 | CDU3 · Gestionar citas | RF13 | Implementación del servidor y wikis |
+| It6 | CDU6 · Gestionar agendas | RF14 | Documentación y cliente |
+| It9 | CDU9 · Gestionar mis citas | RF02 | Implementación en su completo |
+| It12 | CDU12 · Historial de pruebas | RF04 | Implementación en su completo|
+| It15 | CDU15 · Listas de espera y huecos | RF15 | Implementación en su completo |
+| It18 | CDU18 · Incidencias y encuestas | RF05 | Pruebas y wikis |
+| It21 | CDU21 · Estadísticas globales | RF21 | [Desarrollo |
+
+
+Además, en el Plan de Gestión de Configuración soy la **titular de la coordinación del proyecto** y suplente en el Consejo de Control de Configuración (CCB). He participado también en:
+
+- La coordinación de las entregas y la preparación de la wiki.
+- El trabajo teórico 2 (testing): el diseño de los casos de prueba del Problema 3 (riego del invernadero: valores por clases de equivalencia, límites y conjetura de errores, each use, pairwise, decisiones y MC/DC) y la integración de la implementación de las pruebas del Problema 2.
+- Otras tareas: planificación, diagramas, DECISIONS.md…
+
+Por otra parte, al ser la coordinadora del grupo he sido la encargada de solucionar cualquier problema dentro de la elaboración del proyecto, desde su planificación hasta las liberaciones, realizando los documentos necesarios, tales como las auditorías y evaluación de la calidad en su respectiva release. Asimismo, he sido la persona que ha guiado principalmente al grupo en sus dudas o preguntas sobre el proyecto, estructurando las acciones a realizar a lo largo del trabajo, asegurándome de que, dentro de lo que cabe, pueda salir adelante con todo el conocimiento obtenido a lo largo de la asignatura. 
+
+### ✅ Aspectos positivos
+
+- **Coordinación y entregas.** A través de las reuniones semanales así como mediante canales de comunicación (Temas y WhatsApp), en el desarrollo de la práctica y en los trabajos teóricos. 
+- **Rigor en las pruebas.** En el diseño de casos de prueba justifiqué cada elección de variables y valores, y comprobé que los conjuntos cubrían todos los pares y todas las decisiones. Eso me llevó a detectar casos que no se habían tenido en cuenta.
+- **Coherencia entre documentación y código.** Al preparar la entrega del trabajo teórico 2 detectamos varias inconsistencias entre el documento y el repositorio  y las corregimos antes de entregar. Sobre la práctica, la detección de casos no cubiertos en las pruebas de las iteraciones ya existentes, subidas en la primera versión, y corregidas en la última release.
+
+
+### ⚠️ Aspectos a mejorar
+
+- **Revisar la documentación completa antes de cerrar.** Varias inconsistencias solo salieron en la revisión final. Debería haberlas detectado antes, comparando el documento con el código a medida que cambiaba.
+- Personalmente, quizá debería mejorar a la hora de gestionar tantas partes de las diferentes iteraciones a la vez, para poder resolver de manera eficiente y mejor las dudas planteadas por el equipo.
+
+### 🤖 Uso de la inteligencia artificial
+
+He utilizado Claude como apoyo para:
+
+- Revisar inconsistencias en los trabajos, no percibidas en un inicio. 
+- En la parte de implementación, con la generación del código, y testing
+
+
+Todo lo generado lo he revisado antes de usarlo: comprobé las cifras ejecutando los cálculos y contrasté el contenido con el enunciado y con el código real. La IA no sustituye esa revisión: hay que contrastarla siempre con los requisitos y con el código del proyecto.
+
+### 📚 Aprendizajes
+
+- **Diseño de pruebas:** clases de equivalencia, valores límite, conjetura de errores, each use, pairwise y MC/DC, y sus límites.
+- **Gestión de la configuración:** Git Flow, pull requests revisadas por otra persona, trazabilidad entre requisitos, código, pruebas y documentación.
+- **Coordinación:** organización del grupo, actividades e iteraciones, así como la asignación de tareas a cada miembro/pareja/trío del equipo.
+- Otros: Maven, JaCoCo, PICT …
+
+### 🏁 Valoración global
+En general, considero que mi valoración es buena. Creo que he podido gestionar bien el proyecto, con ayuda del resto del equipo, y resolviendo problemas y dudas generadas a lo largo del desarrollo, tanto de los trabajos teóricos como de la práctica. Considero que sé administrar al equipo y apoyarles en las dificultades que puedan salir en el trabajo. 
+Sobre la parte de iteraciones, no he encontrado dificultad, salvo aquellas nuevas tecnologías como Jacoco y Maven, que han sido resueltas en las sesiones de clase así como con ayuda de la IA. He conseguido realizar las iteraciones asignadas a mi cargo y al de Celia, antes de lo planificado, al darnos cuenta de que no podíamos terminar para la fecha propuesta. 
+
+
+**Calificación que me otorgo:** 8,75/10.
+
 ---
 ## 📋 Evaluación grupal
+
+### 🎯 Cumplimiento de los objetivos
+
+El equipo (siete personas) planificó y desarrolló un sistema cliente-servidor para el servicio de Radiodiagnóstico del SESCAM, con 22 casos de uso, uno por iteración, siguiendo el Proceso Unificado y gestionando el código como un proyecto Maven multimódulo con Semantic Versioning. 
+Se está procediendo a terminar las iteraciones restantes, antes de hacer la última release (con fecha del 14.Dic, aunque esperamos terminar antes). 
+
+### 🧩 Organización interna
+
+- **Reparto por casos de uso**, no por capas, para que cada iteración entregara un incremento completo (servidor y cliente).
+- **Un trío y dos parejas (B y C)**, cada grupo con un patrón fijo de casos de uso, de modo que las iteraciones se ejecutaban de tres en tres, y rotación de personas entre grupos para que todos trabajaran en todas las partes.
+- **Normas del equipo:** quien implementa una parte no la prueba; nadie aprueba sus propios cambios; toda integración con pull request revisada por otra persona; ramas `feature` y Git Flow.
+- **Gestión de la configuración:** coordinación del proyecto, CCB y roles de configuración con titular y suplente, y registro de decisiones en `DECISIONS.md` y en actas.
+- **Uso de IA:** los agentes de IA implementan, y las personas se ocupan de los requisitos, el diseño y las decisiones, con revisión humana de todo el código.
+
+### 🔀 Distribución de tareas
+El reparto fue equilibrado, siendo el trío quienes tenían la iteración sobrante (una más que las parejas B y C), dado que hay que una persona más. Todos los repartos fueron igualitarios en ambas partes (trabajo teórico y prácticas), quedando reflejado en los porcentajes incorporados en los trabajos.
+
+### ⚔️ Retos afrontados
+
+- **Errores de requisitos detectados tarde.** Al revisar las iteraciones con el enunciado se vio que algunas no correspondían a su requisito (por ejemplo, las iteraciones 8 y 11), y hubo que rehacer código, pruebas, diagramas y documentación.
+- **Dependencias entre casos de uso.** Se resolvieron con interfaces acordadas al principio y componentes simulados, y la integración real se hizo después. En la iteración 22, el SSO real prometido en el trabajo teórico no coincidía con lo implementado. 
+- **Control de versiones y releases.** Al principio no se subía la versión de los módulos con cada caso de uso ni se publicaban las releases en `main`.
+- **Planificación.** Varias iteraciones terminaron más tarde de lo previsto, sobre todo por las correcciones.
+- **Coherencia de la documentación.** Al preparar las entregas aparecieron inconsistencias entre documentos, código y repositorios.
+
+### ✅ Lo que ha funcionado bien
+
+- La separación entre quien implementa y quien prueba, y la revisión cruzada de las pull requests.
+- La trazabilidad entre requisitos, issues, código, pruebas y wiki.
+- El uso crítico de la IA: se aprovechó para ahorrar tiempo, pero nada se integró sin revisarlo.
+
+
+### ⚠️ Lo que mejoraríamos
+
+- Revisar los requisitos, el actor y las dependencias antes de empezar cada iteración.
+- Documentar al terminar cada iteración y no al final.
+- Subir la versión y publicar las releases desde el principio.
+- Avisar antes de los retrasos y registrarlos en las actas.
+
+
+### 🏁 Valoración global
+
