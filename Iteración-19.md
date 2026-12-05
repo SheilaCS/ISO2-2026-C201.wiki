@@ -79,6 +79,8 @@ Forma parte de la fase de **Construcción** del Proceso Unificado de Desarrollo 
 
 **Vista dinámica – Diagrama de secuencia de diseño**
 
+Los diagramas de secuencia se han obtenido mediante ingeniería inversa en Visual Paradigm a partir de una copia simplificada del código. En ellos no se dibujan las respuestas `400` y `503`, que se producen cuando se lanza una excepción.
+
 ### Aplicación Servidor
 
 El servidor autentica la petición y comprueba que el usuario tenga el permiso `SOLICITAR_PRUEBAS`. Después lee las fechas del periodo y llama a `EstadisticasServiceImpl`, que pide a `FuentesEstadisticasHttp` las solicitudes del médico, las citas de sus pacientes y las realizaciones, calcula las estadísticas y las devuelve como texto. Responde `401` sin credenciales válidas, `403` sin el permiso, `400` con fechas incorrectas y `503` si un servidor de origen no está disponible.
@@ -276,7 +278,7 @@ Se prueba en `ValidacionesEstadisticasTest`, casos PV1 a PV8. Los casos PV1 a PV
 | Cobertura de instrucciones | **96,7 %** |
 | Cobertura de ramas | **92,62 %** |
 
-JaCoCo muestra los porcentajes redondeados (96 % de instrucciones y 92 % de ramas); en la tabla se han calculado con decimales a partir de los totales del informe.
+JaCoCo muestra los porcentajes sin decimales (96 % de instrucciones y 92 % de ramas); en la tabla se han calculado con decimales a partir de los totales del informe.
 
 <img width="1122" height="235" alt="Cobertura con JaCoCo del servidor" src="https://github.com/user-attachments/assets/525fe877-8a24-483b-b9af-dead5388bbc6" />
 
@@ -338,7 +340,7 @@ Esta actividad evalúa **RNF-SEG-02** y **RNF-SEG-04** (confidencialidad): cada 
 
 **Prueba unitaria:** `EstadisticasHttpServerTest`: «Sin credenciales válidas devuelve 401 sin calcular nada» (5 casos) y «Los roles que no son médico reciben 403 sin calcular nada» (3 casos). También `SolicitudHttpHandlerTest` para la nueva operación del CDU2 (SH3 y SH4).
 
-<img width="955" height="154" alt="image" src="https://github.com/user-attachments/assets/358bb377-713a-47eb-9d3c-f3daaf73e25b" />
+<img width="955" height="154" alt="Pruebas de acceso no autorizado" src="https://github.com/user-attachments/assets/358bb377-713a-47eb-9d3c-f3daaf73e25b" />
 
 **Comprobación manual:** desde la pantalla, con el usuario `paciente.demo`, «Consultar» muestra el error 403 de acceso denegado.
 
@@ -378,8 +380,8 @@ También se comprobó la validación del periodo: con «Desde» `2026-12-10` y �
 | Pruebas de acceso no autorizado | Juan Manuel | Realizadas | RNF-SEG-02 y RNF-SEG-04. |
 | Revisión e integración | Mateo | Realizada | PR #103 aprobada con checks correctos. |
 
-**⏱️ Horas previstas:** [30] h. **💰 Coste previsto:** [530] €. **📅 Duración prevista:** 4 días laborables.  
-**⏱️ Horas reales:** [22] h. **📅 Duración real:** 2 días laborables (3 y 4 de diciembre).
+**⏱️ Horas previstas:** 30 h. **💰 Coste previsto:** 575 €. **📅 Duración prevista:** 4 días laborables.  
+**⏱️ Horas reales:** 22 h. **📅 Duración real:** 2 días laborables (3 y 4 de diciembre).
 
 **Seguimiento:** [Issue #28 — Entregar Iteración 19 (RF11)](https://github.com/SheilaCS/ISO2-2026-C201/issues/28).
 
