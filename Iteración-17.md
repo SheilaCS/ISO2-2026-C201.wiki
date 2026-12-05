@@ -178,6 +178,304 @@ Para cada clase se han seleccionado uno o varios valores representativos. Ademá
 | solicitudRevision | Registrada<br>Pendiente | 25<br>null |
 | seguimientoActivo | Activo<br>Finalizado | true<br>false |
 
+### Combinación de valores de prueba: pairwise
+Las siguientes tablas muestran los casos diseñados para las operaciones de consulta de seguimientos, consulta de un seguimiento concreto y validación de entradas. Los valores se han seleccionado a partir de las clases de equivalencia identificadas anteriormente y se han combinado aplicando la técnica pairwise para maximizar la cobertura con el menor número de casos.
+
+#### Consultar mis seguimientos
+##### Casos con valores válidos
+
+| Nº | Usuario | Contraseña | Vinculación paciente | Seguimientos | Resultado esperado |
+|----|----------|----------|----------|----------|----------|
+| 1 | paciente | demo | ID=1 | Lista con elementos | Seguimientos recuperados |
+| 2 | paciente.demo | demo | ID=1 | Lista vacía | Lista vacía |
+| 3 | paciente | demo | ID=10 | Lista con elementos | Seguimientos recuperados |
+| 4 | paciente.demo | demo | ID=20 | Lista vacía | Lista vacía |
+
+##### Casos con un valor no válido
+
+| Nº | Usuario | Contraseña | Vinculación paciente | Seguimientos | Resultado esperado |
+|----|----------|----------|----------|----------|----------|
+| 5 | "" | demo | ID=1 | Lista con elementos | Credenciales obligatorias |
+| 6 | paciente | "" | ID=1 | Lista con elementos | Credenciales obligatorias |
+| 7 | null | null | ID=1 | Lista con elementos | Credenciales obligatorias |
+| 8 | paciente | demo | Optional.empty() | - | SIN_PACIENTE |
+| 9 | paciente | demo | "abc" | - | SIN_PACIENTE |
+| 10 | paciente | demo | "0" | - | SIN_PACIENTE |
+| 11 | paciente | demo | ID=1 | Error proveedor | SERVICIO_NO_DISPONIBLE |
+| 12 | paciente | demo | ID=1 | RuntimeException | Error interno |
+
+##### Pruebas que implementan estos casos
+
+| Casos | Prueba |
+|---------|---------|
+| 1-4 | `misSeguimientosCorrecto`, `misSeguimientosVacio`, `filtraSeguimientosOtroPaciente`, `ordenaSeguimientos` |
+| 5 | `usuarioVacio` |
+| 6 | `claveVacia` |
+| 7 | `credencialesNulas` |
+| 8 | `pacienteSinVinculo` |
+| 9 | `pacienteNoNumerico` |
+| 10 | `pacienteCero` |
+| 11 | `servicioNoDisponible` |
+| 12 | `errorInterno` |
+
+#### Consultar seguimiento
+##### Casos con valores válidos
+
+| Nº | Usuario | ID Seguimiento | Existencia | Resultado esperado |
+|----|----------|----------|----------|----------|
+| 1 | paciente | 1 | Existe | Seguimiento recuperado |
+| 2 | paciente.demo | 7 | Existe | Seguimiento recuperado |
+| 3 | paciente | 10 | Existe | Seguimiento recuperado |
+| 4 | paciente.demo | 1 | Existe | Seguimiento mostrado |
+
+##### Casos con un valor no válido
+
+| Nº | Usuario | ID Seguimiento | Existencia | Resultado esperado |
+|----|----------|----------|----------|----------|
+| 5 | paciente | 0 | - | DATOS_INVALIDOS |
+| 6 | paciente | -1 | - | DATOS_INVALIDOS |
+| 7 | paciente | abc | - | ID inválido |
+| 8 | paciente | "" | - | ID inválido |
+| 9 | paciente | 999 | No existe | NO_ENCONTRADO |
+| 10 | paciente | 1 | Error proveedor | SERVICIO_NO_DISPONIBLE |
+
+##### Pruebas que implementan estos casos
+
+| Casos | Prueba |
+|---------|---------|
+| 1-4 | `seguimientoExistente`, `seguimientoCorrecto`, `seguimiento`, `seguimientoExistenteIdMinimo` |
+| 5 | `seguimientoIdCero` |
+| 6 | `seguimientoIdNegativo` |
+| 7 | `seguimientoIdInvalido` |
+| 8 | `seguimientoIdVacio` |
+| 9 | `seguimientoNoExiste` |
+| 10 | `servicioNoDisponible` |
+
+#### Autenticación HTTP
+##### Casos con valores válidos
+
+| Nº | Authorization | Token | Permiso | Resultado esperado |
+|----|----------|----------|----------|----------|
+| 1 | Basic válida | paciente.demo:demo | Permitido | HTTP 200 |
+| 2 | Basic válida | paciente.demo:demo | Permitido | Seguimiento recuperado |
+
+##### Casos con un valor no válido
+
+| Nº | Authorization | Token | Permiso | Resultado esperado |
+|----|----------|----------|----------|----------|
+| 3 | Ausente | - | - | HTTP 401 |
+| 4 | Basic #### | - | - | HTTP 401 |
+| 5 | Basic válida | textoSinDosPuntos | - | HTTP 401 |
+| 6 | Bearer token | - | - | HTTP 401 |
+| 7 | Basic válida | paciente.demo:demo | Denegado | HTTP 403 |
+| 8 | Basic válida | paciente.demo:demo | Autenticación incorrecta | HTTP 401 |
+
+##### Pruebas que implementan estos casos
+
+| Casos | Prueba |
+|---------|---------|
+| 1-2 | `misSeguimientos`, `seguimiento` |
+| 3 | `sinAutenticacion` |
+| 4 | `base64Invalido` |
+| 5 | `credencialesSinSeparador` |
+| 6 | `authorizationNoBasic` |
+| 7 | `sinPermiso` |
+| 8 | `autenticacionIncorrecta` |
+
+#### Validación de identificadores
+##### Casos pairwise
+
+| Nº | Valor ID | Tipo entrada | Resultado esperado |
+|----|----------|----------|----------|
+| 1 | 1 | Positivo | true |
+| 2 | 10 | Positivo con espacios | true |
+| 3 | 0 | Límite inferior | false |
+| 4 | -1 | Negativo | false |
+| 5 | abc | No numérico | false |
+| 6 | "" | Vacío | false |
+| 7 | null | Nulo | false |
+
+##### Pruebas que implementan estos casos
+
+| Casos | Prueba |
+|---------|---------|
+| 1 | `validarIdPositivo` |
+| 2 | `validarIdConEspacios` |
+| 3 | `validarIdCero` |
+| 4 | `validarIdNegativo` |
+| 5 | `validarIdTexto` |
+| 6 | `validarIdVacio` |
+| 7 | `validarIdNull` |
+
+### Diseño de casos de prueba
+
+#### Cliente – SeguimientoPacienteGUITest
+
+| Nº | Técnica | Caso de prueba | Resultado esperado |
+|----|----------|----------------|-------------------|
+| 1 | Clase válida | Construcción de la ventana | La interfaz se crea correctamente |
+| 2 | Clase válida | Constructor por defecto | La interfaz se crea correctamente |
+| 3 | Clase válida | Área de resultados inicializada | Área no editable |
+| 4 | Clase válida | Creación de componentes gráficos | Todos los componentes existen |
+| 5 | Clase válida | Mostrar respuesta correcta | Resultado mostrado en pantalla |
+| 6 | Clase no válida | Mostrar respuesta de error | Mensaje de error mostrado |
+| 7 | Clase no válida | Usuario vacío | Mensaje de credenciales obligatorias |
+| 8 | Clase no válida | Contraseña vacía | Mensaje de credenciales obligatorias |
+| 9 | Clase válida | Consultar mis seguimientos correctamente | Lista mostrada |
+| 10 | Clase no válida | Error de comunicación al consultar seguimientos | Mensaje de error mostrado |
+| 11 | Clase no válida | ID de seguimiento no numérico | Mensaje de validación mostrado |
+| 12 | Valor límite | ID de seguimiento cero | Mensaje de validación mostrado |
+| 13 | Clase no válida | ID de seguimiento negativo | Mensaje de validación mostrado |
+| 14 | Valor límite | ID de seguimiento vacío | Mensaje de validación mostrado |
+| 15 | Clase válida | Consultar seguimiento correctamente | Seguimiento mostrado |
+| 16 | Clase no válida | Error de comunicación al consultar seguimiento | Mensaje de error mostrado |
+| 17 | Clase válida | Ejecución del método main | Aplicación iniciada correctamente |
+
+#### Cliente – SeguimientoPacienteHttpClientTest
+
+| Nº | Técnica | Caso de prueba | Resultado esperado |
+|----|----------|----------------|-------------------|
+| 1 | Clase válida | Consultar mis seguimientos | Petición GET correcta |
+| 2 | Clase válida | Consultar seguimiento | Petición GET correcta |
+| 3 | Clase válida | Constructor por defecto | Cliente creado correctamente |
+| 4 | Clase válida | Constructor parametrizado | Cliente creado correctamente |
+| 5 | Valor límite | Credenciales nulas | Gestión correcta |
+| 6 | Conjetura de errores | Usuario con espacios | Operación correcta |
+| 7 | Clase válida | Consulta con credenciales | Cabecera Authorization enviada |
+| 8 | Clase válida | Consulta de seguimiento con credenciales | Cabecera Authorization enviada |
+| 9 | Valor límite | Respuesta HTTP 200 | Operación correcta |
+| 10 | Valor límite | Respuesta HTTP 299 | Operación correcta |
+| 11 | Valor límite | Respuesta HTTP 300 | Operación incorrecta |
+| 12 | Clase no válida | Respuesta HTTP 403 | Operación incorrecta |
+
+#### Cliente – ValidacionesSeguimientoPacienteTest
+
+| Nº | Técnica | Caso de prueba | Resultado esperado |
+|----|----------|----------------|-------------------|
+| 1 | Clase válida | ID positivo | true |
+| 2 | Clase válida | ID positivo con espacios | true |
+| 3 | Valor límite | ID cero | false |
+| 4 | Clase no válida | ID negativo | false |
+| 5 | Clase no válida | ID no numérico | false |
+| 6 | Valor límite | ID vacío | false |
+| 7 | Clase no válida | ID nulo | false |
+| 8 | Clase válida | Texto válido | true |
+| 9 | Clase válida | Texto con espacios | true |
+| 10 | Clase no válida | Texto vacío | false |
+| 11 | Clase no válida | Texto formado solo por espacios | false |
+| 12 | Clase no válida | Texto nulo | false |
+
+#### Servidor – ConsultaSeguimientoHttpServerTest
+
+| Nº | Técnica | Caso de prueba | Resultado esperado |
+|----|----------|----------------|-------------------|
+| 1 | Clase válida | Comprobar funcionamiento del servidor | HTTP 200 |
+| 2 | Clase no válida | Ruta inexistente | HTTP 404 |
+| 3 | Clase no válida | Petición sin autenticación | HTTP 401 |
+| 4 | Clase no válida | Autenticación incorrecta | HTTP 401 |
+| 5 | Clase no válida | Usuario sin permiso | HTTP 403 |
+| 6 | Clase válida | Consultar mis seguimientos | HTTP 200 |
+| 7 | Clase válida | Consultar seguimiento | HTTP 200 |
+| 8 | Clase no válida | ID de seguimiento no numérico | HTTP 400 |
+| 9 | Clase no válida | ID de seguimiento ausente | HTTP 400 |
+| 10 | Clase no válida | Cabecera Basic con Base64 inválido | HTTP 401 |
+| 11 | Clase no válida | Credenciales sin separador ':' | HTTP 401 |
+| 12 | Clase no válida | Cabecera Authorization con esquema distinto de Basic | HTTP 401 |
+| 13 | Clase no válida | Datos inválidos en el servicio | HTTP 400 |
+| 14 | Clase no válida | Paciente sin vinculación | HTTP 403 |
+| 15 | Clase no válida | Seguimiento no encontrado | HTTP 404 |
+| 16 | Clase no válida | Servicio no disponible | HTTP 503 |
+| 17 | Clase no válida | Error interno del servidor | HTTP 500 |
+| 18 | Clase válida | Creación programática del servidor | Servidor creado |
+| 19 | Clase no válida | Método HTTP incorrecto | HTTP 404 |
+| 20 | Clase válida | Ejecución del método main | Servidor iniciado correctamente |
+| 21 | Clase válida | Formatear seguimiento activo | Texto generado correctamente |
+| 22 | Clase válida | Formatear lista vacía | Mensaje de ausencia de seguimientos |
+| 23 | Valor límite | Formatear periodicidad singular | Texto generado correctamente |
+| 24 | Clase válida | Formatear periodicidad plural | Texto generado correctamente |
+| 25 | Clase válida | Próxima revisión disponible | Información mostrada |
+| 26 | Clase válida | Seguimiento sin próxima revisión | Información mostrada |
+| 27 | Clase válida | Revisión con fecha pasada | Información mostrada |
+| 28 | Clase válida | Solicitud registrada | Información mostrada |
+| 29 | Clase válida | Solicitud pendiente | Información mostrada |
+
+#### Servidor – SeguimientoPacienteServiceImplTest
+
+| Nº | Técnica | Caso de prueba | Resultado esperado |
+|----|----------|----------------|-------------------|
+| 1 | Clase no válida | Constructor con proveedor nulo | IllegalArgumentException |
+| 2 | Clase no válida | Constructor con vínculo nulo | IllegalArgumentException |
+| 3 | Clase no válida | Paciente sin vínculo | SIN_PACIENTE |
+| 4 | Clase no válida | ID de paciente no numérico | SIN_PACIENTE |
+| 5 | Valor límite | ID de paciente cero | SIN_PACIENTE |
+| 6 | Clase válida | Paciente sin seguimientos | Lista vacía |
+| 7 | Clase válida | Recuperación de seguimientos | Lista recuperada |
+| 8 | Clase válida | Filtrado de seguimientos por paciente | Lista filtrada |
+| 9 | Clase válida | Ordenación de seguimientos | Lista ordenada |
+| 10 | Clase no válida | Servicio de seguimiento no disponible | SERVICIO_NO_DISPONIBLE |
+| 11 | Clase válida | Consulta de seguimiento existente | Seguimiento recuperado |
+| 12 | Valor límite | Consulta de seguimiento con ID mínimo válido | Seguimiento recuperado |
+| 13 | Clase no válida | Consulta de seguimiento inexistente | NO_ENCONTRADO |
+| 14 | Valor límite | Consulta de seguimiento con ID cero | DATOS_INVALIDOS |
+| 15 | Clase no válida | Consulta de seguimiento con ID negativo | DATOS_INVALIDOS |
+
+#### Servidor – ProveedorSeguimientosEnMemoriaTest
+
+| Nº | Técnica | Caso de prueba | Resultado esperado |
+|----|----------|----------------|-------------------|
+| 1 | Clase válida | Lista inicialmente vacía | Lista vacía |
+| 2 | Clase válida | Añadir seguimiento | Seguimiento almacenado |
+| 3 | Clase válida | Filtrar por paciente | Seguimientos correctos |
+| 4 | Clase válida | Paciente sin seguimientos | Lista vacía |
+
+#### Servidor – ProveedorSeguimientosHttpTest
+
+| Nº | Técnica | Caso de prueba | Resultado esperado |
+|----|----------|----------------|-------------------|
+| 1 | Clase válida | Constructor por defecto | Objeto creado |
+| 2 | Clase válida | Constructor parametrizado | Objeto creado |
+| 3 | Clase válida | Recuperar seguimientos correctamente | Lista recuperada |
+| 4 | Clase válida | Lectura de texto vacío | Lista vacía |
+| 5 | Clase válida | Lectura de un seguimiento | Seguimiento recuperado |
+| 6 | Clase válida | Lectura de varios seguimientos | Seguimientos recuperados |
+| 7 | Clase válida | Revisión con solicitud registrada | Solicitud registrada |
+| 8 | Clase válida | Revisión pendiente | Solicitud no registrada |
+| 9 | Clase no válida | Fecha inválida | IllegalStateException |
+| 10 | Clase no válida | Periodicidad desconocida | Periodicidad 0 |
+| 11 | Clase no válida | Respuesta HTTP 404 | IllegalStateException |
+| 12 | Clase no válida | Respuesta HTTP 500 | IllegalStateException |
+| 13 | Clase no válida | Servidor no disponible | IllegalStateException |
+| 14 | Clase válida | Revisión registrada | true |
+| 15 | Clase válida | Revisión no registrada | false |
+
+#### Modelo – SeguimientoPacienteTest
+
+| Nº | Técnica | Caso de prueba | Resultado esperado |
+|----|----------|----------------|-------------------|
+| 1 | Clase válida | Seguimiento activo | true |
+| 2 | Clase válida | Seguimiento finalizado | false |
+| 3 | Clase no válida | Seguimiento sin revisiones | false |
+| 4 | Valor límite | Revisión prevista para hoy | true |
+| 5 | Clase válida | Próxima revisión disponible | Optional presente |
+| 6 | Clase válida | Sin próxima revisión | Optional vacío |
+| 7 | Valor límite | Próxima revisión hoy | Optional presente |
+| 8 | Clase válida | Lista de revisiones inmutable | UnsupportedOperationException |
+
+#### Modelo – RevisionPacienteTest
+
+| Nº | Técnica | Caso de prueba | Resultado esperado |
+|----|----------|----------------|-------------------|
+| 1 | Clase válida | Solicitud registrada | true |
+| 2 | Clase válida | Solicitud no registrada | false |
+
+#### Modelo – SeguimientoPacienteExceptionTest
+
+| Nº | Técnica | Caso de prueba | Resultado esperado |
+|----|----------|----------------|-------------------|
+| 1 | Clase válida | DATOS_INVALIDOS | Código recuperado correctamente |
+| 2 | Clase válida | SIN_PACIENTE | Código recuperado correctamente |
+| 3 | Clase válida | NO_ENCONTRADO | Código recuperado correctamente |
+| 4 | Clase válida | SERVICIO_NO_DISPONIBLE | Código recuperado correctamente |
 
 ---
 
