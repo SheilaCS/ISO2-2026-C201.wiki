@@ -185,6 +185,81 @@ Las siguientes tablas muestran las clases de equivalencia identificadas y los va
 | respuestaServicio | Correcta <br> Mal formada | "Paciente: 10" <br> "Texto incorrecto" |
 | formularioHTTP | Correcto <br> Mal formado | "fechaRealizacion=2026-01-01&estado=COMPLETADA" <br> "textoSinIgual" |
 
+### Combinación de los valores de prueba: pairwise
+
+Una vez definidas las clases de equivalencia y seleccionados los valores representativos de cada parámetro, se han combinado mediante la técnica pairwise para reducir el número de casos necesarios manteniendo una cobertura adecuada. Esta técnica garantiza que cada pareja posible de valores entre los distintos parámetros se encuentre representada al menos una vez en el conjunto de pruebas.
+
+Los valores válidos y los valores límite válidos se han combinado utilizando pairwise, mientras que los valores no válidos se han evaluado individualmente para aislar cada posible causa de error. Las siguientes tablas muestran los casos diseñados para la consulta del estado de solicitudes y la consulta de agendas médicas.
+
+#### Consultar estado de solicitud
+##### Casos con valores válidos
+
+| Nº | Usuario | ID Solicitud | Estado esperado | Resultado esperado |
+|----|----------|----------|----------|----------|
+| 1 | medico | 1 | CITADA | Estado recuperado correctamente |
+| 2 | medico.demo | 7 | CITADA | Estado recuperado correctamente |
+| 3 | medico | 10 | PENDIENTE_DE_CITA | Estado recuperado correctamente |
+| 4 | medico.demo | 1 | REALIZADA | Estado recuperado correctamente |
+
+##### Casos con un valor no válido
+
+| Nº | Usuario | ID Solicitud | Resultado esperado |
+|----|----------|----------|----------|
+| 5 | "" | 1 | Solicitud de credenciales |
+| 6 | medico | 0 | ID de solicitud inválido |
+| 7 | medico | -1 | ID de solicitud inválido |
+| 8 | medico | abc | ID de solicitud inválido |
+| 9 | medico | 999 | Solicitud no encontrada |
+| 10 | medico | 1 | Error de autenticación |
+| 11 | medico | 1 | Usuario sin permiso |
+| 12 | medico | 1 | Base64 inválido |
+| 13 | medico | 1 | Cabecera sin ':' |
+| 14 | medico | 1 | Authorization distinta de Basic |
+| 15 | medico | 1 | Error interno (HTTP 500) |
+| 16 | medico | 1 | Servicio no disponible (HTTP 503) |
+
+##### Pruebas que implementan estos casos
+
+| Casos | Prueba |
+|---------|---------|
+| 1-4 | `pendienteDeCita`, `citada`, `realizada`, `consultarEstadoCorrecto`, `consultarEstado` |
+| 5 | `consultarEstadoUsuarioVacio` |
+| 6-8 | `consultarEstadoIdInvalido`, `consultarEstadoIdNegativo`, `validarIdCero`, `validarIdTexto` |
+| 9 | `consultarEstadoInexistente`, `solicitudInexistente` |
+| 10 | `sinAutenticacion` |
+| 11 | `sinPermiso` |
+| 12 | `base64Invalido` |
+| 13 | `credencialesSinSeparador` |
+| 14 | `autenticacionNoBasic` |
+| 15 | `errorInterno` |
+| 16 | `servicioNoDisponible` |
+
+#### Consultar agenda médica
+##### Casos con valores válidos
+
+| Nº | Usuario | ID Médico | Agenda | Resultado esperado |
+|----|----------|----------|----------|----------|
+| 1 | medico | 1 | AGENDA | Agenda recuperada correctamente |
+| 2 | medico.demo | 5 | AGENDA MEDICO | Agenda recuperada correctamente |
+| 3 | medico | 10 | AGENDA | Agenda recuperada correctamente |
+| 4 | medico.demo | 15 | AGENDA MEDICO | Agenda recuperada correctamente |
+
+##### Casos con un valor no válido
+
+| Nº | Usuario | ID Médico | Resultado esperado |
+|----|----------|----------|----------|
+| 5 | "" | 1 | Solicitud de credenciales |
+| 6 | medico | 0 | ID de médico inválido |
+| 7 | medico | -1 | ID de médico inválido |
+| 8 | medico | abc | ID de médico inválido |
+| 9 | medico | 1 | Error de autenticación |
+| 10 | medico | 1 | Usuario sin permiso |
+| 11 | medico | 1 | Base64 inválido |
+| 12 | medico | 1 | Cabecera sin ':' |
+| 13 | medico | 1 | Authorization distinta de Basic |
+| 14 | medico | 1 | Error interno (HTTP 500) |
+| 15 | medico | 1 | Servicio no disponible (HTTP 503) |
+
 ### Casos de uso de las pruebas
 #### Cliente – EstadoSolicitudesGUITest
 
