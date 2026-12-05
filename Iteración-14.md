@@ -157,6 +157,34 @@ Para ejecutar la aplicación, se inician los servidores de los que depende (`Sol
 👤 **Código de pruebas:** Miriam Gómez
 
 Las pruebas unitarias y de integración se han implementado mediante JUnit y se ejecutan con `mvn clean verify`.
+### Clases de equivalencia y selección de valores de prueba
+Para el diseño de las pruebas del CDU14 se han identificado las clases de equivalencia asociadas a los parámetros utilizados en la consulta del estado de solicitudes y de las agendas médicas. Esta técnica permite agrupar los valores de entrada que previsiblemente producirán el mismo comportamiento del sistema, reduciendo el número de casos de prueba necesarios sin disminuir significativamente la cobertura funcional.
+
+Para cada clase se han seleccionado valores representativos obtenidos a partir de los casos de uso, las validaciones implementadas y los escenarios cubiertos por los test automatizados. Además, se han incluido valores límite y casos de conjetura de errores, especialmente relacionados con identificadores inválidos, credenciales incorrectas, respuestas HTTP de error y situaciones excepcionales derivadas de la comunicación con servicios externos.
+
+Las siguientes tablas muestran las clases de equivalencia identificadas y los valores seleccionados para el diseño de los casos de prueba mediante la técnica de combinación pairwise.
+
+| Parámetro | Clases de equivalencia | Valores seleccionados |
+|------------|-----------------------|----------------------|
+| usuario | Texto válido <br> Vacío o nulo | "medico" <br> "medico.demo" <br> "" (v. límite) <br> null (conjetura) |
+| contraseña | Texto válido <br> Vacía o nula | "demo" <br> "clave" <br> "" (v. límite) <br> null (conjetura) |
+| idSolicitud | [1,+∞) <br> (-∞,0] <br> No numérico | 1 <br> 7 <br> 999 <br> 10 <br> 0 (v. límite) <br> -1 (v. límite) <br> "abc" (conjetura) |
+| idMedico | [1,+∞) <br> (-∞,0] <br> No numérico | 1 <br> 5 <br> 10 <br> 15 <br> 0 (v. límite) <br> "abc" (conjetura) |
+| texto | Texto válido <br> Vacío <br> Solo espacios <br> Nulo | "medico" <br> " demo " <br> "" (v. límite) <br> "    " (conjetura) <br> null (conjetura) |
+| credenciales | Válidas <br> Nulas o ausentes | ("medico.demo","demo") <br> ("medico","clave") <br> (null,null) (conjetura) <br> Sin cabecera Authorization (conjetura) |
+| Authorization | Basic válida <br> Basic inválida <br> No Basic <br> Ausente | "Basic ..." <br> "Basic ####" (conjetura) <br> "Bearer token" (conjetura) <br> Sin cabecera (conjetura) |
+| token decodificado | usuario:clave <br> Formato incorrecto | "medico.demo:demo" <br> "textoSinDosPuntos" (conjetura) |
+| permisos | Permitido <br> Denegado | true <br> false (conjetura) |
+| rutaHTTP | Ruta válida <br> Ruta inexistente | "/estado-solicitudes" <br> "/estado-solicitudes/solicitud" <br> "/estado-solicitudes/agenda" <br> "/estado-solicitudes/x" (conjetura) |
+| codigoHTTP | [200,299] <br> Fuera de [200,299] | 200 (v. límite) <br> 299 (v. límite) <br> 300 (v. límite) <br> 400 <br> 401 <br> 403 <br> 404 <br> 500 <br> 503 |
+| estadoSolicitud | Pendiente de cita <br> Citada <br> Realizada | PENDIENTE_DE_CITA <br> CITADA <br> REALIZADA |
+| estadoCita | Activa <br> Cancelada | PROGRAMADA <br> CANCELADA <br> cancelada |
+| agenda | Agenda existente <br> Agenda inaccesible | "AGENDA" <br> "AGENDA MEDICO" |
+| solicitud | Existente <br> Inexistente | ID=1 <br> ID=7 <br> ID=999 |
+| realización | Existente <br> Inexistente | COMPLETADA <br> Optional.empty() |
+| respuestaServicio | Correcta <br> Mal formada | "Paciente: 10" <br> "Texto incorrecto" |
+| formularioHTTP | Correcto <br> Mal formado | "fechaRealizacion=2026-01-01&estado=COMPLETADA" <br> "textoSinIgual" |
+
 ### Casos de uso de las pruebas
 #### Cliente – EstadoSolicitudesGUITest
 
