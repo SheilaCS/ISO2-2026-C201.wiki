@@ -164,20 +164,230 @@ La siguiente tabla resume las clases de equivalencia identificadas.
 
 Parámetro | Clases de equivalencia | Valores seleccionados
 -- | -- | --
-usuario | Usuario válido  Usuario vacío o nulo | "admin"  "administrativo.demo"  "" (v. límite)  null (conjetura)
-contraseña | Contraseña válida  Contraseña vacía o nula | "demo"  "" (v. límite)  null (conjetura)
-credenciales | Credenciales válidas  Credenciales inválidas  Credenciales ausentes | ("admin","demo")  ("admin.demo","mal") (conjetura)  (null,null) (conjetura)  Sin cabecera Authorization (conjetura)
-fecha | Fecha válida  Fecha inválida | "2026-01-01"  "2026-12-31"  "01/01/2026" (conjetura)  "hola" (conjetura)  null (conjetura)
-periodo | Periodo válido  Fecha inicial igual a final  Fecha final anterior a inicial  Periodo superior a un año | "2026-01-01" / "2026-12-31"  "2026-01-01" / "2026-01-01" (v. límite)  "2026-12-31" / "2026-01-01" (v. límite)  "2026-01-01" / "2027-01-01" (v. límite)  "2026-01-01" / "2028-01-01"
-medicos | Lista válida  Lista inválida | "1"  "1,2,3"  20 médicos (v. límite)  21 médicos (v. límite)  "0" (v. límite)  "-1" (conjetura)  "abc" (conjetura)  "" (v. límite)  null (conjetura)
-tipoInforme | Tipo válido  Ruta inexistente | "ocupacion"  "esperas"  "cancelaciones"  "completo"  "inventado" (conjetura)
-estadoCita | Activa  Cancelada  Cambio solicitado  Estado desconocido | "CONFIRMADA"  "CANCELADA"  "CAMBIO_SOLICITADO"  "XXXX" (conjetura)
-autorizacion | Cabecera válida  Cabecera ausente | "Basic usuario:clave"  Sin cabecera Authorization (conjetura)
-permisos | Usuario autorizado  Usuario sin permiso | true  false (conjetura)
-codigoHTTP | [200,299]  Fuera de [200,299] | 200 (v. límite)  299 (v. límite)  300 (v. límite)  401  403  404  500
-disponibilidadServidor | Servicio disponible  Servicio no disponible | Servidor activo  IOException (conjetura)  IllegalStateException (conjetura)
-listaEspera | Con solicitudes  Sin solicitudes | {Solicitud}  {} (v. límite)
-ocupacionMedico | Horarios disponibles  Sin horarios | (10,5)  (20,10)  (0,0) (v. límite)
+usuario | Usuario válido <br> Usuario vacío o nulo | "admin" <br>  "administrativo.demo" <br> "" (v. límite) <br>  null (conjetura)
+contraseña | Contraseña válida <br> Contraseña vacía o nula | "demo" <br> "" (v. límite) <br> null (conjetura)
+credenciales | Credenciales válidas <br> Credenciales inválidas <br> Credenciales ausentes | ("admin","demo") <br> ("admin.demo","mal") (conjetura)  <br> (null,null) (conjetura) <br> Sin cabecera Authorization (conjetura)
+fecha | Fecha válida <br> Fecha inválida | "2026-01-01" <br> "2026-12-31" <br> "01/01/2026" (conjetura) <br> "hola" (conjetura)  <br> null (conjetura)
+periodo | Periodo válido <br> Fecha inicial igual a final <br> Fecha final anterior a inicial <br> Periodo superior a un año | "2026-01-01" / "2026-12-31" <br> "2026-01-01" / "2026-01-01" (v. límite) <br> "2026-12-31" / "2026-01-01" (v. límite) <br> "2026-01-01" / "2027-01-01" (v. límite) <br> "2026-01-01" / "2028-01-01"
+medicos | Lista válida <br> Lista inválida | "1" <br> "1,2,3" <br> 20 médicos (v. límite) <br> 21 médicos (v. límite) <br> "0" (v. límite) <br> "-1" (conjetura) <br> "abc" (conjetura) <br> "" (v. límite) <br> null (conjetura)
+tipoInforme | Tipo válido <br> Ruta inexistente | "ocupacion" <br> "esperas" <br> "cancelaciones" <br> "completo" <br> "inventado" (conjetura)
+estadoCita | Activa <br> Cancelada <br> Cambio solicitado <br> Estado desconocido | "CONFIRMADA" <br> "CANCELADA" <br>  "CAMBIO_SOLICITADO" <br> "XXXX" (conjetura)
+autorizacion | Cabecera válida <br> Cabecera ausente | "Basic usuario:clave" <br> Sin cabecera Authorization (conjetura)
+permisos | Usuario autorizado <br> Usuario sin permiso | true <br> false (conjetura)
+codigoHTTP | [200,299] <br> Fuera de [200,299] | 200 (v. límite) <br> 299 (v. límite) <br> 300 (v. límite) <br> 401 <br> 403 <br> 404 <br> 500
+disponibilidadServidor | Servicio disponible <br> Servicio no disponible | Servidor activo <br> IOException (conjetura) <br> IllegalStateException (conjetura)
+listaEspera | Con solicitudes <br> Sin solicitudes | {Solicitud} <br> {} (v. límite)
+ocupacionMedico | Horarios disponibles <br> Sin horarios | (10,5) <br> (20,10) <br> (0,0) (v. límite)
+
+### Combinación de valores de prueba: Pairwise
+Una vez identificadas las clases de equivalencia y seleccionados los valores representativos de cada parámetro, es necesario combinarlos para construir los casos de prueba. Probar todas las combinaciones posibles mediante producto cartesiano generaría un número elevado de escenarios, muchos de ellos redundantes, dificultando el mantenimiento de las pruebas sin aportar una mejora significativa en la detección de defectos.
+Para reducir el número de casos sin perder efectividad se ha aplicado la técnica pairwise (todos los pares). Esta técnica garantiza que cada combinación posible de valores entre cualquier pareja de parámetros aparezca al menos una vez durante las pruebas.
+
+Se han aplicado las siguientes reglas:
+
+* Los valores válidos y los valores límite válidos se combinan mediante pairwise.
+* Los valores no válidos se prueban individualmente, manteniendo el resto de parámetros con valores válidos.
+* Cada caso de error contiene un único valor incorrecto para evitar que distintos fallos puedan ocultarse entre sí.
+
+Los resultados esperados se obtienen a partir de las reglas funcionales definidas para la generación de informes operativos.
+
+#### Generar informe de ocupación
+##### Casos con valores válidos
+
+Nº | Usuario | Periodo | Médicos | Resultado esperado
+-- | -- | -- | -- | --
+1 | admin | 2026-01-01 / 2026-12-31 | 1 | Informe generado correctamente
+2 | administrativo.demo | 2026-01-01 / 2026-12-31 | 1,2,3 | Informe generado correctamente
+3 | admin | 2026-01-01 / 2027-01-01 | 20 médicos | Informe generado correctamente
+4 | administrativo.demo | 2026-01-01 / 2026-01-01 | 1 | Informe generado correctamente
+
+##### Casos con un valor no válido
+
+Nº | Usuario | Periodo | Médicos | Resultado esperado
+-- | -- | -- | -- | --
+5 | "" | Válido | 1 | Solicitud de credenciales
+6 | admin | Válido | "" | Lista de médicos no válida
+7 | admin | Válido | null | Lista de médicos no válida
+8 | admin | Válido | abc | Lista de médicos no válida
+9 | admin | Válido | 0 | Lista de médicos no válida
+10 | admin | Válido | -1 | Lista de médicos no válida
+11 | admin | Válido | 21 médicos | Lista de médicos no válida
+12 | admin | Fecha final anterior | 1 | Periodo no válido
+13 | admin | Superior a un año | 1 | Periodo no válido
+14 | admin | Fecha inválida | 1 | Periodo no válido
+15 | admin | Válido | 1 | HTTP 401
+16 | admin | Válido | 1 | HTTP 403
+17 | admin | Válido | 1 | HTTP 500
+18 | admin | Válido | 1 | Error de conexión
+
+#### Generar informe de cancelaciones
+##### Casos con valores válidos
+
+Nº | Usuario | Periodo | Resultado esperado
+-- | -- | -- | --
+1 | administrativo.demo | 2026-01-01 / 2026-12-31 | Informe generado correctamente
+2 | admin | 2026-01-01 / 2027-01-01 | Informe generado correctamente
+3 | administrativo.demo | 2026-01-01 / 2026-01-01 | Informe generado correctamente
+
+##### Casos con un valor no válido
+
+Nº | Usuario | Periodo | Resultado esperado
+-- | -- | -- | --
+4 | "" | Periodo válido | Solicitud de credenciales
+5 | administrativo.demo | Fecha final anterior | Periodo no válido
+6 | administrativo.demo | Periodo superior a un año | Periodo no válido
+7 | administrativo.demo | Fecha inválida | Periodo no válido
+8 | administrativo.demo | Periodo válido | HTTP 500
+9 | administrativo.demo | Periodo válido | Error de conexión
+
+#### Generar informe de esperas
+##### Casos con valores válidos
+
+Nº | Credenciales | Lista de espera | Resultado esperado
+-- | -- | -- | --
+1 | Válidas | Con solicitudes | Informe generado correctamente
+2 | Válidas | Vacía | Informe generado correctamente
+
+##### Casos con un valor no válido
+
+Nº | Credenciales | Resultado esperado
+-- | -- | --
+3 | Ausentes | HTTP 401
+4 | Incorrectas | HTTP 401
+5 | Usuario sin permiso | HTTP 403
+6 | Error interno del servicio | HTTP 500
+7 | Servicio externo no disponible | Error de conexión
+
+### Casos de prueba
+#### Cliente – InformesOperativosGUITest
+
+
+#### Cliente – InformesOperativosHttpClientTest
+| Nº | Técnica | Caso de prueba | Resultado esperado |
+|----|----------|----------------|-------------------|
+| 1 | Clase válida | Constructor por defecto | Cliente creado correctamente |
+| 2 | Clase válida | Constructor parametrizado | Cliente creado correctamente |
+| 3 | Clase válida | Solicitud de ocupación | Petición enviada correctamente |
+| 4 | Clase válida | Solicitud de esperas | Petición enviada correctamente |
+| 5 | Clase válida | Solicitud de cancelaciones | Petición enviada correctamente |
+| 6 | Clase válida | Solicitud de informe completo | Petición enviada correctamente |
+| 7 | Valor límite | Credenciales nulas | Gestión correcta |
+| 8 | Valor límite | Credenciales con espacios | Gestión correcta |
+| 9 | Clase válida | Envío de cabecera Authorization | Cabecera generada correctamente |
+| 10 | Clase válida | Solicitud sin autorización | No se envía cabecera |
+| 11 | Valor límite | Respuesta HTTP 200 | Operación correcta |
+| 12 | Valor límite | Respuesta HTTP 299 | Operación correcta |
+| 13 | Valor límite | Respuesta HTTP 300 | Operación incorrecta |
+| 14 | Clase no válida | Respuesta HTTP 403 | Operación incorrecta |
+| 15 | Clase no válida | Respuesta HTTP 400 | Operación incorrecta |
+| 16 | Valor límite | Codificación de parámetros con espacios | Texto codificado correctamente |
+| 17 | Valor límite | Codificación de valor nulo | Cadena vacía generada |
+
+#### Cliente – ValidacionesInformesOperativosTest
+
+
+#### Servidor – InformesOperativosServiceImplTest
+
+| Nº | Técnica | Caso de prueba | Resultado esperado |
+|----|----------|----------------|-------------------|
+| 1 | Clase válida | Generación de informe de ocupación | Informe generado correctamente |
+| 2 | Clase no válida | Periodo nulo | Excepción lanzada |
+| 3 | Clase no válida | Lista de médicos nula | Excepción lanzada |
+| 4 | Clase no válida | Médico negativo | Excepción lanzada |
+| 5 | Clase válida | Generación de informe de esperas | Informe generado correctamente |
+| 6 | Clase válida | Generación de informe de cancelaciones | Informe generado correctamente |
+| 7 | Clase no válida | Periodo nulo en cancelaciones | Excepción lanzada |
+
+#### Servidor – InformesOperativosHttpServerTest
+
+
+
+#### Servidor – FuentesOperativasHttpTest
+| Nº | Técnica | Caso de prueba | Resultado esperado |
+|----|----------|----------------|-------------------|
+| 1 | Clase válida | Recuperación de horarios | Horarios recuperados correctamente |
+| 2 | Clase válida | Recuperación de citas | Citas recuperadas correctamente |
+| 3 | Clase válida | Recuperación de lista de espera | Solicitudes recuperadas correctamente |
+| 4 | Clase no válida | Servidor de agendas no disponible | Excepción lanzada |
+| 5 | Clase no válida | Servidor de citas no disponible | Excepción lanzada |
+| 6 | Clase no válida | Servidor de lista de espera no disponible | Excepción lanzada |
+| 7 | Clase no válida | Respuesta HTTP 401 de servidor remoto | Excepción lanzada |
+| 8 | Clase no válida | Respuesta HTTP 500 de servidor remoto | Excepción lanzada |
+| 9 | Conjetura de errores | Formato de respuesta incorrecto | Excepción lanzada |
+
+#### Servidor – PeriodoInformeTest
+
+
+
+#### Servidor – CitaOperativaTest
+| Nº | Técnica | Caso de prueba | Resultado esperado |
+|----|----------|----------------|-------------------|
+| 1 | Clase válida | Estado CANCELADA | cancelada() devuelve true |
+| 2 | Clase válida | Estado CAMBIO_SOLICITADO | cambioSolicitado() devuelve true |
+| 3 | Clase válida | Estado CONFIRMADA | activa() devuelve true |
+| 4 | Clase válida | Estado CANCELADA | activa() devuelve false |
+| 5 | Conjetura de errores | Estado desconocido | Comportamiento definido por la implementación |
+
+#### Servidor – HorarioAgendaTest
+
+| Nº | Técnica | Caso de prueba | Resultado esperado |
+|----|----------|----------------|-------------------|
+| 1 | Clase válida | Hora incluida en horario | true |
+| 2 | Clase no válida | Fecha distinta | false |
+| 3 | Valor límite | Hora anterior al inicio | false |
+| 4 | Valor límite | Hora igual al final | false |
+
+#### Servidor – InformeOcupacionTest
+
+| Nº | Técnica | Caso de prueba | Resultado esperado |
+|----|----------|----------------|-------------------|
+| 1 | Clase válida | Cálculo de horarios totales | Resultado correcto |
+| 2 | Clase válida | Cálculo de ocupados totales | Resultado correcto |
+| 3 | Clase válida | Porcentaje de ocupación | Resultado correcto |
+| 4 | Valor límite | Sin horarios disponibles | 0% |
+| 5 | Clase válida | Generación de texto del informe | Texto generado correctamente |
+| 6 | Clase válida | Formato de porcentaje | Formato correcto |
+
+#### Servidor – InformeEsperasTest
+| Nº | Técnica | Caso de prueba | Resultado esperado |
+|----|----------|----------------|-------------------|
+| 1 | Clase válida | Total de solicitudes | Valor correcto |
+| 2 | Clase válida | Días de espera | Valor correcto |
+| 3 | Valor límite | Espera negativa | Resultado 0 |
+| 4 | Clase válida | Media de espera | Valor correcto |
+| 5 | Clase válida | Máximo tiempo de espera | Valor correcto |
+| 6 | Clase válida | Agrupación por prioridad | Resultado correcto |
+| 7 | Clase válida | Generación del texto del informe | Texto generado correctamente |
+
+#### Servidor – InformeCancelacionesTest
+
+| Nº | Técnica | Caso de prueba | Resultado esperado |
+|----|----------|----------------|-------------------|
+| 1 | Clase válida | Total de citas | Valor correcto |
+| 2 | Clase válida | Total canceladas | Valor correcto |
+| 3 | Clase válida | Total cambios solicitados | Valor correcto |
+| 4 | Clase válida | Porcentaje canceladas | Valor correcto |
+| 5 | Valor límite | Sin citas | Porcentaje 0 |
+| 6 | Clase válida | Generación del texto del informe | Texto generado correctamente |
+
+#### Servidor – OcupacionMedicoTest
+| Nº | Técnica | Caso de prueba | Resultado esperado |
+|----|----------|----------------|-------------------|
+| 1 | Clase válida | Cálculo de huecos libres | Resultado correcto |
+| 2 | Clase válida | Cálculo del porcentaje de ocupación | Resultado correcto |
+| 3 | Valor límite | Sin horarios disponibles | Porcentaje 0 |
+
+#### Servidor – SolicitudPendienteTest
+| Nº | Técnica | Caso de prueba | Resultado esperado |
+|----|----------|----------------|-------------------|
+| 1 | Clase válida | Creación de solicitud pendiente | Datos almacenados correctamente |
+
+### Resultados de las pruebas (JUnit)
+#### Cliente
+<img width="1443" height="197" alt="image" src="https://github.com/user-attachments/assets/5e33fa31-afa8-4705-aaf6-42db72167762" />
+
+#### Servidor
+<img width="1435" height="530" alt="image" src="https://github.com/user-attachments/assets/859a71bd-8212-4983-aed6-c73ffa901ffa" />
 
 ---
 
