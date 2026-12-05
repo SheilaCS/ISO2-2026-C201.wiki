@@ -8,11 +8,11 @@ RF20: configurar integraciones con SSO, HCE, admisión y RIS/PACS. Actor: admini
 
 Hemos implementado la configuración de los cuatro sistemas, su consulta y modificación, la activación y desactivación de las configuraciones y una comprobación de disponibilidad HTTP.
 
-Implementación: el servidor utiliza `IntegracionesService` para gestionar las configuraciones y `IntegracionesHttpServer` para atender las peticiones HTTP. El cliente es una ventana Swing (`IntegracionesGUI`) que se comunica mediante `IntegracionesHttpClient`.
+El servidor expone `IIntegracionesService`, implementada por `IntegracionesServiceImpl`, y atiende las peticiones mediante `IntegracionesHttpServer`. El cliente es una ventana Swing (`IntegracionesGUI`) que utiliza `IntegracionesHttpClient`.
 
 Dependencias: reutilizamos la autenticación del CDU1, la gestión de roles y permisos del CDU10 y el servicio de auditoría del CDU11.
 
-**Alcance:** esta implementación permite configurar endpoints y comprobar su respuesta HTTP. No sustituye la autenticación local por SSO ni implementa intercambios HCE, admisión, DICOM, HL7 o FHIR. Por tanto, RF20 todavía no está completado en todo su alcance.
+**Alcance implementado:** configuración de endpoints y comprobación de su respuesta HTTP. No se implementa el intercambio funcional con los sistemas corporativos ni se sustituye la autenticación local por SSO. El trabajo teórico también contempla esta sustitución en CDU22, por lo que queda pendiente conciliar ese punto con el alcance acordado antes de declarar RF20 completamente cerrado.
 
 ## ℹ️ Índice
 
@@ -27,7 +27,7 @@ Dependencias: reutilizamos la autenticación del CDU1, la gestión de roles y pe
 
 👤 **Realizado por:** Mateo.
 
-La configuración permite seleccionar uno de los sistemas externos, indicar su dirección y establecer si está activo o inactivo.
+La configuración permite seleccionar un sistema externo, indicar su dirección y establecer si está activo o inactivo.
 
 Las operaciones disponibles son:
 
@@ -86,13 +86,14 @@ Las operaciones disponibles son:
 
 👤 **Realizado por:** Mateo.
 
-Hemos separado la lógica de configuración, la comprobación de disponibilidad, la comunicación HTTP y la presentación.
+Hemos separado el contrato del servicio, la lógica de configuración, la comprobación de disponibilidad, la comunicación HTTP y la presentación.
 
 ### Aplicación Servidor
 
-- **Rama:** `feature/cdu22-integraciones`.
+- **Rama de desarrollo:** `feature/cdu22-integraciones`.
 - **Paquete:** `com.sescam.radiodiagnostico.integraciones`.
-- **Servicio:** `IntegracionesService`.
+- **Interfaz:** `IIntegracionesService`.
+- **Implementación:** `IntegracionesServiceImpl`.
 - **Servidor HTTP:** `IntegracionesHttpServer`.
 - **Comprobador:** `ComprobadorConexionHttp`.
 - **Clases de datos:** `ConfiguracionIntegracion` y `SistemaExterno`.
@@ -104,6 +105,8 @@ La configuración se valida antes de modificar los datos. Si la nueva dirección
 
 Los métodos del servicio están sincronizados y el listado devuelve una copia inmutable.
 
+Tras la revisión de la PR #109, hemos añadido `IIntegracionesService` y renombrado la implementación a `IntegracionesServiceImpl`. El servidor depende de la interfaz, siguiendo la estructura del resto de módulos. Este cambio no modifica las reglas de negocio.
+
 #### Clases auxiliares
 
 | Clase | Descripción |
@@ -111,7 +114,7 @@ Los métodos del servicio están sincronizados y el listado devuelve una copia i
 | `SistemaExterno` | Identifica SSO, HCE, ADMISION y RIS_PACS. |
 | `ConfiguracionIntegracion` | Representa una configuración inmutable y valida sus datos. |
 | `ComprobadorConexionHttp` | Realiza una petición HEAD al endpoint configurado. |
-| `ComprobadorConexionHttp.Resultado` | Recoge disponibilidad, código HTTP y mensaje de la comprobación. |
+| `ComprobadorConexionHttp.Resultado` | Recoge disponibilidad, código HTTP y mensaje. |
 
 #### Reglas de negocio
 
@@ -134,13 +137,15 @@ Las operaciones exigen el rol `ADMINISTRADOR` y el permiso `CONFIGURAR_PARAMETRO
 
 Las credenciales incorrectas devuelven 401 y la falta de rol o permisos devuelve 403.
 
+Conceder el permiso de configuración a otro rol no le permite administrar integraciones, porque se comprueba también el rol.
+
 El servidor escucha en `127.0.0.1`. Para un despliegue remoto sería necesario proteger el transporte mediante HTTPS.
 
 #### Auditoría
 
 Registramos las operaciones de guardar configuración, cambiar estado y comprobar disponibilidad.
 
-Los registros incluyen el usuario, la acción y los datos necesarios para identificar el sistema y el resultado. No registramos contraseñas, cabeceras de autorización ni direcciones.
+Los registros incluyen el usuario, la acción, el sistema y el estado o resultado de la comprobación. No registramos contraseñas, cabeceras de autorización ni direcciones.
 
 La auditoría se mantiene en la instancia del servidor de integraciones y se consulta mediante su propia ruta HTTP.
 
@@ -152,7 +157,7 @@ La auditoría se mantiene en la instancia del servidor de integraciones y se con
 | Consultar un sistema | GET `/integraciones?sistema=...` | 200 con la configuración |
 | Guardar configuración | POST `/integraciones` | 200 con la configuración guardada |
 | Cambiar estado | POST `/integraciones/estado` | 200 con el estado actualizado |
-| Comprobar disponibilidad | POST `/integraciones/comprobar` | 200 con el resultado de la comprobación |
+| Comprobar disponibilidad | POST `/integraciones/comprobar` | 200 con el resultado |
 | Consultar auditoría | GET `/integraciones/auditoria` | 200 con los registros |
 
 | Código de error | Situación |
@@ -162,7 +167,7 @@ La auditoría se mantiene en la instancia del servidor de integraciones y se con
 | 403 | Rol o permisos insuficientes |
 | 404 | Ruta inexistente o sistema sin configuración |
 | 405 | Método no permitido |
-| 409 | Operación incompatible con el estado de la configuración |
+| 409 | Operación incompatible con el estado |
 | 413 | Cuerpo superior a 16 384 bytes |
 | 415 | Formato distinto del formulario requerido |
 | 500 | Error interno no previsto |
@@ -177,7 +182,7 @@ No se siguen redirecciones. Se establece un tiempo máximo de conexión y petici
 |---|---|
 | 200–299 | El endpoint responde correctamente a HEAD |
 | 401 o 403 | El endpoint responde, pero exige autorización |
-| 405 | El endpoint no admite HEAD; la comprobación no confirma su disponibilidad |
+| 405 | No admite HEAD; esta comprobación no confirma su disponibilidad |
 | Otros códigos | Comprobación no satisfactoria |
 | Fallo de comunicación | Resultado controlado con código 0 |
 
@@ -187,7 +192,6 @@ Una respuesta correcta a HEAD no demuestra integración funcional ni compatibili
 
 ### Aplicación Cliente
 
-- **Rama:** `feature/cdu22-integraciones`.
 - **Paquete:** `com.sescam.radiodiagnostico.cliente.integraciones`.
 - **Pantalla:** `IntegracionesGUI`.
 - **Cliente HTTP:** `IntegracionesHttpClient`.
@@ -198,17 +202,18 @@ Seleccionar una fila rellena el formulario. El botón Limpiar reinicia los campo
 
 Las peticiones se ejecutan mediante `SwingWorker`. Durante la operación se desactivan los controles y se recuperan al finalizar.
 
-La pantalla limpia el array utilizado y el campo de contraseña. El cliente elimina la referencia a la autorización al finalizar la operación.
+La pantalla limpia el array utilizado y vacía el campo de contraseña. El cliente elimina la referencia a la autorización al finalizar la operación.
 
 El tiempo de espera del cliente es de cinco segundos para las operaciones normales y diez para la comprobación externa, dejando margen para recibir la respuesta del servidor.
 
-### Integración
+### Integración y revisión
 
-La implementación está subida para revisión mediante una PR hacia `develop`.
+- **PR de la implementación inicial:** [#109](https://github.com/SheilaCS/ISO2-2026-C201/pull/109).
+- **PR de corrección de la interfaz:** [Insertar enlace de la nueva PR].
 
-- **Rama:** `feature/cdu22-integraciones`.
-- **PR:** [Insertar enlace de la PR]
-- **Revisión e integración:** pendientes.
+La revisión de la implementación inicial ha dado lugar a la separación entre `IIntegracionesService` e `IntegracionesServiceImpl`. Los tests se han adaptado y la verificación completa vuelve a terminar correctamente.
+
+La aprobación y la integración de cada cambio se acreditan mediante el historial de sus PR.
 
 Para ejecutar la aplicación se inicia primero el método `main` de `IntegracionesHttpServer` y después el de `IntegracionesGUI`.
 
@@ -217,10 +222,10 @@ El usuario de demostración autorizado es `admin.demo`, con contraseña `demo`.
 **Limitaciones conocidas:**
 
 - Las configuraciones y la auditoría se almacenan en memoria y se pierden al reiniciar.
-- Los datos no se comparten automáticamente con los demás procesos del proyecto.
+- Los datos no se comparten automáticamente con los demás procesos.
 - Activar una configuración no activa una integración funcional en otros módulos.
 - La autenticación sigue utilizando el servicio local del CDU1.
-- No se han implementado conectores funcionales para SSO, HCE, admisión ni RIS/PACS.
+- No se han implementado operaciones corporativas SSO, HCE, admisión, DICOM, HL7 o FHIR.
 
 ---
 
@@ -228,13 +233,13 @@ El usuario de demostración autorizado es `admin.demo`, con contraseña `demo`.
 
 👤 **Código de pruebas:** Mateo.
 
-Hemos utilizado JUnit y ejecutado la construcción completa desde la raíz del proyecto mediante:
+Hemos utilizado JUnit y ejecutado la construcción completa desde la raíz mediante:
 
 ```bash
 mvn clean verify
 ```
 
-La ejecución ha terminado con `BUILD SUCCESS`.
+La ejecución ha terminado con `BUILD SUCCESS`, también después de introducir la interfaz y renombrar la implementación.
 
 | Clase de pruebas | Pruebas | Fallos | Errores | Omitidas |
 |---|---:|---:|---:|---:|
@@ -253,18 +258,18 @@ Cada dato no válido se prueba manteniendo válidos los demás.
 
 | Parámetro o estado | Clases de equivalencia | Valores seleccionados |
 |---|---|---|
-| Sistema | Los cuatro sistemas admitidos; sistema nulo o no reconocido | `SSO`, `HCE`, `ADMISION`, `RIS_PACS`, `null`, `OTRO` |
+| Sistema | Sistemas admitidos; nulo o no reconocido | `SSO`, `HCE`, `ADMISION`, `RIS_PACS`, `null`, `OTRO` |
 | Dirección obligatoria | Presente; nula; vacía; en blanco | Dirección válida, `null`, `""`, `"   "` |
 | Esquema | HTTP o HTTPS; otro esquema; sin esquema | `http`, `https`, `ftp`, `no-es-una-url` |
 | Servidor de la dirección | Válido; ausente o mal formado | `localhost`, `http:///servicio`, `http://local host/servicio` |
-| Puerto explícito | [1, 65535]; 0; superior a 65535 | 1 y 65535 — límites válidos; 0 y 65536 — adyacentes no válidos |
-| Componentes de la dirección | Sin componentes prohibidos; con credenciales, consulta o fragmento | URL normal, `usuario:clave@`, `?token=secreto`, `#fragmento` |
+| Puerto explícito | [1, 65535]; 0; superior a 65535 | 1 y 65535: límites válidos; 0 y 65536: adyacentes no válidos |
+| Componentes de la dirección | Permitidos; credenciales, consulta o fragmento | URL normal, `usuario:clave@`, `?token=secreto`, `#fragmento` |
 | Estado | Activo; inactivo | `true`, `false` |
-| Configuración existente | Sin configurar; configurada | Consulta o cambio de estado antes y después de guardar |
+| Configuración existente | Sin configurar; configurada | Consulta y cambio de estado antes y después de guardar |
 | Credenciales | Correctas; incorrectas; ausentes o mal formadas | `admin.demo/demo`, clave `mal`, usuario desconocido, sin cabecera, Basic incorrecto |
-| Autorización | Administrador con permisos; otro rol; permiso retirado | Cuatro usuarios de demostración y retirada de permisos |
+| Autorización | Administrador con permisos; otro rol; permiso retirado | Usuarios de demostración y retirada de permisos |
 | Respuesta externa | Satisfactoria; redirección; autorización; método no admitido; error | 200, 204, 299, 300, 302, 401, 403, 404, 405, 500, 503 |
-| Comunicación externa | Endpoint disponible; detenido | Servidor local iniciado o detenido |
+| Comunicación externa | Disponible; detenida | Servidor local iniciado o detenido |
 
 Por conjetura de errores también se comprueban parámetros repetidos, formularios mal formados, respuestas incoherentes, caracteres UTF-8 y fallos de comunicación.
 
@@ -303,7 +308,7 @@ Estos casos verifican el almacenamiento de configuraciones; no establecen conexi
 |---|---|---|---|
 | Configuraciones válidas | Pairwise | Ocho combinaciones de sistema, esquema y estado | Configuración guardada y recuperada |
 | Datos obligatorios | Clases no válidas | Sistema nulo y dirección ausente | Rechazo sin guardar |
-| Dirección | Clases no válidas y conjetura de errores | Esquema, servidor o componentes incorrectos | Rechazo sin guardar |
+| Dirección | Clases no válidas y conjetura | Esquema, servidor o componentes incorrectos | Rechazo sin guardar |
 | Puerto | Valores límite | 1, 65535, 0 y 65536 | Aceptación o rechazo según el rango |
 | Actualización | Estado del sistema | Sustitución válida o incorrecta | Sustituye o conserva la configuración anterior |
 | Estado | Clases válidas y no válidas | Activar, desactivar y cambiar sin configuración | Cambio correcto o rechazo |
@@ -358,7 +363,7 @@ Los endpoints externos se simulan mediante servidores HTTP locales de prueba.
 | Tabla | Respuesta incorrecta, selección y limpieza | Sin filas parciales y formulario actualizado |
 | Contraseña | Finalización de la operación | Campo vacío y credenciales limpiadas |
 
-Las pruebas de pantalla utilizan un cliente falso y se ejecutan en el hilo de eventos de Swing.
+Las pruebas de pantalla utilizan un cliente falso. La interacción con los componentes se realiza en el hilo de eventos de Swing.
 
 ### Resultados JUnit
 
@@ -372,6 +377,8 @@ Las pruebas de pantalla utilizan un cliente falso y se ejecutan en el hilo de ev
 
 ### Cobertura con JaCoCo
 
+Las siguientes cifras corresponden a las capturas obtenidas antes de separar la interfaz y renombrar la implementación.
+
 #### Aplicación Servidor
 
 | Métrica | Resultado |
@@ -380,7 +387,7 @@ Las pruebas de pantalla utilizan un cliente falso y se ejecutan en el hilo de ev
 | Cobertura de líneas | 90 % |
 | Cobertura de ramas | 90 % |
 
-[Insertar captura JaCoCo del paquete integraciones del servidor]
+[Insertar o conservar la captura JaCoCo del servidor correspondiente a estas cifras]
 
 #### Aplicación Cliente
 
@@ -390,9 +397,11 @@ Las pruebas de pantalla utilizan un cliente falso y se ejecutan en el hilo de ev
 | Cobertura de líneas | 88,2 % |
 | Cobertura de ramas | 78 % |
 
-[Insertar captura JaCoCo del paquete integraciones del cliente]
+[Insertar o conservar la captura JaCoCo del cliente correspondiente a estas cifras]
 
-La cobertura complementa las comprobaciones de las reglas de negocio, las clases de equivalencia, los valores límite y las combinaciones pairwise.
+La verificación completa posterior al cambio de interfaz ha terminado correctamente. Las cifras de cobertura se actualizarán junto con sus capturas cuando se incorpore el informe de esa ejecución.
+
+La cobertura complementa las comprobaciones de las reglas, las clases de equivalencia, los valores límite y las combinaciones pairwise.
 
 ### Pruebas de acceso no autorizado
 
@@ -416,17 +425,21 @@ Los intentos de modificación rechazados no guardan configuraciones.
 
 La construcción completa se ha comprobado mediante `mvn clean verify`, con resultado `BUILD SUCCESS`.
 
+La verificación se ha repetido después de adaptar el servidor y los tests a `IIntegracionesService` e `IntegracionesServiceImpl`.
+
 [Insertar captura de BUILD SUCCESS]
 
 ### Revisión independiente
 
-Pendiente de revisión de la PR por otro integrante y de los checks de GitHub Actions.
+La implementación inicial se ha revisado en la PR #109. A partir de esa revisión hemos separado el contrato del servicio y su implementación.
+
+El estado de revisión, los checks y la integración de la corrección se consultan en su correspondiente PR.
 
 ### Uso de IA
 
 Hemos utilizado IA como apoyo para generar las clases, los tests y la documentación.
 
-Mateo ha incorporado el código, ejecutado las pruebas de servidor y cliente y comprobado la construcción completa y los informes JaCoCo.
+Mateo ha incorporado el código y las correcciones, ejecutado las pruebas de servidor y cliente y comprobado la construcción completa y los informes JaCoCo.
 
 ---
 
@@ -436,12 +449,13 @@ Mateo ha incorporado el código, ejecutado las pruebas de servidor y cliente y c
 |---|---|---|---|
 | Requisitos | Mateo | Documentado para el alcance implementado | Configuración y disponibilidad HTTP |
 | Análisis | Mateo | Pendiente | Diagramas del servidor y del cliente |
-| Diseño | Mateo | Pendiente | Clases y secuencias de diseño |
-| Implementación de configuración | Mateo | Hecho; en revisión | Servidor HTTP y cliente Swing |
+| Diseño | Mateo | Pendiente | Clases y secuencias |
+| Implementación de configuración | Mateo | Hecho | Servidor HTTP y cliente Swing |
+| Separación de interfaz e implementación | Mateo | Hecho y verificado en local | Corrección derivada de la revisión |
 | Pruebas | Mateo | Hecho | 134 ejecuciones: 80 servidor y 54 cliente |
-| Acceso no autorizado | Mateo | Hecho | Pruebas de credenciales, roles y permisos |
-| Revisión e integración | Otro integrante | Pendiente | PR y checks |
-| Integración funcional externa de RF20 | Según reparto del equipo | Pendiente | SSO, HCE, admisión y RIS/PACS |
+| Acceso no autorizado | Mateo | Hecho | Credenciales, roles y permisos |
+| Integración de la corrección | Según PR | Por confirmar | Consultar historial y checks |
+| Alcance completo de RF20 | Equipo | Pendiente de concretar | Conciliar la configuración implementada con la previsión de SSO del trabajo teórico |
 
 ⏱️ **Horas previstas — planificación base:** 29 h.  
 💰 **Coste previsto:** 725 € (29 h × 25 €/h).  
