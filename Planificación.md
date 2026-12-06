@@ -23,7 +23,7 @@ Las iteraciones 1 a 22 comienzan el 9 de noviembre de 2026.
 
 ## 🚀3.2. Alcance de la primera versión (MVP)
 
-Aunque se han planificado **22 casos de uso**, no todos estarán terminados antes de la entrega del 15 de diciembre. Por ello, se establece una primera versión denominada Producto Mínimo Viable (MVP), que permite completar el flujo clínico principal: iniciar sesión, solicitar una prueba, asignar una cita, realizarla y consultar los resultados.
+Se han planificado **22 casos de uso**. Para asegurar un producto utilizable, se estableció primero una versión denominada Producto Mínimo Viable (MVP), que permite completar el flujo clínico principal: iniciar sesión, solicitar una prueba, asignar una cita, realizarla y consultar los resultados.
 
 El plan inicial dividía el proyecto en **tres versiones**. Tras revisar el calendario, se ha reducido a **dos** (1.0.0 y 1.1.0), porque la entrega es el 15 de diciembre y no hay margen para una tercera liberación:
 
@@ -31,9 +31,9 @@ El plan inicial dividía el proyecto en **tres versiones**. Tras revisar el cale
 - **⚙️ Versión 1.1.0 – prevista el 14 de diciembre:** incluye todos los casos de uso pendientes: seguimientos periódicos (RF07 y RF22), estadísticas e informes (RF11, RF16 y RF21) y configuración de integraciones (RF20). Es la última versión del proyecto.
 - **📊 Versión 1.2.0 – prevista inicialmente el 24 de diciembre:** **no se liberará**. Su contenido se adelanta a la 1.1.0 para entregar el 15 de diciembre.
 
-Aunque la **seguridad es una prioridad**, la gestión de roles y permisos y la auditoría no se incluyen en el MVP. Como solución temporal, se utilizan cuatro roles predefinidos (paciente, médico, administrativo y administrador), incorporando estas funcionalidades al inicio de la segunda versión.
+Aunque la **seguridad es una prioridad**, la gestión de roles y permisos y la auditoría no estaban previstas en el MVP inicial. Como solución temporal se utilizaron cuatro roles predefinidos (paciente, médico, administrativo y administrador); finalmente ambas funcionalidades se adelantaron y se integraron en la v1.0.0.
 
-Si el equipo dispone de más tiempo del previsto, RF18 y RF19 serán los primeros casos de uso en añadirse al MVP.
+Los casos de uso terminados antes de la liberación (CDU10 a CDU15 y CDU18) se añadieron al MVP, empezando por roles y permisos (RF18) y auditoría (RF19).
 
 ## ⏱️3.3. Esfuerzo por caso de uso
 
@@ -104,9 +104,9 @@ El avance y los posibles cambios se revisarán en las reuniones del equipo y se 
 
 ### 🏷️3.4.3. Calendario de versiones
 
-La versión 1.0.0 (MVP, CDU1 a CDU9) termina el 26 de noviembre, con la iteración 8. La versión 1.1.0 (CDU10 a CDU15) termina el 9 de diciembre, con la iteración 14, y la versión 1.2.0 (CDU16 a CDU22) el 24 de diciembre, con la iteración 22.
+La versión 1.0.0 (MVP) se liberó el 30 de noviembre (prevista el 26) y la versión 1.1.0, que incluye todos los casos de uso pendientes (CDU16, CDU17 y CDU19 a CDU22), está prevista para el 14 de diciembre. La v1.2.0 del plan inicial (24 de diciembre) no se liberará.
 
-La iteración final cierra el proyecto el 31 de diciembre.
+La iteración final (integración, pruebas de integración, despliegue y manual de usuario) estaba prevista del 28 al 31 de diciembre en el plan inicial, es decir, después de la entrega del 15 de diciembre.
 
 ### 📋 3.4.4. Seguimiento y planificación de las iteraciones
 
@@ -138,11 +138,11 @@ Para facilitar el seguimiento y control del proyecto, la siguiente tabla recoge 
 | It16 | Construcción | CDU16 · Prescribir seguimientos | 07/12 | 11/12 | 01/12 ⁷ | servidor y cliente 1.15.0 | v1.1.0 (prevista) ⁶ |
 | It17 | Construcción | CDU17 · Consultar seguimiento (paciente) | 10/12 | 11/12 | | servidor y cliente 1.16.0 | v1.1.0 (prevista) ⁶ |
 | It18 | Construcción | CDU18 · Incidencias y encuestas | 09/12 | 11/12 | 26/11 ⁷| servidor y cliente 1.17.0 ⁵ | v1.0.0 (MVP) ⁴ |
-| It19 | Construcción | CDU19 · Estadísticas del médico | 14/12 | 17/12 | 04/12 | servidor y cliente 1.18.0 | v1.2.0 (prevista) |
-| It20 | Construcción | CDU20 · Informes operativos | 14/12 | 17/12 | | servidor y cliente 1.19.0 | v1.2.0 (prevista) |
-| It21 | Construcción | CDU21 · Estadísticas globales | 14/12 | 17/12 | | servidor y cliente 1.20.0 | v1.2.0 (prevista) |
-| It22 | Construcción | CDU22 · Configurar integraciones | 18/12 | 24/12 | | servidor y cliente 1.21.0 | v1.2.0 (prevista) |
-| Final | Transición | Integración, pruebas de integración, despliegue y manual de usuario | 28/12 | 31/12 | | servidor y cliente 1.21.x | v1.2.1 (solo si hay correcciones) |
+| It19 | Construcción | CDU19 · Estadísticas del médico | 14/12 | 17/12 | 04/12 | servidor y cliente 1.18.0 | v1.1.0 (prevista) |
+| It20 | Construcción | CDU20 · Informes operativos | 14/12 | 17/12 | | servidor y cliente 1.19.0 | v1.1.0 (prevista) |
+| It21 | Construcción | CDU21 · Estadísticas globales | 14/12 | 17/12 | | servidor y cliente 1.20.0 | v1.1.0 (prevista) |
+| It22 | Construcción | CDU22 · Configurar integraciones | 18/12 | 24/12 | | servidor y cliente 1.21.0 | v1.1.0 (prevista) |
+| Final | Transición | Integración, pruebas de integración, despliegue y manual de usuario | 28/12 | 31/12 | | servidor y cliente 1.21.0 | -⁸ |
 
 ¹ La línea base v0.1.0 estaba prevista como hito interno de la iteración 0 (Tabla 32). No se etiquetó, porque esa etapa no produce software liberable; la decisión se recoge en la página [Liberaciones](Liberaciones).
 
@@ -160,9 +160,11 @@ La corrección y sus motivos se recogen en `DECISIONS.md` y en el acta correspon
 
 ⁵ La v1.0.0 se publicó con los módulos en **1.14.0**, que según la Tabla 32 es la versión del último caso de uso de la v1.1.0 (CDU14). El CDU18, adelantado, se publicó dentro de esa versión, aunque su número previsto en el plan es el 1.17.0.
 
-⁶ El contenido de la v1.1.0 se revisará en la próxima reunión, ya que los casos de uso previstos para ella (CDU10 a CDU15) se publicaron en la v1.0.0. Tras la liberación, `develop` trabaja en `1.1.0-SNAPSHOT` (POM padre) y `1.15.0-SNAPSHOT` (módulos), que corresponde al CDU16.
+⁶ El contenido de la v1.1.0 se ha redefinido: los casos de uso previstos inicialmente para ella (CDU10 a CDU15) se publicaron en la v1.0.0, y la v1.1.0 incluye ahora todos los pendientes (CDU16, CDU17 y CDU19 a CDU22). Tras la liberación de la v1.0.0, `develop` trabaja en `1.1.0-SNAPSHOT` (POM padre) y `1.15.0-SNAPSHOT` (módulos), que corresponde al CDU16.
 
 ⁷ Tras la liberación se completaron las pruebas de estas iteraciones con casos pairwise y de clases de equivalencia, en ramas de hotfix que solo añaden pruebas y no modifican el código ni la v1.0.0: `hotfix/tests-pairwise` (It3, It6, It9, It15 e It18; PR #99), `hotfix/tests-pairwise-cdu10` (It10; PR #101) y `hotfix/tests-pairwise-cdu16` (It16; PR #102). No cambian el "Fin real". El detalle está en `DECISIONS.md`.
+
+⁸ Revisión del 06/12/2026: la v1.2.0 no se liberará. Los casos de uso CDU19 a CDU22 pasan a la v1.1.0, prevista el 14/12/2026, un día antes de la entrega. Las fechas de "Fin previsto" son las del plan inicial y se conservan; la revisión se recoge en las actas y en `DECISIONS.md`.
 
 #### 📅 Seguimiento de las releases
 
@@ -172,11 +174,12 @@ Debido a la incorporación de las actividades adicionales del Plan de Gestión d
 |---|---|---|---|---|---|
 | v0.1.0 | Ninguno (estructura Maven e interfaces) | 1.0.0-SNAPSHOT | 06/11/2026 | — | No etiquetada ¹ |
 | v1.0.0 (MVP) | CDU1 – CDU15 y CDU18 | 1.14.0 | 26/11/2026 | 30/11/2026 | 30/11/2026 ([PR #92](https://github.com/SheilaCS/ISO2-2026-C201/pull/92), etiqueta `v1.0.0`) |
-| v1.1.0 | Pendiente de revisión ⁶ | Desde 1.15.0 | 09/12/2026 | 14/12/2026 | |
-| v1.2.0 | Resto de casos de uso hasta el CDU22 | Hasta 1.21.0 | 24/12/2026 | 05/01/2027 | |
-| v1.2.1 | Correcciones de la iteración final, si las hay | 1.21.x | 31/12/2026 | — | |
+| v1.1.0 | CDU16, CDU17 y CDU19 a CDU22 ⁶ | Desde 1.15.0 hasta 1.21.0 | 09/12/2026 | 14/12/2026 | |
+| v1.2.0 | Sin casos de uso propios: integrada en la v1.1.0 | — | 24/12/2026 | No se liberará | — |
 
 La v1.0.0 se publicó con 4 días de retraso respecto a la fecha prevista inicial (26/11), debido a las actividades del Plan de Gestión de la Calidad. Coincide con la fecha prevista revisada. El motivo queda registrado en el acta del 30/11/2026 y en la página [Liberaciones](Liberaciones).
+
+La v1.2.0 se suprime porque la entrega del proyecto es el 15/12/2026 y no hay margen para una tercera liberación. Todos los casos de uso pendientes se agrupan en la v1.1.0, que pasa a ser la última versión. La decisión se recoge en la página [Liberaciones](Liberaciones).
 
 Las fechas de la planificación inicial se conservarán durante todo el desarrollo del proyecto. Las desviaciones, los retrasos y las modificaciones de la planificación se analizarán en las reuniones semanales del equipo y quedarán registrados en las actas correspondientes.
 
