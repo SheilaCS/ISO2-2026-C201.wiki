@@ -57,7 +57,7 @@ Hallazgos detectados en la versión 1.0.0 (MVP). Los dos se aceptan como limitac
 | Nº | Hallazgo | Detectado | Riesgo | Resolución | Estado |
 |---|---|---|---|---|---|
 | H-01 | En Mis citas (CDU9) el servidor recibía el ID del paciente en la petición, sin sesión | 23/11 | Confidencialidad (RNF-SEG-02 y 04) | Limitación del MVP registrada en `DECISIONS.md` (sección «Seguridad»). No hay datos clínicos expuestos. Se corregirá con la gestión de roles y permisos (RF18) | Aceptado |
-| H-02 | Citas, agendas, solicitudes y parámetros no comprobaban sesión ni rol | 23/11 | Control de acceso (RNF-SEG-01 y 02) | Limitación del MVP registrada en `DECISIONS.md` (sección «Seguridad»). El control de rol se aplica solo a los casos clínicos | Aceptado |
+| H-02 | Citas, agendas, solicitudes y parámetros no comprobaban sesión ni rol | 23/11 | Control de acceso (RNF-SEG-01 y 02) | Limitación del MVP registrada en `DECISIONS.md`. Actualización: solicitudes y parámetros ya comprueban sesión y rol. Quedan pendientes citas y agendas | Parcialmente corregido |
 
 ### 🔗 Requisitos de comunicación e interoperabilidad
 
