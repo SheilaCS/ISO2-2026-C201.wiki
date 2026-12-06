@@ -65,7 +65,7 @@ Forma parte de la fase de **Construcción** y está asignado al trío formado po
 
 ### Aplicación Servidor
 
-<img width="1428" height="566" alt="Clase de diseño del servidor" src="https://github.com/user-attachments/assets/efba891b-670b-4a25-92ff-6e49b40e6ba2" />
+<img width="1420" height="721" alt="Clase de diseño del servidor" src="https://github.com/user-attachments/assets/4261664f-f6aa-4777-ba0e-435ae5874be5" />
 
 ### Aplicación Cliente
 
