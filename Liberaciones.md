@@ -110,5 +110,4 @@ Las discrepancias de la preparación de la versión (cliente del CDU4, CDU7 y CD
 ---
 
 ## Próximas liberaciones
-
-Tras la v1.0.0, `develop` continúa con la siguiente versión de desarrollo. Los casos de uso pendientes (CDU16, CDU17, CDU19, CDU20, CDU21 y CDU22) se liberarán en las versiones 1.1.0 y 1.2.0, según la planificación.
+Tras la v1.0.0, `develop` continúa con la siguiente versión de desarrollo. Los casos de uso pendientes (CDU16, CDU17, CDU19, CDU20, CDU21 y CDU22) se liberarán en las versiones 1.1.0 (14/12/2026) y 1.2.0 (05/01/2027), según el calendario revisado de [Planificación](Planificación). Las fechas iniciales (09/12/2026 y 24/12/2026) se mantienen como referencia del plan original.
