@@ -178,8 +178,8 @@ Tras la revisión de calidad se corrigieron dos puntos pendientes, ya con la v1.
 
 | Problema detectado | Corrección | PR |
 |---|---|---|
-| Citas (CDU3), agendas (CDU6) y Mis citas (CDU9) no comprobaban la sesión (hallazgos H-01 y H-02). | Autenticación HTTP Basic y control por rol en los tres servidores, cuenta de servicio entre servidores y campos de usuario y contraseña en las tres pantallas. | #119 |
-| La lista de espera (CDU15) arrancaba siempre vacía. | Datos de demostración opcionales con `-Dlistaespera.demo=true`; las solicitudes nuevas se ven junto a ellos. | #120 |
+| Citas (CDU3), agendas (CDU6) y Mis citas (CDU9) no comprobaban la sesión (hallazgos H-01 y H-02). | Autenticación HTTP Basic y control por rol en los tres servidores, cuenta de servicio entre servidores y campos de usuario y contraseña en las tres pantallas. | #120 |
+| La lista de espera (CDU15) arrancaba siempre vacía. | Datos de demostración opcionales con `-Dlistaespera.demo=true`; las solicitudes nuevas se ven junto a ellos. | #119 |
 
 **Justificación:** el control de acceso real reside en el servidor, y la demostración necesita datos de ejemplo sin perder los que se añadan después. El detalle consta en `DECISIONS.md`.
 
