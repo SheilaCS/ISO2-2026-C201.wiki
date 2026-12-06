@@ -25,13 +25,11 @@ Las iteraciones 1 a 22 comienzan el 9 de noviembre de 2026.
 
 Aunque se han planificado **22 casos de uso**, no todos estarán terminados antes de la entrega del 15 de diciembre. Por ello, se establece una primera versión denominada Producto Mínimo Viable (MVP), que permite completar el flujo clínico principal: iniciar sesión, solicitar una prueba, asignar una cita, realizarla y consultar los resultados.
 
-El proyecto se divide en **tres versiones**:
+El plan inicial dividía el proyecto en **tres versiones**. Tras revisar el calendario, se ha reducido a **dos** (1.0.0 y 1.1.0), porque la entrega es el 15 de diciembre y no hay margen para una tercera liberación:
 
-- **🔄 Versión 1.0.0 (MVP) – 26 de noviembre:** incluye 9 casos de uso: inicio de sesión (RF01), gestión de pacientes (RF12), configuración de parámetros (RF17), gestión de agendas (RF14), solicitud de pruebas (RF06), gestión de citas (RF13), realización de pruebas (RF10), informes e imágenes (RF09) y gestión de citas del paciente (RF02). Sin embargo, teniendo en cuenta los criterios de calidad que hemos seleccionado, hemos recalculado el calendario, planificando nuestra primera versión al 30 de noviembre. 
-
-- **⚙️ Versión 1.1.0 – 9 de diciembre:** incorpora roles y permisos (RF18), auditoría (RF19), historial de pruebas (RF04), notificaciones (RF03), consulta del estado de solicitudes (RF08) y listas de espera (RF15). Lo mismo que sucede con la anterior versión, tenemos esta versión el 14 de diciembre.
-
-- **📊 Versión 1.2.0 – 24 de diciembre:** añade seguimientos periódicos (RF07 y RF22), incidencias y encuestas (RF05), estadísticas e informes (RF11, RF16 y RF21) y configuración de integraciones (RF20). Finalmente, nuestra última versión acabaría el 5 de enero pero, dado la fecha de entrega, intentaremos acabar todo para antes de 15 de diciembre, sin seguir del todo la planificación, para poder finalizar antes de lo previsto. 
+- **🔄 Versión 1.0.0 (MVP) – prevista el 26 de noviembre, liberada el 30 de noviembre:** incluye 16 casos de uso (CDU1 a CDU15 y CDU18). Además de los 9 del MVP inicial, se adelantaron los terminados y aprobados: roles y permisos (RF18), auditoría (RF19), historial de pruebas (RF04), notificaciones (RF03), estado de solicitudes (RF08), listas de espera (RF15) e incidencias y encuestas (RF05).
+- **⚙️ Versión 1.1.0 – prevista el 14 de diciembre:** incluye todos los casos de uso pendientes: seguimientos periódicos (RF07 y RF22), estadísticas e informes (RF11, RF16 y RF21) y configuración de integraciones (RF20). Es la última versión del proyecto.
+- **📊 Versión 1.2.0 – prevista inicialmente el 24 de diciembre:** **no se liberará**. Su contenido se adelanta a la 1.1.0 para entregar el 15 de diciembre.
 
 Aunque la **seguridad es una prioridad**, la gestión de roles y permisos y la auditoría no se incluyen en el MVP. Como solución temporal, se utilizan cuatro roles predefinidos (paciente, médico, administrativo y administrador), incorporando estas funcionalidades al inicio de la segunda versión.
 
@@ -85,6 +83,8 @@ Según el calendario, con la dedicación prevista de **15 horas semanales por pe
 **📌 Situación en la entrega del 15 de diciembre:**
 
 Para esa fecha, las **versiones 1.0.0 y 1.1.0 estarán completas**, junto con los CDU16, CDU17 y CDU18. Los CDU19, CDU20 y CDU21 estarán en desarrollo, mientras que el CDU22 todavía no habrá comenzado.
+
+> **Actualización (06/12/2026).** Este calendario es el del plan inicial. El equipo ha decidido concentrar todos los casos de uso pendientes en la v1.1.0, que se libera el 14/12/2026, como muy tarde, para entregar el 15/12/2026. La v1.2.0 no se liberará.
 
 **⚠️ Riesgos y posibles soluciones:**
 
