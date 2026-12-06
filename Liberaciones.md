@@ -7,10 +7,10 @@ Esta página recoge las versiones liberadas del sistema, su contenido, las decis
 | Versión | Fecha prevista inicial | Fecha prevista revisada | Fecha real | Contenido | Estado |
 |---|---|---|---|---|---|
 | v1.0.0 (MVP) | 26/11/2026 | 30/11/2026 | 30/11/2026 | 16 casos de uso (CDU1 a CDU15 y CDU18) | Liberada |
-| v1.1.0 | 09/12/2026 | 14/12/2026 | — | Casos de uso pendientes (CDU16, CDU17, CDU19, CDU20, CDU21 y CDU22) | Prevista |
+| v1.1.0 | 09/12/2026 | 14/12/2026 | — | CDU16, CDU17 y CDU19 a CDU22 | Prevista |
 | v1.2.0 | 24/12/2026 | — | — | Integrada en la v1.1.0 | No se liberará |
 
-> La *fecha prevista inicial* es la del plan de gestión de la configuración. La *fecha prevista revisada* es la que se sigue desde el calendario del apartado 5 del trabajo teórico 1 (que incorpora las actividades de calidad), ajustada a que la entrega del proyecto es el 15/12/2026. Ver [Planificación](Planificación).
+> La *fecha prevista inicial* es la del plan de gestión de la configuración. La *fecha prevista revisada* es la que se sigue tras incorporar las actividades de calidad y ajustar la entrega al 15/12/2026. Ver [Planificación](Planificación).
 ---
 
 ## Versión 1.0.0 (MVP)
@@ -110,4 +110,6 @@ Las discrepancias de la preparación de la versión (cliente del CDU4, CDU7 y CD
 ---
 
 ## Próximas liberaciones
-Tras la v1.0.0, `develop` continúa con la siguiente versión de desarrollo. Los casos de uso pendientes (CDU16, CDU17, CDU19, CDU20, CDU21 y CDU22) se liberarán en las versiones 1.1.0 (14/12/2026) y 1.2.0 (05/01/2027), según el calendario revisado de [Planificación](Planificación). Las fechas iniciales (09/12/2026 y 24/12/2026) se mantienen como referencia del plan original.
+Tras la v1.0.0, `develop` continúa con la siguiente versión de desarrollo. Los casos de uso pendientes (CDU16, CDU17 y CDU19 a CDU22) se liberarán todos en la **v1.1.0, prevista el 14/12/2026**, un día antes de la entrega del proyecto (15/12/2026). La v1.2.0 prevista inicialmente para el 24/12/2026 no se liberará: su contenido se adelanta a la v1.1.0 porque el proyecto se entrega antes de esa fecha.
+
+**Supresión de la v1.2.0.** El plan inicial preveía tres versiones (1.0.0, 1.1.0 y 1.2.0). Como la entrega del proyecto es el 15/12/2026, no hay margen para una tercera liberación. Todos los casos de uso pendientes se agrupan en la v1.1.0, que pasa a ser la última versión. Se mantiene el versionado semántico: los módulos `servidor` y `cliente` siguen subiendo una versión menor por cada caso de uso integrado. El detalle está en [Planificación](Planificación).
