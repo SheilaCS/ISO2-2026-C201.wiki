@@ -1,6 +1,6 @@
 # 🔁 Iteración 13
 
-📅 **Inicio previsto:** 01/12 · **Fin previsto:** 04/12 · **Fin real:** 02/11 (adelantado) · **Versión:** servidor y cliente 1.12.0 · **Release:** v1.0.0 (MVP)
+📅 **Inicio previsto:** 01/12 · **Fin previsto:** 04/12 · **Fin real:** 30/11 (adelantado) · **Versión:** servidor y cliente 1.12.0 · **Release:** v1.0.0 (MVP)
 
 > La iteración se completó antes de su inicio previsto: el código se integró el 30/11 ([PR #89](https://github.com/SheilaCS/ISO2-2026-C201/pull/89)) y se incluyó en la v1.0.0. Las fechas previstas se mantienen sin cambios, como indica la Planificación.
 
