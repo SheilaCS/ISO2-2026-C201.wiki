@@ -419,4 +419,4 @@ El proyecto completo ha superado [X] pruebas automatizadas, de las cuales 52 cor
 | Pruebas | Juan Manuel | Correctas | 52 pruebas JUnit superadas |
 
 **⏱️ Horas previstas:** 23h. **💰 Coste previsto:** 575 €. **📅 Duración prevista:** 4 días laborables.
-**⏱️ Horas reales:** [X]. **📅 Duración real:** [X]. **🔗 Planificación completa:** [Planificación](https://github.com/SheilaCS/ISO2-2026-C201/wiki/Planificaci%C3%B3n).
+**⏱️ Horas reales:** 24h. **📅 Duración real:** 4 días laborables. **🔗 Planificación completa:** [Planificación](https://github.com/SheilaCS/ISO2-2026-C201/wiki/Planificaci%C3%B3n).
