@@ -515,11 +515,11 @@ Total | 77
 
 | Fase | Responsables | Estado | Observaciones |
 |---|---|---|---|
-| Requisitos | Miriam y Yasmine | Realizado | Análisis textual |
-| Análisis | Miriam y Yasmine | [Pendiente] | Diagramas de análisis |
-| Diseño | Miriam y Yasmine | [Pendiente] | Diagramas de diseño y secuencia |
-| Implementación | Yasmine | Implementada | Cliente y servidor HTTP |
-| Pruebas | Miriam | [Pendiente] | Pruebas JUnit y de acceso no autorizado |
+| Requisitos | Miriam y Yasmine | [X] | Análisis textual |
+| Análisis | Miriam y Yasmine | [x] | Diagramas de análisis |
+| Diseño | Miriam y Yasmine | [x] | Diagramas de diseño y secuencia |
+| Implementación | Yasmine | [X] | Cliente y servidor HTTP |
+| Pruebas | Miriam | [X] | Pruebas JUnit y de acceso no autorizado |
 
-**⏱️ Horas previstas:** 12 h. **💰 Coste previsto:** 300 €. **📅 Inicio:** 10/12. **📅 Fin previsto:** 11/12. **📅 Fin real:** [dd/mm] (adelantada; implementada el 03/12). **🏷️ Versión del módulo:** 1.16.0.
-**⏱️ Horas reales:** [X] h. **🔗 Planificación completa:** [Planificación](https://github.com/SheilaCS/ISO2-2026-C201/wiki/Planificaci%C3%B3n).
+**⏱️ Horas previstas:** 12 h. **💰 Coste previsto:** 300 €. **📅 Inicio:** 10/12. **📅 Fin previsto:** 11/12. **📅 Fin real:** 05/12 (adelantada; código integrado el 04/12, PR #104, y pruebas el 05/12, PR #114). **🏷️ Versión del módulo:** 1.16.0.
+**⏱️ Horas reales:** 10 h. **🔗 Planificación completa:** [Planificación](https://github.com/SheilaCS/ISO2-2026-C201/wiki/Planificaci%C3%B3n).
