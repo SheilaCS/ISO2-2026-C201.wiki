@@ -100,6 +100,8 @@ Reglas de negocio: los IDs deben ser enteros mayores que 0, la fecha y la hora d
 
 Los errores HTTP son 404 (ruta o método no permitido), 400 (datos incorrectos) y 500 (error interno).
 
+**Actualización (PR #120):** el servidor exige ahora autenticación HTTP Basic con el servicio del CDU1. El rol `ADMINISTRATIVO` tiene acceso completo y `MEDICO` solo puede consultar (`GET`). Cualquier otro rol recibe 403, y las credenciales ausentes o incorrectas, 401. Las llamadas de otros servidores a este usan una cuenta de servicio.
+
 ### Aplicación Cliente
 
 - **Rama:** `feature/cdu03-cliente-citas`.
@@ -108,7 +110,7 @@ Los errores HTTP son 404 (ruta o método no permitido), 400 (datos incorrectos) 
 - **Validaciones:** `ValidacionesCitas`.
 - **Cliente HTTP:** `CitasHttpClient`.
 
-La ventana "SESCAM - Gestion de Citas" tiene los campos ID de cita, ID de solicitud, ID de paciente, fecha y hora, los botones **Asignar cita**, **Reprogramar**, **Cancelar** y **Consultar**, y una tabla con las citas gestionadas. El cliente valida los datos antes de enviarlos y pide confirmación para cancelar. `CitasHttpClient` envía GET para consultar y POST para el resto, y devuelve el texto de la respuesta.
+La ventana "SESCAM - Gestion de Citas" tiene los campos ID de cita, ID de solicitud, ID de paciente, fecha y hora, los botones **Asignar cita**, **Reprogramar**, **Cancelar** y **Consultar**, y una tabla con las citas gestionadas. El cliente valida los datos antes de enviarlos y pide confirmación para cancelar. `CitasHttpClient` envía GET para consultar y POST para el resto, y devuelve el texto de la respuesta. Tras la PR #120 la ventana incluye además los campos **Usuario** y **Contraseña**, que se envían con cada operación.
 
 [Código de la pantalla](https://github.com/SheilaCS/ISO2-2026-C201/blob/0d8c4ea/cliente/src/main/java/com/sescam/radiodiagnostico/cliente/citas/GestionCitasGUI.java).
 
@@ -311,7 +313,7 @@ Pruebas superadas, sin fallos, errores ni omisiones.
 
 ### Comprobaciones manuales
 
-El equipo ha descrito comprobaciones con los dos servidores y la ventana: asignar, consultar, reprogramar y cancelar citas con datos válidos e inválidos (horario ocupado, fecha pasada, IDs incorrectos y citas inexistentes).
+El equipo ha descrito comprobaciones con los dos servidores y la ventana: asignar, consultar, reprogramar y cancelar citas con datos válidos e inválidos (horario ocupado, fecha pasada, IDs incorrectos y citas inexistentes). Tras la PR #120 se repitió la comprobación con `administrativo.demo` / `demo`, y se comprobó que sin credenciales o con un rol sin permiso la operación se rechaza.
 
 
 ### Construcción y verificación
