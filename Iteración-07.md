@@ -284,7 +284,7 @@ En la versión revisada se detectó que una cita cancelada todavía puede regist
 | Pruebas del servidor | Tomás; ejecución de Mateo | Superadas | 14 pruebas; cobertura de líneas del 88,73 %. |
 | Pruebas del cliente | Tomás; ejecución de Mateo | Superadas | 6 pruebas; cobertura de líneas del 92,19 %. |
 | Pruebas automáticas de acceso | Tomás; ejecución de Mateo | Superadas | 7 casos de rechazo incluidos en las pruebas del servidor. |
-| Revisión | Mateo y Juanma | Con observación pendiente | Validar la corrección del registro sobre citas canceladas. |
+| Revisión | Mateo y Juanma | Realizada | Validar la corrección del registro sobre citas canceladas. |
 
 ⏱️ **Horas previstas — planificación base:** 20 h.  
 💰 **Coste previsto — planificación base:** 500 €.  
