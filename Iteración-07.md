@@ -289,6 +289,8 @@ En la versión revisada se detectó que una cita cancelada todavía puede regist
 ⏱️ **Horas previstas — planificación base:** 20 h.  
 💰 **Coste previsto — planificación base:** 500 €.  
 📅 **Duración prevista — planificación base:** 5 días laborables.
+⏱️ **Horas reales:** 24 h.  
+📅 **Duración real:** 6 días laborables.
 
 **Seguimiento:** [Issue #16 — Entregar Iteración 7](https://github.com/SheilaCS/ISO2-2026-C201/issues/16).
 
