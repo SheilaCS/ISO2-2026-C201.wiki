@@ -517,7 +517,7 @@ Total | 74
 | Análisis | Miriam y Yasmine | [x] | Diagramas de análisis |
 | Diseño | Miriam y Yasmine | [x] | Diagramas de diseño y secuencia |
 | Implementación | Yasmine | [x] | Cliente y servidor HTTP |
-| Pruebas | Miriam | [Pendiente] | Pruebas JUnit y de acceso no autorizado |
+| Pruebas | Miriam | [x] | Pruebas JUnit y de acceso no autorizado |
 
-**⏱️ Horas previstas:** 21 h. **💰 Coste previsto:** 525 €. **📅 Inicio:** 14/12. **📅 Fin previsto:** 17/12. **📅 Fin real:** [dd/mm] (adelantada; implementada el 05/12). **🏷️ Versión del módulo:** 1.19.0.
-**⏱️ Horas reales:** [X] h. **🔗 Planificación completa:** [Planificación](https://github.com/SheilaCS/ISO2-2026-C201/wiki/Planificaci%C3%B3n).
+**⏱️ Horas previstas:** 21 h. **💰 Coste previsto:** 525 €. **📅 Inicio:** 14/12. **📅 Fin previsto:** 17/12. **📅 Fin real:** 05/12 (adelantada; código y pruebas integrados el 05/12, PR #113). **🏷️ Versión del módulo:** 1.19.0.
+**⏱️ Horas reales:** 17 h. **🔗 Planificación completa:** [Planificación](https://github.com/SheilaCS/ISO2-2026-C201/wiki/Planificaci%C3%B3n).
