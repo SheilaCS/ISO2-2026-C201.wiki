@@ -52,12 +52,12 @@ Con el objetivo de garantizar la trazabilidad entre los requisitos no funcionale
 
 ### 🔎 Registro de hallazgos de seguridad
 
-Hallazgos detectados en la versión 1.0.0 (MVP). Los dos se aceptan como limitaciones del MVP y se abordarán con la gestión de roles y permisos (RF18). Constan en la sección «Seguridad» de `DECISIONS.md` y en el apartado 1.5 del [informe de evaluación de calidad (PDF)](https://github.com/SheilaCS/ISO2-2026-C201/blob/5de832bc98442a68cf267f7b071d745643f7b7a6/Plantilla_Trabajo_Evaluacio%CC%81n_de_Calidad_ISOii_v2_0.pdf).
+Hallazgos detectados en la versión 1.0.0 (MVP). Se aceptaron inicialmente como limitaciones del MVP y se han corregido después, antes de la entrega. Constan en la sección «Seguridad» de DECISIONS.md y en el apartado 1.5 del [informe de evaluación de calidad (PDF)](https://github.com/SheilaCS/ISO2-2026-C201/blob/5de832bc98442a68cf267f7b071d745643f7b7a6/Plantilla_Trabajo_Evaluacio%CC%81n_de_Calidad_ISOii_v2_0.pdf).
 
 | Nº | Hallazgo | Detectado | Riesgo | Resolución | Estado |
 |---|---|---|---|---|---|
-| H-01 | En Mis citas (CDU9) el servidor recibía el ID del paciente en la petición, sin sesión | 23/11 | Confidencialidad (RNF-SEG-02 y 04) | Limitación del MVP registrada en `DECISIONS.md` (sección «Seguridad»). No hay datos clínicos expuestos. Se corregirá con la gestión de roles y permisos (RF18) | Aceptado |
-| H-02 | Citas, agendas, solicitudes y parámetros no comprobaban sesión ni rol | 23/11 | Control de acceso (RNF-SEG-01 y 02) | Limitación del MVP registrada en `DECISIONS.md`. Actualización: solicitudes y parámetros ya comprueban sesión y rol. Quedan pendientes citas y agendas | Parcialmente corregido |
+| H-01 | En Mis citas (CDU9) el servidor recibía el ID del paciente en la petición, sin sesión | 23/11 | Confidencialidad (RNF-SEG-02 y 04) | Corregido en hotfix/autenticacion-servidores. El servidor de Mis citas exige autenticación. El paciente solo accede a las citas del paciente vinculado a su usuario (403 en caso contrario). El médico solo puede consultar, y el resto de roles queda excluido. Detalle en la sección «Corrección de la revisión» de ´DECISIONS.md | Corregido en `hotfix/autenticacion-servidores`|
+| H-02 | Citas, agendas, solicitudes y parámetros no comprobaban sesión ni rol | 23/11 | Control de acceso (RNF-SEG-01 y 02) | Solicitudes y parámetros ya comprobaban sesión y rol. Con hotfix/autenticacion-servidores se añade la misma comprobación a citas y agendas: el administrativo tiene acceso completo, el médico solo lectura y los demás roles reciben 403. Los servidores que se llaman entre sí usan una cuenta de servicio. Detalle en DECISIONS.md´ | Corregido en `hotfix/autenticacion-servidores` |
 
 ### 🔗 Requisitos de comunicación e interoperabilidad
 
