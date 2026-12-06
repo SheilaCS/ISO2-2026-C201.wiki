@@ -11,6 +11,7 @@ Esta página recoge las versiones liberadas del sistema, su contenido, las decis
 | v1.2.0 | 24/12/2026 | — | — | Integrada en la v1.1.0 | No se liberará |
 
 > La *fecha prevista inicial* es la del plan de gestión de la configuración. La *fecha prevista revisada* es la que se sigue tras incorporar las actividades de calidad y ajustar la entrega al 15/12/2026. Ver [Planificación](Planificación).
+
 ---
 
 ## Versión 1.0.0 (MVP)
@@ -92,7 +93,7 @@ Un posible uso de `0.1.0` habría sido etiquetar el cierre de la iteración 0 (l
 
 **4. Casos de uso adelantados.** Los casos de uso de las versiones 1.1.0 y 1.2.0 que ya estaban terminados y aprobados se incluyen en la 1.0.0 en lugar de esperar. Así la primera versión contiene todo lo disponible.
 
-**5. Retraso sobre la planificación.** La liberación estaba prevista para el 26/11/2026 y se realiza el 30/11/2026. Dicho retraso vienen dado por los requisitos de calidad seleccionados que, en base a nuestra planificación así como en la práctica, nos ha retrasado 4 días la entrega de esta versión.
+**5. Retraso sobre la planificación.** La liberación estaba prevista para el 26/11/2026 y se realiza el 30/11/2026. Dicho retraso viene dado por los requisitos de calidad seleccionados que, en base a nuestra planificación así como en la práctica, nos ha retrasado 4 días la entrega de esta versión.
 
 **6. Autorización.** El CCB autoriza la línea base tras la auditoría de configuración. No se crean etiquetas intermedias previas a la v1.0.0.
 
@@ -110,6 +111,7 @@ Las discrepancias de la preparación de la versión (cliente del CDU4, CDU7 y CD
 ---
 
 ## Próximas liberaciones
+
 Tras la v1.0.0, `develop` continúa con la siguiente versión de desarrollo. Los casos de uso pendientes (CDU16, CDU17 y CDU19 a CDU22) se liberarán todos en la **v1.1.0, prevista el 14/12/2026**, un día antes de la entrega del proyecto (15/12/2026). La v1.2.0 prevista inicialmente para el 24/12/2026 no se liberará: su contenido se adelanta a la v1.1.0 porque el proyecto se entrega antes de esa fecha.
 
 **Supresión de la v1.2.0.** El plan inicial preveía tres versiones (1.0.0, 1.1.0 y 1.2.0). Como la entrega del proyecto es el 15/12/2026, no hay margen para una tercera liberación. Todos los casos de uso pendientes se agrupan en la v1.1.0, que pasa a ser la última versión. Se mantiene el versionado semántico: los módulos `servidor` y `cliente` siguen subiendo una versión menor por cada caso de uso integrado. El detalle está en [Planificación](Planificación).
