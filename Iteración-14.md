@@ -459,7 +459,7 @@ Los valores válidos y los valores límite válidos se han combinado utilizando 
 | Análisis | Miriam y Yasmine | [x] | Diagramas de análisis |
 | Diseño | Miriam y Yasmine | [x] | Diagramas de diseño y secuencia |
 | Implementación | Yasmine | [x] | Cliente y servidor HTTP |
-| Pruebas | Miriam | [Pendiente] | Pruebas JUnit |
+| Pruebas | Miriam | [x] | Pruebas JUnit |
 
 **⏱️ Horas previstas:** 19 h. **💰 Coste previsto:** 475 €. **📅 Inicio:** 03/12. **📅 Fin previsto:** 09/12. **📅 Fin real:** 30/11 (adelantada; código en la PR #85 y pruebas en la PR #88). **🏷️ Versión del módulo:** 1.14.0.
 **⏱️ Horas reales:** 23 h. **🔗 Planificación completa:** [Planificación](https://github.com/SheilaCS/ISO2-2026-C201/wiki/Planificaci%C3%B3n).
