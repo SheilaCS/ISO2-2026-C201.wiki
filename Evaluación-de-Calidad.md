@@ -49,6 +49,16 @@ Con el objetivo de garantizar la trazabilidad entre los requisitos no funcionale
 | RNF-SEG-05 | Pruebas de acceso no autorizado (de modificación) y revisión por Pull Request | Iteraciones con datos clínicos, cada Pull Request sobre casos de uso clínicos y evaluación final |
 | RNF-SEG-06 | Revisión de auditoría | Evaluación final |
 
+
+### 🔎 Registro de hallazgos de seguridad
+
+Hallazgos detectados en la versión 1.0.0 (MVP). Los dos se aceptan como limitaciones del MVP y se abordarán con la gestión de roles y permisos (RF18). Constan en la sección «Seguridad» de `DECISIONS.md` y en el apartado 1.5 del [informe de evaluación de calidad (PDF)](https://github.com/SheilaCS/ISO2-2026-C201/blob/5de832bc98442a68cf267f7b071d745643f7b7a6/Plantilla_Trabajo_Evaluacio%CC%81n_de_Calidad_ISOii_v2_0.pdf).
+
+| Nº | Hallazgo | Detectado | Riesgo | Resolución | Estado |
+|---|---|---|---|---|---|
+| H-01 | En Mis citas (CDU9) el servidor recibía el ID del paciente en la petición, sin sesión | 23/11 | Confidencialidad (RNF-SEG-02 y 04) | Limitación del MVP registrada en `DECISIONS.md` (sección «Seguridad»). No hay datos clínicos expuestos. Se corregirá con la gestión de roles y permisos (RF18) | Aceptado |
+| H-02 | Citas, agendas, solicitudes y parámetros no comprobaban sesión ni rol | 23/11 | Control de acceso (RNF-SEG-01 y 02) | Limitación del MVP registrada en `DECISIONS.md` (sección «Seguridad»). El control de rol se aplica solo a los casos clínicos | Aceptado |
+
 ### 🔗 Requisitos de comunicación e interoperabilidad
 
 | RNF | Actividad de evaluación | Momento |
