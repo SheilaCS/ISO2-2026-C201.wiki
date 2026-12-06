@@ -286,8 +286,8 @@ En la versión revisada se detectó que una cita cancelada todavía puede regist
 | Pruebas automáticas de acceso | Tomás; ejecución de Mateo | Superadas | 7 casos de rechazo incluidos en las pruebas del servidor. |
 | Revisión | Mateo y Juanma | Con observación pendiente | Validar la corrección del registro sobre citas canceladas. |
 
-⏱️ **Horas previstas — planificación base:** 23 h.  
-💰 **Coste previsto — planificación base:** 575 €.  
+⏱️ **Horas previstas — planificación base:** 20 h.  
+💰 **Coste previsto — planificación base:** 500 €.  
 📅 **Duración prevista — planificación base:** 5 días laborables.
 
 **Seguimiento:** [Issue #16 — Entregar Iteración 7](https://github.com/SheilaCS/ISO2-2026-C201/issues/16).
