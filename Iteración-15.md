@@ -146,12 +146,13 @@ La implementación del CDU15 reúne la aplicación cliente y la aplicación serv
 
 La integración con el módulo de citas (CDU3) se realiza mediante `AsignadorCitasHttp`, que envía peticiones al servidor de citas, disponible en el puerto `8080`.
 
-Para las solicitudes y los huecos disponibles se utiliza `ProveedorListaEsperaEnMemoria`, que implementa las interfaces correspondientes y permite sustituir posteriormente los datos simulados por los módulos de solicitudes y agendas.
+Para las solicitudes y los huecos disponibles se utiliza `ProveedorListaEsperaEnMemoria`, que implementa las interfaces correspondientes y permite sustituir posteriormente los datos simulados por los módulos de solicitudes y agendas. 
+**Actualización (PR #119):** el proveedor puede cargar datos de demostración al arrancar el servidor con la propiedad `-Dlistaespera.demo=true`. Las solicitudes y los huecos que se añadan después se muestran junto a los de demostración. Sin la propiedad, la lista arranca vacía como antes.
 
 - **Pull request:** 74.
 - **Commit de integración:** 74.
 
-Para ejecutarla, primero se inicia `GestionCitasHttpServer`, después `GestionListaEsperaHttpServer` y, por último, `GestionListaEsperaGUI`, mediante sus correspondientes métodos `main`.
+Para ejecutarla, primero se inicia `GestionCitasHttpServer`, después `GestionListaEsperaHttpServer` y, por último, `GestionListaEsperaGUI`, mediante sus correspondientes métodos `main`. Para ver la lista con datos de demostración, inicia `GestionListaEsperaHttpServer` con `-Dlistaespera.demo=true`. Las pantallas de citas y lista de espera piden usuario y contraseña (`administrativo.demo` / `demo`).
 
 ## Pruebas
 
