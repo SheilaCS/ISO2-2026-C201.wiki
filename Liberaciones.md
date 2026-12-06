@@ -4,12 +4,13 @@ Esta página recoge las versiones liberadas del sistema, su contenido, las decis
 
 ## Resumen de liberaciones
 
-| Versión | Fecha prevista | Fecha real | Contenido | Estado |
-|---|---|---|---|---|
-| v1.0.0 (MVP) | 26/11/2026 | 30/11/2026 | 16 casos de uso (CDU1 a CDU15 y CDU18) | Liberada |
-| v1.1.0 | 09/12/2026 | — | Casos de uso pendientes | Prevista |
-| v1.2.0 | 24/12/2026 | — | Casos de uso pendientes | Prevista |
+| Versión | Fecha prevista inicial | Fecha prevista revisada | Fecha real | Contenido | Estado |
+|---|---|---|---|---|---|
+| v1.0.0 (MVP) | 26/11/2026 | 30/11/2026 | 30/11/2026 | 16 casos de uso (CDU1 a CDU15 y CDU18) | Liberada |
+| v1.1.0 | 09/12/2026 | 14/12/2026 | — | Casos de uso pendientes | Prevista |
+| v1.2.0 | 24/12/2026 | 05/01/2027 | — | Casos de uso pendientes hasta el CDU22 | Prevista |
 
+> La *fecha prevista inicial* es la del plan de gestión de la configuración. La *fecha prevista revisada* es la del calendario del apartado 5 del trabajo teórico 1, que incorpora las actividades del Plan de Gestión de la Calidad. Ambas están recogidas en [Planificación](Planificación).
 ---
 
 ## Versión 1.0.0 (MVP)
