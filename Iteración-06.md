@@ -102,7 +102,8 @@ Reglas de negocio: el ID de médico debe ser un entero mayor que 0, la fecha no 
 | Modificar | `POST /agendas/modificar` | `idHorario`, `fecha`, `inicio`, `fin` | Horario modificado correctamente | No se pudo modificar el horario |
 | Eliminar | `POST /agendas/eliminar` | `idHorario` | Horario eliminado correctamente | No se pudo eliminar el horario |
 
-Los errores HTTP son 405 (método no permitido) y 400 (datos incorrectos, con el mensaje «Datos incorrectos»).
+Los errores HTTP son 405 (método no permitido) y 400 (datos incorrectos, con el mensaje «Datos incorrectos»). 
+**Actualización (PR #120):** el servidor exige ahora autenticación HTTP Basic con el servicio del CDU1. El rol `ADMINISTRATIVO` tiene acceso completo y `MEDICO` solo puede consultar (`GET`). Cualquier otro rol recibe 403, y las credenciales ausentes o incorrectas, 401. Las llamadas de otros servidores a este usan una cuenta de servicio.
 
 ### Aplicación Cliente
 
@@ -113,6 +114,8 @@ Los errores HTTP son 405 (método no permitido) y 400 (datos incorrectos, con el
 - **Cliente HTTP:** `AgendasHttpClient`.
 
 La ventana "SESCAM - Gestion de agendas" tiene los campos ID médico, ID horario, fecha (AAAA-MM-DD), hora de inicio y hora de fin (HH:MM), los botones **Crear horario**, **Consultar agenda**, **Modificar horario** y **Eliminar horario**, y un área de resultados que no se puede editar. El cliente valida los datos antes de enviarlos y muestra un mensaje de error si no se puede conectar con el servidor. `AgendasHttpClient` envía GET para consultar y POST para el resto, y devuelve el texto de la respuesta.
+
+Tras la PR #120 la ventana incluye además los campos **Usuario** y **Contraseña**, que se envían con cada operación.
 
 [Código de la pantalla](https://github.com/SheilaCS/ISO2-2026-C201/blob/832c7f2/cliente/src/main/java/com/sescam/radiodiagnostico/cliente/agendas/GestionAgendasGUI.java).
 
@@ -336,6 +339,7 @@ Pruebas superadas, sin fallos, errores ni omisiones.
 ### Comprobaciones manuales
 
 El equipo ha descrito comprobaciones con los dos servidores y la ventana: crear, consultar, modificar y eliminar horarios con datos válidos e inválidos (solapamientos, fecha pasada, horas invertidas, IDs incorrectos y horarios inexistentes).
+Tras la PR #120 se repitió la comprobación con `administrativo.demo` / `demo`, y se comprobó que sin credenciales o con un rol sin permiso la operación se rechaza.
 
 
 ### Construcción y verificación
