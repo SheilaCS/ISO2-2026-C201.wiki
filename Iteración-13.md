@@ -217,8 +217,8 @@ Esta actividad evalúa **RNF-SEG-02** y **RNF-SEG-04** (confidencialidad) y, en 
 | Pruebas de acceso no autorizado | Trío | Realizadas | RNF-SEG-02, RNF-SEG-04 y RNF-SEG-05. |
 | Revisión e integración | Sheila | Realizada | PR #89 aprobada con checks correctos. |
 
-⏱️ **Horas previstas — planificación base:** 26 h.  
-💰 **Coste previsto — planificación base:** 650 €.  
+⏱️ **Horas previstas — planificación base:** 23 h.  
+💰 **Coste previsto — planificación base:** 575 €.  
 📅 **Duración prevista — planificación base:** 4 días laborables.  
 ⏱️ **Horas reales:** 14 h.  
 📅 **Duración real:** 3 días laborables.
