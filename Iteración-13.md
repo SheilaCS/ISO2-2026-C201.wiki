@@ -77,9 +77,9 @@ Forma parte de la fase de **Construcción** y está asignado al trío formado po
 
 ### Aplicación Servidor
 
-El servidor autentica la petición y comprueba que el rol sea paciente o médico. Después consulta los módulos de origen mediante `IntegracionNotificaciones`, sincroniza los avisos en `NotificacionesService` y devuelve las notificaciones disponibles del usuario, de la más reciente a la más antigua. Si un origen no responde, devuelve `503` y conserva los avisos anteriores.
+El servidor autentica la petición y comprueba que el rol sea paciente o médico. Después consulta los módulos de origen mediante `IntegracionNotificaciones`, sincroniza los avisos en `INotificacionesService` y devuelve las notificaciones disponibles del usuario, de la más reciente a la más antigua. Si un origen no responde, devuelve `503` y conserva los avisos anteriores.
 
-<img width="1626" height="773" alt="Diagrama de secuencia del servidor" src="https://github.com/user-attachments/assets/2cb7925e-4fee-433b-b7fa-c2fc312cea16" />
+<img width="1599" height="765" alt="Diagrama de secuencia del servidor" src="https://github.com/user-attachments/assets/b76eca6e-ed7a-41e0-bee7-09e9b8a149ce" />
 
 ### Aplicación Cliente
 
@@ -102,7 +102,8 @@ El usuario introduce sus credenciales y pulsa «Actualizar». Si faltan credenci
 | Clase | Función |
 |---|---|
 | `Notificacion` | Datos inmutables del aviso: destinatario, tipo, asunto, mensaje, fecha y si está leído. |
-| `NotificacionesService` | Publica, consulta, marca como leídas y sincroniza las notificaciones en memoria, sin duplicar eventos. |
+| `INotificacionesService` | Contrato del servicio: publicar, consultar, marcar como leídas y sincronizar las notificaciones. |
+| `NotificacionesServiceImpl` | Implementación en memoria del servicio, sin duplicar eventos. |
 | `IntegracionNotificaciones` | Consulta por HTTP los módulos de citas, solicitudes, informes y parámetros, y genera los avisos. |
 | `NotificacionesHttpServer` | Comunicación HTTP, autenticación y control de acceso. |
 
