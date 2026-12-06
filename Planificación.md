@@ -138,10 +138,10 @@ Para facilitar el seguimiento y control del proyecto, la siguiente tabla recoge 
 | It16 | Construcción | CDU16 · Prescribir seguimientos | 07/12 | 11/12 | 01/12 ⁷ | servidor y cliente 1.15.0 | v1.1.0 (prevista) ⁶ |
 | It17 | Construcción | CDU17 · Consultar seguimiento (paciente) | 10/12 | 11/12 | | servidor y cliente 1.16.0 | v1.1.0 (prevista) ⁶ |
 | It18 | Construcción | CDU18 · Incidencias y encuestas | 09/12 | 11/12 | 26/11 ⁷| servidor y cliente 1.17.0 ⁵ | v1.0.0 (MVP) ⁴ |
-| It19 | Construcción | CDU19 · Estadísticas del médico | 14/12 | 17/12 | 04/12 | servidor y cliente 1.18.0 | v1.1.0 (prevista) |
-| It20 | Construcción | CDU20 · Informes operativos | 14/12 | 17/12 | | servidor y cliente 1.19.0 | v1.1.0 (prevista) |
-| It21 | Construcción | CDU21 · Estadísticas globales | 14/12 | 17/12 | | servidor y cliente 1.20.0 | v1.1.0 (prevista) |
-| It22 | Construcción | CDU22 · Configurar integraciones | 18/12 | 24/12 | | servidor y cliente 1.21.0 | v1.1.0 (prevista) |
+| It19 | Construcción | CDU19 · Estadísticas del médico | 14/12 | 17/12 | 04/12 | servidor y cliente 1.18.0 | v1.1.0 (prevista)⁸ |
+| It20 | Construcción | CDU20 · Informes operativos | 14/12 | 17/12 | | servidor y cliente 1.19.0 | v1.1.0 (prevista)⁸ |
+| It21 | Construcción | CDU21 · Estadísticas globales | 14/12 | 17/12 | | servidor y cliente 1.20.0 | v1.1.0 (prevista)⁸ |
+| It22 | Construcción | CDU22 · Configurar integraciones | 18/12 | 24/12 | | servidor y cliente 1.21.0 | v1.1.0 (prevista)⁸ |
 | Final | Transición | Integración, pruebas de integración, despliegue y manual de usuario | 28/12 | 31/12 | | servidor y cliente 1.21.0 | -⁸ |
 
 ¹ La línea base v0.1.0 estaba prevista como hito interno de la iteración 0 (Tabla 32). No se etiquetó, porque esa etapa no produce software liberable; la decisión se recoge en la página [Liberaciones](Liberaciones).
