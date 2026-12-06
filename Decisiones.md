@@ -72,6 +72,8 @@ Cuando es imprescindible ampliar otro módulo, se hace de forma compatible: se a
 - **Datos del usuario:** el usuario de cada operación es siempre el **usuario autenticado**, nunca un dato enviado por el cliente.
 - **Respuestas:** se devuelven códigos HTTP coherentes: 400 (datos incorrectos), 401 (credenciales inválidas), 403 (sin permiso), 404 (no existe), 409 (regla de negocio incumplida) y 503 (dependencia no disponible).
 - **Contraseñas:** se limpian de memoria tras utilizarlas.
+- **Cuenta de servicio:** cuando un servidor llama a otro (por ejemplo, la lista de espera al servidor de citas), lo hace con una cuenta de servicio. Por defecto es `administrativo.demo` y se puede cambiar con las propiedades `servicio.usuario` y `servicio.clave`.
+- **Mis citas:** el paciente solo accede a las citas del paciente vinculado a su usuario (`historial.vinculos`; por defecto, `paciente.demo` → paciente 1). Si pide otro, el servidor responde 403.
 
 **Justificación:** garantizar la confidencialidad y la integridad de los datos clínicos (RNF-SEG-02, RNF-SEG-04 y RNF-SEG-05). Un cliente manipulado no debe poder saltarse las restricciones, por lo que el control real reside siempre en el servidor.
 
@@ -111,13 +113,13 @@ Estado de cada servidor en `develop`:
 |---|---|---|---|
 | CDU1 | Iniciar sesión | — | Servicio de autenticación utilizado por el resto de servidores |
 | CDU2 | Solicitar prueba diagnóstica | 8083 | Permiso `SOLICITAR_PRUEBAS` |
-| CDU3 | Gestionar citas | 8080 | Sin control de acceso |
+| CDU3 | Gestionar citas | 8080 | Rol `ADMINISTRATIVO` (acceso completo). `MEDICO` solo consulta |
 | CDU4 | Gestión de pacientes | 8092 | Rol `ADMINISTRATIVO` |
 | CDU5 | Configurar parámetros | 8084 | Guardar: permiso `CONFIGURAR_PARAMETROS`. Consultar: cualquier usuario autenticado |
-| CDU6 | Gestionar agendas | 8081 | Sin control de acceso |
+| CDU6 | Gestionar agendas | 8081 | Rol `ADMINISTRATIVO` (acceso completo). `MEDICO` solo consulta |
 | CDU7 | Registrar realización e incidencias | 8086 | Rol `MEDICO` |
 | CDU8 | Informes e imágenes | 8085 | Permiso `REGISTRAR_REALIZACION` |
-| CDU9 | Gestionar mis citas | 8082 | Sin control de acceso (confía en el ID de paciente) |
+| CDU9 | Gestionar mis citas | 8082 | Rol `PACIENTE`, solo sobre su propio paciente vinculado. `MEDICO` solo consulta |
 | CDU10 | Roles y permisos | 8091 | Permiso `GESTIONAR_ROLES` |
 | CDU11 | Auditoría | 8087 | Consultar: permiso `CONSULTAR_AUDITORIA`. Registrar: cualquier usuario autenticado |
 | CDU12 | Historial de pruebas | 8088 | `MEDICO`, o `PACIENTE` solo para su propio historial |
@@ -170,6 +172,17 @@ Durante la revisión del proyecto frente al enunciado y a la página [Requisitos
 
 ---
 
+### Correcciones posteriores a la v1.0.0
+
+Tras la revisión de calidad se corrigieron dos puntos pendientes, ya con la v1.0.0 liberada:
+
+| Problema detectado | Corrección | PR |
+|---|---|---|
+| Citas (CDU3), agendas (CDU6) y Mis citas (CDU9) no comprobaban la sesión (hallazgos H-01 y H-02). | Autenticación HTTP Basic y control por rol en los tres servidores, cuenta de servicio entre servidores y campos de usuario y contraseña en las tres pantallas. | #119 |
+| La lista de espera (CDU15) arrancaba siempre vacía. | Datos de demostración opcionales con `-Dlistaespera.demo=true`; las solicitudes nuevas se ven junto a ellos. | #120 |
+
+**Justificación:** el control de acceso real reside en el servidor, y la demostración necesita datos de ejemplo sin perder los que se añadan después. El detalle consta en `DECISIONS.md`.
+
 ## 🏷️ Gestión de la configuración y liberaciones
 
 **Decisión:**
@@ -191,11 +204,10 @@ El detalle está en las páginas [Gestión de configuración](Gestión-de-config
 | Limitación | Motivo | Se abordará en |
 |---|---|---|
 | Los datos se pierden al reiniciar los servidores. | No se utiliza base de datos en esta fase. | Versión posterior |
-| Los servidores de citas (CDU3), agendas (CDU6) y Mis citas (CDU9) no comprueban la sesión. | Se integraron antes de la gestión de roles y permisos. | Versión posterior, con el CDU10 |
+| Los servidores de citas (CDU3), agendas (CDU6) y Mis citas (CDU9) comprueban el rol, no los permisos configurables del CDU10. Las llamadas entre servidores usan una cuenta de servicio con credenciales por defecto en el código. | Se priorizó cerrar el acceso sin sesión antes de la entrega. | Versión posterior, con el CDU10 y el SSO (RF20) |
 | Cada servidor utiliza su propia copia en memoria de los roles y permisos. Los cambios hechos en la pantalla del CDU10 no se reflejan en los demás. | Conectar todos los servidores con la gestión de roles afectaría a todos los casos de uso integrados. | Versión posterior |
 | No se comprueba que los pacientes, las pruebas y los tipos de prueba existan en sus módulos de origen. | Conectar los servidores entre sí afectaría a casos de uso ya integrados. | Versión posterior |
-| Las listas de espera (CDU15) utilizan solicitudes pendientes y huecos simulados en memoria. | Los módulos de origen no exponían esos datos cuando se desarrolló. | Sustituyendo el proveedor simulado |
-| La autenticación es de demostración. | La integración con el SSO corporativo corresponde al RF20. | CDU22 |
+| Las listas de espera (CDU15) utilizan solicitudes pendientes y huecos simulados en memoria, con datos de demostración opcionales (`-Dlistaespera.demo=true`). | Los módulos de origen no exponían esos datos cuando se desarrolló. | Sustituyendo el proveedor simulado |
 
 ---
 
