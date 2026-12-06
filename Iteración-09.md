@@ -147,9 +147,10 @@ Para funcionar junto al módulo de Gestión de Citas, necesita que este último 
 | Solicitar cambio | `POST /miscitas/cambio` | `idCita`, `idPaciente`, `motivo` | Cambio solicitado |
 | Cancelar | `POST /miscitas/cancelar` | `idCita`, `idPaciente` | Cita cancelada |
 
-El servidor devuelve respuestas HTTP indicando el resultado de cada operación.
+El servidor devuelve respuestas HTTP indicando el resultado de cada operación. Todas las operaciones requieren la cabecera `Authorization` (HTTP Basic). El `idPaciente` debe coincidir con el paciente vinculado al usuario autenticado.
 
 Las peticiones con datos incorrectos pueden producir un error 400, mientras que las peticiones que utilizan un método HTTP no permitido producen un error 405.
+**Actualización (PR #120):** el servidor exige ahora autenticación HTTP Basic con el servicio del CDU1, y el identificador del paciente ya no se acepta sin comprobar. El rol `PACIENTE` solo puede operar sobre el paciente vinculado a su usuario (`historial.vinculos`; por defecto, `paciente.demo` → paciente 1) y recibe 403 si pide otro o si su usuario no tiene paciente asociado. El rol `MEDICO` solo puede consultar (`GET /miscitas/consultar`). Cualquier otro rol recibe 403, y las credenciales ausentes o incorrectas, 401. Si falta el `idPaciente` o no es numérico, la respuesta es 400.
 
 ### Aplicación Cliente
 
@@ -162,6 +163,7 @@ El cliente se ha desarrollado mediante Java Swing.
 
 La ventana "SESCAM - Gestión de mis citas" dispone de los siguientes campos:
 
+- Usuario y contraseña (añadidos en la PR #120).
 - ID paciente.
 - ID cita.
 - Motivo del cambio.
@@ -415,7 +417,7 @@ Se han superado 164 pruebas automatizadas, sin fallos, errores ni pruebas omitid
 
 ### Comprobaciones manuales
 
-Se ha comprobado el funcionamiento de la aplicación mediante la ejecución de los servidores y las interfaces gráficas.
+Se ha comprobado el funcionamiento de la aplicación mediante la ejecución de los servidores y las interfaces gráficas. Tras la PR #120 se repitió la comprobación con `paciente.demo` / `demo` y el ID de paciente 1. Con otro ID de paciente, el servidor responde 403, y sin credenciales, 401.
 
 Las comprobaciones realizadas incluyen:
 
