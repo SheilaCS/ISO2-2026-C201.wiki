@@ -404,7 +404,6 @@ La ejecución del comando `mvn clean verify` ha finalizado con `BUILD SUCCESS`.
 
 Los módulos servidor y cliente se han compilado correctamente.
 
-El proyecto completo ha superado [X] pruebas automatizadas, de las cuales 52 corresponden a la Iteración 10.
 
 ---
 
