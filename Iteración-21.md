@@ -173,18 +173,19 @@ Las pruebas JUnit se han ejecutado desde la raíz del proyecto mediante:
 mvn clean verify
 ```
 
-La ejecución confirma estos resultados:
+La ejecución confirma estos resultados (`mvn clean verify`, 7/12/2026):
 
 | Clase de pruebas | Pruebas | Fallos | Errores | Omitidas |
 |---|---:|---:|---:|---:|
-| `ReporteGlobalTest` | 5 | 0 | 0 | 0 |
-| `EstadisticasGlobalesServiceImplTest` | 14 | 0 | 0 | 0 |
+| `ReporteGlobalTest` | 6 | 0 | 0 | 0 |
+| `EstadisticasGlobalesServiceImplTest` | 21 | 0 | 0 | 0 |
+| `EstadisticasGlobalesServiceImplPairwiseTest` | 5 | 0 | 0 | 0 |
 | `FuentesEstadisticasGlobalesHttpTest` | 34 | 0 | 0 | 0 |
 | `EstadisticasGlobalesHttpServerTest` | 20 | 0 | 0 | 0 |
-| `ValidacionesEstadisticasGlobalesTest` | [completar] | 0 | 0 | 0 |
-| `EstadisticasGlobalesHttpClientTest` | [completar] | 0 | 0 | 0 |
-| `EstadisticasGlobalesGUITest` | [completar] | 0 | 0 | 0 |
-| **Total** | **[completar]** | **0** | **0** | **0** |
+| `ValidacionesEstadisticasGlobalesTest` | 20 | 0 | 0 | 0 |
+| `EstadisticasGlobalesHttpClientTest` | 12 | 0 | 0 | 0 |
+| `EstadisticasGlobalesGUITest` | 13 | 0 | 0 | 0 |
+| **Total** | **131** | **0** | **0** | **0** |
 
 ### Clases de equivalencia y valores límite
 
@@ -215,7 +216,7 @@ Aplicamos dos reglas:
 - Se combinan por pairwise únicamente los valores **válidos**, incluidos los valores límite válidos.
 - Cada valor **no válido** se prueba **por separado**, con el resto de valores válidos, para que un error no enmascare a otro. El servicio comprueba primero las credenciales, después el rol y por último las fechas, y solo informa del primer error que encuentra.
 
-Para la operación `generarReporte`, el producto cartesiano de los cuatro parámetros de estado con dos valores cada uno sería de **16 casos**; con este criterio bastan **10 casos** (5 pairwise y 5 de error de entrada, a los que se suman los casos de rol, de fuentes y de periodo que se prueban por separado).
+Para la operación `generarReporte`, el producto cartesiano de los cuatro parámetros de estado con dos valores cada uno sería de **16 casos**; con este criterio bastan **5 casos** pairwise, a los que se añaden **8 casos** de entrada no válida (tabla siguiente), que se prueban uno cada vez.
 
 **Casos con valores válidos (pairwise)**
 
@@ -254,27 +255,36 @@ Casos diseñados con clases de equivalencia, valores límite y conjetura de erro
 | 4 | Valor límite | Todas las citas canceladas | Porcentaje de cancelaciones 100 % |
 | 5 | Conjetura de errores | Informe con todos los valores a cero | Se crea correctamente |
 
+**Servidor — `EstadisticasGlobalesServiceImplPairwiseTest`**
+
+| Nº | Técnica | Caso | Resultado esperado |
+|---:|---|---|---|
+| 1 | Pairwise | Varios días, con citas, con auditoría del periodo y con pendientes | Informe con todos los datos |
+| 2 | Pairwise | Varios días, sin citas, sin auditoría y sin pendientes | Informe generado; cancelaciones 0 % |
+| 3 | Pairwise + límite | Un solo día, con citas, sin auditoría ni pendientes | Informe generado; actividades 0 |
+| 4 | Pairwise + límite | Un solo día, sin citas, con auditoría y sin pendientes | Actividades y accesos denegados contados |
+| 5 | Pairwise + límite | Un solo día, sin citas ni auditoría, con pendientes | Informe con las esperas |
+
 **Servidor — `EstadisticasGlobalesServiceImplTest`**
 
 | Nº | Técnica | Operación y datos | Resultado esperado |
 |---:|---|---|---|
-| 1 | Pairwise | Generar informe con las 5 combinaciones válidas de la tabla (casos 1 a 5) | Informe generado |
+| 1 | Clase válida | Generar el informe con datos correctos | Informe generado |
 | 2 | Clase no válida | Credenciales nulas | Rechazada |
 | 3 | Valor límite | Credenciales vacías | Rechazada |
 | 4 | Conjetura de errores | Credenciales en blanco | Rechazada |
-| 5 | Clase no válida | Usuario con rol paciente | Rechazada; no se consulta ninguna fuente |
-| 6 | Clase no válida | Usuario con rol médico | Rechazada; no se consulta ninguna fuente |
-| 7 | Clase no válida | Usuario con rol administrativo | Rechazada; no se consulta ninguna fuente |
-| 8 | Clase no válida | `desde` nula | Rechazada |
-| 9 | Clase no válida | `hasta` nula | Rechazada |
-| 10 | Valor límite | `desde` un día posterior a `hasta` | Rechazada |
-| 11 | Valor límite | `desde` igual a `hasta` | Informe generado |
-| 12 | Valor límite | Registro de auditoría con fecha igual a `desde` | Se cuenta |
-| 13 | Valor límite | Registro de auditoría con fecha igual a `hasta` | Se cuenta |
-| 14 | Valor límite | Registro el día anterior a `desde` o el posterior a `hasta` | No se cuenta |
-| 15 | Clase válida | Registros que terminan en «Acceso DENEGADO» | Se cuentan como accesos denegados |
-| 16 | Conjetura de errores | Registro con fecha incorrecta o demasiado corto | Rechazada (error de la fuente) |
-| 17 | Conjetura de errores | Una fuente falla | Rechazada (error de dependencia) |
+| 5 | Clase no válida | Usuario sin permiso | Rechazada; no se consulta ninguna fuente |
+| 6 | Clase no válida | Rol paciente, médico o administrativo (tres pruebas) | Rechazada en cada caso |
+| 7 | Clase no válida | `desde` nula | Rechazada |
+| 8 | Clase no válida | `hasta` nula | Rechazada |
+| 9 | Valor límite | `desde` un día posterior a `hasta` | Rechazada |
+| 10 | Valor límite | `desde` igual a `hasta` | Informe generado |
+| 11 | Valor límite | Registro de auditoría en las fechas `desde` y `hasta` | Se cuentan |
+| 12 | Valor límite | Registro el día anterior a `desde` y el posterior a `hasta` | No se cuentan |
+| 13 | Clase válida | Registros fuera del periodo y auditoría vacía | No se cuentan; actividades 0 |
+| 14 | Clase válida | Registros «Acceso DENEGADO» | Se cuentan como accesos denegados |
+| 15 | Conjetura de errores | Registro incompleto o con fecha incorrecta | Rechazada (error de la fuente) |
+| 16 | Conjetura de errores | Una fuente falla | Rechazada (error de dependencia) |
 
 **Servidor — `FuentesEstadisticasGlobalesHttpTest`**
 
@@ -351,35 +361,39 @@ Casos diseñados con clases de equivalencia, valores límite y conjetura de erro
 
 Pruebas superadas, sin fallos, errores ni omisiones.
 
-[Insertar captura de los resultados de JUnit]
+<img width="598" height="184" alt="Captura de pantalla 2026-12-07 a las 23 30 58" src="https://github.com/user-attachments/assets/5e943d7b-02d0-48ee-ac11-36d0be1a1476" />
+
 
 ### Pruebas de acceso no autorizado
 
 Esta actividad evalúa **RNF-SEG-02** y **RNF-SEG-04** (confidencialidad): solo el administrador puede generar el informe global.
 
-| Usuario | Rol | Acción | Resultado esperado |
-|---|---|---|---|
-| `admin.demo` | `ADMINISTRADOR` | Generar el informe | Permitido | 
-| `medico.demo` | `MEDICO` | Generar el informe | `403` | 
-| `paciente.demo` | `PACIENTE` | Generar el informe | `403` | 
-| `administrativo.demo` | `ADMINISTRATIVO` | Generar el informe | `403` | 
-| Credenciales ausentes | — | Generar el informe | `401` | 
-
+| Usuario | Rol | Acción | Esperado | Obtenido |
+|---|---|---|---|---|
+| `admin.demo` | `ADMINISTRADOR` | Generar el informe | Permitido | `200` |
+| `medico.demo` | `MEDICO` | Generar el informe | `403` | `403` |
+| `paciente.demo` | `PACIENTE` | Generar el informe | `403` | `403` |
+| `administrativo.demo` | `ADMINISTRATIVO` | Generar el informe | `403` | `403` |
+| Credenciales ausentes | — | Generar el informe | `401` | `401` |
 **Prueba unitaria:** `EstadisticasGlobalesHttpServerTest` y `EstadisticasGlobalesServiceImplTest`.
 
 **Comprobación manual:** desde la pantalla, con el usuario `medico.demo`, «Generar informe» muestra el error 403 de acceso denegado.
+<img width="872" height="435" alt="Captura de pantalla 2026-12-07 a las 23 18 17" src="https://github.com/user-attachments/assets/d710d9c6-3166-4620-990a-70cc5eee0800" />
 
 
 ### Comprobaciones manuales
 
 Con los servidores de roles, auditoría, solicitudes, citas, agendas, realización, lista de espera, estadísticas, informes operativos y estadísticas globales arrancados, se genera el informe con `admin.demo` y un periodo válido, y la pantalla muestra las secciones del informe: estadísticas de pruebas, de citas, ocupación de agendas y tiempos de espera actuales, junto con la actividad registrada. También se comprueba el aviso de periodo no válido, sin consultar al servidor.
 
+<img width="871" height="637" alt="Captura de pantalla 2026-12-07 a las 23 27 05" src="https://github.com/user-attachments/assets/61054185-d0fd-4bb8-b1b9-14e0c3ab8bf4" />
+
 
 ### Construcción y verificación
 
-`mvn clean verify`: **BUILD SUCCESS**, sin fallos.
+`mvn clean verify` (7/12/2026): **BUILD SUCCESS**. Servidor: 1404 pruebas, sin fallos. Cliente: 952 pruebas, sin fallos. De ellas, 131 son del CDU21. Los controles de cobertura de JaCoCo se cumplen en los dos módulos.
 
-**Revisión independiente:** [PR #123](https://github.com/SheilaCS/ISO2-2026-C201/pull/123), revisada y aprobada por Sheila. 
+**Revisión independiente:** [PR #123](https://github.com/SheilaCS/ISO2-2026-C201/pull/123), revisada y aprobada por Sheila e integrada en `develop` el 7/12/2026.
+
 ---
 
 ## Resumen
@@ -390,13 +404,13 @@ Con los servidores de roles, auditoría, solicitudes, citas, agendas, realizaci�
 | Análisis | Sheila y Celia | Realizado | Clases de análisis del servidor y del cliente. |
 | Diseño | Sheila y Celia | Realizado | Clases y secuencias de diseño. |
 | Implementación del servidor | Celia | Realizada | Incluye las ampliaciones de los CDU2, CDU7, CDU15, CDU19 y CDU20. Integrada mediante la PR #123. |
-| Pruebas del servidor | Celia | En proceso | Verificando testing |
-| Implementación y pruebas del cliente | Celia | En proceso | Verificando testing  |
-| Pruebas de acceso no autorizado | Sheila | En proceso | RNF-SEG-02 y RNF-SEG-04. |
-| Revisión e integración | Sheila | En proceso | PR #123. |
+| Pruebas del servidor | Celia | Realizado | 86 pruebas: 6, 21, 5, 34 y 20 por clase. Clases de equivalencia, valores límite y pairwise. |
+| Implementación y pruebas del cliente | Celia | Realizado | 45 pruebas: 20, 12 y 13 por clase. |
+| Pruebas de acceso no autorizado | Sheila | Realizado | RNF-SEG-02 y RNF-SEG-04. Resultados `200`, `403`, `403`, `403` y `401`. |
+| Revisión e integración | Sheila | Realizado | PR #123, integrada el 7/12/2026. |
 
 **⏱️ Horas previstas:** esfuerzo total de 21 horas, terminando en 11 horas totales de disciplinas. **💰 Coste previsto:** 525€. **📅 Duración prevista:** 4 días.  
-**⏱️ Horas reales:** 10 horas. **📅 Duración real:** 04.Dic - 8. Dic
+**⏱️ Horas reales:** 10 horas. **📅 Duración real:** 04.Dic - 7. Dic
 
 
 **Planificación completa:** [Planificación](https://github.com/SheilaCS/ISO2-2026-C201/wiki/Planificaci%C3%B3n).
