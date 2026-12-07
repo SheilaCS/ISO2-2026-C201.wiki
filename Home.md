@@ -146,10 +146,10 @@ gantt
 
 ## 📚 Trabajo teórico
 * **Trabajo Teórico I**: [Consultar PDF](https://github.com/SheilaCS/ISO2-2026-C201/blob/9fdb41957c5644563251d2371e4f9ff68f4e0aee/ISOFT2-26%E2%80%9327-ET.01-C201.pdf)
-* **Trabajo Teórico II**: sin hace aún
+* **Trabajo Teórico II**: [Consultar Parte de Testing](Parte-Testing)
 
 ## 🚦 Estado actual
-* **Iteración actual**: It7,8,12
+* **Iteración actual**: Últimas iteraciones
 * **Próximo hito**: 15 de diciembre
 
 
