@@ -162,7 +162,7 @@ La corrección y sus motivos se recogen en `DECISIONS.md` y en el acta correspon
 
 ⁶ El contenido de la v1.1.0 se ha redefinido: los casos de uso previstos inicialmente para ella (CDU10 a CDU15) se publicaron en la v1.0.0, y la v1.1.0 incluye ahora todos los pendientes (CDU16, CDU17 y CDU19 a CDU22). Tras la liberación de la v1.0.0, `develop` trabaja en `1.1.0-SNAPSHOT` (POM padre) y `1.15.0-SNAPSHOT` (módulos), que corresponde al CDU16.
 
-⁷ Tras la liberación se completaron las pruebas de estas iteraciones con casos pairwise y de clases de equivalencia, en ramas de bugfix que solo añaden pruebas y no modifican el código ni la v1.0.0: `hotfix/tests-pairwise` (It3, It6, It9, It15 e It18; PR #99), `hotfix/tests-pairwise-cdu10` (It10; PR #101) y `hotfix/tests-pairwise-cdu16` (It16; PR #102). No cambian el "Fin real". El detalle está en `DECISIONS.md`.
+⁷ Tras la liberación se completaron las pruebas de estas iteraciones con casos pairwise y de clases de equivalencia, en ramas de bugfix que solo añaden pruebas y no modifican el código ni la v1.0.0: `bugfix/tests-pairwise` (It3, It6, It9, It15 e It18; PR #99), `bugfix/tests-pairwise-cdu10` (It10; PR #101) y `bugfix/tests-pairwise-cdu16` (It16; PR #102). No cambian el "Fin real". El detalle está en `DECISIONS.md`.
 
 ⁸ Revisión del 06/12/2026: la v1.2.0 no se liberará. Los casos de uso CDU19 a CDU22 pasan a la v1.1.0, prevista el 14/12/2026, un día antes de la entrega. Las fechas de "Fin previsto" son las del plan inicial y se conservan; la revisión se recoge en las actas y en `DECISIONS.md`.
 

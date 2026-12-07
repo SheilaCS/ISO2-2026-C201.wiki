@@ -252,7 +252,7 @@ Tenemos cuatro usuarios válidos y una única contraseña válida. Al haber dos 
 
 Las cuatro combinaciones válidas ya se comprobaban en las pruebas iniciales. Hemos añadido la clase parametrizada para relacionar directamente cada combinación de la tabla con su ejecución.
 
-La ampliación se ha realizado en `hotfix/tests-pairwise-cdu01`, sin modificar el código de producción, y se ha integrado mediante la [PR #107](https://github.com/SheilaCS/ISO2-2026-C201/pull/107).
+La ampliación se ha realizado en `bugfix/tests-pairwise-cdu01`, sin modificar el código de producción, y se ha integrado mediante la [PR #107](https://github.com/SheilaCS/ISO2-2026-C201/pull/107).
 
 ### Diseño de casos de prueba
 

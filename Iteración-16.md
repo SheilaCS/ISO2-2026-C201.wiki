@@ -194,7 +194,7 @@ El código se desarrolló en la rama `feature/cdu16-seguimientos` y se integró 
 
 **Commit de integración:** [`2df59b9`](https://github.com/SheilaCS/ISO2-2026-C201/commit/2df59b9c042d51317206f5bc11cae7957c302ce7).
 
-Las pruebas pairwise se añadieron después de la integración en la rama `hotfix/tests-pairwise-cdu16`, que solo añade pruebas y no modifica el código de producción.
+Las pruebas pairwise se añadieron después de la integración en la rama `bugfix/tests-pairwise-cdu16`, que solo añade pruebas y no modifica el código de producción.
 
 **Pull Request de la corrección:** [PR #102](https://github.com/SheilaCS/ISO2-2026-C201/pull/102).
 
