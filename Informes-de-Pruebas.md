@@ -148,3 +148,35 @@ Todas las líneas, métodos y clases del paquete están cubiertos por las prueba
 ## Módulo cliente
 <img width="994" height="289" alt="image" src="https://github.com/user-attachments/assets/ee3f2812-b736-44ee-874c-a6d2b861a693" />
 
+
+# Iteración 18
+
+## Módulo servidor
+La cobertura del paquete `com.sescam.radiodiagnostico.encuestas`, que contiene la gestión de incidencias y encuestas de satisfacción, es del 97 % de instrucciones y del 100 % de ramas (0 de 76 sin cubrir). Quedan sin cubrir 4 líneas de 128 y 1 método de 19.
+
+El único elemento sin cubrir es el método `main()` de `GestionEncuestasHttpServer`, que solo crea el servidor con el puerto configurado, lo arranca y escribe un mensaje. La lógica del caso de uso (`GestionEncuestasServiceImpl`, `ProveedorEncuestasHttp` y los controladores de las peticiones HTTP) está cubierta al 100 %.
+
+<img width="996" height="250" alt="Captura de pantalla 2026-12-07 a las 23 50 08" src="https://github.com/user-attachments/assets/3e754177-678e-4582-9640-13a10b43215e" />
+
+## Módulo cliente
+La cobertura del paquete `com.sescam.radiodiagnostico.cliente.encuestas`, que incluye la pantalla `GestionEncuestasGUI`, el cliente HTTP `EncuestasHttpClient` y las validaciones `ValidacionesEncuestas`, es del 100 % de instrucciones (0 de 575 sin cubrir) y del 100 % de ramas (0 de 32). Todas las líneas (77) y todos los métodos del paquete están cubiertos por las pruebas automatizadas.
+
+<img width="992" height="221" alt="Captura de pantalla 2026-12-07 a las 23 48 13" src="https://github.com/user-attachments/assets/c8929674-a4fe-492b-901c-8a4bf28ebbbe" />
+
+# Iteración 21
+
+## Módulo servidor
+La cobertura del paquete `com.sescam.radiodiagnostico.estadisticasglobales` es del 100 % de instrucciones (0 de 1.112 sin cubrir) y del 98 % de ramas (1 de 88 sin cubrir). Las 297 líneas del paquete están cubiertas.
+
+`FuentesEstadisticasGlobalesHttp`, `EstadisticasGlobalesServiceImpl` y `ReporteGlobal` alcanzan el 100 % de instrucciones y de ramas. `EstadisticasGlobalesHttpServer` tiene el 100 % de instrucciones y el 96 % de ramas, y la rama restante corresponde a una combinación defensiva de la comunicación HTTP que no forma parte de ningún flujo funcional del caso de uso. El 98 % supera con holgura el mínimo del 75 % exigido por el proyecto.
+
+<img width="993" height="282" alt="Captura de pantalla 2026-12-07 a las 23 49 34" src="https://github.com/user-attachments/assets/72fae9e4-4c9e-4c78-8437-a242bba88e40" />
+
+
+## Módulo cliente
+
+La cobertura del paquete `com.sescam.radiodiagnostico.cliente.estadisticasglobales`, que incluye la pantalla `EstadisticasGlobalesGUI`, el cliente HTTP y las validaciones, es del 95 % de instrucciones (32 de 702 sin cubrir) y del 100 % de ramas (0 de 22). Se cubren 154 de las 166 líneas.
+
+`EstadisticasGlobalesHttpClient` alcanza el 100 %. `EstadisticasGlobalesGUI` tiene el 96 % de instrucciones y `ValidacionesEstadisticasGlobales` el 93 %, ambos con el 100 % de ramas, de modo que todas las decisiones de la lógica han sido ejercitadas por las pruebas. Las líneas sin cubrir pertenecen sobre todo a código de arranque y de presentación de la interfaz: el método `main()` y el cuadro de diálogo de error (`JOptionPane`), que no se abre en las pruebas para que no bloquee la integración continua, además del constructor por defecto de la clase de validaciones, que solo contiene métodos estáticos. Los mensajes de error se comprueban en las pruebas a través del estado de la pantalla.
+
+<img width="990" height="230" alt="Captura de pantalla 2026-12-07 a las 23 48 40" src="https://github.com/user-attachments/assets/ad3054f5-b417-400b-bd97-24eb9038d806" />
