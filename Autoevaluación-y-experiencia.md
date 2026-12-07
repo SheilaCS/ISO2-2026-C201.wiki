@@ -70,6 +70,83 @@ Valoro positivamente mi participación en el proyecto. Me he implicado en todas 
 
 **Calificación que me otorgo:** 8/10.
 
+## 👤 Miriam Gómez Palomares - Pareja B
+### 🎯 Responsabilidades asumidas
+
+Dentro de la pareja B me he encargado principalmente de la implementación de pruebas, validación de resultados, análisis de cobertura y corrección de errores detectados durante el proceso de testing, mientras que Yasmine se ha centrado principalmente en la implementación de los casos de uso. Siguiendo la organización del equipo, quien desarrollaba una funcionalidad no era la encargada principal de probarla. Los requisitos, el análisis y el diseño los hemos realizado conjuntamente.
+
+Iteración | Caso de uso | Requisito | Mi papel
+-- | -- | -- | --
+It2 | CDU2 · Solicitar prueba diagnóstica | RF06 | Implementación de pruebas y corrección
+It5 | CDU5 · Configurar parámetros | RF17 | Implementación de pruebas y corrección
+It8 | CDU8 · Informes e imágenes | RF09 | Implementación de pruebas y corrección
+It11 | CDU11 · Auditoría | RF19 | Implementación de pruebas al completo
+It14 | CDU14 · Estado de solicitudes y agendas | RF08 | Implementación de pruebas al completo
+It17 | CDU17 · Consultar información sobre pruebas de seguimiento y revisiones periódicas del paciente | RF22 | Implementación de pruebas al completo
+It20 | CDU20 · Generar informes operativos (ocupación, esperas y cancelaciones) | RF16 | Implementación de pruebas al completo
+
+Además, he participado en:
+
+* La elaboración y actualización de la documentación de pruebas en la wiki.
+* La definición de clases de equivalencia, valores límite y casos de prueba.
+* El análisis de resultados de cobertura mediante JaCoCo.
+* La revisión de incidencias detectadas durante las pruebas y su comunicación al equipo.
+* La validación de los casos de uso antes de cada entrega y release.
+* La trazabilidad entre requisitos, pruebas implementadas y resultados obtenidos.
+
+### ✅ Aspectos positivos
+#### Cobertura de pruebas elevada
+
+Además de implementar los casos de prueba derivados de las clases de equivalencia y valores seleccionados durante el análisis, amplié las baterías de tests para cubrir situaciones adicionales que no estaban contempladas inicialmente. Esto permitió incrementar significativamente la cobertura de código y, especialmente, la cobertura de ramas, detectando comportamientos que no habrían aparecido únicamente con los casos mínimos necesarios.
+
+#### Detección temprana de errores
+
+La ejecución continua de las pruebas facilitó la identificación de errores funcionales y de integración antes de las fases finales del proyecto. En varias iteraciones se detectaron validaciones incorrectas, respuestas HTTP incompletas y casos límite que no se habían tenido en cuenta durante la implementación inicial.
+
+#### Mejora de la calidad del software
+
+La incorporación progresiva de nuevas pruebas permitió aumentar la robustez de los módulos y reducir el riesgo de regresiones cuando se realizaban modificaciones. Gracias a ello, las correcciones realizadas en determinadas iteraciones pudieron verificarse rápidamente sin afectar al comportamiento ya validado.
+
+### ⚠️ Aspectos a mejorar
+#### Diseño inicial de los casos de prueba
+
+Aunque las clases de equivalencia y los valores seleccionados permitían identificar claramente los casos principales, en algunas iteraciones no se planificaron desde el inicio suficientes escenarios alternativos y excepcionales. Esto provocó que parte de las pruebas adicionales tuvieran que añadirse más tarde.
+
+#### Cobertura completa de ramas
+
+La parte más compleja del proyecto ha sido conseguir una cobertura elevada respetando al mismo tiempo los casos de prueba definidos en el análisis. Alcanzar porcentajes altos de cobertura de ramas obligó a estudiar en detalle múltiples caminos de ejecución y a crear pruebas específicas para situaciones poco frecuentes.
+
+### 🤖 Uso de la inteligencia artificial
+
+He utilizado herramientas de inteligencia artificial como apoyo para:
+
+* Proponer estructuras iniciales de pruebas unitarias.
+* Generar ejemplos de clases de equivalencia y escenarios de prueba.
+* Revisar código de test para identificar posibles casos no contemplados.
+* Redactar documentación relacionada con pruebas y cobertura.
+* Obtener sugerencias para mejorar los porcentajes de cobertura de ramas y decisiones.
+
+Todo el material generado fue revisado manualmente antes de incorporarlo al proyecto. Además, cada prueba implementada fue ejecutada y validada sobre el código real del sistema para comprobar que reflejaba correctamente el comportamiento esperado. La experiencia me ha permitido comprobar que la IA puede acelerar tareas repetitivas, pero que la comprensión de los requisitos y la interpretación de los resultados siguen dependiendo del desarrollador.
+
+### 📚 Aprendizajes
+
+* Aplicar técnicas de testing sistemático mediante clases de equivalencia y valores límite.
+* Comprender la diferencia entre cobertura de instrucciones, cobertura de líneas y cobertura de ramas.
+* Utilizar JUnit 5 para el desarrollo y automatización de pruebas.
+* Analizar resultados de cobertura mediante JaCoCo y detectar zonas insuficientemente probadas.
+* Diseñar pruebas que validen tanto escenarios correctos como situaciones de error y casos límite.
+* Trabajar con Git Flow, colaborando mediante ramas de desarrollo, pull requests y revisión de cambios.
+* Entender la importancia de la trazabilidad entre requisitos, implementación y pruebas.
+* Mejorar la calidad del software mediante la detección temprana de defectos y la prevención de regresiones.
+* Coordinar la actividad de pruebas con el resto del equipo para validar correctamente las distintas iteraciones.
+
+### 🏁 Valoración global
+
+Valoro de forma positiva mi participación en el proyecto. Mi principal aportación ha estado relacionada con la validación del sistema mediante pruebas unitarias y el análisis de cobertura, tareas que han contribuido a mejorar la calidad y fiabilidad del software desarrollado. Aunque los casos de prueba principales estaban claramente definidos gracias a las clases de equivalencia y valores seleccionados, gran parte del esfuerzo consistió en ampliar las pruebas para cubrir situaciones adicionales y alcanzar mayores niveles de cobertura de código y de ramas.
+
+Considero que el proyecto me ha permitido entender mejor la importancia del testing dentro del ciclo de desarrollo y comprobar que una funcionalidad no puede considerarse terminada únicamente porque funcione en los casos habituales. También debe estar correctamente validada, documentada y ser resistente ante situaciones inesperadas.
+
+Calificación que me otorgo: 8/10.
 
 ## 👤 Celia Barba García — Pareja C
 
