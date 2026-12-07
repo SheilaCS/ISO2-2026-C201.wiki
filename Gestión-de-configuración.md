@@ -56,7 +56,8 @@ Utilizamos **Git Flow**, con `main` y `develop` protegidas. Los cambios se incor
 | `develop` | Integración del trabajo terminado. |
 | `feature/...` | Desarrollo de funcionalidades. |
 | `release/...` | Preparación de una entrega. |
-| `hotfix/...` | Corrección urgente de una versión publicada. |
+| `bugfix/...` | Corrección de un defecto o ampliación de pruebas sobre código ya integrado. Sale de `develop` y vuelve a `develop`. |
+| `hotfix/...` | Corrección urgente de una versión publicada. Sale de `main` y vuelve a `main`. |
 
 Antes de integrar, actualizamos la rama, resolvemos conflictos y comprobamos la construcción.
 
