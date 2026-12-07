@@ -118,7 +118,8 @@ La cobertura del paquete `com.sescam.radiodiagnostico.miscitas`, que contiene la
 
 Todas las líneas, métodos y clases del paquete están cubiertos por las pruebas automatizadas: 154 líneas, 25 métodos y 3 clases, sin elementos pendientes de cubrir.
 
-<img src="https://github.com/user-attachments/assets/710b816f-a81c-486e-b6c6-f3fc2f693aa1" alt="Cobertura JaCoCo del servidor - Iteración 9" width="1200">
+<img width="940" height="197" alt="Captura de pantalla 2026-12-07 a las 23 58 29" src="https://github.com/user-attachments/assets/a2538f0f-d0e2-4618-8ae6-caa9251e18b6" />
+
 
 ---
 
@@ -128,25 +129,32 @@ La cobertura del paquete `com.sescam.radiodiagnostico.cliente.miscitas`, que inc
 
 Todas las líneas, métodos y clases del paquete están cubiertos por las pruebas automatizadas: 138 líneas, 26 métodos y 3 clases, sin elementos pendientes de cubrir.
 
-<img src="https://github.com/user-attachments/assets/b50ae37f-b4f5-4dde-9e26-83980ce90a8e" alt="Cobertura JaCoCo del cliente - Iteración 9" width="1200">
+<img width="941" height="202" alt="Captura de pantalla 2026-12-07 a las 23 55 59" src="https://github.com/user-attachments/assets/d63414b5-f29d-4db6-bde4-46a2ba8c0a10" />
+
 
 # Iteración 12
 
 ## Módulo servidor
-<img width="935" height="241" alt="image" src="https://github.com/user-attachments/assets/db820b6d-ec64-4e16-9224-76afa6db0826" />
+
+<img width="943" height="328" alt="Captura de pantalla 2026-12-07 a las 23 58 47" src="https://github.com/user-attachments/assets/e579d9a2-3611-4cba-b0a6-ec572bd556bd" />
 
 
 ## Módulo cliente
-<img width="941" height="258" alt="image" src="https://github.com/user-attachments/assets/3dfde936-f2d7-440e-935c-3b7dbf3b7446" />
+
+<img width="936" height="226" alt="Captura de pantalla 2026-12-07 a las 23 57 05" src="https://github.com/user-attachments/assets/1676bbc9-6eb6-48ac-9d31-3f6441b4f75a" />
+
 
 # Iteración 15
 
 ## Módulo servidor
-<img width="956" height="304" alt="image" src="https://github.com/user-attachments/assets/7815c283-141e-4ab9-88f0-f8a765f63f35" />
+
+<img width="943" height="298" alt="Captura de pantalla 2026-12-07 a las 23 59 04" src="https://github.com/user-attachments/assets/77474d91-221b-4b81-814f-d0efc05bdfef" />
+
 
 
 ## Módulo cliente
-<img width="994" height="289" alt="image" src="https://github.com/user-attachments/assets/ee3f2812-b736-44ee-874c-a6d2b861a693" />
+
+<img width="939" height="281" alt="Captura de pantalla 2026-12-07 a las 23 58 00" src="https://github.com/user-attachments/assets/8657e920-8e32-4cc0-819b-f7c7a6461d1b" />
 
 
 # Iteración 18
