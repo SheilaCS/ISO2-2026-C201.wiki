@@ -20,6 +20,6 @@ Segunda parte del trabajo de teoría y de las prácticas. Cada problema tiene su
 
 ## 📄 Documentos del Paso 2
 
-- [ISO2-2026-GrupoC201-Testing-P1.pdf]([enlace]): Realizado por Miriam Gómez y Yasmine Hamzat
+- [ISO2-2026-GrupoC201-Testing-P1.pdf]([https://github.com/SheilaCS/ISO2-2026-GrupoC201-Testing-P1/blob/develop/docs/ISO2_2026_GrupoC201_Testing_P1.pdf]): Realizado por Miriam Gómez y Yasmine Hamzat
 - [ISO2-2026-GrupoC201-Testing-P2.pdf](https://github.com/SheilaCS/ISO2-2026-GrupoC201-Testing-P2/blob/800b1423575770f91e1c84d6505c4c46e107f2ed/docs/ISO2_2026_GrupoC201_Testing_P2.pdf): Realizado por Juan Manuel, Tomás Rodríguez y Mateo Bretaño.
 - [ISO2-2026-GrupoC201-Testing-P3.pdf](https://github.com/SheilaCS/ISO2-2026-GrupoC201-Testing-P3/blob/245341d0a834ef9e74c7e74b27332183cfe6ed84/docs/ISO2_2026_GrupoC201_Testing_P3.pdf): Realizado por Sheila Calzado y Celia Barba
