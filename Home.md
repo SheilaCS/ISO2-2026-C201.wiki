@@ -131,7 +131,7 @@ gantt
     section Hitos
     Release v1.0.0 (MVP) :milestone, v100, 2026-11-30, 0d
     Entrega del trabajo :milestone, ent, 2026-12-15, 0d
-    section Hotfix de pruebas pairwise
+    section Bugfix de pruebas pairwise
     It3 +5 pruebas :crit, hf3, 2026-12-01, 1d
     It6 +6 pruebas :crit, hf6, 2026-12-01, 1d
     It9 +4 pruebas :crit, hf9, 2026-12-01, 1d
@@ -141,7 +141,7 @@ gantt
     It16 +13 pruebas :crit, hf16, 2026-12-02, 1d
 ```
 
-**Leyenda:** las barras azules son el plan inicial de cada iteración; los rombos grises, el "Fin real" de la tabla anterior; las barras rojas, las pruebas pairwise y de clases de equivalencia añadidas en las ramas de hotfix (01/12 y 02/12).
+**Leyenda:** las barras azules son el plan inicial de cada iteración; los rombos grises, el "Fin real" de la tabla anterior; las barras rojas, las pruebas pairwise y de clases de equivalencia añadidas en las ramas de bugfix (01/12 y 02/12).
 
 
 ## 📚 Trabajo teórico
