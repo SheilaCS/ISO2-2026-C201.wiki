@@ -1,6 +1,10 @@
 
 # 🔁 Iteración 9
 
+📅 **Inicio previsto:** 23/11 · **Fin previsto:** 25/11 · **Fin real:** 21/11 (adelantado) · **Versión:** servidor y cliente 1.7.0 · **Release:** [v1.0.0 (MVP)](https://github.com/SheilaCS/ISO2-2026-C201/releases/tag/v1.0.0)
+
+> La iteración se completó antes de su inicio previsto: el código se integró el 21/11 ([PR #52](https://github.com/SheilaCS/ISO2-2026-C201/pull/52)). Las fechas previstas se mantienen sin cambios, como indica la Planificación. Tras la liberación se completaron las pruebas con casos pairwise y clases de equivalencia ([PR #99](https://github.com/SheilaCS/ISO2-2026-C201/pull/99)).
+
 ## 📌 ¿Qué se ha realizado en la iteración 9?
 
 El requisito funcional RF02 se desarrolla mediante el caso de uso CDU9 – Gestionar mis citas, correspondiente a la consulta y gestión de las citas programadas de los pacientes del Sistema Integral de Radiodiagnóstico e Imagen Médica del SESCAM.
