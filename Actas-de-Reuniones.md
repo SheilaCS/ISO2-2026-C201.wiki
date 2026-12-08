@@ -214,9 +214,8 @@ La reunión estuvo dirigida por Sheila Calzado Salcedo, quien comenzó revisando
 
 
 # 📆 Cuarta Acta - 17/11/2026
-[Informe de asistencia - 17/11/2026.csv](https://github.com/user-attachments/files/34973854/Registro.de.asistencia.pdf)
+[Informe de asistencia - 17/11/2026.csv](https://github.com/user-attachments/files/36044508/Meeting.-.Informe.de.asistencia.17-11-2026.csv)
 
-## 👥 Participantes (7)
 
 - SHEILA CALZADO SALCEDO
 - CELIA BARBA GARCÍA
