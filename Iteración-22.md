@@ -54,7 +54,7 @@ Las operaciones disponibles son:
 
 #### Aplicación Cliente
 
-[Insertar diagrama de clases de análisis del cliente]
+<img width="555" height="167" alt="image" src="https://github.com/user-attachments/assets/181c071f-0cf5-4da7-abad-22c453939019" />
 
 ## Diseño
 
