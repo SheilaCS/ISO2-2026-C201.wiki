@@ -387,7 +387,7 @@ Las siguientes cifras corresponden a las capturas obtenidas antes de separar la 
 | Cobertura de líneas | 90 % |
 | Cobertura de ramas | 90 % |
 
-[Insertar o conservar la captura JaCoCo del servidor correspondiente a estas cifras]
+<img width="1431" height="377" alt="image" src="https://github.com/user-attachments/assets/b96bdbc3-b56f-42bb-84af-35cab2475e0a" />
 
 #### Aplicación Cliente
 
@@ -397,7 +397,7 @@ Las siguientes cifras corresponden a las capturas obtenidas antes de separar la 
 | Cobertura de líneas | 88,2 % |
 | Cobertura de ramas | 78 % |
 
-[Insertar o conservar la captura JaCoCo del cliente correspondiente a estas cifras]
+<img width="1552" height="350" alt="image" src="https://github.com/user-attachments/assets/3444c888-8cea-4638-8c67-fe3f48571f6b" />
 
 La verificación completa posterior al cambio de interfaz ha terminado correctamente. Las cifras de cobertura se actualizarán junto con sus capturas cuando se incorpore el informe de esa ejecución.
 
