@@ -40,7 +40,7 @@ Las operaciones disponibles son:
 
 ### Análisis textual del caso de uso
 
-[Insertar diagrama de análisis textual del CDU22]
+<img width="1697" height="692" alt="image" src="https://github.com/user-attachments/assets/56d4790b-122c-4a21-ab0d-2ae62fc0b591" />
 
 ## Análisis
 
