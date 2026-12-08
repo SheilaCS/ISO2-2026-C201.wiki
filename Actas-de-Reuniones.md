@@ -298,7 +298,7 @@ La reunión estuvo dirigida por Sheila Calzado Salcedo, quien comenzó revisando
 
 # 📆 Quinta Acta - 24/11/2026
 
-[Informe de asistencia - 24/11/2026.csv](https://github.com/user-attachments/files/35332686/Meeting.-.Informe.de.asistencia.11-05-26.1.csv)
+[Informe de asistencia - 24/11/2026.csv](https://github.com/user-attachments/files/36044673/Meeting.-.Informe.de.asistencia.24-11-2023.csv)
 
 
 ## 👥 Participantes (7)
