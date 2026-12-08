@@ -545,86 +545,53 @@ En definitiva, considero que la clave para afrontar esta asignatura es la consta
 
 
 
-### 👤 Mateo Bretaño — Trío
-
-#### 🎯 Responsabilidades asumidas
-
-Durante el proyecto he trabajado con Juan Manuel Ferrero y Tomás Rodríguez en las iteraciones asignadas al trío. He participado en el código, las pruebas, las revisiones y la documentación.
-
-| Iteración | Mi aportación |
-|---|---|
-| **1 — Inicio de sesión** | Código del cliente, ampliación de tests, wiki y decisiones. |
-| **4 — Gestión de pacientes** | Código del servidor, mejoras del cliente y sus tests, corrección de puertos y documentación. |
-| **7 — Realización de pruebas** | Wiki, diagramas y recopilación de resultados de pruebas y cobertura. |
-| **10 — Roles y permisos** | Participación en la revisión. |
-| **13 — Notificaciones** | Código del cliente y servidor, integración HTTP, tests y decisiones. |
-| **19 — Estadísticas del médico** | Participación en la revisión. |
-| **22 — Integraciones** | Código del cliente y servidor, tests, wiki, diagramas y decisiones. |
-
-#### ✅ Aspectos positivos
-
-Considero que me he implicado en el proyecto y he ido ganando soltura con las herramientas. He participado en tareas diferentes y he trabajado en las correcciones que han surgido durante las revisiones.
-
-También he procurado comprobar los cambios mediante las pruebas y mantener la documentación relacionada con el código.
-
-#### ⚠️ Aspectos a mejorar
-
-Debo mejorar la organización para completar la documentación junto con cada iteración y evitar dejar tareas pendientes.
-
-Al principio he necesitado bastante ayuda con Git, las ramas y las fusiones. También debería haber revisado antes algunos requisitos y dependencias para evitar dudas y correcciones posteriores.
-
-#### 🤖 Uso de la inteligencia artificial
-
-He utilizado ChatGPT como apoyo para preparar código, tests, diagramas y documentación, además de interpretar errores.
-
-He incorporado las propuestas al proyecto y comprobado la compilación, las pruebas y la cobertura. He aprendido que es necesario entender y revisar las respuestas antes de utilizarlas, porque pueden contener errores o no ajustarse al proyecto.
-
-#### 📚 Aprendizajes
-
-He adquirido mayor soltura con GitHub, Maven, JUnit, JaCoCo y Visual Paradigm. También he comprendido mejor la relación entre requisitos, código, pruebas y documentación, y la importancia de coordinar los cambios con el resto del equipo.
-
-#### 🏁 Valoración global
-
-Mi valoración es positiva porque he contribuido de forma constante y he mejorado durante el proyecto. Aun así, reconozco que puedo ganar autonomía técnica y organizar mejor el trabajo para resolver antes las dudas y completar las tareas con más continuidad.
-
-**Calificación que me otorgo: 7,5/10.**
-
----
-
-### 👤 Mateo Bretaño — Valoración de la asignatura
+### 👤 Mateo Bretaño
 
 #### 🌟 Valoración general
 
-La asignatura me ha ayudado a entender que desarrollar software no consiste únicamente en programar. La planificación, las pruebas, la documentación y la coordinación también son necesarias para completar un proyecto.
+Mi valoración de la asignatura es positiva. Me ha gustado mucho la parte teórica y la práctica me ha permitido aplicar los conceptos en un proyecto compartido, aunque ha sido larga y exigente.
+
+La asignatura me ha ayudado a entender que desarrollar software implica organizarse, tomar decisiones, comprobar los resultados y mantener la documentación, además de programar.
 
 #### 📘 Parte teórica
 
-La teoría me ha permitido comprender mejor la planificación, la gestión de la configuración y el control de calidad, relacionándolos con los problemas que aparecían en la práctica.
+La teoría ha sido una de las partes que más me han gustado. Me ha parecido interesante conocer cómo se planifica y controla un proyecto y entender la importancia de la gestión de la configuración, la calidad y el diseño de pruebas.
+
+También he valorado poder relacionar los contenidos de clase con situaciones que aparecían en la práctica. Conceptos que inicialmente podían parecer abstractos se entendían mejor cuando teníamos que aplicarlos al reparto de tareas, las versiones, las revisiones o las pruebas.
 
 #### 🧪 Parte práctica
 
-La práctica ha sido útil para aprender herramientas y trabajar en equipo. Lo más difícil ha sido mantener actualizados el código, los tests, los diagramas y la wiki después de cada cambio.
+La práctica me ha resultado formativa porque nos ha permitido seguir un proceso de desarrollo y utilizar herramientas con las que no tenía tanta experiencia.
 
-La carga de trabajo me ha parecido elevada al compaginarla con otras asignaturas, aunque considero que la experiencia ha sido formativa.
+Lo que más destacaría es haber trabajado con un repositorio compartido, revisiones de cambios, pruebas automatizadas, informes de cobertura y diagramas. Resolver los problemas que iban apareciendo me ha ayudado a ganar soltura y a comprender cómo mis cambios podían afectar al trabajo de otras personas.
 
-#### 👥 Valoración del grupo
+La parte más difícil ha sido su extensión. Completar el código, los tests, los diagramas y la documentación de cada iteración requiere bastante dedicación, especialmente al compaginarlo con otras asignaturas. En algunos momentos se acumulaban tareas y resultaba complicado mantenerlo todo actualizado.
 
-El equipo ha colaborado para resolver dudas y revisar los cambios. La división en parejas y trío nos ha permitido avanzar en paralelo.
+Aun así, considero que ese seguimiento nos ha enseñado a prestar atención a aspectos que en otros trabajos suelen quedar en segundo plano.
 
-Mejoraría el seguimiento de las tareas pendientes y la claridad del reparto en algunos momentos, especialmente cuando una funcionalidad dependía de otra.
+#### 👥 Valoración del trabajo en grupo
+
+La experiencia de trabajar en equipo ha sido positiva. Hemos podido repartir las tareas, compartir dudas y revisar las aportaciones de los demás.
+
+La organización en parejas y trío nos ha permitido avanzar en paralelo, aunque también ha hecho necesaria una comunicación frecuente para coordinar las dependencias y las integraciones.
+
+Como mejora, intentaría definir antes algunos criterios comunes y mantener un seguimiento más claro de las tareas pendientes. Esto habría evitado parte del trabajo de corrección al final.
 
 #### 🔄 Propuestas de mejora
 
-- Explicar al principio el flujo de ramas, versiones y releases con un ejemplo completo.
-- Reducir el número de funcionalidades para dedicar más atención a su integración y calidad.
-- Definir una lista común para cerrar cada iteración.
+- Reducir el número de funcionalidades, manteniendo las fases del proceso, para dedicar más atención a la integración y la calidad.
+
 
 #### ✅ Aspectos que mantendría
 
-Mantendría el trabajo en equipo, las revisiones entre compañeros y el uso de herramientas habituales en el desarrollo de software.
+Mantendría la parte teórica, el trabajo en equipo y la relación entre los contenidos de clase y el proyecto.
+
+También mantendría el uso de herramientas como GitHub, Maven, JUnit y JaCoCo, las revisiones entre compañeros y el seguimiento del profesorado. Considero que son elementos que aportan una experiencia útil para futuros proyectos.
 
 #### 💡 Consejos para los próximos alumnos
 
-Recomendaría empezar pronto, aprender las bases de Git y repartir las responsabilidades con claridad.
+Recomendaría empezar desde el principio y dedicar tiempo al proyecto todas las semanas. Aprender las bases de Git y acordar pronto el reparto y el método de trabajo facilita mucho el desarrollo.
 
-También aconsejaría completar las pruebas y la documentación durante el desarrollo, revisar las propuestas de la IA y comprobar con frecuencia que las distintas partes funcionan juntas.
+También aconsejaría completar las pruebas y la documentación junto con cada funcionalidad, aprovechar las sesiones de laboratorio y revisar los requisitos antes de programar.
+
+Por último, conviene comprobar las propuestas de la IA y probar con frecuencia el funcionamiento conjunto de los módulos. Resolver las dudas pronto resulta más sencillo que corregirlas cuando ya afectan a varias partes del proyecto.
