@@ -50,7 +50,7 @@ Las operaciones disponibles son:
 
 #### Aplicación Servidor
 
-[Insertar diagrama de clases de análisis del servidor]
+<img width="687" height="497" alt="image" src="https://github.com/user-attachments/assets/97c1267f-3c76-4094-aa5b-5140c2d4b28b" />
 
 #### Aplicación Cliente
 
