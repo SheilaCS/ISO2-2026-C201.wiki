@@ -50,7 +50,7 @@ Las operaciones disponibles son:
 
 #### Aplicación Servidor
 
-<img width="687" height="497" alt="image" src="https://github.com/user-attachments/assets/97c1267f-3c76-4094-aa5b-5140c2d4b28b" />
+<img width="850" height="336" alt="image" src="https://github.com/user-attachments/assets/fe5636e5-aad7-4cd1-832a-04ae4c8de1bd" />
 
 #### Aplicación Cliente
 
