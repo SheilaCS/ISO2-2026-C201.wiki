@@ -7,7 +7,73 @@ En este espacio encontraréis:
 * **Autoevaluación grupal:** análisis y reflexión sobre el desempeño del equipo. A través de esta reflexión, analizamos el grado de cumplimiento de los objetivos planteados, la eficacia de la organización interna, la distribución de tareas y la capacidad del grupo para afrontar los distintos retos surgidos durante el desarrollo del proyecto.
 
 * **Autoevaluación individual:** valoración personal del trabajo realizado. El objetivo es analizar nuestra implicación en las diferentes tareas desarrolladas, el cumplimiento de las responsabilidades asignadas y la manera en la que hemos colaborado con el resto del equipo para alcanzar los objetivos establecidos. Asimismo, esta autoevaluación nos permite identificar los conocimientos y habilidades que hemos adquirido durante el desarrollo del proyecto.
+---
 
+---
+## 📓 Diario de proyecto
+
+Resumen cronológico del proyecto, desde la creación del repositorio hasta la entrega. Las fechas de integración son las de las pull requests en `develop`. Las decisiones de cada iteración están en `DECISIONS.md` y las reuniones en [Actas de reuniones](Actas-de-Reuniones).
+
+### 🧭 Fase 1 · Inicio y organización (1 al 5 de noviembre)
+
+| Fecha | Qué ocurrió |
+|---|---|
+| 01/10 | Se crea el repositorio. El 05/10 se añade la plantilla de issues de caso de uso y el 08/10 el README con el equipo. |
+| 11/10 | Primera decisión del proyecto (D-001): un único repositorio con estructura Maven multimódulo. |
+| 26/10 | Se integra la estructura Maven ([PR #6](https://github.com/SheilaCS/ISO2-2026-C201/pull/6)) y la wiki de requisitos y casos de uso ([PR #4](https://github.com/SheilaCS/ISO2-2026-C201/pull/4)). |
+| 27/10 | **Acta 1.** El equipo de siete personas se organiza en un trío y dos parejas, para trabajar en paralelo en las iteraciones 1, 2 y 3. Se acuerda usar una misma herramienta de IA de referencia. |
+| 06/11 | Termina la Iteración 0 y se integra la Iteración 1, inicio de sesión ([PR #35](https://github.com/SheilaCS/ISO2-2026-C201/pull/35)). |
+
+### 🔧 Fase 2 · Primeras iteraciones (5 al 24 de noviembre)
+
+| Fecha | Qué ocurrió |
+|---|---|
+| 05/11 | **Acta 2.** Se separan las tareas de teoría y de laboratorio. Las iteraciones 2 y 3 ya tienen código de cliente y servidor. |
+| 10/11 | **Acta 3.** Se reparten las iteraciones 4, 5 y 6. Se revisan las pruebas JUnit de las iteraciones 1 a 3. |
+| 16/11 | Se integran en `develop` las iteraciones 2, 3 (cliente) y 5. |
+| 17/11 | **Acta 4.** Se fija un mínimo del 75 % de cobertura con JaCoCo, se decide renombrar las carpetas por funcionalidad y se presenta el segundo trabajo teórico (testing). |
+| 19/11 | Se integran la Iteración 3 ([PR #45](https://github.com/SheilaCS/ISO2-2026-C201/pull/45)) y la 6 ([PR #46](https://github.com/SheilaCS/ISO2-2026-C201/pull/46)). |
+| 20/11 | Se sube el primer trabajo teórico. |
+| 21/11 | Se integran la Iteración 9 ([PR #52](https://github.com/SheilaCS/ISO2-2026-C201/pull/52)), el servidor de la 4 y las pruebas de la pantalla de inicio de sesión. |
+| 23/11 | Se integra el cliente de la Iteración 4 ([PR #53](https://github.com/SheilaCS/ISO2-2026-C201/pull/53)). |
+| 24/11 | **Acta 5.** Se organiza el segundo trabajo teórico en tres problemas, con tres repositorios. Se integran las iteraciones 2, 5 y 8, que se corregirían días después. |
+
+### 🏗️ Fase 3 · Construcción del MVP (25 al 30 de noviembre)
+
+| Fecha | Qué ocurrió |
+|---|---|
+| 25/11 | Se integran las iteraciones 7 y 12. |
+| 26/11 | Se integran las iteraciones 11, 15 y 18. |
+| 28 al 30/11 | **Corrección de errores de requisitos.** Al contrastar las iteraciones con el enunciado se ve que la 11 implementaba roles en lugar de auditoría y que la 8 implementaba informes de mantenimiento, que no existen en el enunciado. Se corrigen las iteraciones 2 ([PR #82](https://github.com/SheilaCS/ISO2-2026-C201/pull/82)), 5 ([PR #83](https://github.com/SheilaCS/ISO2-2026-C201/pull/83)), 8 ([PR #84](https://github.com/SheilaCS/ISO2-2026-C201/pull/84) y [#87](https://github.com/SheilaCS/ISO2-2026-C201/pull/87)) y 11 ([PR #81](https://github.com/SheilaCS/ISO2-2026-C201/pull/81)). Se integra la Iteración 10 el 28/11. |
+| 30/11 | Se integran las iteraciones 13 y 14. Se publican la evaluación de calidad y la auditoría de la v1.0.0. |
+| 30/11 | **Release v1.0.0 (MVP).** Se publica con los casos de uso 1 a 15 y 18 ([PR #92](https://github.com/SheilaCS/ISO2-2026-C201/pull/92)), adelantando a ella los que estaban previstos para versiones posteriores. |
+
+### 🧪 Fase 4 · Casos de uso restantes y refuerzo de pruebas (1 al 6 de diciembre)
+
+| Fecha | Qué ocurrió |
+|---|---|
+| 01/12 | **Acta 6.** Se revisan las desviaciones de la planificación y se pide documentar el uso de IA en `DECISIONS.md`. Se integra la Iteración 16. |
+| 01 y 02/12 | Se añaden pruebas con clases de equivalencia y pairwise a las iteraciones 3, 6, 9, 12, 15 y 18 ([PR #99](https://github.com/SheilaCS/ISO2-2026-C201/pull/99)), a la 10 ([PR #101](https://github.com/SheilaCS/ISO2-2026-C201/pull/101)) y a la 16 ([PR #102](https://github.com/SheilaCS/ISO2-2026-C201/pull/102)), sin tocar el código ni la v1.0.0. |
+| 04/12 | Se integran la Iteración 19 ([PR #103](https://github.com/SheilaCS/ISO2-2026-C201/pull/103)) y la 17. Se amplían las pruebas de la Iteración 1. |
+| 05/12 | Se integran las iteraciones 20 y 22. |
+| 06/12 | Se corrigen el puerto del CDU19, la interfaz de notificaciones, los datos de demostración de la lista de espera y la autenticación de los servidores de citas, agendas y Mis citas ([PR #120](https://github.com/SheilaCS/ISO2-2026-C201/pull/120), hallazgos H-01 y H-02). Se publica el manual de usuario. Se revisa el plan de releases: la v1.2.0 no se liberará y los casos de uso 19 a 22 pasan a la v1.1.0. |
+
+### 🏁 Fase 5 · Cierre (7 de diciembre en adelante)
+
+| Fecha | Qué ocurrió |
+|---|---|
+| 07/12 | Se integra la Iteración 21 ([PR #123](https://github.com/SheilaCS/ISO2-2026-C201/pull/123)) con 131 pruebas propias. `mvn clean verify` termina con 1404 pruebas en el servidor y 952 en el cliente, sin fallos. |
+| 07/12 | **Repositorios del segundo trabajo teórico.** Se detecta que las ramas con las pruebas se habían creado desde `develop` en lugar de `main`. Se rehace el flujo en los tres repositorios: la release lleva solo el código y las pruebas llegan a `main` mediante un hotfix. |
+| 07/12 | **Corrección en el repositorio principal.** Las nueve ramas `hotfix/` que salían de `develop` se renombran a `bugfix/`. Se documenta en `DECISIONS.md`. |
+| 07 y 08/12 | Se redacta `Plan.md`, la guía común de trabajo, y se actualizan las cabeceras de las iteraciones y los informes de cobertura. |
+| 14/12 *(prevista)* | Release v1.1.0, con los casos de uso 16, 17 y 19 a 22. |
+| 15/12 *(prevista)* | Fecha de entrega. |
+
+### 📌 Lo que muestra el diario
+
+- El ritmo del proyecto se aceleró desde el 24/11. Parte de las iteraciones previstas para diciembre ya estaban terminadas antes de la v1.0.0.
+- Los mayores esfuerzos de corrección fueron los errores de requisitos (28 al 30/11) y la seguridad de los servidores (23/11 y 06/12).
+- Varios problemas de organización, como el flujo de ramas, la documentación tardía o el uso de la IA, se detectaron al cerrar y están recogidos como lecciones en `Plan.md`.
 ---
 ## 📋 Evaluación individual
 
@@ -268,7 +334,7 @@ Dentro de la pareja C, junto con Celia Barba García, he participado en las disc
 | It12 | CDU12 · Historial de pruebas | RF04 | Implementación en su completo|
 | It15 | CDU15 · Listas de espera y huecos | RF15 | Implementación en su completo |
 | It18 | CDU18 · Incidencias y encuestas | RF05 | Pruebas y wikis |
-| It21 | CDU21 · Estadísticas globales | RF21 | [Desarrollo |
+| It21 | CDU21 · Estadísticas globales | RF21 | Casos de prueba y wikis |
 
 
 Además, en el Plan de Gestión de Configuración soy la **titular de la coordinación del proyecto** y suplente en el Consejo de Control de Configuración (CCB). He participado también en:
