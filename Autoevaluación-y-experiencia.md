@@ -472,3 +472,73 @@ Algunas cosas que nos habría gustado hacer desde el principio:
 - **Contad con los cambios.** Son tediosos, pero es donde más se aprende. Conviene dejar margen de tiempo para ellos.
 
 En resumen: es una práctica muy formativa y merece la pena, pero la clave está en organizarse bien y empezar pronto.
+
+
+## 👤 Celia Barba García — Pareja C
+
+### 🌟 Valoración general
+
+Mi experiencia en la asignatura de Ingeniería del Software II ha sido positiva, aunque considero que ha sido una de las asignaturas que más dedicación me ha exigido durante el cuatrimestre.
+
+Gracias a ella he comprendido que desarrollar software no consiste únicamente en programar, sino que requiere una organización previa, una buena comunicación entre los integrantes del equipo y un seguimiento constante del trabajo realizado.
+
+### 📘 Parte teórica
+
+La parte teórica me ha permitido conocer aspectos del desarrollo de software que anteriormente no tenía tan presentes, especialmente la gestión de la configuración, la planificación de proyectos y los mecanismos de control de la calidad.
+
+Me ha parecido interesante poder relacionar los conceptos explicados en clase con las situaciones que iban surgiendo durante el desarrollo de la práctica. Considero que las explicaciones y los ejemplos proporcionados por los profesores han sido útiles para comprender los contenidos y aplicarlos posteriormente en el proyecto.
+
+### 💻 Parte práctica
+
+La práctica ha sido la parte que más esfuerzo me ha supuesto, pero también aquella en la que he podido apreciar más mi evolución durante el cuatrimestre.
+
+- **Aprendizaje de nuevas herramientas.** He adquirido mayor soltura utilizando GitHub, Maven, Visual Paradigm, JUnit y JaCoCo, herramientas con las que inicialmente no tenía tanta experiencia.
+
+- **Resolución de problemas.** Uno de los aspectos que más me ha aportado ha sido tener que solucionar errores de compilación, conflictos entre ramas y problemas de comunicación entre los diferentes módulos del sistema.
+
+- **Dependencias entre compañeros.** En algunas ocasiones, una funcionalidad que funcionaba correctamente de manera independiente dejaba de hacerlo al integrar los cambios del resto del equipo. Esto me ha enseñado la importancia de comprobar el funcionamiento del sistema en su conjunto.
+
+- **Carga de trabajo.** Considero que la cantidad de tareas necesarias para completar cada iteración es elevada. No solo hay que desarrollar el código, sino también realizar los diagramas, las pruebas, los informes de cobertura y la documentación correspondiente.
+
+### 🔄 Propuestas de mejora
+
+- **Reducir la carga de trabajo del laboratorio.** Mantendría la metodología de desarrollo y los objetivos de aprendizaje, pero reduciría la extensión del proyecto para poder dedicar más tiempo a la calidad de cada funcionalidad.
+
+- **Equilibrar la carga de trabajo a lo largo del cuatrimestre.** Intentaría evitar que las tareas más exigentes del proyecto coincidieran con las últimas semanas de clase, cuando también se acumulan las entregas y los exámenes de otras asignaturas.
+
+- **Dedicar más tiempo a la integración del sistema.** Considero que sería interesante disponer de un mayor margen de tiempo para comprobar el funcionamiento conjunto de todos los casos de uso y solucionar los problemas derivados de las dependencias entre ellos.
+
+### ✅ Aspectos que mantendría
+
+- El desarrollo de un proyecto común entre todos los integrantes del equipo.
+
+- La utilización de herramientas habituales en el ámbito profesional.
+
+- La incorporación de la inteligencia artificial como herramienta de apoyo, siempre acompañada de una revisión de los resultados.
+
+- La aplicación práctica de los conocimientos adquiridos durante las clases de teoría.
+
+- El seguimiento del proyecto por parte de los profesores y las indicaciones proporcionadas durante las sesiones de laboratorio.
+
+### 💬 Reflexión personal
+
+Al comenzar la asignatura no era plenamente consciente de la cantidad de actividades que implica el desarrollo de un proyecto software. A lo largo del cuatrimestre he aprendido a desenvolverme mejor ante los problemas técnicos y a comprender cómo mis decisiones pueden afectar al trabajo de otras personas.
+
+Aunque en determinados momentos la práctica ha resultado bastante exigente y ha sido complicado compaginarla con el resto de las asignaturas, considero que los conocimientos adquiridos son útiles para mi futuro profesional.
+
+
+# 💡 Consejos para los próximos alumnos
+
+A partir de mi experiencia, recomendaría:
+
+- **Empezar desde el primer día.** Avanzar de manera constante desde el comienzo de la asignatura y no acumular el trabajo para las últimas semanas, especialmente porque coincide con otras entregas y exámenes.
+
+- **Organizar bien el reparto de tareas.** Establecer desde el principio las responsabilidades de cada integrante y mantener una comunicación frecuente con el equipo.
+
+- **Aprender a utilizar GitHub desde el principio.** Conocer los comandos básicos de Git y entender el funcionamiento de las ramas facilita considerablemente el desarrollo del proyecto.
+
+- **No dejar la documentación y las pruebas para el final.** Es preferible completar todos los apartados de cada iteración antes de comenzar la siguiente, evitando así acumular tareas pendientes.
+
+- **Aprovechar las sesiones de laboratorio.** Consultar las dudas con los profesores y tener en cuenta sus recomendaciones para evitar errores que posteriormente puedan requerir modificaciones en el proyecto.
+
+En definitiva, considero que la clave para afrontar esta asignatura es la constancia. Empezar pronto, mantener una buena organización y dedicar tiempo al proyecto todas las semanas permite afrontar las últimas iteraciones con mayor tranquilidad.
