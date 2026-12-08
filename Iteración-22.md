@@ -78,7 +78,7 @@ Las operaciones disponibles son:
 
 #### Aplicación Cliente
 
-[Insertar diagrama de secuencia de diseño del cliente]
+<img width="1052" height="762" alt="image" src="https://github.com/user-attachments/assets/f9c1ccdc-db43-48d8-a9bf-a66963d24c05" />
 
 ---
 
