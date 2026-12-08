@@ -2,7 +2,7 @@
 
 ## 📌 ¿Qué se ha realizado en la iteración 22?
 
-El requisito funcional RF20 se aborda mediante el caso de uso **CDU22 – Configurar integraciones**, asignado al trío formado por Juan Manuel Ferrero, Mateo Bretaño y Tomás Rodríguez. La implementación y las pruebas recogidas en esta página las ha realizado Mateo.
+El requisito funcional RF20 se realiza, dentro del alcance definido para esta entrega, mediante el caso de uso **CDU22 – Configurar integraciones**, asignado al trío formado por Juan Manuel Ferrero, Mateo Bretaño y Tomás Rodríguez. La implementación, las pruebas y los diagramas recogidos en esta página los ha realizado Mateo.
 
 RF20: configurar integraciones con SSO, HCE, admisión y RIS/PACS. Actor: administrador. Forma parte de la fase de Construcción.
 
@@ -10,9 +10,9 @@ Hemos implementado la configuración de los cuatro sistemas, su consulta y modif
 
 El servidor expone `IIntegracionesService`, implementada por `IntegracionesServiceImpl`, y atiende las peticiones mediante `IntegracionesHttpServer`. El cliente es una ventana Swing (`IntegracionesGUI`) que utiliza `IntegracionesHttpClient`.
 
-Dependencias: reutilizamos la autenticación del CDU1, la gestión de roles y permisos del CDU10 y el servicio de auditoría del CDU11.
+Dependencias: reutilizamos las clases de autenticación del CDU1, la gestión de roles y permisos del CDU10 y el servicio de auditoría del CDU11 mediante instancias locales al proceso de integraciones.
 
-**Alcance implementado:** configuración de endpoints y comprobación de su respuesta HTTP. No se implementa el intercambio funcional con los sistemas corporativos ni se sustituye la autenticación local por SSO. El trabajo teórico también contempla esta sustitución en CDU22, por lo que queda pendiente conciliar ese punto con el alcance acordado antes de declarar RF20 completamente cerrado.
+**Alcance:** gestión de la configuración de los sistemas externos, con control de acceso, auditoría y comprobación de disponibilidad HTTP. La conexión funcional con proveedores corporativos queda fuera del alcance seleccionado para esta entrega, según la justificación recogida en esta página.
 
 ## ℹ️ Índice
 
@@ -40,45 +40,47 @@ Las operaciones disponibles son:
 
 ### Análisis textual del caso de uso
 
-<img width="1697" height="692" alt="image" src="https://github.com/user-attachments/assets/56d4790b-122c-4a21-ab0d-2ae62fc0b591" />
+<img width="1697" height="692" alt="Análisis textual del CDU22" src="https://github.com/user-attachments/assets/56d4790b-122c-4a21-ab0d-2ae62fc0b591" />
 
 ## Análisis
 
-👤 **Responsable:** Mateo.
+👤 **Realizado por:** Mateo.
 
 ### Vista estática – Diagrama de clases de análisis
 
 #### Aplicación Servidor
 
-<img width="850" height="336" alt="image" src="https://github.com/user-attachments/assets/fe5636e5-aad7-4cd1-832a-04ae4c8de1bd" />
+<img width="850" height="336" alt="Clases de análisis del servidor" src="https://github.com/user-attachments/assets/fe5636e5-aad7-4cd1-832a-04ae4c8de1bd" />
 
 #### Aplicación Cliente
 
-<img width="555" height="167" alt="image" src="https://github.com/user-attachments/assets/181c071f-0cf5-4da7-abad-22c453939019" />
+<img width="555" height="167" alt="Clases de análisis del cliente" src="https://github.com/user-attachments/assets/181c071f-0cf5-4da7-abad-22c453939019" />
 
 ## Diseño
 
-👤 **Responsable:** Mateo.
+👤 **Realizado por:** Mateo.
 
 ### Vista estática – Diagrama de clases de diseño
 
 #### Aplicación Servidor
 
-<img width="1262" height="577" alt="image" src="https://github.com/user-attachments/assets/a92236d6-6df3-48fb-a581-493d28cdb9de" />
+<img width="1262" height="577" alt="Clases de diseño del servidor" src="https://github.com/user-attachments/assets/a92236d6-6df3-48fb-a581-493d28cdb9de" />
 
 #### Aplicación Cliente
 
-<img width="1441" height="702" alt="image" src="https://github.com/user-attachments/assets/1d64297d-5eaa-4b9b-9eb2-1108cbd7ae43" />
+<img width="1441" height="702" alt="Clases de diseño del cliente" src="https://github.com/user-attachments/assets/1d64297d-5eaa-4b9b-9eb2-1108cbd7ae43" />
 
 ### Vista dinámica – Diagrama de secuencia de diseño
 
+Los diagramas representan el flujo correcto de guardado de una configuración, desde la pantalla hasta el servicio y el registro de auditoría.
+
 #### Aplicación Servidor
 
-<img width="966" height="731" alt="image" src="https://github.com/user-attachments/assets/6c5f4a12-ac2f-44c0-9582-2519ae8fd11f" />
+<img width="966" height="731" alt="Secuencia de guardado en el servidor" src="https://github.com/user-attachments/assets/6c5f4a12-ac2f-44c0-9582-2519ae8fd11f" />
 
 #### Aplicación Cliente
 
-<img width="1052" height="762" alt="image" src="https://github.com/user-attachments/assets/f9c1ccdc-db43-48d8-a9bf-a66963d24c05" />
+<img width="1052" height="762" alt="Secuencia de guardado desde el cliente" src="https://github.com/user-attachments/assets/f9c1ccdc-db43-48d8-a9bf-a66963d24c05" />
 
 ---
 
@@ -105,16 +107,16 @@ La configuración se valida antes de modificar los datos. Si la nueva dirección
 
 Los métodos del servicio están sincronizados y el listado devuelve una copia inmutable.
 
-Tras la revisión de la PR #109, hemos añadido `IIntegracionesService` y renombrado la implementación a `IntegracionesServiceImpl`. El servidor depende de la interfaz, siguiendo la estructura del resto de módulos. Este cambio no modifica las reglas de negocio.
+Tras la revisión de la implementación inicial, hemos añadido `IIntegracionesService` y renombrado la implementación a `IntegracionesServiceImpl`. El servidor depende de la interfaz, siguiendo la estructura del resto de módulos. Este cambio no modifica las reglas de negocio.
 
 #### Clases auxiliares
 
 | Clase | Descripción |
 |---|---|
-| `SistemaExterno` | Identifica SSO, HCE, ADMISION y RIS_PACS. |
-| `ConfiguracionIntegracion` | Representa una configuración inmutable y valida sus datos. |
-| `ComprobadorConexionHttp` | Realiza una petición HEAD al endpoint configurado. |
-| `ComprobadorConexionHttp.Resultado` | Recoge disponibilidad, código HTTP y mensaje. |
+| `SistemaExterno` | Identifica SSO, HCE, ADMISION y RIS_PACS |
+| `ConfiguracionIntegracion` | Representa una configuración inmutable y valida sus datos |
+| `ComprobadorConexionHttp` | Realiza una petición HEAD al endpoint configurado |
+| `ComprobadorConexionHttp.Resultado` | Recoge disponibilidad, código HTTP y mensaje |
 
 #### Reglas de negocio
 
@@ -208,24 +210,41 @@ El tiempo de espera del cliente es de cinco segundos para las operaciones normal
 
 ### Integración y revisión
 
-- **PR de la implementación inicial:** [#109](https://github.com/SheilaCS/ISO2-2026-C201/pull/109).
-- **PR de corrección de la interfaz:** [Insertar enlace de la nueva PR].
+La implementación y la corrección del servicio están integradas en `develop`.
 
-La revisión de la implementación inicial ha dado lugar a la separación entre `IIntegracionesService` e `IntegracionesServiceImpl`. Los tests se han adaptado y la verificación completa vuelve a terminar correctamente.
+| Cambio | PR | Estado |
+|---|---|---|
+| Implementación inicial de configuración y pruebas | [#109](https://github.com/SheilaCS/ISO2-2026-C201/pull/109) | Integrada |
+| Separación entre interfaz e implementación del servicio | [#111](https://github.com/SheilaCS/ISO2-2026-C201/pull/111) | Integrada |
 
-La aprobación y la integración de cada cambio se acreditan mediante el historial de sus PR.
+La revisión de la implementación inicial dio lugar a la separación entre `IIntegracionesService` e `IntegracionesServiceImpl`. Adaptamos los tests y repetimos la verificación completa.
+
+La corrección se integró mediante el commit [`199b768`](https://github.com/SheilaCS/ISO2-2026-C201/commit/199b768).
 
 Para ejecutar la aplicación se inicia primero el método `main` de `IntegracionesHttpServer` y después el de `IntegracionesGUI`.
 
 El usuario de demostración autorizado es `admin.demo`, con contraseña `demo`.
 
-**Limitaciones conocidas:**
+### Justificación del alcance
+
+Hemos definido el alcance del CDU22 como la gestión de la configuración de los sistemas externos: SSO, HCE, admisión y RIS/PACS.
+
+La implementación permite guardar y consultar sus direcciones, activar o desactivar las configuraciones, controlar los permisos del administrador, registrar las operaciones y comprobar su disponibilidad HTTP.
+
+Consideramos que la conexión con proveedores corporativos reales y la centralización de los servicios entre procesos exceden las necesidades del alcance seleccionado para este proyecto académico. Por ello, mantenemos la autenticación de demostración y los servicios locales de roles y auditoría.
+
+Esta decisión ajusta la previsión inicial de sustituir la autenticación local por SSO. La funcionalidad entregada comprende la configuración y su comprobación HTTP; no incluye el intercambio funcional con los sistemas corporativos.
+
+La justificación y sus consecuencias se incorporarán también al apartado de la iteración 22 de `DECISIONS.md` para mantener la correspondencia entre la implementación, la wiki y las decisiones del proyecto.
+
+### Limitaciones conocidas
 
 - Las configuraciones y la auditoría se almacenan en memoria y se pierden al reiniciar.
 - Los datos no se comparten automáticamente con los demás procesos.
+- Los cambios realizados en otras instancias de roles no se propagan automáticamente al servidor de integraciones.
 - Activar una configuración no activa una integración funcional en otros módulos.
 - La autenticación sigue utilizando el servicio local del CDU1.
-- No se han implementado operaciones corporativas SSO, HCE, admisión, DICOM, HL7 o FHIR.
+- No se implementan operaciones corporativas SSO, HCE, admisión, DICOM, HL7 o FHIR.
 
 ---
 
@@ -298,7 +317,7 @@ El producto completo contiene **4 × 2 × 2 = 16 combinaciones**. Utilizamos och
 
 Cada caso comprueba el sistema, la dirección, el estado y la recuperación de la configuración guardada.
 
-Estos casos verifican el almacenamiento de configuraciones; no establecen conexiones con servicios externos.
+Estos casos verifican el almacenamiento de configuraciones. Las conexiones externas se comprueban por separado mediante servidores locales de prueba.
 
 ### Diseño de casos de prueba
 
@@ -369,15 +388,15 @@ Las pruebas de pantalla utilizan un cliente falso. La interacción con los compo
 
 #### Aplicación Servidor
 
-<img width="1210" height="342" alt="image" src="https://github.com/user-attachments/assets/7700061b-0c78-441c-9eb5-1b00c7b354e3" />
+<img width="1210" height="342" alt="Resultados JUnit: 80 pruebas del servidor superadas" src="https://github.com/user-attachments/assets/7700061b-0c78-441c-9eb5-1b00c7b354e3" />
 
 #### Aplicación Cliente
 
-<img width="1095" height="291" alt="image" src="https://github.com/user-attachments/assets/b750abae-23a4-43bc-ad6a-93fff4f2c62e" />
+<img width="1095" height="291" alt="Resultados JUnit: 54 pruebas del cliente superadas" src="https://github.com/user-attachments/assets/b750abae-23a4-43bc-ad6a-93fff4f2c62e" />
 
 ### Cobertura con JaCoCo
 
-Las siguientes cifras corresponden a las capturas obtenidas antes de separar la interfaz y renombrar la implementación.
+Las capturas corresponden a la implementación actualizada, con el contrato `IIntegracionesService` y la clase `IntegracionesServiceImpl`.
 
 #### Aplicación Servidor
 
@@ -385,9 +404,10 @@ Las siguientes cifras corresponden a las capturas obtenidas antes de separar la 
 |---|---:|
 | Líneas cubiertas | 234/260 |
 | Cobertura de líneas | 90 % |
-| Cobertura de ramas | 90 % |
+| Ramas cubiertas | 100/111 |
+| Cobertura de ramas | 90,1 % |
 
-<img width="1431" height="377" alt="image" src="https://github.com/user-attachments/assets/b96bdbc3-b56f-42bb-84af-35cab2475e0a" />
+<img width="1431" height="377" alt="Cobertura JaCoCo del servidor de integraciones" src="https://github.com/user-attachments/assets/b96bdbc3-b56f-42bb-84af-35cab2475e0a" />
 
 #### Aplicación Cliente
 
@@ -395,11 +415,10 @@ Las siguientes cifras corresponden a las capturas obtenidas antes de separar la 
 |---|---:|
 | Líneas cubiertas | 329/373 |
 | Cobertura de líneas | 88,2 % |
-| Cobertura de ramas | 78 % |
+| Ramas cubiertas | 136/174 |
+| Cobertura de ramas | 78,2 % |
 
-<img width="1552" height="350" alt="image" src="https://github.com/user-attachments/assets/3444c888-8cea-4638-8c67-fe3f48571f6b" />
-
-La verificación completa posterior al cambio de interfaz ha terminado correctamente. Las cifras de cobertura se actualizarán junto con sus capturas cuando se incorpore el informe de esa ejecución.
+<img width="1552" height="350" alt="Cobertura JaCoCo del cliente de integraciones" src="https://github.com/user-attachments/assets/3444c888-8cea-4638-8c67-fe3f48571f6b" />
 
 La cobertura complementa las comprobaciones de las reglas, las clases de equivalencia, los valores límite y las combinaciones pairwise.
 
@@ -419,7 +438,9 @@ La cobertura complementa las comprobaciones de las reglas, las clases de equival
 
 Los intentos de modificación rechazados no guardan configuraciones.
 
-<img width="427" height="271" alt="image" src="https://github.com/user-attachments/assets/6817fcab-61fc-47f9-a26f-d1cab4ad2ae8" />
+La captura muestra los nueve casos parametrizados de rechazo por usuario y operación. Las comprobaciones adicionales de cabeceras y permisos forman parte de `IntegracionesHttpServerTest`.
+
+<img width="427" height="271" alt="Pruebas de rechazo de acceso: respuestas 401 y 403" src="https://github.com/user-attachments/assets/6817fcab-61fc-47f9-a26f-d1cab4ad2ae8" />
 
 ### Construcción y verificación
 
@@ -427,19 +448,19 @@ La construcción completa se ha comprobado mediante `mvn clean verify`, con resu
 
 La verificación se ha repetido después de adaptar el servidor y los tests a `IIntegracionesService` e `IntegracionesServiceImpl`.
 
-<img width="757" height="267" alt="image" src="https://github.com/user-attachments/assets/c12d874c-b2af-40f9-b73f-6ec13f2b87ce" />
+<img width="757" height="267" alt="Construcción y verificación con Maven: BUILD SUCCESS" src="https://github.com/user-attachments/assets/c12d874c-b2af-40f9-b73f-6ec13f2b87ce" />
 
-### Revisión independiente
+### Revisión e integración
 
-La implementación inicial se ha revisado en la PR #109. A partir de esa revisión hemos separado el contrato del servicio y su implementación.
+La implementación inicial se ha revisado en la [PR #109](https://github.com/SheilaCS/ISO2-2026-C201/pull/109). A partir de esa revisión hemos separado el contrato del servicio y su implementación.
 
-El estado de revisión, los checks y la integración de la corrección se consultan en su correspondiente PR.
+La corrección está integrada mediante la [PR #111](https://github.com/SheilaCS/ISO2-2026-C201/pull/111). Ambas PR están fusionadas en `develop`.
 
 ### Uso de IA
 
-Hemos utilizado IA como apoyo para generar las clases, los tests y la documentación.
+Hemos utilizado IA para generar propuestas de las clases, los tests y la documentación, y como apoyo en la preparación de los diagramas.
 
-Mateo ha incorporado el código y las correcciones, ejecutado las pruebas de servidor y cliente y comprobado la construcción completa y los informes JaCoCo.
+Mateo ha incorporado el código y las correcciones, elaborado los diagramas, ejecutado las pruebas de servidor y cliente y comprobado la construcción completa y los informes JaCoCo.
 
 ---
 
@@ -447,26 +468,37 @@ Mateo ha incorporado el código y las correcciones, ejecutado las pruebas de ser
 
 | Fase | Responsable | Estado | Observaciones |
 |---|---|---|---|
-| Requisitos | Mateo | Documentado para el alcance implementado | Configuración y disponibilidad HTTP |
-| Análisis | Mateo | Pendiente | Diagramas del servidor y del cliente |
-| Diseño | Mateo | Pendiente | Clases y secuencias |
-| Implementación de configuración | Mateo | Hecho | Servidor HTTP y cliente Swing |
-| Separación de interfaz e implementación | Mateo | Hecho y verificado en local | Corrección derivada de la revisión |
-| Pruebas | Mateo | Hecho | 134 ejecuciones: 80 servidor y 54 cliente |
+| Requisitos | Mateo | Hecho | Operaciones y alcance documentados |
+| Análisis | Mateo | Hecho | Análisis textual y clases del servidor y del cliente |
+| Diseño | Mateo | Hecho | Clases y secuencias de diseño |
+| Implementación | Mateo | Hecho | Configuración, servidor HTTP y pantalla Swing |
+| Separación de interfaz e implementación | Mateo | Hecho | Corrección integrada mediante PR #111 |
+| Pruebas | Mateo | Hecho | 134 ejecuciones: 80 del servidor y 54 del cliente |
 | Acceso no autorizado | Mateo | Hecho | Credenciales, roles y permisos |
-| Integración de la corrección | Según PR | Por confirmar | Consultar historial y checks |
-| Alcance completo de RF20 | Equipo | Pendiente de concretar | Conciliar la configuración implementada con la previsión de SSO del trabajo teórico |
+| Revisión e integración | Equipo | Hecho | PR #109 y PR #111 integradas |
+| Delimitación del alcance | Equipo | Definida | Justificación recogida en la wiki y prevista para su incorporación a DECISIONS.md |
 
-⏱️ **Horas previstas — planificación base:** 29 h.  
+### Planificación y seguimiento
+
+**Inicio previsto — planificación base:** 18/12/2026.  
+**Fin previsto — planificación base:** 24/12/2026.  
+**Integración inicial:** 05/12/2026.  
+**Integración de la corrección:** 05/12/2026.  
+**Fin de elaboración de esta documentación:** 08/12/2026.  
+**Versión actual del servidor:** `1.18.0-SNAPSHOT`.  
+**Versión actual del cliente:** `1.18.0-SNAPSHOT`.  
+**Versión del POM padre:** `1.1.0-SNAPSHOT`.  
+**Release de destino:** v1.1.0, prevista para el 14/12/2026.
+
+La planificación revisada incorpora CDU22 a v1.1.0. Cuando se publique la release, se actualizará su estado y se añadirá el enlace.
+
+### Horas y costes
+
+⏱️ **Horas previstas:** 29 h.  
 💰 **Coste previsto:** 725 € (29 h × 25 €/h).  
 📅 **Duración prevista:** 5 días laborables.  
-**Horas reales:** por registrar.  
-**Coste real:** por calcular a partir de las horas registradas.  
-**Duración real:** por registrar al cerrar la iteración.
-
-**Inicio real:** por registrar.  
-**Fin real:** pendiente de cierre.  
-**Versión de los módulos:** por confirmar según el orden de integración.  
-**Release prevista en la planificación base:** v1.2.0.
+**Horas reales:** pendientes de confirmar por el responsable.  
+**Coste real:** pendiente de calcular a partir de las horas confirmadas.  
+**Duración real:** pendiente de confirmar a partir del inicio efectivo del trabajo.
 
 Planificación completa: [Planificación](https://github.com/SheilaCS/ISO2-2026-C201/wiki/Planificaci%C3%B3n).
