@@ -419,7 +419,7 @@ La cobertura complementa las comprobaciones de las reglas, las clases de equival
 
 Los intentos de modificación rechazados no guardan configuraciones.
 
-[Insertar captura de los tests de acceso no autorizado]
+<img width="427" height="271" alt="image" src="https://github.com/user-attachments/assets/6817fcab-61fc-47f9-a26f-d1cab4ad2ae8" />
 
 ### Construcción y verificación
 
