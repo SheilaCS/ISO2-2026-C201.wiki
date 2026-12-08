@@ -64,7 +64,7 @@ Las operaciones disponibles son:
 
 #### Aplicación Servidor
 
-[Insertar diagrama de clases de diseño del servidor]
+<img width="1262" height="577" alt="image" src="https://github.com/user-attachments/assets/a92236d6-6df3-48fb-a581-493d28cdb9de" />
 
 #### Aplicación Cliente
 
