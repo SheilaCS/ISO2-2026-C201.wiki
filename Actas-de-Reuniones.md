@@ -474,3 +474,91 @@ La reunión estuvo dirigida por Sheila Calzado Salcedo, quien comenzó revisando
 
 - Se acordó avanzar prioritariamente en el trabajo teórico y en las iteraciones pendientes.
 - Se mantendrá la coordinación del equipo para finalizar el proyecto dentro de los plazos establecidos.
+
+# 📆 Séptima Acta - 08/12/2026
+
+## 👥 Participantes (6)
+
+- SHEILA CALZADO SALCEDO
+- CELIA BARBA GARCÍA
+- MIRIAM GÓMEZ PALOMARES
+- YASMINE HAMZAT ADROU-BAKKALI
+- JUAN MANUEL FERRERO MARTÍN
+- MATEO BRETAÑO VILLAMOR
+
+## 🕑 1. Inicio de la reunión
+
+La reunión estuvo dirigida por Sheila Calzado Salcedo, quien comenzó explicando las últimas indicaciones del profesorado y revisando las tareas pendientes para finalizar el proyecto.
+
+## 📑 2. Temas tratados
+
+**Tarea 1: Revisión de los repositorios y organización del proyecto**
+
+**💬 Discusión:**
+
+- Se informó de que se habían corregido las ramas utilizadas para solucionar errores, sustituyendo las denominadas `hotfix` por `bugfix`, al proceder los cambios de la rama `develop`.
+- Se confirmó que los tres repositorios del segundo trabajo teórico ya tenían sus versiones y documentos PDF preparados.
+- Se comentó la creación del archivo `PLAN.md` para establecer criterios comunes de desarrollo y mantener la coherencia del código generado con inteligencia artificial.
+
+**📌 Conclusiones:**
+
+- Se acordó revisar el archivo `PLAN.md` y mantener una estructura coherente en los repositorios.
+- Se continuará documentando las decisiones técnicas en `DECISIONS.md`.
+
+**Tarea 2: Actualización de la Wiki y autoevaluaciones**
+
+**💬 Discusión:**
+
+- Se recordó la necesidad de completar las autoevaluaciones individuales y grupales, así como los apartados de evaluación de la asignatura y recomendaciones para futuros alumnos.
+- Se indicó que también debía incorporarse un diario del proyecto.
+- Se comentó que la página **Informes de pruebas** estaba incompleta y debía incluir las capturas de cobertura de JaCoCo correspondientes a todas las iteraciones.
+- Se destacó la importancia de mantener actualizada la documentación de cada iteración y los enlaces a sus respectivas Pull Requests.
+
+**📌 Conclusiones:**
+
+- Cada integrante deberá completar los apartados pendientes de autoevaluación.
+- Se acordó finalizar la documentación de la Wiki y añadir los informes de cobertura de las iteraciones.
+
+**Tarea 3: Revisión de las iteraciones pendientes y diagramas**
+
+**💬 Discusión:**
+
+- Miriam informó de que su grupo había finalizado todas las iteraciones asignadas, quedando pendiente completar algunos apartados de la Wiki.
+- Mateo explicó algunas dificultades relacionadas con la Iteración 22 y se comentó la necesidad de justificar las decisiones de implementación según el alcance del proyecto.
+- Se detectaron diferencias en el formato de algunos diagramas, elaborados mediante PlantUML en lugar de Visual Paradigm.
+- Yasmine se ofreció a convertir los diagramas para mantener un formato uniforme en toda la documentación.
+
+**📌 Conclusiones:**
+
+- Se acordó finalizar la documentación de la Iteración 22 y justificar las decisiones de diseño adoptadas.
+- Se intentará unificar los diagramas utilizando Visual Paradigm.
+
+**Tarea 4: Preparación de la entrega y pruebas finales**
+
+**💬 Discusión:**
+
+- Se recordó la importancia de comprobar el funcionamiento del código completo antes de realizar la entrega.
+- Se informó de la incorporación de un manual de usuario al repositorio para facilitar las pruebas de las distintas funcionalidades.
+- Se comentó que cada integrante deberá actualizar su repositorio local y comprobar el funcionamiento de las iteraciones.
+- Se planteó adelantar la siguiente liberación del proyecto si todas las funcionalidades y documentos estaban terminados.
+
+**📌 Conclusiones:**
+
+- Se acordó realizar pruebas finales del proyecto para detectar posibles errores antes de la entrega.
+- Sheila revisará el estado del repositorio y de la Wiki el viernes 11 de diciembre.
+- Si todo está correcto, se procederá a realizar la siguiente liberación en GitHub.
+
+**Tarea 5: Revisión de la planificación y documentación final**
+
+**💬 Discusión:**
+
+- Se comentó la necesidad de incluir en cada iteración las fechas previstas, la fecha real de finalización y la versión correspondiente.
+- Se recordó que las páginas de la Wiki deben contener enlaces a las liberaciones y a la documentación relacionada.
+- Se destacó que el profesorado valorará especialmente la trazabilidad del proyecto y la correcta organización de la documentación.
+- Se indicó que los trabajos teóricos estaban preparados y pendientes de su entrega definitiva.
+
+**📌 Conclusiones:**
+
+- Se acordó completar la información de planificación y versiones en las páginas de cada iteración.
+- Se realizará una última revisión de los documentos, las autoevaluaciones y la Wiki antes de la entrega.
+- Se planteó que esta fuera la última reunión del equipo, siempre que se finalicen correctamente las tareas pendientes.
