@@ -1,5 +1,9 @@
 # 🔁 Iteración 15
 
+📅 **Inicio previsto:** 01/12 · **Fin previsto:** 07/12 · **Fin real:** 26/11 (adelantado) · **Versión:** servidor y cliente 1.13.0 · **Release:** [v1.0.0 (MVP, adelantada)](https://github.com/SheilaCS/ISO2-2026-C201/releases/tag/v1.0.0)
+
+> La iteración se completó antes de su inicio previsto: el código se integró el 26/11 ([PR #74](https://github.com/SheilaCS/ISO2-2026-C201/pull/74)). Estaba prevista para una versión posterior, pero se publicó en la v1.0.0 por estar terminada y aprobada. Las fechas previstas se mantienen sin cambios, como indica la Planificación. Tras la liberación se completaron las pruebas con casos pairwise y clases de equivalencia ([PR #99](https://github.com/SheilaCS/ISO2-2026-C201/pull/99)).
+
 ## 📌 ¿Qué se ha realizado en la iteración 15?
 
 El requisito funcional RF15 se realiza mediante el caso de uso CDU15 – Gestionar listas de espera y huecos, desarrollado por la pareja C (Sheila Calzado y Celia Barba). Tiene parte de servidor y parte de cliente, y ambas se han implementado en esta iteración.
