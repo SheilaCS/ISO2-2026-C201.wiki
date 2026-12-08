@@ -369,11 +369,11 @@ Las pruebas de pantalla utilizan un cliente falso. La interacción con los compo
 
 #### Aplicación Servidor
 
-[Insertar captura de las 80 pruebas del servidor]
+<img width="1210" height="342" alt="image" src="https://github.com/user-attachments/assets/7700061b-0c78-441c-9eb5-1b00c7b354e3" />
 
 #### Aplicación Cliente
 
-[Insertar captura de las 54 pruebas del cliente]
+<img width="1095" height="291" alt="image" src="https://github.com/user-attachments/assets/b750abae-23a4-43bc-ad6a-93fff4f2c62e" />
 
 ### Cobertura con JaCoCo
 
