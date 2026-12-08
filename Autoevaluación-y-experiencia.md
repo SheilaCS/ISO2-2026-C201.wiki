@@ -542,3 +542,123 @@ A partir de mi experiencia, recomendaría:
 - **Aprovechar las sesiones de laboratorio.** Consultar las dudas con los profesores y tener en cuenta sus recomendaciones para evitar errores que posteriormente puedan requerir modificaciones en el proyecto.
 
 En definitiva, considero que la clave para afrontar esta asignatura es la constancia. Empezar pronto, mantener una buena organización y dedicar tiempo al proyecto todas las semanas permite afrontar las últimas iteraciones con mayor tranquilidad.
+
+
+
+### 👤 Mateo Bretaño — Trío
+
+#### 🎯 Responsabilidades asumidas
+
+Durante el proyecto he trabajado con Juan Manuel Ferrero y Tomás Rodríguez en las iteraciones asignadas al trío. Mi participación ha incluido implementación, pruebas, revisión de cambios, diagramas y documentación.
+
+Mis principales aportaciones han sido las siguientes:
+
+| Iteración | Caso de uso | Trabajo realizado |
+|---|---|---|
+| **1** | Iniciar sesión — RF01 | Implementación del cliente de inicio de sesión. Ampliación de las pruebas con cuatro combinaciones parametrizadas de usuarios y roles. Actualización de la wiki y de `DECISIONS.md`, incluyendo la trazabilidad de las correcciones. |
+| **4** | Gestionar pacientes — RF12 | Participación en la implementación del servidor y en la revisión del cliente. Mejora de la interfaz con la operación Nuevo/Limpiar y su test. Corrección del conflicto de puertos y actualización de las decisiones y la documentación. |
+| **7** | Registrar la realización de pruebas — RF10 | Preparación de la wiki, el análisis textual y los diagramas de análisis, diseño y secuencia del servidor y del cliente. Ejecución de pruebas y recopilación de resultados, cobertura y evidencias de acceso no autorizado. |
+| **10** | Gestionar roles y permisos — RF18 | Participación en el seguimiento de la revisión del caso de uso y en la identificación de cuestiones que debían comprobarse antes de su integración. |
+| **13** | Notificaciones y recordatorios — RF03 | Implementación del cliente y del servidor, incluida la consulta de datos de otros módulos mediante HTTP. Preparación y ejecución de tests, comprobación de cobertura y elaboración de commits y PR con las decisiones correspondientes. |
+| **19** | Consultar estadísticas del médico — RF11 | Participación en la revisión de la propuesta de implementación y en el análisis de posibles errores de comunicación, tratamiento de datos y comportamiento de la interfaz. |
+| **22** | Configurar integraciones — RF20 | Implementación del servidor HTTP, servicio de configuración, comprobador de disponibilidad y cliente Swing. Incorporación de la interfaz del servicio tras la revisión. Preparación de 134 ejecuciones de prueba, incluidos casos pairwise, y comprobación con Maven y JaCoCo. Elaboración de los siete diagramas, la wiki y las decisiones sobre el alcance. |
+
+La tabla recoge mis aportaciones concretas, que no han sido iguales en todas las iteraciones: en unas he trabajado principalmente en el código y en otras en la revisión, las pruebas o la documentación.
+
+También he participado en el segundo trabajo teórico:
+
+| Problema | Trabajo realizado |
+|---|---|
+| **P2 — Becas** | Participación en el diseño de casos de prueba mediante clases de equivalencia, valores límite, each use, pairwise, decisiones y MC/DC. Publicación del documento y su enlace en el repositorio. |
+| **P1 — Aparcamiento** | Ampliación de las pruebas a partir del diseño de Yasmine y Miriam. Incorporación de siete clases con 201 ejecuciones adicionales, hasta alcanzar 275 en conjunto. Verificación con Maven, revisión de JaCoCo y preparación de la wiki y del apartado del Paso 3. |
+
+#### ✅ Aspectos positivos
+
+Considero que he mantenido una implicación constante y que he ido ganando autonomía a medida que avanzaba el proyecto. Cuando han surgido errores o comentarios en las revisiones, he trabajado en las correcciones y he comprobado de nuevo los resultados.
+
+He prestado atención a la relación entre el código, los tests y la documentación. Elaborar los diagramas y las tablas de pruebas me ha ayudado a comprender mejor las clases, sus responsabilidades y las operaciones implementadas.
+
+En el segundo trabajo teórico he aprendido a trasladar un diseño de pruebas a JUnit, manteniendo la correspondencia entre los casos del documento y sus ejecuciones. También he comprobado que tener mucha cobertura no sustituye a elegir datos y resultados esperados adecuados.
+
+#### ⚠️ Aspectos a mejorar
+
+Uno de los aspectos que más debo mejorar es la organización de la documentación. En algunas ocasiones he dejado la wiki o el registro de decisiones para después del código, lo que ha obligado a volver sobre tareas que podrían haberse cerrado antes.
+
+También he necesitado ayuda para manejar las ramas, resolver dudas sobre las fusiones y entender algunos mensajes de Git. Aunque ahora tengo más soltura, debería haber dedicado más tiempo al principio a comprender el flujo de trabajo.
+
+Otro punto de mejora es revisar con más detalle los requisitos y las dependencias antes de implementar. En la iteración 22 fue necesario aclarar la diferencia entre configurar un sistema externo y conectarlo funcionalmente, algo que convendría haber concretado desde el inicio.
+
+#### 🤖 Uso de la inteligencia artificial
+
+He utilizado ChatGPT como apoyo para preparar propuestas de código y pruebas, interpretar errores y redactar documentación.
+
+He incorporado las propuestas al proyecto y comprobado su compilación, la ejecución de los tests y los informes de cobertura. Cuando las revisiones han señalado diferencias con los requisitos o con la estructura del proyecto, he realizado las correcciones correspondientes.
+
+Esta experiencia me ha enseñado que debo comprender cada propuesta antes de utilizarla y contrastarla con el código existente y con el enunciado. La ayuda recibida facilita el trabajo, pero no evita tener que comprobar los resultados.
+
+#### 📚 Aprendizajes
+
+Durante la asignatura he aprendido a utilizar con mayor soltura GitHub, Maven, JUnit, JaCoCo y Visual Paradigm.
+
+También he entendido mejor:
+
+- La relación entre requisitos, análisis, diseño, implementación y pruebas.
+- La separación de responsabilidades mediante interfaces.
+- La diferencia entre probar un módulo aislado y comprobar su integración.
+- El diseño de pruebas mediante clases de equivalencia, valores límite, each use, pairwise y MC/DC.
+- La importancia de mantener la trazabilidad entre documentos, código y pull requests.
+- La necesidad de distinguir el alcance implementado de las funcionalidades previstas inicialmente.
+
+#### 🏁 Valoración global
+
+Valoro mi participación de forma positiva, aunque reconozco que todavía puedo mejorar mi autonomía técnica y la organización del trabajo. He contribuido a distintas partes del proyecto y he asumido las correcciones necesarias, pero algunas dudas y tareas pendientes podrían haberse resuelto antes con una planificación más cuidadosa.
+
+Considero que mi evolución ha sido importante. Al principio necesitaba más orientación para utilizar las herramientas y, con el desarrollo del proyecto, he comprendido mejor el proceso y las responsabilidades que implica trabajar en equipo.
+
+**Calificación que me otorgo: 7,5/10.**
+
+---
+
+### 👤 Mateo Bretaño — Valoración de la asignatura
+
+#### 🌟 Valoración general
+
+La asignatura me ha ayudado a comprender que desarrollar software implica mucho más que conseguir que un programa funcione. La planificación, las pruebas, la documentación y la coordinación tienen un peso importante y afectan al resultado del proyecto.
+
+#### 📘 Parte teórica
+
+Los contenidos sobre planificación, gestión de la configuración y calidad me han permitido entender mejor las decisiones que debíamos tomar durante la práctica.
+
+El segundo trabajo teórico me ha resultado especialmente útil para aprender a seleccionar casos de prueba de forma razonada y distinguir entre ejecutar muchas pruebas y comprobar adecuadamente el comportamiento del programa.
+
+#### 🧪 Parte práctica
+
+La práctica me ha permitido trabajar con herramientas y situaciones que no conocía bien, como las revisiones de pull requests, los conflictos de Git, los informes de cobertura y la elaboración de diagramas a partir del código.
+
+La parte más difícil ha sido mantener coordinados todos los elementos de cada iteración. Un cambio en el código podía requerir modificar los tests, los diagramas y la wiki, y en algunos momentos se acumulaban tareas.
+
+La carga de trabajo me ha parecido elevada al compaginarla con otras asignaturas. Aun así, el proyecto me ha servido para entender cómo se organiza un desarrollo compartido.
+
+#### 👥 Valoración del grupo
+
+Considero que el equipo ha colaborado para resolver las dificultades y revisar el trabajo de los demás. La división en parejas y trío nos ha permitido avanzar en paralelo, aunque las dependencias entre funcionalidades han requerido coordinación.
+
+Mejoraría el seguimiento de las tareas pendientes y la claridad del reparto en algunos momentos. Acordar antes el alcance y las responsabilidades habría evitado parte de las correcciones posteriores.
+
+#### 🔄 Propuestas de mejora
+
+- Dedicar más tiempo inicial a explicar el flujo de ramas, versiones y releases con un ejemplo completo.
+- Reducir el número de funcionalidades para poder profundizar más en su integración y calidad.
+- Definir desde el principio una lista común de lo necesario para cerrar cada iteración.
+
+#### ✅ Aspectos que mantendría
+
+Mantendría el trabajo en equipo, las revisiones entre compañeros y la relación entre teoría y práctica. También considero útil trabajar con herramientas como Maven, JUnit y JaCoCo, porque permiten comprobar y documentar el resultado de forma reproducible.
+
+#### 💡 Consejos para los próximos alumnos
+
+Recomendaría empezar pronto y avanzar todas las semanas. Es importante aprender el funcionamiento básico de Git antes de acumular cambios y acordar desde el principio cómo se repartirán las tareas.
+
+También aconsejaría completar las pruebas y la documentación junto con cada funcionalidad, revisar los requisitos antes de programar y comprobar las propuestas de la IA antes de incorporarlas.
+
+Por último, conviene probar el trabajo conjunto con frecuencia: que una parte funcione por separado no garantiza que encaje correctamente con las demás.
