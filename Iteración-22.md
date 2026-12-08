@@ -427,7 +427,7 @@ La construcción completa se ha comprobado mediante `mvn clean verify`, con resu
 
 La verificación se ha repetido después de adaptar el servidor y los tests a `IIntegracionesService` e `IntegracionesServiceImpl`.
 
-[Insertar captura de BUILD SUCCESS]
+<img width="757" height="267" alt="image" src="https://github.com/user-attachments/assets/c12d874c-b2af-40f9-b73f-6ec13f2b87ce" />
 
 ### Revisión independiente
 
