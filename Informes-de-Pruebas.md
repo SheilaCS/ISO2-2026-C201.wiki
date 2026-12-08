@@ -18,25 +18,16 @@ La cobertura del paquete `com.sescam.radiodiagnostico.cliente.autenticacion`, qu
 ## Iteración 2
 ### Módulo Cliente.
 
-La clase ValidacionesSolicitudes alcanza un 94% de cobertura de instrucciones y un 100% de cobertura de ramas. Las pruebas desarrolladas verifican todos los comportamientos funcionales relevantes de la clase.
+Se ha alcanzado una cobertura muy elevada, con un 98% de instrucciones ejecutadas y un 93% de cobertura de ramas, lo que indica que prácticamente toda la lógica implementada ha sido validada mediante pruebas automatizadas. Las clases SolicitudGUI, ValidacionesSolicitudes, SolicitudHttpClient y SolicitudHttpClient.Respuesta presentan coberturas individuales superiores al 94% en la mayoría de los casos, quedando únicamente algunas ramas excepcionales o situaciones poco frecuentes sin ejecutar. Estos resultados reflejan una alta fiabilidad del código cliente y una validación exhaustiva de los principales casos de uso relacionados con la creación, validación y envío de solicitudes.
 
-La línea que permanece sin cubrir no afecta a la lógica de negocio ni deja escenarios funcionales sin verificar, ya que todas las decisiones y caminos posibles del código han sido ejercitados durante las pruebas. Esto queda reflejado en el 100% de cobertura de ramas alcanzado por la clase.
-Por tanto, puede considerarse que la funcionalidad de validación implementada ha sido comprobada de forma completa, quedando únicamente elementos residuales sin impacto práctico en el comportamiento del sistema.
-
-
-<img width="755" height="206" alt="image" src="https://github.com/user-attachments/assets/8523aa52-a98f-4203-850e-652e31ec7d03" />
-<img width="532" height="287" alt="image" src="https://github.com/user-attachments/assets/2ce1383d-37dc-46f5-a8d9-00ed85a393eb" />
-<img width="1203" height="351" alt="image" src="https://github.com/user-attachments/assets/35c3570e-4d54-432d-b07f-d9e581d7d516" />
-<img width="1145" height="207" alt="image" src="https://github.com/user-attachments/assets/891c9cca-3475-4b40-ab8a-bea98f937851" />
+<img width="1362" height="232" alt="image" src="https://github.com/user-attachments/assets/e3b56dc9-5451-471d-adb8-e02768b1c651" />
 
 
 ### Módulo Servidor.
 
-La cobertura obtenida para el módulo de solicitudes supera el requisito mínimo establecido (75%), alcanzando un 81%.
-Las líneas que no han quedado cubiertas pertenecen principalmente a casos excepcionales o de inicialización que no forman parte del flujo habitual de ejecución. Se ha priorizado la cobertura de los flujos funcionales relevantes, las validaciones de datos y los distintos escenarios de petición y respuesta HTTP, garantizando así la verificación del comportamiento esperado del sistema.
+Se ha conseguido una cobertura global del 88% tanto en instrucciones como en ramas, lo que supone una cobertura elevada para los servicios de negocio y procesamiento de peticiones HTTP. Las clases SolicitudServiceImpl, SolicitudHttpHandler, Solicitud y Prioridad han sido ampliamente verificadas mediante pruebas unitarias y de integración. Destaca especialmente la cobertura completa de las clases de dominio Solicitud y Prioridad (100%), mientras que la mayor parte de las líneas no cubiertas se concentran en rutas excepcionales y escenarios menos frecuentes del manejador HTTP. En conjunto, los resultados demuestran que la funcionalidad principal del servidor ha sido validada correctamente y que el comportamiento esperado del sistema queda garantizado por las pruebas implementadas.
 
-<img width="1270" height="192" alt="image" src="https://github.com/user-attachments/assets/40148902-4c7d-4cc5-a136-adff1baf604a" />
-<img width="1226" height="177" alt="image" src="https://github.com/user-attachments/assets/ccb39286-eadb-4a88-a12b-cc44b41665ef" />
+<img width="1300" height="252" alt="image" src="https://github.com/user-attachments/assets/509518c7-b4d1-48b6-b1ff-f316e8d0866b" />
 
 
 ## Iteración 3
@@ -54,38 +45,14 @@ Las líneas que no han quedado cubiertas pertenecen principalmente a casos excep
 
 ## Iteración 5
 ### Módulo del servidor
-### Justificación de la cobertura obtenida en `ParametroHttpHandler`
+Se ha obtenido una cobertura global del 85% de instrucciones y 85% de ramas, garantizando una validación adecuada de la lógica de negocio y del tratamiento de peticiones relacionadas con la gestión de parámetros. Las clases ParametroServiceImpl y CategoriaParametro presentan una cobertura completa del 100% de instrucciones, mientras que ParametroHttpHandler alcanza un 82% de cobertura de instrucciones y un 81% de cobertura de ramas, concentrando la mayor parte de los casos no cubiertos debido a rutas excepcionales y situaciones menos frecuentes. En conjunto, los resultados demuestran que la funcionalidad principal del módulo ha sido verificada satisfactoriamente mediante pruebas automatizadas, proporcionando un nivel de confianza elevado en el correcto funcionamiento del sistema.
 
-La clase `ParametroHttpHandler` alcanza una cobertura superior al requisito mínimo establecido, cubriendo completamente los métodos responsables del procesamiento de peticiones HTTP (`handle()`) y del envío de respuestas (`enviarRespuesta()`).
-
-Las partes no cubiertas corresponden principalmente a código de inicialización y a escenarios excepcionales difíciles de reproducir en condiciones normales:
-
-- **Método `main()`**: este método únicamente realiza la configuración inicial del servidor HTTP, la creación del contexto y su puesta en marcha. La funcionalidad real del sistema se encuentra en el método `handle()`, que sí ha sido probado mediante peticiones HTTP reales durante los tests. Por este motivo, la ausencia de cobertura en `main()` no implica falta de validación de la lógica de negocio.
-
-- **Bloque `catch` dentro de `parsearQuery()`**:
-  ```java
-  catch (Exception e) {
-      result.put(entry[0], entry[1]);
-  }
-  ```
-Esta rama constituye código defensivo destinado a manejar posibles errores durante la decodificación de parámetros HTTP. Sin embargo, al utilizarse `URLDecoder.decode(..., StandardCharsets.UTF_8)`, la aparición de excepciones en condiciones normales resulta extremadamente improbable. Provocar artificialmente este escenario requeriría modificar el comportamiento estándar de la propia biblioteca de Java, por lo que no se considera un caso representativo de uso real.
-
-<img width="1276" height="171" alt="image" src="https://github.com/user-attachments/assets/543afae8-36fa-4109-b84b-a54e72bbc05d" />
-<img width="1192" height="225" alt="image" src="https://github.com/user-attachments/assets/1d4204ba-ed24-42f3-b3af-a8181476553a" />
-<img width="1257" height="210" alt="image" src="https://github.com/user-attachments/assets/22f3e3d5-7352-498f-847c-1e2865c7e445" />
-
+<img width="1303" height="227" alt="image" src="https://github.com/user-attachments/assets/00eb7098-0dc2-4a98-bf75-d650fe44b9a0" />
 
 ### Módulo Cliente.
+Se ha alcanzado una cobertura global del 97% de instrucciones ejecutadas y un 91% de cobertura de ramas, lo que evidencia una validación muy completa de la funcionalidad implementada. Las clases ParametroGUI, ParametrosHttpClient, ValidacionesParametros y ParametrosHttpClient.Respuesta presentan coberturas elevadas, destacando especialmente ValidacionesParametros, que alcanza el 100% tanto en instrucciones como en ramas. Los resultados indican que los principales flujos de gestión, validación y comunicación con el servidor han sido comprobados mediante pruebas automatizadas, quedando únicamente algunos escenarios excepcionales sin cubrir.
 
-Las pruebas desarrolladas para el módulo cliente permiten alcanzar el 100% de cobertura en todas las clases funcionales relacionadas con la gestión de parámetros (interfaz gráfica, cliente HTTP y validaciones), quedando únicamente una pequeña porción de código sin cubrir en la clase ValidacionesParametros.
-Aunque JaCoCo no marque el 100% de instrucciones en esa línea concreta, todos los caminos funcionales y decisiones relevantes de la lógica de validación han sido ejercitados durante las pruebas. La parte restante corresponde exclusivamente a detalles de instrumentación de cobertura y no a funcionalidad sin verificar.
-
-<img width="1307" height="251" alt="image" src="https://github.com/user-attachments/assets/7e10d74c-e2ce-4e73-8dd8-0db87e57a363" />
-<img width="1150" height="271" alt="image" src="https://github.com/user-attachments/assets/f1b68d9f-d38a-471d-a688-63115b147902" />
-<img width="1230" height="361" alt="image" src="https://github.com/user-attachments/assets/6ce81210-e24a-4665-a9aa-b0d17297a9d1" />
-<img width="1131" height="247" alt="image" src="https://github.com/user-attachments/assets/6a080453-dea8-41d3-8ca9-69409098d51a" />
-<img width="807" height="446" alt="image" src="https://github.com/user-attachments/assets/7b479384-bda6-4a78-afe6-d80e5e22934c" />
-
+<img width="1376" height="245" alt="image" src="https://github.com/user-attachments/assets/b013fc20-513c-402d-a789-b0f9472b069d" />
 
 # Iteración 6
 
@@ -97,18 +64,14 @@ Aunque JaCoCo no marque el 100% de instrucciones en esa línea concreta, todos l
 
 # Iteración 8
 ## Módulo Servidor
-Las pruebas desarrolladas alcanzan un 100% de cobertura de instrucciones y líneas en el módulo servidor y un 90% de cobertura de ramas.
+Se ha alcanzado un 94% de cobertura de instrucciones y un 87% de cobertura de ramas. La clase InformeServiceImpl destaca por presentar una cobertura prácticamente completa, con un 99% de instrucciones y un 95% de ramas cubiertas, lo que evidencia una validación muy intensa de la lógica de negocio. Además, la entidad Informe alcanza una cobertura del 100%, asegurando que su comportamiento ha sido completamente verificado mediante pruebas automatizadas. Los resultados obtenidos ponen de manifiesto que la funcionalidad principal del servidor ha sido probada de forma rigurosa, proporcionando una elevada confianza en la estabilidad, fiabilidad y correcto funcionamiento del sistema de generación y gestión de informes.
 
-La diferencia entre la cobertura de instrucciones (100%) y la cobertura de ramas (90%) se debe a caminos alternativos de ejecución de carácter defensivo y excepcional que no forman parte de los flujos funcionales habituales del sistema. Todas las funcionalidades implementadas y todos los requisitos del caso de uso han sido ejercitados y validados por las pruebas realizadas.
-
-<img width="1257" height="188" alt="image" src="https://github.com/user-attachments/assets/82595969-61b1-47d4-a366-5e723335d5e1" />
+<img width="1285" height="205" alt="image" src="https://github.com/user-attachments/assets/5fc2ef9d-a138-4980-968b-1c1097b443fc" />
 
 ## Módulo Cliente
-Las pruebas desarrolladas permiten alcanzar un 98% de cobertura de instrucciones y un 96% de cobertura de ramas en el paquete cliente.
+Se ha alcanzado un 95% de cobertura de instrucciones y un 97% de cobertura de ramas, lo que demuestra que prácticamente toda la funcionalidad implementada ha sido validada mediante pruebas automatizadas. Destacan especialmente las clases InformesHttpClient y ValidacionesInformes, que alcanzan una cobertura del 100% tanto en instrucciones como en ramas, garantizando una verificación completa de los procesos de comunicación y validación. Asimismo, InformeGUI presenta una cobertura muy elevada, contribuyendo a asegurar el correcto funcionamiento de la interfaz de usuario. En conjunto, estos resultados reflejan un alto nivel de calidad y una verificación muy exhaustiva de los principales casos de uso del módulo cliente.
 
-Las pocas líneas e instrucciones que permanecen sin cubrir corresponden a rutas de ejecución secundarias asociadas a elementos gráficos y comportamiento interno de Swing generados durante la gestión de eventos de la interfaz. No afectan a la lógica funcional ni a los requisitos del caso de uso, que han sido completamente verificados mediante pruebas automatizadas.
-
-<img width="1262" height="217" alt="image" src="https://github.com/user-attachments/assets/73685151-31a0-4797-b6b1-7409636dbc81" />
+<img width="1386" height="291" alt="image" src="https://github.com/user-attachments/assets/cd3702ad-c5f9-4d1b-9f1a-609559b1803e" />
 
 # Iteración 9
 
