@@ -381,6 +381,70 @@ Sobre la parte de iteraciones, no he encontrado dificultad, salvo aquellas nueva
 
 **Calificación que me otorgo:** 8,75/10.
 
+
+### 👤 Mateo Bretaño — Trío
+
+#### 🎯 Responsabilidades asumidas
+
+Durante el proyecto he trabajado con Juan Manuel Ferrero y Tomás Rodríguez en las iteraciones asignadas al trío. He participado en la implementación, las pruebas, las revisiones y la documentación.
+
+| Iteración | Caso de uso | Requisito | Mi papel |
+|---|---|---|---|
+| It1 | CDU1 · Iniciar sesión | RF01 | Cliente, ampliación de tests y wiki |
+| It4 | CDU4 · Gestionar pacientes | RF12 | Servidor, mejoras del cliente, tests y documentación |
+| It7 | CDU7 · Registrar realización de pruebas | RF10 | Wiki y diagramas |
+| It10 | CDU10 · Gestionar roles y permisos | RF18 | Participación en la revisión del codigo|
+| It13 | CDU13 · Notificaciones y recordatorios | RF03 | Cliente, servidor, integración HTTP y tests |
+| It16 | CDU16 · Prescribir seguimientos | RF07 | Participación en la revisión |
+| It19 | CDU19 · Consultar estadísticas del médico | RF11 | Participación en la revisión |
+| It22 | CDU22 · Configurar integraciones | RF20 | Cliente, servidor, tests, wiki y diagramas |
+
+También he participado en la incorporación de las correcciones propuestas por el equipo.
+
+#### ✅ Aspectos positivos
+
+Considero que me he implicado en el proyecto y he mantenido una actitud de colaboración. He trabajado en tareas diferentes y he intentado resolver las dudas y corregir los errores que iban apareciendo.
+
+Uno de los aspectos que más valoro es mi evolución con las herramientas. Al principio necesitaba bastante orientación y, a medida que avanzaba el proyecto, he comprendido mejor el funcionamiento de las ramas, las pruebas, los informes de cobertura y los diagramas.
+
+También he aprendido a prestar más atención a la relación entre el código y la documentación. Elaborar las wikis y los diagramas me ha ayudado a entender mejor las funcionalidades en las que trabajaba.
+
+#### ⚠️ Aspectos a mejorar
+
+Debo mejorar la organización para completar la documentación junto con cada iteración y evitar acumular tareas al final.
+
+También debería haber dedicado más tiempo al principio a comprender Git y el flujo de trabajo del equipo. Algunas dudas sobre las ramas, los commits y las fusiones podrían haberse resuelto antes con una preparación más cuidadosa.
+
+Otro aspecto que puedo mejorar es revisar los requisitos y las dependencias antes de implementar. Concretar desde el principio qué debe hacer cada funcionalidad habría evitado parte de las correcciones posteriores.
+
+#### 🤖 Uso de la inteligencia artificial
+
+He utilizado ChatGPT como apoyo para preparar propuestas de código y pruebas, interpretar errores y redactar documentación.
+
+He incorporado las propuestas al proyecto y comprobado su compilación, la ejecución de los tests y los informes de cobertura. También he realizado correcciones cuando las revisiones han señalado diferencias con los requisitos o con la estructura del proyecto.
+
+La experiencia me ha enseñado que debo comprender y contrastar las respuestas antes de utilizarlas. La IA facilita algunas tareas, pero sigue siendo necesario revisar el resultado y comprobarlo en el proyecto.
+
+#### 📚 Aprendizajes
+
+He adquirido mayor soltura utilizando GitHub, Maven, JUnit, JaCoCo y Visual Paradigm.
+
+Además, he comprendido mejor:
+
+- La relación entre requisitos, análisis, diseño, implementación y pruebas.
+- La utilidad de separar responsabilidades mediante interfaces.
+- La diferencia entre comprobar una funcionalidad aislada y probar su integración.
+- La selección de datos mediante clases de equivalencia, valores límite y pairwise.
+- La importancia de mantener la trazabilidad entre código, pruebas, decisiones y documentación.
+
+#### 🏁 Valoración global
+
+Mi valoración es positiva porque he contribuido de forma constante y he mejorado durante el desarrollo del proyecto. He trabajado en distintas partes y he asumido las correcciones necesarias, aunque reconozco que todavía puedo ganar autonomía técnica y organizar mejor las tareas.
+
+Considero que he aprendido tanto de lo que ha funcionado como de los errores y las revisiones. El proyecto me ha ayudado a comprender mejor las responsabilidades de trabajar en equipo y la importancia de comprobar y documentar el trabajo realizado.
+
+**Calificación que me otorgo: 7,5/10.**
+
 ---
 ## 📋 Evaluación grupal
 
