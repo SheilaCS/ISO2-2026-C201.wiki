@@ -476,19 +476,19 @@ En resumen: es una práctica muy formativa y merece la pena, pero la clave está
 
 ## 👤 Celia Barba García — Pareja C
 
-### 🌟 Valoración general
+## 🌟 Valoración general
 
 Mi experiencia en la asignatura de Ingeniería del Software II ha sido positiva, aunque considero que ha sido una de las asignaturas que más dedicación me ha exigido durante el cuatrimestre.
 
 Gracias a ella he comprendido que desarrollar software no consiste únicamente en programar, sino que requiere una organización previa, una buena comunicación entre los integrantes del equipo y un seguimiento constante del trabajo realizado.
 
-### 📘 Parte teórica
+## 📘 Parte teórica
 
 La parte teórica me ha permitido conocer aspectos del desarrollo de software que anteriormente no tenía tan presentes, especialmente la gestión de la configuración, la planificación de proyectos y los mecanismos de control de la calidad.
 
 Me ha parecido interesante poder relacionar los conceptos explicados en clase con las situaciones que iban surgiendo durante el desarrollo de la práctica. Considero que las explicaciones y los ejemplos proporcionados por los profesores han sido útiles para comprender los contenidos y aplicarlos posteriormente en el proyecto.
 
-### 💻 Parte práctica
+## 💻 Parte práctica
 
 La práctica ha sido la parte que más esfuerzo me ha supuesto, pero también aquella en la que he podido apreciar más mi evolución durante el cuatrimestre.
 
@@ -500,7 +500,7 @@ La práctica ha sido la parte que más esfuerzo me ha supuesto, pero también aq
 
 - **Carga de trabajo.** Considero que la cantidad de tareas necesarias para completar cada iteración es elevada. No solo hay que desarrollar el código, sino también realizar los diagramas, las pruebas, los informes de cobertura y la documentación correspondiente.
 
-### 🔄 Propuestas de mejora
+## 🔄 Propuestas de mejora
 
 - **Reducir la carga de trabajo del laboratorio.** Mantendría la metodología de desarrollo y los objetivos de aprendizaje, pero reduciría la extensión del proyecto para poder dedicar más tiempo a la calidad de cada funcionalidad.
 
@@ -508,7 +508,7 @@ La práctica ha sido la parte que más esfuerzo me ha supuesto, pero también aq
 
 - **Dedicar más tiempo a la integración del sistema.** Considero que sería interesante disponer de un mayor margen de tiempo para comprobar el funcionamiento conjunto de todos los casos de uso y solucionar los problemas derivados de las dependencias entre ellos.
 
-### ✅ Aspectos que mantendría
+## ✅ Aspectos que mantendría
 
 - El desarrollo de un proyecto común entre todos los integrantes del equipo.
 
@@ -520,14 +520,14 @@ La práctica ha sido la parte que más esfuerzo me ha supuesto, pero también aq
 
 - El seguimiento del proyecto por parte de los profesores y las indicaciones proporcionadas durante las sesiones de laboratorio.
 
-### 💬 Reflexión personal
+## 💬 Reflexión personal
 
 Al comenzar la asignatura no era plenamente consciente de la cantidad de actividades que implica el desarrollo de un proyecto software. A lo largo del cuatrimestre he aprendido a desenvolverme mejor ante los problemas técnicos y a comprender cómo mis decisiones pueden afectar al trabajo de otras personas.
 
 Aunque en determinados momentos la práctica ha resultado bastante exigente y ha sido complicado compaginarla con el resto de las asignaturas, considero que los conocimientos adquiridos son útiles para mi futuro profesional.
 
 
-# 💡 Consejos para los próximos alumnos
+## 💡 Consejos para los próximos alumnos
 
 A partir de mi experiencia, recomendaría:
 
