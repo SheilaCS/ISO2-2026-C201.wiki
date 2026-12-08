@@ -393,7 +393,7 @@ La reunión estuvo dirigida por Sheila Calzado Salcedo, quien comenzó explicand
 
 # 📆 Sexta Acta - 01/12/2026
 
-[Informe de asistencia - 01/12/2026.csv](https://github.com/user-attachments/files/35684536/Meeting.-.Informe.de.asistencia.01-12-2026.csv)
+[Informe de asistencia - 01/12/2026.csv](https://github.com/user-attachments/files/36045335/Meeting.-.Informe.de.asistencia.01-12-2026.2.csv)
 
 ## 👥 Participantes
 
@@ -477,6 +477,7 @@ La reunión estuvo dirigida por Sheila Calzado Salcedo, quien comenzó revisando
 - Se mantendrá la coordinación del equipo para finalizar el proyecto dentro de los plazos establecidos.
 
 # 📆 Séptima Acta - 08/12/2026
+[Informe de asistencia - 08/12/2026.csv](https://github.com/user-attachments/files/36045474/Meeting.-.Informe.de.asistencia.08-12-2026.csv)
 
 ## 👥 Participantes (6)
 
