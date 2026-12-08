@@ -1,5 +1,9 @@
 # 🔁 Iteración 6
 
+📅 **Inicio previsto:** 16/11 · **Fin previsto:** 20/11 · **Fin real:** 19/11 (adelantado) · **Versión:** servidor y cliente 1.5.0 · **Release:** [v1.0.0 (MVP)](https://github.com/SheilaCS/ISO2-2026-C201/releases/tag/v1.0.0)
+
+> La iteración se completó un día antes de su fin previsto: el código se integró el 19/11 ([PR #46](https://github.com/SheilaCS/ISO2-2026-C201/pull/46)). Las fechas previstas se mantienen sin cambios, como indica la Planificación. Tras la liberación se completaron las pruebas con casos pairwise y clases de equivalencia ([PR #99](https://github.com/SheilaCS/ISO2-2026-C201/pull/99)).
+
 ## 📌 ¿Qué se ha realizado en la iteración 6?
 El requisito funcional RF14 se realiza mediante el caso de uso CDU6 – Gestionar agendas, desarrollado por la pareja C (Sheila Calzado y Celia Barba). Tiene parte de servidor y parte de cliente, y ambas se han implementado en esta iteración.
 
