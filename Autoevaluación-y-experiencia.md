@@ -423,5 +423,52 @@ El reparto fue equilibrado, siendo el trío quienes tenían la iteración sobran
 - Avisar antes de los retrasos y registrarlos en las actas.
 
 
-### 🏁 Valoración global
+## 🎓 Evaluación de la asignatura
 
+### 👤 Sheila Calzado Salcedo (Coordinadora)
+
+
+#### 🌟 Valoración general
+
+Me han gustado las dos partes de la asignatura. La parte teórica me ha parecido excelente y la práctica, muy formativa, aunque exigente. Mi interés por la ingeniería del software ha aumentado a lo largo del curso.
+
+#### 📘 Parte teórica
+
+La parte teórica me ha gustado y me ha interesado mucho. Los contenidos están muy bien cubiertos y se explican de forma clara. Es la parte que más ha despertado mi interés por la materia.
+
+#### 🧪 Parte práctica (laboratorio)
+
+La práctica también me ha gustado, aunque con matices:
+
+- **Lo que me ha gustado:** poder ponerme en la piel de una ingeniera de software y seguir un proceso de desarrollo completo. Además, me ha ayudado a entender mucho mejor el Proceso Unificado de Desarrollo (PUD).
+- **Lo que me ha resultado más difícil:** la práctica es muy larga y, a ratos, tediosa. Los cambios continuos obligan a modificar muchas partes a la vez (código, pruebas, documentación y wiki). Aun así, creo que gracias a esos cambios es cuando mejor se aprende, de modo que lo tedioso y lo formativo han ido de la mano.
+- **La carga de trabajo:** al ser el laboratorio de una sola asignatura, me parece demasiado extensa para coordinarla bien y dedicarle el tiempo necesario para que salga perfecta. Compaginarla con el resto de asignaturas ha sido complicado en el día a día.
+
+#### 🔄 Qué cambiaría
+
+- **Reducir la extensión de la práctica.** Mantendría el enfoque y el método, pero con menos carga, para poder coordinarla mejor y compaginarla con el resto de las asignaturas.
+
+#### ✅ Lo que mantendría
+
+- La parte teórica tal y como está.
+- El enfoque práctico de trabajar como en un proyecto real, con iteraciones, pruebas y documentación.
+
+#### 💬 Resumen
+
+Me han gustado las dos partes. La teórica, mucho. La práctica ha sido a ratos un dolor de cabeza, pero es lo esperable en un proyecto donde cada cambio afecta a todo lo demás, y es donde más he aprendido.
+
+
+
+## 💡 Consejo para los próximos alumnos
+
+**Empezad cuanto antes.** La práctica es larga y los cambios continuos afectan a todo: código, pruebas, documentación y wiki. Si se deja para el final, no da tiempo a hacerlo bien. Es mejor avanzar un poco cada semana, sobre todo si hay que compaginarla con el resto de asignaturas.
+
+Algunas cosas que nos habría gustado hacer desde el principio:
+
+- **Acordad el método de trabajo al inicio.** Decidid pronto el flujo de ramas, los nombres, cómo se revisan las pull requests y cómo se documentan las decisiones. Nosotros lo fijamos tarde y tuvimos que corregirlo al final.
+- **Documentad a medida que avanzáis.** Dejar la wiki, las actas y las decisiones para el final cuesta mucho más que escribirlas cuando se toman.
+- **Escribid las pruebas junto con el código.** Añadirlas después supone volver sobre cada iteración.
+- **Probad el código de los compañeros con frecuencia.** Los fallos de integración aparecen antes si se hace pronto.
+- **Contad con los cambios.** Son tediosos, pero es donde más se aprende. Conviene dejar margen de tiempo para ellos.
+
+En resumen: es una práctica muy formativa y merece la pena, pero la clave está en organizarse bien y empezar pronto.
