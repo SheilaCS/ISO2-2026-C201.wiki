@@ -94,6 +94,16 @@ Todas las líneas, métodos y clases del paquete están cubiertos por las prueba
 
 <img width="941" height="202" alt="Captura de pantalla 2026-12-07 a las 23 55 59" src="https://github.com/user-attachments/assets/d63414b5-f29d-4db6-bde4-46a2ba8c0a10" />
 
+# Iteración 11
+## Módulo Servidor
+Se ha alcanzado un 99% de cobertura de instrucciones y un 89% de cobertura de ramas. La clase SeguridadHttpHandler consigue una cobertura completa del 100% de instrucciones, mientras que SeguridadServiceImpl alcanza un destacado 97% de cobertura de instrucciones y un 93% de cobertura de ramas, evidenciando una validación muy completa de la lógica de negocio asociada a la gestión de la seguridad. Los resultados obtenidos demuestran que los mecanismos principales de procesamiento de peticiones, validación y gestión de información han sido sometidos a un proceso de pruebas muy riguroso. En consecuencia, el módulo ofrece un elevado grado de fiabilidad y confianza en su comportamiento dentro del sistema de radiodiagnóstico.
+
+<img width="1291" height="192" alt="image" src="https://github.com/user-attachments/assets/fcef0af8-9fed-40b3-9208-c184daaf5350" />
+
+## Módulo Cliente
+Se ha alcanzado un 98% de cobertura de instrucciones y un 95% de cobertura de ramas, lo que refleja una validación extremadamente completa de la funcionalidad implementada. Destacan especialmente las clases SeguridadHttpClient y SeguridadGUI, que presentan niveles de cobertura muy elevados, alcanzando incluso el 100% de cobertura de ramas en los principales flujos evaluados. Estos resultados ponen de manifiesto que los procesos relacionados con la comunicación con el servidor y la gestión de la seguridad desde la interfaz cliente han sido comprobados de forma exhaustiva. En conjunto, el módulo presenta un excelente nivel de calidad y una elevada garantía de correcto funcionamiento gracias a la amplia batería de pruebas automatizadas desarrollada.Se ha alcanzado un 98% de cobertura de instrucciones y un 95% de cobertura de ramas, lo que refleja una validación extremadamente completa de la funcionalidad implementada. Destacan especialmente las clases SeguridadHttpClient y SeguridadGUI, que presentan niveles de cobertura muy elevados, alcanzando incluso el 100% de cobertura de ramas en los principales flujos evaluados. Estos resultados ponen de manifiesto que los procesos relacionados con la comunicación con el servidor y la gestión de la seguridad desde la interfaz cliente han sido comprobados de forma exhaustiva. En conjunto, el módulo presenta un excelente nivel de calidad y una elevada garantía de correcto funcionamiento gracias a la amplia batería de pruebas automatizadas desarrollada.
+
+<img width="1381" height="236" alt="image" src="https://github.com/user-attachments/assets/3f871dd0-f0bb-45c6-ad61-67e341457959" />
 
 # Iteración 12
 
@@ -106,6 +116,16 @@ Todas las líneas, métodos y clases del paquete están cubiertos por las prueba
 
 <img width="936" height="226" alt="Captura de pantalla 2026-12-07 a las 23 57 05" src="https://github.com/user-attachments/assets/1676bbc9-6eb6-48ac-9d31-3f6441b4f75a" />
 
+# Iteración 14
+## Módulo Servidor
+Se ha conseguido una cobertura global del 98% de instrucciones y un 90% de cobertura de ramas, valores que evidencian una validación muy amplia de la funcionalidad implementada. Destacan especialmente las clases ResultadoEstado, CitaSolicitud, EstadoSolicitud y SolicitudConsultada, que alcanzan una cobertura completa del 100%, así como EstadoSolicitudesHttpServer y EstadoSolicitudesServiceImpl, que presentan niveles de cobertura excepcionalmente altos. Además, FuentesEstadoHttp logra un 97% de cobertura de instrucciones y un 100% de cobertura de ramas, verificando completamente todos los caminos de ejecución evaluables. En conjunto, los resultados obtenidos demuestran que el módulo ha sido sometido a un proceso de pruebas exhaustivo, proporcionando una elevada confianza en la estabilidad, fiabilidad y correcto funcionamiento de los servicios relacionados con la consulta y gestión de estados de solicitudes.
+
+<img width="1335" height="337" alt="image" src="https://github.com/user-attachments/assets/e560098f-a17d-40da-9c61-512cf8aebbec" />
+
+## Módulo Cliente
+Se ha alcanzado una cobertura global del 94% de instrucciones y un 92% de cobertura de ramas, lo que demuestra que la gran mayoría de la funcionalidad implementada ha sido verificada mediante pruebas automatizadas. Las clases EstadoSolicitudesHttpClient y ValidacionesEstadoSolicitudes alcanzan el 100% de cobertura tanto en instrucciones como en ramas, garantizando una validación completa de los procesos de comunicación y validación de datos. Asimismo, EstadoSolicitudesGUI presenta una cobertura muy elevada, asegurando que los principales flujos de interacción con el usuario han sido comprobados satisfactoriamente. Estos resultados reflejan un alto nivel de calidad y robustez en el desarrollo del módulo cliente.
+
+<img width="1462" height="237" alt="image" src="https://github.com/user-attachments/assets/c5eb0f34-6e69-4ae8-b877-f38a55fe5245" />
 
 # Iteración 15
 
@@ -120,6 +140,17 @@ Todas las líneas, métodos y clases del paquete están cubiertos por las prueba
 <img width="939" height="281" alt="Captura de pantalla 2026-12-07 a las 23 58 00" src="https://github.com/user-attachments/assets/8657e920-8e32-4cc0-819b-f7c7a6461d1b" />
 
 
+# Iteración 17
+## Módulo Servidor
+Se ha conseguido una cobertura global del 99% de instrucciones y un 97% de cobertura de ramas, situándose entre los módulos con mejores resultados de cobertura de todo el sistema. La mayoría de las clases alcanzan valores cercanos o iguales al 100%, destacando especialmente ConsultaSeguimientoHttpServer, ProveedorSeguimientosHttp.Borrador, SeguimientoPaciente, ProveedorSeguimientosEnMemoria, RevisionPaciente y las clases de excepciones asociadas, todas ellas con una cobertura prácticamente completa. Además, ProveedorSeguimientosHttp alcanza el 100% de cobertura de ramas, mientras que SeguimientoPacienteServiceImpl presenta un excelente 99% de cobertura de instrucciones. Estos resultados demuestran que la lógica de negocio, los servicios de consulta y los distintos componentes del módulo han sido sometidos a una validación muy rigurosa mediante pruebas automatizadas, proporcionando una elevada confianza en la estabilidad, mantenibilidad y correcto funcionamiento del sistema de seguimiento de pacientes.
+
+<img width="1435" height="372" alt="image" src="https://github.com/user-attachments/assets/ef3afc0e-a4ae-4df9-beda-7a35c533a7f9" />
+
+## Módulo Cliente
+Se ha alcanzado un 97% de cobertura de instrucciones y un 95% de cobertura de ramas, lo que evidencia una validación extremadamente completa de la funcionalidad implementada. Destacan especialmente las clases SeguimientoPacienteHttpClient y ValidacionesSeguimientoPaciente, que alcanzan el 100% de cobertura tanto en instrucciones como en ramas, garantizando que los procesos de comunicación con el servidor y validación de datos han sido comprobados exhaustivamente. Asimismo, SeguimientoPacienteGUI presenta una cobertura muy elevada, incluyendo el 100% de cobertura de ramas, lo que demuestra que los principales flujos de interacción disponibles para el usuario han sido correctamente verificados. En conjunto, estos resultados reflejan un alto nivel de calidad, robustez y fiabilidad en el desarrollo del módulo cliente.
+
+<img width="1427" height="227" alt="image" src="https://github.com/user-attachments/assets/1f7522fa-c78b-4a54-87f1-56c372a6c386" />
+
 # Iteración 18
 
 ## Módulo servidor
@@ -133,6 +164,21 @@ El único elemento sin cubrir es el método `main()` de `GestionEncuestasHttpSer
 La cobertura del paquete `com.sescam.radiodiagnostico.cliente.encuestas`, que incluye la pantalla `GestionEncuestasGUI`, el cliente HTTP `EncuestasHttpClient` y las validaciones `ValidacionesEncuestas`, es del 100 % de instrucciones (0 de 575 sin cubrir) y del 100 % de ramas (0 de 32). Todas las líneas (77) y todos los métodos del paquete están cubiertos por las pruebas automatizadas.
 
 <img width="992" height="221" alt="Captura de pantalla 2026-12-07 a las 23 48 13" src="https://github.com/user-attachments/assets/c8929674-a4fe-492b-901c-8a4bf28ebbbe" />
+
+# Iteración 20
+## Módulo Servidor
+Se ha alcanzado una cobertura global del 89% de instrucciones y un 80% de cobertura de ramas. Aunque estos porcentajes son ligeramente inferiores a los obtenidos en otros módulos del proyecto, el análisis detallado permite comprobar que la mayoría de las clases de dominio y de lógica de negocio presentan una cobertura excelente, alcanzando en muchos casos el 100% de instrucciones y ramas cubiertas, como ocurre con InformeEsperas, InformeOcupacion, PeriodoInforme, InformeCancelaciones, HorarioAgenda, CitaOperativa y OcupacionMedico.
+
+La principal causa de la reducción de la cobertura global se concentra en la clase InformesOperativosHttpServer, responsable de gestionar las peticiones HTTP externas. En particular, el método handle(HttpExchange) presenta un porcentaje de cobertura inferior debido a la existencia de numerosos caminos de ejecución asociados a escenarios excepcionales, validaciones de parámetros, errores de autenticación, peticiones mal formadas y respuestas ante condiciones poco frecuentes. Muchos de estos casos requieren la simulación detallada de intercambios HTTP complejos, lo que incrementa notablemente el esfuerzo necesario para cubrir todas las combinaciones posibles.
+
+A pesar de ello, la lógica principal de generación de informes ha sido validada con éxito, como demuestra la elevada cobertura obtenida por InformesOperativosServiceImpl (97% de instrucciones) y por las distintas clases que representan los informes operativos. Por tanto, la menor cobertura observada no responde a una falta de pruebas sobre la funcionalidad principal del sistema, sino a la dificultad inherente de cubrir exhaustivamente todos los escenarios excepcionales y rutas alternativas presentes en la capa de comunicación HTTP. En consecuencia, los resultados obtenidos siguen proporcionando un elevado nivel de confianza en la estabilidad y correcto funcionamiento del módulo.
+
+<img width="1357" height="422" alt="image" src="https://github.com/user-attachments/assets/c0499e87-63e4-486b-a06c-6e2233324480" />
+
+## Módulo Cliente
+Se ha alcanzado una cobertura global del 90% de instrucciones y un 95% de cobertura de ramas, lo que indica que los principales flujos funcionales han sido validados de manera exhaustiva mediante pruebas automatizadas. Destacan especialmente las clases InformesOperativosHttpClient y ValidacionesInformesOperativos, que consiguen una cobertura del 100% tanto en instrucciones como en ramas, garantizando una verificación completa de las operaciones de comunicación y validación de datos. Además, la clase InformesOperativosGUI presenta una cobertura elevada, asegurando que los casos de uso más relevantes disponibles para el usuario han sido correctamente comprobados. En conjunto, los resultados reflejan una elevada calidad del módulo cliente y una gran confianza en su correcto funcionamiento.
+
+<img width="1436" height="251" alt="image" src="https://github.com/user-attachments/assets/992c1ca1-c497-4e28-86a4-4d00ff978e0c" />
 
 # Iteración 21
 
