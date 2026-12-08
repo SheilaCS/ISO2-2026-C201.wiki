@@ -68,7 +68,7 @@ Las operaciones disponibles son:
 
 #### Aplicación Cliente
 
-[Insertar diagrama de clases de diseño del cliente]
+<img width="1441" height="702" alt="image" src="https://github.com/user-attachments/assets/1d64297d-5eaa-4b9b-9eb2-1108cbd7ae43" />
 
 ### Vista dinámica – Diagrama de secuencia de diseño
 
