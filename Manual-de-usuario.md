@@ -25,18 +25,30 @@ mvn clean verify
 Arrancar un servidor (ejemplo: citas):
 
 ```
-java -cp servidor/target/classes \
+java -cp servidor/target/classes:comun/target/classes \
   com.sescam.radiodiagnostico.citas.GestionCitasHttpServer
 ```
 
 Arrancar una pantalla (ejemplo: citas). En Windows el separador del classpath es `;`:
 
 ```
-java -cp cliente/target/classes:servidor/target/classes \
+java -cp cliente/target/classes:comun/target/classes \
   com.sescam.radiodiagnostico.cliente.citas.GestionCitasGUI
 ```
 
 El puerto de cada servidor se puede cambiar con una propiedad, por ejemplo `-Dcitas.puerto=9080`.
+
+Para usar la ventana de inicio de sesión (CDU1) hay que arrancar antes su servidor:
+
+```
+java -cp servidor/target/classes:comun/target/classes \
+  com.sescam.radiodiagnostico.autenticacion.AutenticacionHttpHandler
+```
+
+```
+java -cp cliente/target/classes:comun/target/classes \
+  com.sescam.radiodiagnostico.cliente.autenticacion.LoginGUI
+```
 
 ## 👥 Usuarios, roles y cómo iniciar sesión
 
@@ -55,7 +67,7 @@ Los usuarios y la contraseña no se crean ni se piden en ningún sitio: están p
 
 Con otro usuario, otra contraseña o con mayúsculas, el servidor responde **401**. Si el usuario es válido pero su rol no tiene permiso para esa pantalla, responde **403**.
 
-La ventana *SESCAM - Inicio de sesión* (CDU1) sirve para comprobar unas credenciales: con datos correctos muestra «Acceso correcto: medico.demo (MEDICO)» y con datos incorrectos, «Usuario o contraseña incorrectos.». No abre las demás pantallas: para usarlas se escriben las mismas credenciales en sus propios campos.
+La ventana *SESCAM - Inicio de sesión* (CDU1) envía las credenciales por HTTP al servidor de autenticación (puerto 8101, que se puede cambiar con `-Dautenticacion.puerto`) y sirve para comprobarlas: con datos correctos muestra «Acceso correcto: medico.demo (MEDICO)» y con datos incorrectos, «Usuario o contraseña incorrectos.». Si el servidor no está arrancado, también muestra este último mensaje. No abre las demás pantallas: para usarlas se escriben las mismas credenciales en sus propios campos.
 
 ### Control de acceso de citas, agendas y Mis citas
 
@@ -69,6 +81,7 @@ Los servidores de **citas (CDU3)**, **agendas (CDU6)** y **Mis citas (CDU9)** ex
 
 | CDU | Caso de uso | Puerto |
 |---|---|---|
+| CDU1 | Inicio de sesión | 8101 |
 | CDU2 | Solicitud de pruebas | 8083 |
 | CDU3 | Gestión de citas | 8080 |
 | CDU4 | Gestión de pacientes | 8092 |
@@ -97,7 +110,7 @@ Algunos servidores consultan a otros: lista de espera y realización necesitan c
 La lista de espera arranca vacía. Para cargar datos de ejemplo ([PR #119](https://github.com/SheilaCS/ISO2-2026-C201/pull/119)):
 
 ```
-java -Dlistaespera.demo=true -cp servidor/target/classes \
+java -Dlistaespera.demo=true -cp servidor/target/classes:comun/target/classes \
   com.sescam.radiodiagnostico.listasespera.GestionListaEsperaHttpServer
 ```
 
@@ -134,7 +147,7 @@ Todas las pantallas tienen los campos **Usuario** y **Contraseña**.
 
 | CDU | Pantalla | Usuario | Campos | Botones |
 |---|---|---|---|---|
-| CDU1 | Inicio de sesión | cualquiera de la tabla | Usuario, contraseña | Iniciar sesión |
+| CDU1 | Inicio de sesión | cualquiera de la tabla (requiere el servidor 8101) | Usuario, contraseña | Iniciar sesión |
 | CDU2 | Solicitud de pruebas | `medico.demo` | ID paciente, tipo de prueba, indicación clínica, justificación, prioridad (`ORDINARIO`, `PREFERENTE`, `URGENTE`), ID solicitud | Crear Solicitud, Consultar Solicitud |
 | CDU3 | Gestión de citas | `administrativo.demo` | ID de cita, ID de solicitud, ID de paciente, fecha (AAAA-MM-DD, futura), hora (HH:MM) | Asignar cita, Reprogramar, Cancelar, Consultar |
 | CDU4 | Gestión de pacientes | `administrativo.demo` | ID interno, CIP (obligatorio, único, inmutable), nombre, apellidos, fecha de nacimiento | Alta paciente, Consultar por CIP, Modificar, Dar de baja, Nuevo/Limpiar |
@@ -162,6 +175,7 @@ Todas las pantallas tienen los campos **Usuario** y **Contraseña**.
 |---|---|
 | Error de conexión o servidor no disponible | El servidor de esa pantalla no está arrancado o usa otro puerto. Arráncalo o revisa la propiedad `*.puerto` |
 | 401 | Usuario o contraseña incorrectos. Todas las contraseñas son `demo` |
+| En el inicio de sesión sale «Usuario o contraseña incorrectos.» con datos correctos | El servidor de autenticación (8101) no está arrancado. Arráncalo |
 | 403 en citas o agendas | El rol no es administrativo (o médico para consultar). Entra con `administrativo.demo` |
 | 403 en Mis citas | El ID de paciente no es el vinculado al usuario. Con `paciente.demo` usa el 1 |
 | La lista de espera está vacía | Se arrancó sin `-Dlistaespera.demo=true` o se reinició el servidor |
