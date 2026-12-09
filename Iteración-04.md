@@ -1,5 +1,18 @@
 # 🔁 Iteración 4
 
+📅 **Inicio previsto:** 13/11 · **Fin previsto:** 18/11 · **Fin real registrado:** 24/11 (con retraso) · **Versión:** servidor y cliente 1.3.0 · **Release:** [v1.0.0 (MVP)](https://github.com/SheilaCS/ISO2-2026-C201/releases/tag/v1.0.0).
+
+> La iteración se completó después de su fin previsto: el servidor se integró el 21/11 ([PR #51](https://github.com/SheilaCS/ISO2-2026-C201/pull/51)), el cliente el 23/11 ([PR #53](https://github.com/SheilaCS/ISO2-2026-C201/pull/53)) y las pruebas de acceso no autorizado el 24/11 ([PR #62](https://github.com/SheilaCS/ISO2-2026-C201/pull/62)). Las fechas previstas se mantienen sin cambios, como indica la Planificación.
+
+### Horas y costes
+
+⏱️ **Horas previstas:** 23 h.  
+💰 **Coste previsto:** 575 € (23 h × 25 €/h).  
+📅 **Duración prevista:** 4 días laborables.  
+**Horas reales registradas:** 12 h.  
+**Coste real registrado:** 300 € (12 h × 25 €/h).  
+**Duración real registrada:** 3 días laborables.
+
 ## 📌 ¿Qué se ha realizado en la iteración 4?
 
 El requisito funcional **RF12** se realiza mediante el **CDU4 — Gestión de pacientes**, correspondiente al alta, modificación y baja de pacientes por parte del personal administrativo / admisión.
