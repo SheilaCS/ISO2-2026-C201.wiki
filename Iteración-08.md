@@ -1,5 +1,16 @@
 # 🔁 Iteración 8
 
+📅 **Inicio previsto:** 20/11 · **Fin previsto:** 26/11 · **Fin real registrado:** 29/11 (con retraso) · **Versión:** servidor y cliente 1.8.0 · **Release:** [v1.0.0 (MVP)](https://github.com/SheilaCS/ISO2-2026-C201/releases/tag/v1.0.0).
+
+> La iteración se integró el 24/11 ([PR #61](https://github.com/SheilaCS/ISO2-2026-C201/pull/61)), se rehízo el 29/11 ([PR #84](https://github.com/SheilaCS/ISO2-2026-C201/pull/84)) y se mejoró su cobertura de pruebas el 30/11 ([PR #87](https://github.com/SheilaCS/ISO2-2026-C201/pull/87)); la fecha real es la de la corrección. Las fechas previstas se mantienen sin cambios, como indica la Planificación.
+
+### Horas y costes
+
+⏱️ **Horas previstas:** 25 h.  
+💰 **Coste previsto:** 625 € (25 h × 25 €/h).  
+**Horas reales registradas:** 48 h.  
+**Coste real registrado:** 1.200 € (48 h × 25 €/h).
+
 ## 📌 ¿Qué se ha realizado en la iteración 8?
 
 El requisito funcional RF09 se realiza mediante el caso de uso **Crear y consultar informes e imágenes**, desarrollado por la pareja B (Miriam Gómez y Yasmine Hamzat). Tiene parte de servidor y parte de cliente, ambas implementadas en esta iteración del proyecto.
