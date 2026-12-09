@@ -7,7 +7,7 @@ Esta página recoge las versiones liberadas del sistema, su contenido, las decis
 | Versión | Fecha prevista inicial | Fecha prevista revisada | Fecha real | Contenido | Estado |
 |---|---|---|---|---|---|
 | v1.0.0 (MVP) | 26/11/2026 | 30/11/2026 | 30/11/2026 | 16 casos de uso (CDU1 a CDU15 y CDU18) | Liberada |
-| v1.1.0 | 09/12/2026 | 14/12/2026 | — | CDU16, CDU17 y CDU19 a CDU22 | Prevista |
+| v1.1.0 | 09/12/2026 | 14/12/2026 | 11/12/2026 | CDU16, CDU17 y CDU19 a CDU22 | Liberada |
 | v1.2.0 | 24/12/2026 | — | — | Integrada en la v1.1.0 | No se liberará |
 
 > La *fecha prevista inicial* es la del plan de gestión de la configuración. La *fecha prevista revisada* es la que se sigue tras incorporar las actividades de calidad y ajustar la entrega al 15/12/2026. Ver [Planificación](Planificación).
