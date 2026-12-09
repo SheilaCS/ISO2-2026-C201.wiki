@@ -1,8 +1,17 @@
 # 🔁 Iteración 16
 
-📅 **Inicio previsto:** 07/12 · **Fin previsto:** 11/12 · **Fin real:** 01/12 (adelantado) · **Versión:** servidor y cliente 1.15.0 · **Release:** v1.1.0 (prevista)
+📅 **Inicio previsto:** 07/12 · **Fin previsto:** 11/12 · **Fin real registrado:** 01/12 (con adelanto) · **Versión:** servidor y cliente 1.15.0 · **Release:** [v1.1.0](https://github.com/SheilaCS/ISO2-2026-C201/releases/tag/v1.1.0).
 
 > La iteración se completó antes de su inicio previsto: el código se integró el 01/12 ([PR #98](https://github.com/SheilaCS/ISO2-2026-C201/pull/98)). Las fechas previstas se mantienen sin cambios, como indica la Planificación. Las pruebas pairwise se añadieron el 02/12 en la rama `bugfix/tests-pairwise-cdu16` ([PR #102](https://github.com/SheilaCS/ISO2-2026-C201/pull/102)).
+
+### Horas y costes
+
+⏱️ **Horas previstas:** 23 h.  
+💰 **Coste previsto:** 575 € (23 h × 25 €/h).  
+📅 **Duración prevista:** 4 días laborables.  
+**Horas reales registradas:** 13 h.  
+**Coste real registrado:** 325 € (13 h × 25 €/h).  
+**Duración real registrada:** 2 días laborables (1 y 2 de diciembre).
 
 ## 📌 ¿Qué se ha realizado en la iteración 16?
 
