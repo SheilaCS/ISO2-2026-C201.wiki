@@ -85,12 +85,10 @@ Seguimos **Semantic Versioning: MAJOR.MINOR.PATCH**.
 
 El producto y los módulos tienen versiones propias. Durante el desarrollo usamos `-SNAPSHOT`; las versiones publicadas quedan identificadas por etiquetas inmutables.
 
-| Versión | Contenido previsto |
+| Versión | Contenido |
 |---|---|
-| `v0.1.0` | Estructura Maven e interfaces iniciales. |
-| `v1.0.0` | MVP: casos de uso 1 a 9. |
-| `v1.1.0` | Casos de uso 10 a 15. |
-| `v1.2.0` | Casos de uso 16 a 22. |
+| `v1.0.0` | MVP: casos de uso 1 a 15 y 18 (publicada el 30/11/2026). |
+| `v1.1.0` | Casos de uso 16, 17 y 19 a 22 (publicada el 11/12/2026). |
 
 ## 🧪 Construcción del sistema
 
