@@ -187,6 +187,48 @@ Las pruebas del servicio comprueban los tipos admitidos, que no se dupliquen eve
 
 <img width="1246" height="248" alt="Cobertura JaCoCo del cliente" src="https://github.com/user-attachments/assets/2dc4616e-bea1-4eac-b048-50ed77018540" />
 
+### Clases de equivalencia y valores límite
+
+Se aplican a la operación `publicar` del servicio, que crea el aviso que después ve el usuario en su bandeja.
+
+| Campo o condición | Clase válida y valores seleccionados | Clase o condición no válida |
+|---|---|---|
+| Clave del evento | Texto presente, con o sin espacios exteriores (`"evento-N1"`, `"  evento-N2  "`). | Vacía o solo espacios. |
+| Destinatario | Usuario presente, con o sin espacios exteriores (`paciente.demo`). | Vacío o solo espacios. |
+| Tipo | `CITA`, `RECORDATORIO`, `PREPARACION` o `INFORME`. | Cualquier otro valor (`OTRO`). |
+| Asunto y mensaje | Texto presente, con o sin espacios exteriores. | Vacío, solo espacios o nulo. |
+| Fecha de disponibilidad | Pasada (un día antes) o igual al instante actual, que es el límite: el aviso aparece en la bandeja. Futura (un segundo después): se guarda, pero todavía no aparece. | Nula. |
+| Evento repetido | Primer aviso del evento para ese destinatario. | Mismo evento y destinatario: no se duplica y se devuelve el aviso existente. |
+
+Las clases no válidas se prueban por separado en `NotificacionesServiceTest` (casos «Valida campos obligatorios y tipos sin guardar avisos inválidos» y «Publica los tipos admitidos sin duplicar eventos»), para que un error no oculte a otro.
+
+### Combinación de valores válidos mediante pairwise
+
+Se combinan tres factores: el tipo (4 valores), la disponibilidad (pasada, límite y futura) y los textos con o sin espacios exteriores. Todas las combinaciones serían 4 × 3 × 2 = 24; los 12 casos de la tabla cubren todos los pares de valores. Se prueba en `NotificacionesServicePairwiseTest`.
+
+| Caso | Tipo | Disponibilidad | Espacios exteriores | Resultado esperado |
+|---|---|---|---|---|
+| N1 | `CITA` | Pasada | No | En la bandeja; se puede marcar como leído |
+| N2 | `CITA` | Límite (ahora) | Sí | En la bandeja; se puede marcar como leído |
+| N3 | `CITA` | Futura | No | Guardado, aún no aparece ni se puede marcar |
+| N4 | `RECORDATORIO` | Pasada | Sí | En la bandeja; se puede marcar como leído |
+| N5 | `RECORDATORIO` | Límite (ahora) | No | En la bandeja; se puede marcar como leído |
+| N6 | `RECORDATORIO` | Futura | Sí | Guardado, aún no aparece ni se puede marcar |
+| N7 | `PREPARACION` | Pasada | No | En la bandeja; se puede marcar como leído |
+| N8 | `PREPARACION` | Límite (ahora) | Sí | En la bandeja; se puede marcar como leído |
+| N9 | `PREPARACION` | Futura | No | Guardado, aún no aparece ni se puede marcar |
+| N10 | `INFORME` | Pasada | Sí | En la bandeja; se puede marcar como leído |
+| N11 | `INFORME` | Límite (ahora) | No | En la bandeja; se puede marcar como leído |
+| N12 | `INFORME` | Futura | Sí | Guardado, aún no aparece ni se puede marcar |
+
+Cada caso comprueba que se genera el identificador, que se recortan los espacios exteriores de los textos, que se conservan el tipo y la fecha y que el aviso empieza sin leer. También comprueba si aparece al consultar la bandeja y si se puede marcar como leído.
+
+| Clase de pruebas | Pruebas | Fallos | Errores | Omitidas |
+|---|---:|---:|---:|---:|
+| `NotificacionesServicePairwiseTest` | 12 | 0 | 0 | 0 |
+
+[Código de las pruebas](https://github.com/SheilaCS/ISO2-2026-C201/blob/develop/servidor/src/test/java/com/sescam/radiodiagnostico/notificaciones/NotificacionesServicePairwiseTest.java). Se añadieron el 10/12/2026 mediante la [PR #138](https://github.com/SheilaCS/ISO2-2026-C201/pull/138).
+
 ### Pruebas de acceso no autorizado
 
 Esta actividad evalúa **RNF-SEG-02** y **RNF-SEG-04** (confidencialidad) y, en el marcado como leída, **RNF-SEG-05** (integridad).
@@ -225,6 +267,7 @@ Esta actividad evalúa **RNF-SEG-02** y **RNF-SEG-04** (confidencialidad) y, en 
 | Pruebas del servidor | Mateo | Superadas | 29 pruebas; cobertura de líneas del 94,32 %. |
 | Implementación y pruebas del cliente | Mateo | Realizada | 17 pruebas; cobertura de líneas del 93,25 %. |
 | Pruebas de acceso no autorizado | Trío | Realizadas | RNF-SEG-02, RNF-SEG-04 y RNF-SEG-05. |
+| Clases de equivalencia y pairwise | Juan Manuel | Superadas | 12 combinaciones válidas de tipo, disponibilidad y textos. |
 | Revisión e integración | Sheila | Realizada | PR #89 aprobada con checks correctos. |
 
 ⏱️ **Horas previstas — planificación base:** 23 h.  
