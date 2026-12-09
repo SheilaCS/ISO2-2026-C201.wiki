@@ -44,10 +44,10 @@ Cada elemento de configuración (CI) lleva un identificador, su ubicación, la i
 | CI-01 | POM padre | `pom.xml` | Versión liberada | 1.1.0 |
 | CI-02 | Módulo servidor | `servidor/` | Versión liberada | 1.21.0 |
 | CI-03 | Módulo cliente | `cliente/` | Versión liberada | 1.21.0 |
-| CI-58 | Módulo común (`Rol`, `Permiso`, `Prioridad` e interfaces compartidas) | `comun/` | Alta | 1.21.0 |
+| CI-58 | Módulo común (`Rol`, `Sesion`, `IAutenticacionService`, `Permiso` y `Prioridad`) | `comun/` | Alta | 1.21.0 |
 | CI-59 | Guía de trabajo | `Plan.md` | Alta | – |
 | CI-60 | Manual de usuario (PDF) | `Manual_de_usuario.pdf` | Alta | – |
-| CI-61 | Diagrama de componentes (cliente, común y servidor) | `docs/diagramas/XX` | Alta | – |
+| CI-61 | Diagrama de componentes (cliente, común y servidor) | Wiki, página [[Organización del proyecto]] | Alta | – |
 
 > El cliente se comunica con el servidor solo por HTTP. Ambos dependen del módulo `comun` y el cliente conserva la dependencia del servidor únicamente en ámbito de pruebas.
 
@@ -84,6 +84,7 @@ Ubicación común: `servidor/src/main/java/com/sescam/radiodiagnostico/`.
 
 | ID | Paquete | Caso de uso | Iteración | Estado |
 |---|---|---|---|---|
+| CI-11 | `autenticacion` | CDU1 Inicio de sesión (RF01) | 1 | Integrado (cambio: servidor HTTP de inicio de sesión en el puerto 8101 y tipos compartidos movidos a `comun`, PR #128) |
 | CI-62 | `seguimientos` | CDU16 Prescribir seguimientos (RF07) | 16 | Integrado |
 | CI-63 | `seguimientopaciente` | CDU17 Consultar seguimiento (paciente) (RF22) | 17 | Integrado |
 | CI-64 | `estadisticas` | CDU19 Estadísticas del médico (RF11) | 19 | Integrado |
@@ -124,6 +125,7 @@ Ubicación común: `cliente/src/main/java/com/sescam/radiodiagnostico/cliente/`.
 
 | ID | Paquete | Caso de uso | Iteración | Estado |
 |---|---|---|---|---|
+| CI-18 | `autenticacion` | CDU1 | 1 | Integrado (cambio: `ServicioAutenticacionHttp` sustituye al servicio local y el cliente deja de usar clases del servidor, PR #128) |
 | CI-68 | `seguimientos` | CDU16 | 16 | Integrado |
 | CI-69 | `seguimientopaciente` | CDU17 | 17 | Integrado |
 | CI-70 | `estadisticas` | CDU19 | 19 | Integrado |
@@ -156,9 +158,10 @@ Resultado de `mvn clean verify` sobre `release/1.1.0`:
 
 | ID | Elemento | Pruebas | Fallos | Errores | Omitidas | Cobertura (instrucciones / ramas) |
 |---|---|---:|---:|---:|---:|---|
-| CI-25 | Pruebas del servidor | XX | 0 | 0 | 0 | XX % / XX % |
-| CI-26 | Pruebas del cliente | XX | 0 | 0 | 0 | XX % / XX % |
-| CI-74 | Pruebas del módulo común | XX | 0 | 0 | 0 | XX % / XX % |
+| CI-25 | Pruebas del servidor | 1411 | 0 | 0 | 0 | 95 % / 92 % |
+| CI-26 | Pruebas del cliente | 957 | 0 | 0 | 0 | 97 % / 92 % |
+
+> El módulo `comun` solo contiene tipos compartidos y no tiene pruebas propias: se prueba a través del servidor y del cliente.
 
 ## 📚 Documentación en la wiki
 
@@ -224,6 +227,7 @@ Resultado de `mvn clean verify` sobre `release/1.1.0`:
 | Release de GitHub v1.1.0 | Publicada el 11/12/2026 | Paquetes `servidor-1.21.0.jar` y `cliente-1.21.0.jar`, con notas de la versión |
 | `main` en `develop` | Fusionado el 11/12/2026 | Vuelta de `main` a `develop` tras la liberación |
 | Ramas `bugfix/*` | Renombradas el 07/12/2026 | Nueve ramas que salían de `develop` y se llamaban `hotfix/*` |
+| `bugfix/modulo-comun` | Fusionada en `develop` | PR #128: módulo `comun` e inicio de sesión por HTTP |
 
 ## ✍️ Registro de actualizaciones
 
@@ -231,4 +235,4 @@ Resultado de `mvn clean verify` sobre `release/1.1.0`:
 |---|---|---|
 | 23/11/2026 | Primera versión del inventario sobre `develop`  | Sheila C. |
 | 30/11/2026 | Actualización tras la liberación de la v1.0.0: nuevos paquetes de servidor y cliente (CDU4 a CDU18 integrados), versiones de los POM, pruebas, etiqueta, release y ramas | Sheila C. |
-| 11/12/2026 | Actualización tras la liberación de la v1.1.0: paquetes de servidor y cliente de los CDU16, 17 y 19 a 22, módulo común, versiones de los POM, pruebas, etiqueta, release y ramas | Sheila C. |
+| 11/12/2026 | Actualización tras la liberación de la v1.1.0: paquetes de servidor y cliente de los CDU16, 17 y 19 a 22, módulo común e inicio de sesión por HTTP (PR #128), versiones de los POM, pruebas, etiqueta, release y ramas | Sheila C. |
