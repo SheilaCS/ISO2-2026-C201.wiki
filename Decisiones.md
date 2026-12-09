@@ -24,13 +24,15 @@ Cada decisión se acuerda en las reuniones del equipo, se registra en `DECISIONS
 
 ### Estructura del proyecto
 
-**Decisión:** utilizar un único repositorio con un proyecto **Maven multimódulo**: un POM padre y dos módulos, `servidor` y `cliente` (D-001). Cada caso de uso se implementa en un paquete con su nombre, tanto en el servidor como en el cliente (por ejemplo, `com.sescam.radiodiagnostico.citas`).
+**Decisión:** utilizar un único repositorio con un proyecto **Maven multimódulo**: un POM padre y tres módulos, `comun` (las clases que comparten el cliente y el servidor), `servidor` y `cliente` (D-001). Cada caso de uso se implementa en un paquete con su nombre, tanto en el servidor como en el cliente (por ejemplo, `com.sescam.radiodiagnostico.citas`).
+
+El módulo `comun` se añadió el 09/12/2026, tras la revisión de la profesora (PR #128). Desde entonces el cliente ya no depende del servidor, salvo en el ámbito de pruebas.
 
 **Justificación:** el enunciado exige una arquitectura cliente-servidor y Maven multimódulo. Un paquete por caso de uso permite que los tres grupos trabajen en paralelo sin interferir.
 
 ### Arquitectura cliente-servidor
 
-**Decisión:** cada caso de uso tiene su propio servidor HTTP, basado en `com.sun.net.httpserver`, que escucha en `127.0.0.1` en un puerto propio configurable mediante una propiedad (`citas.puerto`, `solicitudes.puerto`, etc.). El cliente es una aplicación **Java Swing** que se comunica con el servidor mediante `java.net.http.HttpClient`, con formularios codificados en UTF-8.
+**Decisión:** cada caso de uso tiene su propio servidor HTTP, basado en `com.sun.net.httpserver`, que escucha en `127.0.0.1` en un puerto propio configurable mediante una propiedad (`citas.puerto`, `solicitudes.puerto`, etc.). El cliente es una aplicación **Java Swing** que se comunica con el servidor mediante `java.net.http.HttpClient`, con formularios codificados en UTF-8. El cliente solo conoce al servidor a través de HTTP; lo que comparten (por ejemplo, `Rol`, `Sesion` y `Permiso`) está en el módulo `comun`.
 
 **Justificación:** seguir la arquitectura cliente-servidor del proyecto sin añadir dependencias externas, y poder probar cada parte por separado con un servidor o un cliente simulado.
 
@@ -67,7 +69,7 @@ Cuando es imprescindible ampliar otro módulo, se hace de forma compatible: se a
 
 **Decisión:**
 
-- **Autenticación:** se utiliza un servicio de autenticación de demostración (CDU1) con cuatro usuarios y roles predefinidos (`PACIENTE`, `MEDICO`, `ADMINISTRATIVO` y `ADMINISTRADOR`), a la espera de la integración con el SSO corporativo (RF20). Los servidores reciben las credenciales mediante **HTTP Basic**.
+- **Autenticación:** se utiliza un servicio de autenticación de demostración (CDU1) con cuatro usuarios y roles predefinidos (`PACIENTE`, `MEDICO`, `ADMINISTRATIVO` y `ADMINISTRADOR`), a la espera de la integración con el SSO corporativo (RF20). Los servidores reciben las credenciales mediante **HTTP Basic**. Desde el 09/12/2026, la pantalla de inicio de sesión consulta al servidor de autenticación por HTTP (puerto 8101).
 - **Autorización:** desde la Iteración 10, los servidores comprueban un **permiso** del CDU10 (por ejemplo, `SOLICITAR_PRUEBAS` o `CONSULTAR_AUDITORIA`) en lugar de un rol fijo, para que el control de acceso sea configurable.
 - **Datos del usuario:** el usuario de cada operación es siempre el **usuario autenticado**, nunca un dato enviado por el cliente.
 - **Respuestas:** se devuelven códigos HTTP coherentes: 400 (datos incorrectos), 401 (credenciales inválidas), 403 (sin permiso), 404 (no existe), 409 (regla de negocio incumplida) y 503 (dependencia no disponible).
@@ -82,7 +84,7 @@ Cuando es imprescindible ampliar otro módulo, se hace de forma compatible: se a
 **Decisión:**
 
 - **Organización:** las pruebas se escriben con **JUnit Jupiter** en `src/test/java`, en el mismo paquete que la clase probada, con `@DisplayName` en español y la estructura preparar, ejecutar y comprobar.
-- **Diseño:** los casos se diseñan con **clases de equivalencia, valores límite y conjetura de errores**. La tabla de casos de cada iteración está en su página de la wiki.
+- **Diseño:** los casos se diseñan con **clases de equivalencia, valores límite y conjetura de errores**. En las operaciones principales de varias iteraciones, los valores válidos se combinan además con **pairwise**, y cada valor no válido se prueba por separado. La tabla de casos de cada iteración está en su página de la wiki.
 - **Servidores y clientes:** los servidores HTTP se prueban arrancándolos en un puerto libre con peticiones reales, y los clientes y las pantallas con servidores o clientes simulados.
 - **Acceso no autorizado:** los casos de uso con datos clínicos incluyen pruebas de acceso no autorizado por rol.
 - **Cobertura:** se mide con **JaCoCo**, con un umbral mínimo del 75 %.
@@ -111,7 +113,7 @@ Estado de cada servidor en `develop`:
 
 | CDU | Caso de uso | Puerto | Control de acceso |
 |---|---|---|---|
-| CDU1 | Iniciar sesión | — | Servicio de autenticación utilizado por el resto de servidores |
+| CDU1 | Iniciar sesión | 8101 | Servicio de autenticación utilizado por el resto de servidores. `LoginGUI` lo consulta por HTTP (`POST /autenticacion/login`, HTTP Basic) |
 | CDU2 | Solicitar prueba diagnóstica | 8083 | Permiso `SOLICITAR_PRUEBAS` |
 | CDU3 | Gestionar citas | 8080 | Rol `ADMINISTRATIVO` (acceso completo). `MEDICO` solo consulta |
 | CDU4 | Gestión de pacientes | 8092 | Rol `ADMINISTRATIVO` |
@@ -126,9 +128,15 @@ Estado de cada servidor en `develop`:
 | CDU13 | Notificaciones y recordatorios | 8094 | Según el rol del usuario autenticado (`PACIENTE` o `MEDICO`) |
 | CDU14 | Estado de solicitudes y agendas | 8093 | Permiso `SOLICITAR_PRUEBAS` |
 | CDU15 | Listas de espera y huecos | 8089 | Rol `ADMINISTRATIVO` |
+| CDU16 | Prescribir seguimientos periódicos | 8095 | Permiso `SOLICITAR_PRUEBAS` |
+| CDU17 | Consultar seguimiento (paciente) | 8096 | Permiso `CONSULTAR_HISTORIAL`, solo sobre los seguimientos del paciente vinculado |
 | CDU18 | Incidencias y encuestas | 8090 | Rol `PACIENTE`, solo sobre sus propias citas |
+| CDU19 | Estadísticas del médico | 8098 | Permiso `SOLICITAR_PRUEBAS` |
+| CDU20 | Informes operativos | 8097 | Permiso `GESTIONAR_AGENDAS` |
+| CDU21 | Estadísticas globales | 8099 | Rol `ADMINISTRADOR` |
+| CDU22 | Configurar integraciones | 8100 | Rol `ADMINISTRADOR` y permiso `CONFIGURAR_PARAMETROS` |
 
-Los puertos se cambiaron durante el proyecto para evitar conflictos: el de pacientes pasó de 8084 a 8087 (PR #66) y después a 8092 (PR #80), porque coincidía primero con parámetros y después con auditoría.
+Los puertos se cambiaron durante el proyecto para evitar conflictos: el de pacientes pasó de 8084 a 8087 (PR #66) y después a 8092 (PR #80), porque coincidía primero con parámetros y después con auditoría. El de estadísticas del médico (CDU19) se integró con el 8096, que ya usaba el CDU17, y pasó al 8098. El siguiente puerto libre es el 8102.
 
 ---
 
@@ -136,7 +144,7 @@ Los puertos se cambiaron durante el proyecto para evitar conflictos: el de pacie
 
 | It. | Caso de uso | Requisito | Decisiones principales |
 |---|---|---|---|
-| 1 | CDU1 · Iniciar sesión | RF01 | Autenticación de demostración con cuatro roles predefinidos. Respuesta `Optional<Sesion>`. Limpieza de contraseñas. Eliminación del simulador del cliente. |
+| 1 | CDU1 · Iniciar sesión | RF01 | Autenticación de demostración con cuatro roles predefinidos. Respuesta `Optional<Sesion>`. Limpieza de contraseñas. Eliminación del simulador del cliente. Desde el 09/12/2026, el inicio de sesión se hace por HTTP (puerto 8101). |
 | 2 | CDU2 · Solicitar prueba diagnóstica | RF06 | Solicitud con indicación clínica, justificación y prioridad (`URGENTE`, `PREFERENTE`, `ORDINARIO`), guardada en memoria. Médico autenticado y permiso `SOLICITAR_PRUEBAS`. |
 | 3 | CDU3 · Gestionar citas | RF13 | Sin dos citas `PROGRAMADA` en la misma fecha y hora. Una cita cancelada libera su horario. Fechas posteriores al momento actual. Validación en cliente y servidor. |
 | 4 | CDU4 · Gestión de pacientes | RF12 | CIP único e inmutable. Baja lógica definitiva. UUID como identificador. Operaciones reservadas al rol `ADMINISTRATIVO`. |
@@ -151,9 +159,13 @@ Los puertos se cambiaron durante el proyecto para evitar conflictos: el de pacie
 | 13 | CDU13 · Notificaciones y recordatorios | RF03 | Consulta los servidores existentes sin duplicar sus datos (`IntegracionNotificaciones`). Notificaciones según el rol del usuario. |
 | 14 | CDU14 · Estado de solicitudes y agendas | RF08 | Estado `PENDIENTE_DE_CITA`, `CITADA` o `REALIZADA`, calculado consultando solicitudes, citas y realizaciones sin modificarlos. |
 | 15 | CDU15 · Listas de espera y huecos | RF15 | Acceso a los datos mediante tres interfaces. Asignación real de citas y huecos simulados en memoria. Reservado al rol `ADMINISTRATIVO`. |
+| 16 | CDU16 · Prescribir seguimientos periódicos | RF07 | Una solicitud en el CDU2 por cada revisión, creada mediante `IGeneradorSolicitudes`. Si el CDU2 falla, el seguimiento se guarda y las revisiones quedan pendientes de generar. Permiso `SOLICITAR_PRUEBAS`. |
+| 17 | CDU17 · Consultar seguimiento (paciente) | RF22 | Consulta en directo al CDU16 con una cuenta de servicio. El paciente se obtiene del usuario autenticado y solo ve sus seguimientos. Permiso `CONSULTAR_HISTORIAL`. |
 | 18 | CDU18 · Incidencias y encuestas | RF05 | Una encuesta por cita, solo de pruebas realizadas, con puntuación de 1 a 5. El paciente solo opera sobre sus citas. |
-
-Las iteraciones 16, 17 y 19 a 22 todavía no se han desarrollado. Sus decisiones se añadirán al registro cuando se integren.
+| 19 | CDU19 · Estadísticas del médico | RF11 | Recursos, tiempos y adherencia de las solicitudes del médico autenticado. Nueva operación `GET /solicitudes/mias` en el CDU2. Permiso `SOLICITAR_PRUEBAS`. |
+| 20 | CDU20 · Informes operativos | RF16 | Ocupación de agendas, tiempos de espera y cancelaciones, consultando citas, agendas y lista de espera sin modificarlos. Permiso `GESTIONAR_AGENDAS`. |
+| 21 | CDU21 · Estadísticas globales | RF21 | Informe global en cinco apartados, sin almacenamiento propio ni datos clínicos. Solo rol `ADMINISTRADOR`. Amplía las iteraciones 2, 7, 15, 19 y 20 con consultas de lectura. |
+| 22 | CDU22 · Configurar integraciones | RF20 | Configuración y comprobación HTTP de `SSO`, `HCE`, `ADMISION` y `RIS_PACS`. Rol `ADMINISTRADOR` y permiso `CONFIGURAR_PARAMETROS`. No implementa autenticación corporativa ni intercambios funcionales. |
 
 ---
 
@@ -174,26 +186,29 @@ Durante la revisión del proyecto frente al enunciado y a la página [Requisitos
 
 ### Correcciones posteriores a la v1.0.0
 
-Tras la revisión de calidad se corrigieron dos puntos pendientes, ya con la v1.0.0 liberada:
+Con la v1.0.0 ya liberada se corrigieron estos puntos:
 
 | Problema detectado | Corrección | PR |
 |---|---|---|
 | Citas (CDU3), agendas (CDU6) y Mis citas (CDU9) no comprobaban la sesión (hallazgos H-01 y H-02). | Autenticación HTTP Basic y control por rol en los tres servidores, cuenta de servicio entre servidores y campos de usuario y contraseña en las tres pantallas. | #120 |
 | La lista de espera (CDU15) arrancaba siempre vacía. | Datos de demostración opcionales con `-Dlistaespera.demo=true`; las solicitudes nuevas se ven junto a ellos. | #119 |
+| El servidor de notificaciones (CDU13) dependía de una clase concreta, sin interfaz. | Se añade `INotificacionesService` y la clase pasa a llamarse `NotificacionesServiceImpl`, sin cambiar la lógica. | #118 |
+| El cliente dependía del módulo `servidor` y `LoginGUI` llamaba al servicio de autenticación dentro del mismo proceso (revisión de la profesora, 09/12/2026). | Nuevo módulo `comun` con las clases compartidas e inicio de sesión por HTTP (`AutenticacionHttpHandler`, puerto 8101, y `ServicioAutenticacionHttp`). | #128 |
 
-**Justificación:** el control de acceso real reside en el servidor, y la demostración necesita datos de ejemplo sin perder los que se añadan después. El detalle consta en `DECISIONS.md`.
+**Justificación:** el control de acceso real reside en el servidor, la demostración necesita datos de ejemplo sin perder los que se añadan después, y el cliente solo debe conocer al servidor a través de HTTP. El detalle consta en `DECISIONS.md`.
 
 ## 🏷️ Gestión de la configuración y liberaciones
 
 **Decisión:**
 
-- **Ramas:** se sigue **Git Flow**: `main` y `develop` protegidas, ramas `feature/cduXX-nombre` para cada caso de uso, `release/X.Y.Z` para preparar las entregas y `hotfix/...` para las correcciones urgentes. Todo cambio se integra mediante una **pull request revisada** por alguien que no lo ha desarrollado, y no se fusiona si la construcción falla.
-- **Versiones:** se sigue **Semantic Versioning**. El **POM padre** es la versión del producto y solo cambia en las liberaciones. Los módulos `servidor` y `cliente` empiezan en `1.0.0` con el primer caso de uso y **suben una versión menor por cada caso de uso integrado**, según el plan de versiones del trabajo teórico (apartado 4.5.3 y Tabla 32). Durante el desarrollo se usa el sufijo `-SNAPSHOT`.
+- **Ramas:** se sigue **Git Flow**: `main` y `develop` protegidas, ramas `feature/cduXX-nombre` para cada caso de uso, `bugfix/...` para corregir lo que ya está en `develop`, `docs/...` para la documentación, `release/X.Y.Z` para preparar las entregas y `hotfix/...` solo para corregir una versión ya publicada, creada desde `main`. Los cambios se hacen en ramas con estos nombres, no en las ramas `patch` que crea la web de GitHub. Todo cambio se integra mediante una **pull request revisada** por alguien que no lo ha desarrollado, y no se fusiona si la construcción falla.
+- **Versiones:** se sigue **Semantic Versioning**. El **POM padre** es la versión del producto y solo cambia en las liberaciones. Los módulos `servidor` y `cliente` (y `comun`, desde su creación) empiezan en `1.0.0` con el primer caso de uso y **suben una versión menor por cada caso de uso integrado**, según el plan de versiones del trabajo teórico (apartado 4.5.3 y Tabla 32). Durante el desarrollo se usa el sufijo `-SNAPSHOT`.
 - **Liberación v1.0.0:** se publicó el **30/11/2026** mediante la rama `release/1.0.0`, la PR #92 a `main` y la etiqueta `v1.0.0`, con el POM padre en `1.0.0` y los módulos en `1.14.0`. Salió con 4 días de retraso sobre la fecha prevista (26/11) por las actividades del plan de calidad.
 - **Casos de uso adelantados:** los CDU10 a CDU15 y el CDU18, previstos para las versiones 1.1.0 y 1.2.0, ya estaban terminados y aprobados, por lo que se incluyeron en la v1.0.0, que contiene 16 casos de uso.
 - **Línea base v0.1.0:** no se etiquetó, porque la iteración 0 no produce software liberable.
 - **Versión de Java:** se mantiene **Java 17**, que es la que usan el POM y la integración continua, aunque el plan de calidad mencionaba Java 21.
 - **Siguiente versión:** tras la liberación, `develop` trabaja en `1.1.0-SNAPSHOT` (POM padre) y `1.15.0-SNAPSHOT` (módulos).
+- **Liberación v1.1.0:** prevista para el **11/12/2026**, con los CDU16, CDU17 y CDU19 a CDU22 y el módulo `comun`. Se prepara en la rama `release/1.1.0`, con el POM padre en `1.1.0` y los módulos `comun`, `servidor` y `cliente` en `1.21.0`, se integra en `main` mediante pull request y se publica con la etiqueta `v1.1.0` y una GitHub Release con los tres archivos `.jar`. Después se fusiona `main` en `develop`.
 
 El detalle está en las páginas [Gestión de configuración](Gestión-de-configuración), [Liberaciones](Liberaciones) y [Planificación](Planificación).
 
