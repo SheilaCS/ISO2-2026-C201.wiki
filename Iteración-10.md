@@ -63,7 +63,7 @@ Dependencias: esta iteración depende de la Iteración 1 (RF01, CDU1), Iniciar s
 <img width="465" alt="cdu10-analisis-servidor" src="https://github.com/user-attachments/assets/8ba9541d-e0d2-4dfb-bf96-dc75b2ed6044" />
 
 #### Aplicación Cliente
-<img width="452" alt="cdu10-analisis-cliente" src="https://github.com/user-attachments/assets/bbb68f28-a2bd-47d3-bdb2-d4e65248e6c3" />
+<img width="484" height="567" alt="image" src="https://github.com/user-attachments/assets/d3e6bf02-0c6c-4108-9bd7-15efaad2729f" />
 
 ## Diseño
 
@@ -72,10 +72,10 @@ Dependencias: esta iteración depende de la Iteración 1 (RF01, CDU1), Iniciar s
 ### Vista estática – Diagrama de clases de diseño
 
 #### Aplicación Servidor
-<img width="100%" alt="cdu10-diseno-clases-servidor" src="https://github.com/user-attachments/assets/75f5e439-cb59-4a7d-8bbe-e75e16718209" />
+<img width="810" height="371" alt="image" src="https://github.com/user-attachments/assets/b8ba2641-dce7-4526-9809-e8c314696701" />
 
 #### Aplicación Cliente
-<img width="100%" alt="cdu10-diseno-clases-cliente" src="https://github.com/user-attachments/assets/b799fa20-05ee-4c77-bf96-3c495aeb3cc6" />
+<img width="1142" height="772" alt="image" src="https://github.com/user-attachments/assets/1aba4ef6-35fe-4c1a-abf4-9db3875cf56f" />
 
 ### Vista dinámica – Diagrama de secuencia de diseño
 
