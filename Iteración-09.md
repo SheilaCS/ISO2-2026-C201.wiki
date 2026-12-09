@@ -1,9 +1,17 @@
 
 # 🔁 Iteración 9
 
-📅 **Inicio previsto:** 23/11 · **Fin previsto:** 25/11 · **Fin real:** 21/11 (adelantado) · **Versión:** servidor y cliente 1.7.0 · **Release:** [v1.0.0 (MVP)](https://github.com/SheilaCS/ISO2-2026-C201/releases/tag/v1.0.0)
+📅 **Inicio previsto:** 23/11 · **Fin previsto:** 25/11 · **Fin real registrado:** 21/11 (con adelanto) · **Versión:** servidor y cliente 1.7.0 · **Release:** [v1.0.0 (MVP)](https://github.com/SheilaCS/ISO2-2026-C201/releases/tag/v1.0.0).
 
 > La iteración se completó antes de su inicio previsto: el código se integró el 21/11 ([PR #52](https://github.com/SheilaCS/ISO2-2026-C201/pull/52)). Las fechas previstas se mantienen sin cambios, como indica la Planificación. Tras la liberación se completaron las pruebas con casos pairwise y clases de equivalencia ([PR #99](https://github.com/SheilaCS/ISO2-2026-C201/pull/99)).
+
+### Horas y costes
+
+⏱️ **Horas previstas:** 18 h.  
+💰 **Coste previsto:** 450 € (18 h × 25 €/h).  
+📅 **Duración prevista:** 3 días laborables.  
+**Horas reales registradas:** 48 h.  
+**Coste real registrado:** 1.200 € (48 h × 25 €/h).
 
 ## 📌 ¿Qué se ha realizado en la iteración 9?
 
