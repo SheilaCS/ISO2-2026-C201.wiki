@@ -499,3 +499,5 @@ El proyecto completo ha superado 1654 pruebas automatizadas (976 del servidor y 
 
 **⏱️ Horas previstas:** 23h. **💰 Coste previsto:** 575 €. **📅 Duración prevista:** 4 días laborables.
 **⏱️ Horas reales:** 13h. **📅 Duración real:** 2 días laborables (1 y 2 de diciembre). **🔗 Planificación completa:** [Planificación](https://github.com/SheilaCS/ISO2-2026-C201/wiki/Planificaci%C3%B3n).
+
+**Seguimiento:** [Issue #25 — Entregar Iteración 16 (RF07)](https://github.com/SheilaCS/ISO2-2026-C201/issues/25).
