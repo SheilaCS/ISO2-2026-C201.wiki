@@ -25,6 +25,17 @@ Cada elemento de configuración (CI) lleva un identificador, su ubicación, la i
 | CI-09 | Documento de trabajo teórico | `ISOFT2-26‑27-ET.01-C201.pdf` | – | – |
 | CI-10 | Instrucciones del proyecto | `README.md` | – | – |
 
+### Altas y cambios a 30/11/2026
+
+| ID | Elemento | Ubicación | Cambio | Versión a 30/11/2026 |
+|---|---|---|---|---|
+| CI-01 | POM padre | `pom.xml` | Versión liberada | 1.0.0 |
+| CI-02 | Módulo servidor | `servidor/` | Versión liberada | 1.14.0 |
+| CI-03 | Módulo cliente | `cliente/` | Versión liberada | 1.14.0 |
+| CI-38 | Evaluación de calidad (PDF) | `Plantilla_Trabajo_Evaluación_de_Calidad_ISOii_v2_0.pdf` | Alta | – |
+| CI-39 | Auditoría de configuración v1.0.0 (PDF) | `Plantilla_Trabajo_Auditoría_ISOii_v2_0-2.pdf` | Alta | – |
+
+> Tras la liberación, `develop` pasa a `1.1.0-SNAPSHOT` (módulos `1.15.0-SNAPSHOT`) mediante la rama `chore/siguiente-version-snapshot`.
 
 ### Altas y cambios a 11/12/2026
 
@@ -39,7 +50,6 @@ Cada elemento de configuración (CI) lleva un identificador, su ubicación, la i
 | CI-61 | Diagrama de componentes (cliente, común y servidor) | `docs/diagramas/XX` | Alta | – |
 
 > El cliente se comunica con el servidor solo por HTTP. Ambos dependen del módulo `comun` y el cliente conserva la dependencia del servidor únicamente en ámbito de pruebas.
-
 
 ## 🧩 Paquetes del servidor
 
@@ -69,12 +79,17 @@ Ubicación común: `servidor/src/main/java/com/sescam/radiodiagnostico/`.
 | CI-46 | `estadosolicitudes` | CDU14 Consultar el estado de solicitudes y agendas (RF08) | 14 | Integrado |
 | CI-47 | `listasespera` | CDU15 Listas de espera y huecos (RF15) | 15 | Integrado |
 | CI-48 | `encuestas` | CDU18 Comunicar incidencias y responder encuestas (RF05) | 18 | Integrado |
+
+### Altas y cambios a 11/12/2026
+
+| ID | Paquete | Caso de uso | Iteración | Estado |
+|---|---|---|---|---|
 | CI-62 | `seguimientos` | CDU16 Prescribir seguimientos (RF07) | 16 | Integrado |
 | CI-63 | `seguimientopaciente` | CDU17 Consultar seguimiento (paciente) (RF22) | 17 | Integrado |
 | CI-64 | `estadisticas` | CDU19 Estadísticas del médico (RF11) | 19 | Integrado |
 | CI-65 | `informesoperativos` | CDU20 Informes operativos (RF16) | 20 | Integrado |
 | CI-66 | `estadisticasglobales` | CDU21 Estadísticas globales (RF21) | 21 | Integrado |
-| CI-67 | `integraciones` | CDU22 Configurar integraciones (RF20) | 22 | Integrado 
+| CI-67 | `integraciones` | CDU22 Configurar integraciones (RF20) | 22 | Integrado |
 
 ## 🖥️ Paquetes del cliente
 
@@ -105,6 +120,17 @@ Ubicación común: `cliente/src/main/java/com/sescam/radiodiagnostico/cliente/`.
 | CI-56 | `listaespera` | CDU15 | 15 | Integrado |
 | CI-57 | `encuestas` | CDU18 | 18 | Integrado |
 
+### Altas y cambios a 11/12/2026
+
+| ID | Paquete | Caso de uso | Iteración | Estado |
+|---|---|---|---|---|
+| CI-68 | `seguimientos` | CDU16 | 16 | Integrado |
+| CI-69 | `seguimientopaciente` | CDU17 | 17 | Integrado |
+| CI-70 | `estadisticas` | CDU19 | 19 | Integrado |
+| CI-71 | `informesoperativos` | CDU20 | 20 | Integrado |
+| CI-72 | `estadisticasglobales` | CDU21 | 21 | Integrado |
+| CI-73 | `integraciones` | CDU22 | 22 | Integrado |
+
 ## 🧪 Pruebas
 
 Las pruebas están en `src/test/java` de cada módulo, en el mismo paquete que la clase probada.
@@ -123,6 +149,16 @@ Resultado de `mvn clean verify` sobre `release/1.0.0`:
 |---|---|---:|---:|---:|---:|---|
 | CI-25 | Pruebas del servidor | 827 | 0 | 0 | 0 | 97 % / 93 % |
 | CI-26 | Pruebas del cliente | 641 | 0 | 0 | 0 | 98 % / 94 % |
+
+### Altas y cambios a 11/12/2026
+
+Resultado de `mvn clean verify` sobre `release/1.1.0`:
+
+| ID | Elemento | Pruebas | Fallos | Errores | Omitidas | Cobertura (instrucciones / ramas) |
+|---|---|---:|---:|---:|---:|---|
+| CI-25 | Pruebas del servidor | XX | 0 | 0 | 0 | XX % / XX % |
+| CI-26 | Pruebas del cliente | XX | 0 | 0 | 0 | XX % / XX % |
+| CI-74 | Pruebas del módulo común | XX | 0 | 0 | 0 | XX % / XX % |
 
 ## 📚 Documentación en la wiki
 
@@ -147,6 +183,17 @@ Resultado de `mvn clean verify` sobre `release/1.0.0`:
 | CI-37 | Liberaciones | Versión v1.0.0 (MVP) liberada el 30/11/2026 |
 | CI-29 | Planificación y Actas de reuniones | Tabla de planificación con inicio, fin y versión por iteración; acta del 30/11/2026 |
 
+### Altas y cambios a 11/12/2026
+
+| ID | Página | Contenido |
+|---|---|---|
+| CI-36 | Iteraciones 16, 17 y 19 a 22 | Documentación de cada iteración (alta de las iteraciones 16, 17, 19, 20, 21 y 22) |
+| CI-37 | Liberaciones | Versión v1.1.0 liberada el 11/12/2026 |
+| CI-29 | Planificación y Actas de reuniones | Plan revisado hasta la entrega, horas previstas y reales por iteración |
+| CI-34 | Informes de pruebas | Cobertura de las iteraciones 18 y 21 |
+| CI-75 | Manual de usuario | Manual de usuario del sistema |
+| CI-76 | Autoevaluación y experiencia | Diario de proyecto, autoevaluaciones y opinión sobre la asignatura |
+
 ## 🔖 Etiquetas y ramas
 
 | Elemento | Estado actual | Previsto |
@@ -167,9 +214,21 @@ Resultado de `mvn clean verify` sobre `release/1.0.0`:
 | `main` en `develop` | Fusionado el 30/11/2026 | PR #95 |
 | `chore/siguiente-version-snapshot` | Abierta | `develop` pasa a `1.1.0-SNAPSHOT` (módulos `1.15.0-SNAPSHOT`) |
 
+### Altas y cambios a 11/12/2026
+
+| Elemento | Estado a 11/12/2026 | Detalle |
+|---|---|---|
+| `main` | Con la versión 1.1.0 | Recibió `release/1.1.0` |
+| `v1.1.0` | Creada el 11/12/2026 | Etiqueta anotada sobre el commit de fusión de la release |
+| `release/1.1.0` | Creada y fusionada | Creada desde `develop` y fusionada en `main` |
+| Release de GitHub v1.1.0 | Publicada el 11/12/2026 | Paquetes `servidor-1.21.0.jar` y `cliente-1.21.0.jar`, con notas de la versión |
+| `main` en `develop` | Fusionado el 11/12/2026 | Vuelta de `main` a `develop` tras la liberación |
+| Ramas `bugfix/*` | Renombradas el 07/12/2026 | Nueve ramas que salían de `develop` y se llamaban `hotfix/*` |
+
 ## ✍️ Registro de actualizaciones
 
 | Fecha | Cambio | Responsable |
 |---|---|---|
 | 23/11/2026 | Primera versión del inventario sobre `develop`  | Sheila C. |
 | 30/11/2026 | Actualización tras la liberación de la v1.0.0: nuevos paquetes de servidor y cliente (CDU4 a CDU18 integrados), versiones de los POM, pruebas, etiqueta, release y ramas | Sheila C. |
+| 11/12/2026 | Actualización tras la liberación de la v1.1.0: paquetes de servidor y cliente de los CDU16, 17 y 19 a 22, módulo común, versiones de los POM, pruebas, etiqueta, release y ramas | Sheila C. |
