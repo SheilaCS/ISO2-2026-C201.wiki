@@ -494,7 +494,59 @@ Valoro positivamente mi participación en el proyecto. He trabajado en seis iter
 
 **Calificación que me otorgo:** 8/10.
 
+### 👤 Juan Manuel Ferrero Martín — Trío
+
+#### 🎯 Responsabilidades asumidas
+
+Dentro del trío, con Mateo Bretaño y Tomás Rodríguez, he sido el experto en Maven del equipo: me he encargado del `pom.xml` padre y de la estructura multimódulo. Además, he participado en la implementación, las pruebas, el diseño y la revisión de nuestras iteraciones.
+
+| Iteración | Caso de uso | Requisito | Mi papel |
+|---|---|---|---|
+| It1 | CDU1 · Iniciar sesión | RF01 | Integración de cliente y servidor (PR #35), pruebas con clases de equivalencia y valores límite (PR #40) y pruebas de la pantalla de inicio de sesión (PR #50) |
+| It4 | CDU4 · Gestionar pacientes | RF12 | Análisis, diseño, pruebas de acceso no autorizado (PR #62), revisión del cliente (PR #53) y corrección del puerto (PR #80) |
+| It7 | CDU7 · Registrar realización de pruebas | RF10 | Revisión del código (PR #67) y validación de la corrección de las citas canceladas |
+| It10 | CDU10 · Gestionar roles y permisos | RF18 | Implementación del cliente y del servidor (PR #79) y pruebas pairwise (PR #101) |
+| It13 | CDU13 · Notificaciones y recordatorios | RF03 | Análisis, diseño y separación de la interfaz y la implementación del servicio (PR #118) |
+| It19 | CDU19 · Estadísticas del médico | RF11 | Iteración completa: requisitos, análisis, diseño, implementación, pruebas y wiki (PR #103 y #115) |
+
+Además, he documentado las decisiones de las iteraciones 1 y 4 en `DECISIONS.md` (PR #64), he revisado pull requests de otros grupos (por ejemplo, la PR #119 de la pareja C) y, antes de la v1.1.0, hice una revisión completa del proyecto que compartí con el equipo.
+
+#### ✅ Aspectos positivos
+
+- **Implicación en todas las fases.** He trabajado desde los requisitos y el diseño hasta la implementación, las pruebas y la documentación, y en la It19 he hecho la iteración completa.
+- **Pruebas.** He aplicado clases de equivalencia, valores límite y pairwise, he incluido pruebas de acceso no autorizado y he mantenido una cobertura alta (más del 95 % de líneas en el servidor del CDU19).
+- **Revisión.** Antes de aprobar una pull request la he descargado, compilado y probado con `mvn clean verify`, y he contrastado el número de pruebas y la cobertura con lo que documentaba `DECISIONS.md`.
+- **Corrección de errores.** Cuando he detectado un fallo, he abierto su corrección con su propia rama y su pull request: los puertos duplicados de pacientes y del CDU19 y la interfaz del servicio de notificaciones.
+
+#### ⚠️ Aspectos a mejorar
+
+- **Puertos.** Dos de mis correcciones fueron por puertos que coincidían con los de otros servidores. Tendría que haber comprobado antes los puertos usados en todas las ramas.
+- **Diseño antes de programar.** El CDU13 se integró sin interfaz y hubo que corregirlo después. Revisar antes el diseño con las convenciones del proyecto lo habría evitado.
+- **Git.** Al principio borraba las ramas al integrar las pull requests, y el equipo había acordado conservarlas; tuve que restaurarlas. También debo documentar cada iteración el mismo día que la termino.
+
+#### 🤖 Uso de la inteligencia artificial
+
+He utilizado un agente de IA (Claude) como apoyo para generar propuestas de código y pruebas, redactar documentación, preparar las copias simplificadas del código para la ingeniería inversa de los diagramas y revisar las pull requests.
+
+Yo he decidido el alcance de cada tarea y las convenciones que tenía que seguir. He revisado cada propuesta antes de incorporarla, he ejecutado las pruebas y `mvn clean verify`, he hecho las pruebas manuales y he corregido lo que no se ajustaba a los requisitos o a la estructura del proyecto. He aprendido que la IA ahorra tiempo, pero solo si se le da el contexto adecuado y se comprueba todo lo que propone.
+
+#### 📚 Aprendizajes
+
+- Gestionar un proyecto **Maven multimódulo**: el POM padre, las dependencias entre módulos y las versiones.
+- Trabajar con **Git Flow**: ramas `feature` y `bugfix`, pull requests revisadas y resolución de conflictos.
+- Diseñar pruebas con **clases de equivalencia, valores límite y pairwise**, e interpretar la cobertura con **JaCoCo**.
+- Separar contrato e implementación mediante **interfaces**, para que cada servidor dependa de la interfaz y no de la clase concreta.
+- Obtener los diagramas de diseño y de secuencia por **ingeniería inversa** con Visual Paradigm.
+- Revisar el trabajo de otros con criterios objetivos: que compile, que pasen las pruebas y que la documentación coincida con el código.
+
+#### 🏁 Valoración global
+
+Valoro positivamente mi participación. He trabajado en seis de las iteraciones del trío, he hecho una completa, he corregido los errores que he encontrado y he revisado el trabajo de los compañeros con cuidado. Reconozco que algunos fallos, como los de los puertos o las versiones, se habrían evitado con una comprobación previa más sistemática.
+
+**Calificación que me otorgo:** 8/10.
+
 ---
+
 ## 📋 Evaluación grupal
 
 ### 🎯 Cumplimiento de los objetivos
@@ -738,3 +790,35 @@ Trabajar siete personas en el mismo repositorio ha sido lo más difícil y lo qu
 - Actualizad `develop` antes de crear cada rama.
 - Documentad cada iteración el mismo día que la terminéis.
 - Si usáis IA, entended y probad lo que genera antes de subirlo.
+
+### 👤 Juan Manuel Ferrero Martín — Trío
+
+#### 🌟 Valoración general
+
+Mi valoración de la asignatura es positiva. Es de las pocas en las que se trabaja como en un proyecto real: con requisitos, planificación, control de versiones, pruebas, revisiones y documentación, y no solo programando.
+
+#### 📘 Parte teórica
+
+Los trabajos teóricos han tenido sentido al aplicarlos en la práctica. El plan de gestión de la configuración, el plan de versiones y el diseño de pruebas han resultado ser reglas que hemos tenido que cumplir y corregir cuando no lo hacíamos.
+
+#### 🧪 Parte práctica
+
+Lo más formativo ha sido trabajar siete personas sobre el mismo repositorio: coordinar las dependencias entre casos de uso, revisar el código de otros grupos y resolver los problemas de integración. Lo más difícil, mantener a la vez el código, las pruebas, los diagramas y la wiki de cada iteración.
+
+#### 🔄 Propuestas de mejora
+
+- Dar desde el principio una plantilla de página de iteración y de pull request, para que todos los grupos documenten igual.
+- Hacer una revisión intermedia del repositorio antes de la primera liberación, para detectar antes los errores de estructura.
+
+#### ✅ Aspectos que mantendría
+
+- Las revisiones del profesorado sobre el repositorio, porque señalan errores reales.
+- El uso de Maven, JUnit, JaCoCo y GitHub con pull requests revisadas.
+- La exigencia de trazabilidad entre requisitos, código, pruebas y documentación.
+
+#### 💡 Consejos para los próximos alumnos
+
+- Acordad desde el primer día los puertos, los nombres de las ramas y las versiones, y apuntadlos en un sitio común.
+- Antes de aprobar una pull request, descargadla y ejecutad `mvn clean verify`: no basta con leer el código.
+- Separad desde el principio la interfaz de la implementación en cada servicio.
+- Cuando useis la IA debeis dadle las convenciones del proyecto y comprobad todo lo que genera antes de subirlo.
