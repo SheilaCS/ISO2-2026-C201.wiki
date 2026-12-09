@@ -445,6 +445,50 @@ Considero que he aprendido tanto de lo que ha funcionado como de los errores y l
 
 **Calificación que me otorgo: 7,5/10.**
 
+### 👤 Tomás Rodríguez Bordallo — Trío
+
+#### 🎯 Responsabilidades asumidas
+
+Durante el proyecto he trabajado con Juan Manuel Ferrero y Mateo Bretaño en las iteraciones asignadas al trío, participando en la implementación, las pruebas, la integración y la documentación.
+
+| Iteración | Caso de uso | Requisito | Mi papel |
+|---|---|---|---|
+| It1 | CDU1 · Iniciar sesión | RF01 | Documentación |
+| It4 | CDU4 · Gestionar pacientes | RF12 | Cliente y pruebas |
+| It7 | CDU7 · Registrar realización de pruebas | RF10 | Servidor, cliente y pruebas |
+| It10 | CDU10 · Gestionar roles y permisos | RF18 | Análisis, diseño y documentación |
+| It16 | CDU16 · Prescribir seguimientos | RF07 | Iteración completa |
+| It19 | CDU19 · Consultar estadísticas del médico | RF11 | Revisión |
+
+#### ✅ Aspectos positivos
+
+- **Implicación en todo el ciclo:** he trabajado en todas las fases, desde los requisitos y el diseño hasta la implementación, las pruebas y la documentación.
+- **Calidad de las pruebas:** mis iteraciones tienen una cobertura alta y pruebas con clases de equivalencia, valores límite y pairwise.
+- **Trazabilidad:** he mantenido enlazados la wiki, `DECISIONS.md` y las pull requests de mis iteraciones.
+- **Colaboración:** he revisado el trabajo de mis compañeros y he participado en las decisiones del equipo.
+
+#### ⚠️ Aspectos a mejorar
+
+- **Documentar a tiempo:** algunos datos de la wiki los completé días después de terminar cada iteración.
+- **Probar la integración antes de subir:** en alguna iteración tuve que hacer pequeñas correcciones tras integrarla con los demás servidores.
+
+#### 🤖 Uso de la inteligencia artificial
+
+He utilizado un agente de IA (Claude) como apoyo en el código, las pruebas y la documentación de la parte final del proyecto. Todo lo generado lo he revisado, integrado y probado antes de subirlo.
+
+#### 📚 Aprendizajes
+
+- Diseñar pruebas con **clases de equivalencia** y **pairwise**.
+- Trabajar con **Git** en equipo: ramas, pull requests y revisiones.
+- Interpretar los informes de cobertura de **JaCoCo**.
+- Entender que una funcionalidad no está terminada hasta que está probada, documentada y trazable.
+
+#### 🏁 Valoración global
+
+Valoro positivamente mi participación en el proyecto. He trabajado en seis iteraciones del trío, me he implicado en todas las fases del desarrollo y he colaborado con el equipo para cumplir los objetivos.
+
+**Calificación que me otorgo:** 8/10.
+
 ---
 ## 📋 Evaluación grupal
 
@@ -659,3 +703,33 @@ Recomendaría empezar desde el principio y dedicar tiempo al proyecto todas las 
 También aconsejaría completar las pruebas y la documentación junto con cada funcionalidad, aprovechar las sesiones de laboratorio y revisar los requisitos antes de programar.
 
 Por último, conviene comprobar las propuestas de la IA y probar con frecuencia el funcionamiento conjunto de los módulos. Resolver las dudas pronto resulta más sencillo que corregirlas cuando ya afectan a varias partes del proyecto.
+
+
+### 👤 Tomás Rodríguez Bordallo — Trío
+
+#### 🌟 Valoración general
+
+La asignatura me ha parecido muy útil porque obliga a trabajar como en un proyecto real, con requisitos, planificación, control de versiones, pruebas y documentación.
+
+#### 📘 Parte teórica
+
+Los trabajos teóricos me han ayudado a entender por qué se planifica, se gestiona la configuración y se diseñan las pruebas antes de programar.
+
+#### 🧪 Parte práctica
+
+Trabajar siete personas en el mismo repositorio ha sido lo más difícil y lo que más me ha enseñado.
+
+#### 🔄 Propuestas de mejora
+
+- Explicar desde el principio el flujo de ramas y los requisitos de las pruebas, para no tener que corregir iteraciones ya terminadas.
+
+#### ✅ Aspectos que mantendría
+
+- Las reuniones de seguimiento con el profesorado.
+- La exigencia de trazabilidad entre requisitos, código, pruebas y documentación.
+
+#### 💡 Consejos para los próximos alumnos
+
+- Actualizad `develop` antes de crear cada rama.
+- Documentad cada iteración el mismo día que la terminéis.
+- Si usáis IA, entended y probad lo que genera antes de subirlo.
