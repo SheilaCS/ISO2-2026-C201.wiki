@@ -113,14 +113,16 @@ Todas las líneas, métodos y clases del paquete están cubiertos por las prueba
 # Iteración 10
 
 ## Módulo servidor
-Se ha alcanzado un 96 % de cobertura de instrucciones y un 86 % de cobertura de ramas en el paquete `com.sescam.radiodiagnostico.roles`. Las 59 pruebas de `RolesServiceImplTest`, `RolesServiceImplPairwiseTest` y `GestionRolesHttpServerTest` recorren las clases de equivalencia de usuarios, roles y permisos, las combinaciones pairwise de cada operación, las reglas que protegen al administrador (no cambiar su propio rol, conservar al menos un administrador y no perder `GESTIONAR_ROLES`) y el acceso no autorizado de los roles paciente, médico y administrativo.
+Se ha alcanzado un 96 % de cobertura de instrucciones (38 de 1.004 sin cubrir) y un 86 % de cobertura de ramas (13 de 93 sin cubrir) en el paquete `com.sescam.radiodiagnostico.roles`. Las 59 pruebas de `RolesServiceImplTest`, `RolesServiceImplPairwiseTest` y `GestionRolesHttpServerTest` recorren las clases de equivalencia de usuarios, roles y permisos, las combinaciones pairwise de cada operación, las reglas que protegen al administrador (no cambiar su propio rol, conservar al menos un administrador y no perder `GESTIONAR_ROLES`) y el acceso no autorizado de los roles paciente, médico y administrativo.
 
-<!-- Captura del index.html de JaCoCo: fila del paquete roles -->
+<img width="1150" height="241" alt="jacoco-it10-servidor-roles" src="https://github.com/user-attachments/assets/3ff1bfb3-c814-4bf3-9dd4-602ae68e70a9" />
+
 
 ## Módulo cliente
-Se ha alcanzado un 99 % de cobertura de instrucciones y un 96 % de cobertura de ramas en el paquete `com.sescam.radiodiagnostico.cliente.roles`. Las 18 pruebas de `ValidacionesRolesTest`, `RolesHttpClientTest` y `GestionRolesGUITest` comprueban las validaciones de la pantalla, las peticiones HTTP con sus errores (401, 403, 404 y 409) y el comportamiento de la ventana, incluido el servidor no disponible.
+Se ha alcanzado un 98 % de cobertura de instrucciones (9 de 820 sin cubrir) y un 95 % de cobertura de ramas (2 de 46 sin cubrir) en el paquete `com.sescam.radiodiagnostico.cliente.roles`. Las 18 pruebas de `ValidacionesRolesTest`, `RolesHttpClientTest` y `GestionRolesGUITest` comprueban las validaciones de la pantalla, las peticiones HTTP con sus errores (401, 403, 404 y 409) y el comportamiento de la ventana, incluido el servidor no disponible.
 
-<!-- Captura del index.html de JaCoCo: fila del paquete cliente.roles -->
+<img width="1150" height="221" alt="jacoco-it10-cliente-roles" src="https://github.com/user-attachments/assets/7d42f89f-bf34-4142-a7f6-10eeb3154605" />
+
 
 # Iteración 11
 ## Módulo Servidor
@@ -179,14 +181,14 @@ Se ha alcanzado una cobertura global del 94% de instrucciones y un 92% de cobert
 # Iteración 16
 
 ## Módulo servidor
-Se ha alcanzado un 98 % de cobertura de instrucciones y un 94 % de cobertura de ramas en el paquete `com.sescam.radiodiagnostico.seguimientos`. La lógica de negocio (`SeguimientosServiceImpl`, `Seguimiento`, `Revision` y `RepositorioSeguimientosEnMemoria`) alcanza el 100 %. Las 121 pruebas combinan clases de equivalencia probadas de una en una, valores límite, pairwise (matrices L9 y L4), acceso no autorizado y una prueba de extremo a extremo con el servidor real de solicitudes del CDU2.
+Se ha alcanzado un 97 % de cobertura de instrucciones (32 de 1.471 sin cubrir), un 94 % de cobertura de ramas (7 de 122 sin cubrir) y un 97 % de cobertura de líneas (295 de 304) en el paquete `com.sescam.radiodiagnostico.seguimientos`. La lógica de negocio (`SeguimientosServiceImpl`, `Seguimiento`, `Revision` y `RepositorioSeguimientosEnMemoria`) alcanza el 100 %. Las 121 pruebas combinan clases de equivalencia probadas de una en una, valores límite, pairwise (matrices L9 y L4), acceso no autorizado y una prueba de extremo a extremo con el servidor real de solicitudes del CDU2.
+
+<img width="100%" alt="Cobertura JaCoCo del servidor de seguimientos" src="https://github.com/user-attachments/assets/194d4fed-648e-45cd-bd75-53622fb1e159" />
 
 ## Módulo cliente
-Se ha alcanzado un 99 % de cobertura de instrucciones y un 95 % de cobertura de ramas en el paquete `com.sescam.radiodiagnostico.cliente.seguimientos`. Las 37 pruebas de `ValidacionesSeguimientosTest`, `SeguimientosHttpClientTest` y `GestionSeguimientosGUITest` comprueban las validaciones con sus valores límite, la codificación de los datos enviados, los errores 400, 401, 403, 404 y 409, el servidor no disponible y la pantalla contra el servidor real.
+Se ha alcanzado un 99 % de cobertura de instrucciones (9 de 906 sin cubrir) y un 94 % de cobertura de ramas (3 de 56 sin cubrir) en el paquete `com.sescam.radiodiagnostico.cliente.seguimientos`. Las 37 pruebas de `ValidacionesSeguimientosTest`, `SeguimientosHttpClientTest` y `GestionSeguimientosGUITest` comprueban las validaciones con sus valores límite, la codificación de los datos enviados, los errores 400, 401, 403, 404 y 409, el servidor no disponible y la pantalla contra el servidor real.
 
-## Captura de JaCoCo
-
-<img width="100%" alt="Cobertura JaCoCo de seguimientos" src="https://github.com/user-attachments/assets/194d4fed-648e-45cd-bd75-53622fb1e159" />
+<img width="1150" height="241" alt="jacoco-it16-cliente-seguimientos" src="https://github.com/user-attachments/assets/9e79a10c-cf38-4806-91bd-ed6e621d32f4" />
 
 # Iteración 17
 ## Módulo Servidor
