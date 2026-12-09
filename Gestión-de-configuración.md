@@ -6,11 +6,13 @@ Mantener la coherencia entre requisitos, diseño, código, pruebas y documentaci
 
 ## 📁 Alcance y elementos de configuración
 
-El proyecto utiliza Maven con un POM padre y dos módulos:
+El proyecto utiliza Maven con un POM padre y tres módulos (`comun`, `servidor` y `cliente`):
 
 ```text
 radiodiagnostico/
 ├── pom.xml
+├── comun/
+│   └── pom.xml
 ├── servidor/
 │   └── pom.xml
 └── cliente/
@@ -127,3 +129,5 @@ En las reuniones semanales revisamos el avance, las horas, las incidencias y las
 Las auditorías comprueban las funcionalidades verificadas y la correspondencia entre inventario, versiones, etiquetas y paquetes.
 
 El plan se revisa al finalizar cada fase o cuando cambia la organización o la forma de trabajar. Las modificaciones se registran, se aprueban y se comunican al equipo.
+
+La rama `bugfix/modulo-comun` (desde `develop`) crea el módulo `comun` y separa el cliente del servidor (ver [[Decisiones]]).
