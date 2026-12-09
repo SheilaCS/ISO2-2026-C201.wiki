@@ -1,5 +1,16 @@
 # 🔁 Iteración 20
 
+📅 **Inicio previsto:** 14/12 · **Fin previsto:** 17/12 · **Fin real registrado:** 05/12 (con adelanto) · **Versión:** servidor y cliente 1.19.0 · **Release:** [v1.1.0](https://github.com/SheilaCS/ISO2-2026-C201/releases/tag/v1.1.0).
+
+> La iteración se completó antes de su inicio previsto: el código y las pruebas se integraron el 05/12 ([PR #113](https://github.com/SheilaCS/ISO2-2026-C201/pull/113)). Las fechas previstas se mantienen sin cambios, como indica la Planificación.
+
+### Horas y costes
+
+⏱️ **Horas previstas:** 21 h.  
+💰 **Coste previsto:** 525 € (21 h × 25 €/h).  
+**Horas reales registradas:** 17 h.  
+**Coste real registrado:** 425 € (17 h × 25 €/h).
+
 ## 📌 ¿Qué se ha realizado en la iteración 20?
 
 El requisito funcional RF16 se realiza mediante el caso de uso CDU20 – Generar informes operativos, desarrollado por la pareja B (Miriam Gómez y Yasmine Hamzat). Tiene parte de servidor y parte de cliente, y ambas se han implementado en esta iteración.
