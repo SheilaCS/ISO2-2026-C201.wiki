@@ -393,10 +393,9 @@ Durante el proyecto he trabajado con Juan Manuel Ferrero y Tomás Rodríguez en 
 | It1 | CDU1 · Iniciar sesión | RF01 | Cliente, ampliación de tests y wiki |
 | It4 | CDU4 · Gestionar pacientes | RF12 | Servidor, mejoras del cliente, tests y documentación |
 | It7 | CDU7 · Registrar realización de pruebas | RF10 | Wiki y diagramas |
-| It10 | CDU10 · Gestionar roles y permisos | RF18 | Participación en la revisión del codigo|
+| It10 | CDU10 · Gestionar roles y permisos | RF18 | Participación en la revisión y pruebas del codigo|
 | It13 | CDU13 · Notificaciones y recordatorios | RF03 | Cliente, servidor, integración HTTP y tests |
-| It16 | CDU16 · Prescribir seguimientos | RF07 | Participación en la revisión |
-| It19 | CDU19 · Consultar estadísticas del médico | RF11 | Participación en la revisión |
+| It19 | CDU19 · Consultar estadísticas del médico | RF11 | Revision del codigo e integración |
 | It22 | CDU22 · Configurar integraciones | RF20 | Cliente, servidor, tests, wiki y diagramas |
 
 También he participado en la incorporación de las correcciones propuestas por el equipo.
@@ -443,7 +442,7 @@ Mi valoración es positiva porque he contribuido de forma constante y he mejorad
 
 Considero que he aprendido tanto de lo que ha funcionado como de los errores y las revisiones. El proyecto me ha ayudado a comprender mejor las responsabilidades de trabajar en equipo y la importancia de comprobar y documentar el trabajo realizado.
 
-**Calificación que me otorgo: 7,5/10.**
+**Calificación que me otorgo: 8/10.**
 
 ### 👤 Tomás Rodríguez Bordallo — Trío
 
