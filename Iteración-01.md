@@ -23,7 +23,7 @@ El requisito funcional RF01 se realiza mediante el caso de uso **CDU1 – Inicia
 
 RF01: iniciar sesión mediante SSO corporativo. Actores: paciente, médico, personal administrativo y administrador. Forma parte de la fase de Elaboración y permite identificar al usuario y obtener su rol.
 
-Implementación: el servidor expone la interfaz `IAutenticacionService`, implementada por `AutenticacionServiceImpl`. El cliente es una ventana Swing (`LoginGUI`) que utiliza el adaptador `ServicioAutenticacionServidor`. La comunicación se realiza mediante llamadas Java locales dentro del mismo proceso.
+Implementación: el servidor expone la interfaz `IAutenticacionService`, implementada por `AutenticacionServiceImpl`. El cliente es una ventana Swing (`LoginGUI`) que utiliza el adaptador `ServicioAutenticacionServidor`. En la v1.0.0 la comunicación se realizaba mediante llamadas Java locales dentro del mismo proceso; desde la v1.1.0 el cliente se comunica con el servidor por HTTP (ver la nota de "Cambio posterior a la v1.0.0").
 
 Dependencias: la integración con el SSO real corresponde a RF20. En esta primera implementación utilizamos usuarios de demostración y cuatro roles predefinidos.
 
@@ -125,7 +125,7 @@ El servicio comprueba las credenciales de demostración. Si son correctas, devue
 
 El CDU1 identifica al usuario y devuelve su rol. Los permisos para realizar operaciones concretas se comprueban en los casos de uso correspondientes.
 
-El servicio devuelve una sesión cuando acepta las credenciales y `Optional.empty()` cuando las rechaza. La autenticación de esta iteración no utiliza HTTP.
+El servicio devuelve una sesión cuando acepta las credenciales y `Optional.empty()` cuando las rechaza. En esta iteración la autenticación no utilizaba HTTP; se añadió después (ver "Cambio posterior a la v1.0.0").
 
 [Código del servicio de autenticación](https://github.com/SheilaCS/ISO2-2026-C201/blob/4266049cfa11bae5b27b51d451cacb8066ca510a/servidor/src/main/java/com/sescam/radiodiagnostico/autenticacion/AutenticacionServiceImpl.java).
 
@@ -270,6 +270,17 @@ Tenemos cuatro usuarios válidos y una única contraseña válida. Al haber dos 
 Las cuatro combinaciones válidas ya se comprobaban en las pruebas iniciales. Hemos añadido la clase parametrizada para relacionar directamente cada combinación de la tabla con su ejecución.
 
 La ampliación se ha realizado en `bugfix/tests-pairwise-cdu01`, sin modificar el código de producción, y se ha integrado mediante la [PR #107](https://github.com/SheilaCS/ISO2-2026-C201/pull/107).
+
+
+### Cambio posterior a la v1.0.0: inicio de sesión por HTTP
+
+Tras la revisión de la profesora (09/12/2026), el cliente dejó de usar clases internas del servidor. `LoginGUI` ya no importa `AutenticacionServiceImpl`: usa `ServicioAutenticacionHttp`, que llama a `POST /autenticacion/login` en el puerto 8101 con HTTP Basic. El servidor responde 200 con el identificador y el rol, o 401 si las credenciales son incorrectas.
+
+- **Servidor:** nueva clase `AutenticacionHttpHandler`, que reutiliza `AutenticacionBasic` y `AutenticacionServiceImpl`.
+- **Cliente:** nueva clase `ServicioAutenticacionHttp`, que implementa `ServicioAutenticacion`.
+- **Módulo `comun`:** `Rol`, `Sesion` e `IAutenticacionService` pasan a este módulo, con el mismo paquete.
+- **Pruebas:** `AutenticacionHttpHandlerTest` (7 pruebas) y `ServicioAutenticacionHttpTest` (5 pruebas). `ServicioAutenticacionServidorTest` se mantiene.
+- **Versión:** v1.1.0. Rama `bugfix/modulo-comun`, [PR #128](https://github.com/SheilaCS/ISO2-2026-C201/pull/128).
 
 ### Diseño de casos de prueba
 
