@@ -1,5 +1,9 @@
 # 🔁 Iteración 16
 
+📅 **Inicio previsto:** 07/12 · **Fin previsto:** 11/12 · **Fin real:** 01/12 (adelantado) · **Versión:** servidor y cliente 1.15.0 · **Release:** v1.1.0 (prevista)
+
+> La iteración se completó antes de su inicio previsto: el código se integró el 01/12 ([PR #98](https://github.com/SheilaCS/ISO2-2026-C201/pull/98)). Las fechas previstas se mantienen sin cambios, como indica la Planificación. Las pruebas pairwise se añadieron el 02/12 en la rama `bugfix/tests-pairwise-cdu16` ([PR #102](https://github.com/SheilaCS/ISO2-2026-C201/pull/102)).
+
 ## 📌 ¿Qué se ha realizado en la iteración 16?
 
 El requisito funcional RF07 se desarrolla mediante el caso de uso CDU16 – Prescribir seguimientos periódicos, que permite al médico prescribir pruebas de seguimiento que se repiten cada cierto tiempo, generando automáticamente la necesidad de nuevas citas en el Sistema Integral de Radiodiagnóstico e Imagen Médica del SESCAM.
@@ -198,7 +202,7 @@ Las pruebas pairwise se añadieron después de la integración en la rama `bugfi
 
 **Pull Request de la corrección:** [PR #102](https://github.com/SheilaCS/ISO2-2026-C201/pull/102).
 
-**Commit de integración de la corrección:** [Añadir identificador del commit].
+**Commit de integración de la corrección:** [`8263a54`](https://github.com/SheilaCS/ISO2-2026-C201/commit/8263a54).
 
 El módulo de Seguimientos se comunica mediante HTTP con el módulo de Solicitudes de la Iteración 2. Esta integración permite que cada revisión del seguimiento quede registrada como una solicitud pendiente de cita, que el personal administrativo cita con el módulo de Gestión de Citas de la Iteración 3.
 
