@@ -1,5 +1,22 @@
 # 🔁 Iteración 1
 
+📅 **Inicio previsto:** 09/11 · **Fin previsto:** 12/11 · **Fin real registrado:** 06/11 (con adelanto) · **Versión:** servidor y cliente 1.0.0 · **Release:** [v1.0.0 (MVP)](https://github.com/SheilaCS/ISO2-2026-C201/releases/tag/v1.0.0).
+
+> La implementación inicial se integró el 06/11 mediante la [PR #35](https://github.com/SheilaCS/ISO2-2026-C201/pull/35), antes del inicio previsto. Las fechas de la planificación base se mantienen sin cambios. Posteriormente se ampliaron las pruebas del adaptador y de la pantalla mediante las PR [#40](https://github.com/SheilaCS/ISO2-2026-C201/pull/40) y [#50](https://github.com/SheilaCS/ISO2-2026-C201/pull/50). Las cuatro combinaciones parametrizadas de autenticación se incorporaron mediante la [PR #107](https://github.com/SheilaCS/ISO2-2026-C201/pull/107).
+
+### Horas y costes
+
+⏱️ **Horas previstas:** 25 h.  
+💰 **Coste previsto:** 625 € (25 h × 25 €/h).  
+📅 **Duración prevista:** 4 días laborables.  
+**Horas reales registradas de la iteración inicial:** 15 h entre los tres integrantes.  
+**Coste real registrado:** 375 € (15 h × 25 €/h).  
+**Duración real registrada:** 6 días.
+
+El esfuerzo de las ampliaciones posteriores se contabiliza por separado.
+
+Planificación completa: [Planificación](https://github.com/SheilaCS/ISO2-2026-C201/wiki/Planificaci%C3%B3n).
+
 ## 📌 ¿Qué se ha realizado en la iteración 1?
 
 El requisito funcional RF01 se realiza mediante el caso de uso **CDU1 – Iniciar sesión**, desarrollado por el trío formado por Juan Manuel Ferrero, Mateo Bretaño y Tomás Rodríguez. Tiene parte de servidor y parte de cliente, ambas implementadas en esta iteración.
