@@ -188,6 +188,53 @@ Los datos se guardan en memoria, por lo que se pierden al detener el servidor.
 
 ## Pruebas
 
+### Clases de equivalencia y valores límite
+
+El alta requiere un CIP nuevo. La modificación y la baja requieren un paciente existente y activo. La consulta puede recuperar un paciente activo o inactivo.
+
+| Entrada o estado | Valores válidos seleccionados | Valores o estados rechazados |
+|---|---|---|
+| CIP de alta | C1: `PAC001`. C2: `" pac001 "`. Ambos se guardan como `PAC001`. | Nulo, en blanco o ya registrado tras normalizarlo. |
+| Nombre | N1: `Ana`. N2: `" Ana "`. | Nulo o en blanco. |
+| Apellidos | P1: `Ruiz`. P2: `" García & Gil "`. | Nulos o en blanco. |
+| Fecha de nacimiento | F1: 12/05/1990. F2: hoy, último día admitido por el servicio. | Nula o futura (mañana como primer día no admitido). |
+| Identificador para modificar o dar de baja | UUID de un paciente activo. | Nulo, inexistente o de un paciente inactivo. |
+
+C1 y C2 representan dos formatos de la misma clase válida. N2 y P2 permiten comprobar el recorte de espacios, y P2 también comprueba que las tildes y el carácter `&` se conservan. Los valores inválidos se ejercitan por separado en `PacientesServiceImplTest`.
+
+### Combinación de valores válidos mediante pairwise
+
+El alta cubre los cuatro cruces posibles de cada par de factores con cinco casos de los 16 del producto completo. Cada caso usa un repositorio vacío y comprueba el identificador, los valores normalizados, el estado activo y la persistencia.
+
+| Caso | CIP | Nombre | Apellidos | Fecha |
+|---|---|---|---|---|
+| A1 | C1 | N1 | P1 | F1 |
+| A2 | C1 | N2 | P2 | F2 |
+| A3 | C2 | N1 | P2 | F2 |
+| A4 | C2 | N2 | P1 | F2 |
+| A5 | C2 | N2 | P2 | F1 |
+
+La modificación cubre los cuatro cruces de cada par con cuatro casos de los ocho del producto completo. Cada caso parte de un paciente activo y comprueba los datos actualizados y persistidos, además de conservar el CIP y el UUID originales.
+
+| Caso | Nombre | Apellidos | Fecha |
+|---|---|---|---|
+| M1 | N1 | P1 | F1 |
+| M2 | N1 | P2 | F2 |
+| M3 | N2 | P1 | F2 |
+| M4 | N2 | P2 | F1 |
+
+Las nueve combinaciones se implementan en `PacientesServiceImplPairwiseTest`. La consulta y la baja se comprueban en `PacientesServiceImplTest`.
+
+La ampliación se ha verificado desde el directorio raíz del proyecto con este comando:
+
+
+
+| Clase de pruebas | Pruebas | Fallos | Errores | Omitidas |
+|---|---:|---:|---:|---:|
+| `PacientesServiceImplPairwiseTest` | 9 | 0 | 0 | 0 |
+
+Las cifras de las tablas de servidor y cliente que siguen corresponden a la ejecución documentada originalmente.
+
 ### Aplicación Servidor
 
 👤 **Realizado por:** Mateo Bretaño.
@@ -204,11 +251,7 @@ Las pruebas del servicio verifican altas, consultas, duplicados, modificaciones,
 
 Las pruebas HTTP comprueban las operaciones, la autenticación, los permisos y las respuestas ante peticiones incorrectas y errores internos. Utilizan un puerto libre y detienen el servidor al finalizar cada prueba.
 
-La ejecución aislada se ha realizado mediante:
 
-```bash
-mvn -f servidor/pom.xml clean verify -Dtest=PacientesServiceImplTest,GestionPacientesHttpServerTest
-```
 
 #### Cobertura con JaCoCo
 
@@ -247,11 +290,7 @@ Las pruebas del cliente HTTP comprueban el método y la ruta de cada operación,
 
 Las pruebas de la pantalla comprueban la validación previa de los campos, el flujo completo de alta, consulta, modificación y baja, el rechazo de identificadores no válidos, los errores de red y tres casos detectados en la revisión: la baja rechazada no marca al paciente, los datos con `&` se muestran completos y el botón Nuevo/Limpiar desbloquea el CIP.
 
-La ejecución aislada se ha realizado mediante:
 
-```bash
-mvn -pl cliente -am clean verify -Dtest=GestionPacientesGUITest,PacientesHttpClientTest,ValidacionesPacientesTest -Dsurefire.failIfNoSpecifiedTests=false
-```
 
 #### Cobertura con JaCoCo
 
