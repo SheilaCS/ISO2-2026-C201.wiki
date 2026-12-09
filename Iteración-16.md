@@ -59,10 +59,10 @@ Dependencias: esta iteración depende de la Iteración 2 (RF06, CDU2), Solicitar
 ### Vista estática – Diagrama de clases de análisis
 
 #### Aplicación Servidor
-<img width="727" alt="cdu16-analisis-servidor" src="https://github.com/user-attachments/assets/b573931f-ffd5-4e52-b8e6-4686f07b208c" />
+<img width="179" height="372" alt="image" src="https://github.com/user-attachments/assets/a4701c33-48aa-4f5f-975d-fb2b60f98b68" />
 
 #### Aplicación Cliente
-<img width="460" alt="cdu16-analisis-cliente" src="https://github.com/user-attachments/assets/118cebcf-eddd-4943-a485-17466423ca04" />
+<img width="245" height="276" alt="image" src="https://github.com/user-attachments/assets/4d5edf04-050d-4b9c-acbc-225edc3a0bdf" />
 
 ## Diseño
 
@@ -71,10 +71,10 @@ Dependencias: esta iteración depende de la Iteración 2 (RF06, CDU2), Solicitar
 ### Vista estática – Diagrama de clases de diseño
 
 #### Aplicación Servidor
-<img width="100%" alt="cdu16-diseno-clases-servidor" src="https://github.com/user-attachments/assets/2966b511-214a-4f33-9950-c3e1e4fcfdf7" />
+<img width="748" height="386" alt="image" src="https://github.com/user-attachments/assets/796d3b34-0bb5-45fc-8c99-80a2a7b48365" />
 
 #### Aplicación Cliente
-<img width="100%" alt="cdu16-diseno-clases-cliente" src="https://github.com/user-attachments/assets/6d37aa70-81c6-4a47-899f-5d6f329290ab" />
+<img width="482" height="397" alt="image" src="https://github.com/user-attachments/assets/7d93507e-1717-4b2e-8810-f2b2d7908e45" />
 
 ### Vista dinámica – Diagrama de secuencia de diseño
 
