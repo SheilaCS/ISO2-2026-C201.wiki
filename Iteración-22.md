@@ -1,8 +1,8 @@
 # 🔁 Iteración 22
 
-📅 **Inicio previsto:** 18/12 · **Fin previsto:** 24/12 · **Fin real registrado:** 08/12 (con adelanto) · **Versión:** servidor y cliente 1.21.0 · **Release:** [v1.1.0](https://github.com/SheilaCS/ISO2-2026-C201/releases/tag/v1.1.0).
+📅 **Inicio previsto:** 05/12 · **Fin previsto:** 09/12 · **Fin real:** 08/12 (con adelanto) · **Versión:** servidor y cliente `1.21.0` · **Release:** [v1.1.0](https://github.com/SheilaCS/ISO2-2026-C201/releases/tag/v1.1.0), publicada el 11/12/2026.
 
-> El código se integró el 05/12 mediante la [PR #109](https://github.com/SheilaCS/ISO2-2026-C201/pull/109), y la separación entre interfaz e implementación del servicio se incorporó ese mismo día mediante la [PR #111](https://github.com/SheilaCS/ISO2-2026-C201/pull/111). La documentación se completó el 08/12. Las fechas previstas se mantienen sin cambios para reflejar el adelanto respecto a la planificación base. Se publica en la release [v1.1.0](https://github.com/SheilaCS/ISO2-2026-C201/releases/tag/v1.1.0).
+> El código se integró el 05/12 mediante la [PR #109](https://github.com/SheilaCS/ISO2-2026-C201/pull/109), y la separación entre interfaz e implementación del servicio se incorporó ese mismo día mediante la [PR #111](https://github.com/SheilaCS/ISO2-2026-C201/pull/111). La documentación se completó el 08/12. Las fechas previstas se han ajustado a la entrega del proyecto (15/12/2026): el plan original situaba esta iteración entre el 18/12 y el 24/12. Está incluida en la release [v1.1.0](https://github.com/SheilaCS/ISO2-2026-C201/releases/tag/v1.1.0), publicada el 11/12/2026.
 
 ### Horas y costes
 
@@ -501,9 +501,9 @@ Mateo ha incorporado el código y las correcciones, elaborado los diagramas, eje
 **Versión actual del servidor:** `1.18.0-SNAPSHOT`.  
 **Versión actual del cliente:** `1.18.0-SNAPSHOT`.  
 **Versión del POM padre:** `1.1.0-SNAPSHOT`.  
-**Release de destino:** v1.1.0, prevista para el 14/12/2026.
+**Release de destino:** v1.1.0, publicada el 11/12/2026.
 
-La planificación revisada incorpora CDU22 a v1.1.0. Cuando se publique la release, se actualizará su estado y se añadirá el enlace.
+La planificación revisada incorpora CDU22 a v1.1.0 y adelanta la iteración a las fechas del 05/12 al 09/12, para que el proyecto esté completo antes de la entrega.
 
 ### Horas y costes
 
