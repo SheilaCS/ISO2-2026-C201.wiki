@@ -1,5 +1,16 @@
 # 🔁 Iteración 17
 
+📅 **Inicio previsto:** 10/12 · **Fin previsto:** 11/12 · **Fin real registrado:** 05/12 (con adelanto) · **Versión:** servidor y cliente 1.16.0 · **Release:** [v1.1.0](https://github.com/SheilaCS/ISO2-2026-C201/releases/tag/v1.1.0).
+
+> La iteración se completó antes de su inicio previsto: el código se integró el 04/12 ([PR #104](https://github.com/SheilaCS/ISO2-2026-C201/pull/104)) y las pruebas el 05/12 ([PR #114](https://github.com/SheilaCS/ISO2-2026-C201/pull/114)). Las fechas previstas se mantienen sin cambios, como indica la Planificación.
+
+### Horas y costes
+
+⏱️ **Horas previstas:** 12 h.  
+💰 **Coste previsto:** 300 € (12 h × 25 €/h).  
+**Horas reales registradas:** 10 h.  
+**Coste real registrado:** 250 € (10 h × 25 €/h).
+
 ## 📌 ¿Qué se ha realizado en la iteración 17?
 
 El requisito funcional RF22 se realiza mediante el caso de uso CDU17 – Consultar seguimiento (paciente), desarrollado por la pareja B (Miriam Gómez y Yasmine Hamzat). Tiene parte de servidor y parte de cliente, y ambas se han implementado en esta iteración.
