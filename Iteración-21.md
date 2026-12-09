@@ -1,8 +1,8 @@
 # 🔁 Iteración 21
 
-📅 **Inicio previsto:** 14/12 · **Fin previsto:** 17/12 · **Fin real:** 07/12 (adelantado) · **Versión:** servidor y cliente 1.20.0 · **Release:** v1.1.0 (prevista, aún no publicada)
+📅 **Inicio previsto:** 14/12 · **Fin previsto:** 17/12 · **Fin real:** 07/12 (adelantado) · **Versión:** servidor y cliente 1.20.0 · **Release:** v1.1.0
 
-> La iteración se completó antes de su inicio previsto: el código se integró el 07/12 ([PR #123](https://github.com/SheilaCS/ISO2-2026-C201/pull/123)). Las fechas previstas se mantienen sin cambios, como indica la Planificación. La release v1.1.0 está prevista para el 14/12; cuando se publique, se enlazará aquí su página de GitHub.
+> La iteración se completó antes de su inicio previsto: el código se integró el 07/12 ([PR #123](https://github.com/SheilaCS/ISO2-2026-C201/pull/123)). Las fechas previstas se mantienen sin cambios, como indica la Planificación. La release v1.1.0 está prevista para el 11/12; cuando se publique, se enlazará aquí su página de GitHub.
 
 ## 📌 ¿Qué se ha realizado en la iteración 21?
 
