@@ -232,21 +232,21 @@ gantt
     It12 integrada :done, milestone, it12r, 2026-11-25, 0d
     It13 · CDU13 Notificaciones (previsto) :it13, 2026-12-01, 2026-12-04
     It13 integrada :done, milestone, it13r, 2026-11-30, 0d
-    It14 · CDU14 Estado de solicitudes (previsto) :it14, 2026-12-03, 2026-12-09
+    It14 · CDU14 Estado de solicitudes :it14, 2026-12-03, 2026-12-09
     It14 integrada :done, milestone, it14r, 2026-11-30, 0d
-    It15 · CDU15 Listas de espera (previsto) :it15, 2026-12-01, 2026-12-07
+    It15 · CDU15 Listas de espera :it15, 2026-12-01, 2026-12-07
     It15 integrada :done, milestone, it15r, 2026-11-26, 0d
-    It16 · CDU16 Seguimientos (previsto) :it16, 2026-12-07, 2026-12-11
+    It16 · CDU16 Seguimientos :it16, 2026-12-07, 2026-12-11
     It16 integrada :done, milestone, it16r, 2026-12-01, 0d
-    It17 · CDU17 Seguimiento (paciente) (previsto) :it17, 2026-12-10, 2026-12-11
+    It17 · CDU17 Seguimiento (paciente)  :it17, 2026-12-10, 2026-12-11
     It17 integrada :done, milestone, it17r, 2026-12-05, 0d
-    It18 · CDU18 Incidencias y encuestas (previsto) :it18, 2026-12-09, 2026-12-11
+    It18 · CDU18 Incidencias y encuestas  :it18, 2026-12-09, 2026-12-11
     It18 integrada :done, milestone, it18r, 2026-11-26, 0d
-    It19 · CDU19 Estadísticas médico (previsto) :it19, 2026-12-14, 2026-12-17
+    It19 · CDU19 Estadísticas médico  :it19, 2026-12-14, 2026-12-17
     It19 integrada :done, milestone, it19r, 2026-12-04, 0d
-    It20 · CDU20 Informes operativos (previsto) :it20, 2026-12-14, 2026-12-17
+    It20 · CDU20 Informes operativos  :it20, 2026-12-14, 2026-12-17
     It20 integrada :done, milestone, it20r, 2026-12-05, 0d
-    It21 · CDU21 Estadísticas globales (previsto) :it21, 2026-12-14, 2026-12-17
+    It21 · CDU21 Estadísticas globales :it21, 2026-12-14, 2026-12-17
     It21 integrada :done, milestone, it21r, 2026-12-07, 0d
     It22 · CDU22 Integraciones :it22, 2026-12-05, 2026-12-09
     It22 integrada :done, milestone, it22r, 2026-12-08, 0d
