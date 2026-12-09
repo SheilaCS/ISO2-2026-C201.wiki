@@ -60,9 +60,13 @@ El proyecto consiste en el análisis, diseño, desarrollo y verificación de un 
 |---|---|
 | Visual Paradigm | 18.0 |
 | Chat GPT |  GPT-5.5 Instant |
-| Claude | Sonet 5.5 |
+| Claude | Sonnet 5.5 |
 | Copilot | 157.0.4341.60 | 
 | VS Code| 1.147.0 |
+
+## 🏛️ Arquitectura
+
+El sistema se organiza en tres módulos Maven (`comun`, `servidor` y `cliente`). El cliente solo se comunica con el servidor por HTTP. El diagrama de componentes está en [Organización del proyecto](Organización-del-proyecto).
 
 ## 📊 Diagrama de casos de uso
 ### Diagrama del servidor
@@ -148,13 +152,14 @@ gantt
 ```
 **Leyenda:** las barras azules son el plan inicial de cada iteración; los rombos grises, el "Fin real" de la tabla anterior; las barras rojas, las pruebas pairwise y de clases de equivalencia añadidas en las ramas de bugfix (01/12 y 02/12). Las barras de la It22 y de la transición muestran las fechas revisadas el 09/12.
 
+> Diagrama de Gantt a 11 de diciembre de 2026, tras publicar la v1.1.0. El detalle está en [Planificación](Planificación).
 
 ## 📚 Trabajo teórico
 * **Trabajo Teórico I**: [Consultar PDF](https://github.com/SheilaCS/ISO2-2026-C201/blob/9fdb41957c5644563251d2371e4f9ff68f4e0aee/ISOFT2-26%E2%80%9327-ET.01-C201.pdf)
 * **Trabajo Teórico II**: [Consultar Parte de Testing](Parte-Testing)
 
 ## 🚦 Estado actual
-* **Iteración actual**: Últimas iteraciones
-* **Próximo hito**: 15 de diciembre
+* **Estado**: los 22 casos de uso están integrados y la versión v1.1.0 se publicó el 11 de diciembre de 2026 ([Liberaciones](Liberaciones)).
+* **Próximo hito**: entrega del proyecto, 15 de diciembre.
 
 
