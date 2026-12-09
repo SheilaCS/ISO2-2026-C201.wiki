@@ -119,17 +119,23 @@ gantt
     It16 · CDU16 Seguimientos (previsto) :it16, 2026-12-07, 2026-12-11
     It16 integrada :done, milestone, it16r, 2026-12-01, 0d
     It17 · CDU17 Seguimiento (paciente) (previsto) :it17, 2026-12-10, 2026-12-11
+    It17 integrada :done, milestone, it17r, 2026-12-05, 0d
     It18 · CDU18 Incidencias y encuestas (previsto) :it18, 2026-12-09, 2026-12-11
     It18 integrada :done, milestone, it18r, 2026-11-26, 0d
     It19 · CDU19 Estadísticas médico (previsto) :it19, 2026-12-14, 2026-12-17
     It19 integrada :done, milestone, it19r, 2026-12-04, 0d
     It20 · CDU20 Informes operativos (previsto) :it20, 2026-12-14, 2026-12-17
+    It20 integrada :done, milestone, it20r, 2026-12-05, 0d
     It21 · CDU21 Estadísticas globales (previsto) :it21, 2026-12-14, 2026-12-17
-    It22 · CDU22 Integraciones (previsto) :it22, 2026-12-18, 2026-12-24
+    It21 integrada :done, milestone, it21r, 2026-12-07, 0d
+    It22 · CDU22 Integraciones (previsto) :it22, 2026-12-05, 2026-12-09
+    It22 integrada :done, milestone, it22r, 2026-12-08, 0d
     section Transición
-    Final · Integración y manual (previsto) :fin, 2026-12-28, 2026-12-31
+    Final · Integración y manual (previsto) :fin, 2026-12-10, 2026-12-14
+    Final integrada :done, milestone, finr, 2026-12-11, 0d
     section Hitos
     Release v1.0.0 (MVP) :milestone, v100, 2026-11-30, 0d
+    Release v1.1.0 :milestone, v110, 2026-12-11, 0d
     Entrega del trabajo :milestone, ent, 2026-12-15, 0d
     section Bugfix de pruebas pairwise
     It3 +5 pruebas :crit, hf3, 2026-12-01, 1d
@@ -140,8 +146,7 @@ gantt
     It10 +25 pruebas :crit, hf10, 2026-12-02, 1d
     It16 +13 pruebas :crit, hf16, 2026-12-02, 1d
 ```
-
-**Leyenda:** las barras azules son el plan inicial de cada iteración; los rombos grises, el "Fin real" de la tabla anterior; las barras rojas, las pruebas pairwise y de clases de equivalencia añadidas en las ramas de bugfix (01/12 y 02/12).
+**Leyenda:** las barras azules son el plan inicial de cada iteración; los rombos grises, el "Fin real" de la tabla anterior; las barras rojas, las pruebas pairwise y de clases de equivalencia añadidas en las ramas de bugfix (01/12 y 02/12). Las barras de la It22 y de la transición muestran las fechas revisadas el 09/12.
 
 
 ## 📚 Trabajo teórico
