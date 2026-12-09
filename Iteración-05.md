@@ -1,5 +1,16 @@
 # 🔁 Iteración 5
 
+📅 **Inicio previsto:** 16/11 · **Fin previsto:** 19/11 · **Fin real registrado:** 29/11 (con retraso) · **Versión:** servidor y cliente 1.4.0 · **Release:** [v1.0.0 (MVP)](https://github.com/SheilaCS/ISO2-2026-C201/releases/tag/v1.0.0).
+
+> La iteración se integró el 24/11 ([PR #60](https://github.com/SheilaCS/ISO2-2026-C201/pull/60)) y se corrigió el 29/11 ([PR #83](https://github.com/SheilaCS/ISO2-2026-C201/pull/83)); la fecha real es la de la corrección. Las fechas previstas se mantienen sin cambios, como indica la Planificación.
+
+### Horas y costes
+
+⏱️ **Horas previstas:** 20 h.  
+💰 **Coste previsto:** 500 € (20 h × 25 €/h).  
+**Horas reales registradas:** 16 h.  
+**Coste real registrado:** 400 € (16 h × 25 €/h).
+
 ## 📌 ¿Qué se ha realizado en la iteración 5?
 
 El requisito funcional **RF17** se realiza mediante el caso de uso **CDU5 – Configurar Parámetros del Sistema**, desarrollado por la **pareja B (Miriam Gómez y Yasmine Hamzat)**. Tiene parte de servidor y parte de cliente, y ambas se han implementado en esta iteración.
