@@ -222,11 +222,12 @@ La ejecución de las pruebas de la Iteración 10 ha finalizado correctamente, si
 | Clase de pruebas | Pruebas | Fallos | Errores | Omitidas |
 |---|---:|---:|---:|---:|
 | `RolesServiceImplTest` | 15 | 0 | 0 | 0 |
+| `RolesServiceImplPairwiseTest` | 25 | 0 | 0 | 0 |
 | `GestionRolesHttpServerTest` | 19 | 0 | 0 | 0 |
 | `ValidacionesRolesTest` | 2 | 0 | 0 | 0 |
 | `RolesHttpClientTest` | 7 | 0 | 0 | 0 |
 | `GestionRolesGUITest` | 9 | 0 | 0 | 0 |
-| **TOTAL** | **52** | **0** | **0** | **0** |
+| **TOTAL** | **77** | **0** | **0** | **0** |
 
 ### Diseño de casos de prueba
 
@@ -380,21 +381,31 @@ Las siguientes tablas resumen los escenarios de prueba.
 | Conexión | Conjetura de errores | Servidor no disponible | Mensaje de error |
 | Arranque | Clase válida | Ejecutar método `main` | Interfaz iniciada |
 
+### Cobertura con JaCoCo
 
+#### Aplicación Servidor
 
-### Resultados JUnit
+| Métrica del paquete `roles` | Resultado |
+|---|---:|
+| Líneas cubiertas | 210 de 221 |
+| Cobertura de líneas | **95,02 %** |
+| Cobertura de instrucciones | **96,22 %** |
+| Cobertura de ramas | **86,02 %** |
 
-La ejecución de las pruebas correspondientes a la Iteración 10 ha finalizado correctamente.
+<img width="1150" height="241" alt="Cobertura con JaCoCo del servidor" src="https://github.com/user-attachments/assets/3ff1bfb3-c814-4bf3-9dd4-602ae68e70a9" />
 
-Se han superado 52 pruebas automatizadas, sin fallos, errores ni pruebas omitidas.
+#### Aplicación Cliente
 
-**Servidor (34 pruebas):**
+| Métrica del paquete `cliente.roles` | Resultado |
+|---|---:|
+| Líneas cubiertas | 153 de 156 |
+| Cobertura de líneas | **98,08 %** |
+| Cobertura de instrucciones | **98,90 %** |
+| Cobertura de ramas | **95,65 %** |
 
-<img width="100%" alt="image" src="https://github.com/user-attachments/assets/f2095954-9b1d-46c1-b965-aae20b5376f1" />
+<img width="1150" height="221" alt="Cobertura con JaCoCo del cliente" src="https://github.com/user-attachments/assets/7d42f89f-bf34-4142-a7f6-10eeb3154605" />
 
-**Cliente (18 pruebas):**
-
-<img width="100%" alt="image" src="https://github.com/user-attachments/assets/826bf606-3bd4-490f-978a-fa6cdd8a2b15" />
+JaCoCo muestra los porcentajes sin decimales (96 % y 86 % en el servidor; 98 % y 95 % en el cliente); en las tablas se han calculado con decimales a partir de los totales del informe.
 
 ### Comprobaciones manuales
 
@@ -428,7 +439,9 @@ Los módulos servidor y cliente se han compilado correctamente.
 | Análisis | Tomás | Realizado | Diagramas de análisis |
 | Diseño | Tomás | Realizado | Diagramas de diseño y secuencia |
 | Implementación | Juan Manuel | Implementada | Cliente y servidor HTTP |
-| Pruebas | Juan Manuel | Correctas | 52 pruebas JUnit superadas |
+| Pruebas | Juan Manuel | Correctas | 77 pruebas JUnit superadas (59 del servidor y 18 del cliente); cobertura de líneas del 95,02 % y del 98,08 % |
 
 **⏱️ Horas previstas:** 23h. **💰 Coste previsto:** 575 €. **📅 Duración prevista:** 4 días laborables.
 **⏱️ Horas reales:** 24h. **📅 Duración real:** 4 días laborables. **🔗 Planificación completa:** [Planificación](https://github.com/SheilaCS/ISO2-2026-C201/wiki/Planificaci%C3%B3n).
+
+**Seguimiento:** [Issue #19 — Entregar Iteración 10 (RF18)](https://github.com/SheilaCS/ISO2-2026-C201/issues/19).
