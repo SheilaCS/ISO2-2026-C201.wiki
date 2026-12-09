@@ -40,7 +40,39 @@ Reglas de reparto:
 
 ## 🏛️ Arquitectura y trabajo en paralelo
 
-El sistema es cliente-servidor. El servidor es un proyecto Maven multimódulo con un módulo por caso de uso, y el cliente es un módulo aparte que solo depende de las interfaces. Los módulos se comunican solo mediante interfaces. Para que los grupos no se bloqueen entre sí, lo que aún no existe se sustituye por componentes simulados (*mocks*) hasta que se entrega la implementación real. La integración real se hace en orden.
+El sistema es cliente-servidor y es un proyecto Maven multimódulo con **tres módulos**:
+
+| Módulo | Contenido | Depende de |
+|--------|-----------|------------|
+| `comun` | Tipos compartidos: `Rol`, `Sesion`, `Permiso`, `Prioridad` e `IAutenticacionService` | Nada |
+| `servidor` | Lógica de cada caso de uso y servidores HTTP | `comun` |
+| `cliente` | Pantallas (Swing) y clientes HTTP | `comun` |
+
+El cliente **no usa clases del servidor**: solo comparte con él el módulo `comun` y le habla únicamente por HTTP. La dependencia del cliente hacia `servidor` existe solo para las pruebas, que arrancan servidores de prueba.
+
+```mermaid
+flowchart LR
+    subgraph CLI["cliente"]
+        GUI["Pantallas Swing"]
+        HC["Clientes HTTP"]
+    end
+    subgraph COM["comun"]
+        T["Rol, Sesion, Permiso,<br/>Prioridad, IAutenticacionService"]
+    end
+    subgraph SRV["servidor"]
+        HS["Servidores HTTP<br/>(puertos 8080 a 8101)"]
+        L["Lógica de los casos de uso"]
+    end
+    GUI --> HC
+    HC -- "HTTP" --> HS
+    HS --> L
+    CLI -. "usa" .-> COM
+    SRV -. "usa" .-> COM
+```
+
+El inicio de sesión (CDU1) también va por HTTP: `LoginGUI` llama a `POST /autenticacion/login` en el puerto 8101, y el servidor comprueba las credenciales con HTTP Basic.
+
+Para que los grupos no se bloqueen entre sí, lo que aún no existe se sustituye por componentes simulados (*mocks*) hasta que se entrega la implementación real. La integración real se hace en orden.
 
 ## 🤖 Uso de la inteligencia artificial
 
@@ -62,7 +94,7 @@ Más detalle en [[Gestión de configuración]].
 
 ## 🔤 Convenciones de nombres
 
-- Módulos Maven: `cduXX-nombre` (por ejemplo, `cdu02-solicitudes`).
+- Módulos Maven: `comun`, `servidor` y `cliente`. Cada caso de uso es un paquete dentro de ellos (por ejemplo, `solicitudes`).
 - Ramas: `feature/cduXX-nombre`.
 - Issues: el título empieza por el identificador del caso de uso.
 - Commits: indican el módulo afectado.
