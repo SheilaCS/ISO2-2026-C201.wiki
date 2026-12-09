@@ -28,8 +28,8 @@ Se han planificado **22 casos de uso**. Para asegurar un producto utilizable, se
 El plan inicial dividía el proyecto en **tres versiones**. Tras revisar el calendario, se ha reducido a **dos** (1.0.0 y 1.1.0), porque la entrega es el 15 de diciembre y no hay margen para una tercera liberación:
 
 - **🔄 Versión 1.0.0 (MVP) – prevista el 26 de noviembre, liberada el 30 de noviembre:** incluye 16 casos de uso (CDU1 a CDU15 y CDU18). Además de los 9 del MVP inicial, se adelantaron los terminados y aprobados: roles y permisos (RF18), auditoría (RF19), historial de pruebas (RF04), notificaciones (RF03), estado de solicitudes (RF08), listas de espera (RF15) e incidencias y encuestas (RF05).
-- **⚙️ Versión 1.1.0 – prevista el 14 de diciembre:** incluye todos los casos de uso pendientes: seguimientos periódicos (RF07 y RF22), estadísticas e informes (RF11, RF16 y RF21) y configuración de integraciones (RF20). Es la última versión del proyecto.
-- **📊 Versión 1.2.0 – prevista inicialmente el 24 de diciembre:** **no se liberará**. Su contenido se adelanta a la 1.1.0 para entregar el 15 de diciembre.
+- **⚙️ Versión 1.1.0 – prevista el 9 de diciembre, liberada el 11 de diciembre:** incluye todos los casos de uso pendientes: seguimientos periódicos (RF07 y RF22), estadísticas e informes (RF11, RF16 y RF21) y configuración de integraciones (RF20). Es la última versión del proyecto.
+- **📊 Versión 1.2.0 – prevista inicialmente el 24 de diciembre:** **no se liberó**. Su contenido se adelantó a la 1.1.0 para entregar el 15 de diciembre.
 
 Aunque la **seguridad es una prioridad**, la gestión de roles y permisos y la auditoría no estaban previstas en el MVP inicial. Como solución temporal se utilizaron cuatro roles predefinidos (paciente, médico, administrativo y administrador); finalmente ambas funcionalidades se adelantaron y se integraron en la v1.0.0.
 
@@ -71,30 +71,31 @@ No se trabaja los fines de semana ni los festivos del 8 y 25 de diciembre y 1 de
 
 **⚠️ Justificación de la planificación**
 
-Según el calendario, con la dedicación prevista de **15 horas semanales por persona, no será posible terminar los 22 casos de uso antes de la entrega del 15 de diciembre**. Lo señalamos con claridad porque **preferimos presentar un plan sincero a uno que cuadre solo sobre el papel**.
+Según el calendario inicial, con la dedicación prevista de **15 horas semanales por persona, no era posible terminar los 22 casos de uso antes de la entrega del 15 de diciembre**. Lo señalamos con claridad porque **preferimos presentar un plan sincero a uno que cuadre solo sobre el papel**. El plan se revisó después y terminó ajustándose a la entrega (ver la actualización más abajo).
 
-**📅 Calendario de versiones:**
+**📅 Calendario de versiones (plan inicial):**
 
 - **Versión 1.0.0 (MVP):** 30 de noviembre. Incluye los CDU1 a CDU9 y permite completar el flujo clínico principal: iniciar sesión, solicitar una prueba, citarla, realizarla y consultar el resultado.
 - **Versión 1.1.0:** 9 de diciembre. Incluye los CDU10 a CDU15.
 - **Versión 1.2.0:** 24 de diciembre. Completa los 22 casos de uso.
 - **Cierre del proyecto:** 31 de diciembre, tras la integración, las pruebas de integración, el despliegue y el manual de usuario.
 
-**📌 Situación en la entrega del 15 de diciembre:**
 
-Para esa fecha, las **versiones 1.0.0 y 1.1.0 estarán completas**, junto con los CDU16, CDU17 y CDU18. Los CDU19, CDU20 y CDU21 estarán en desarrollo, mientras que el CDU22 todavía no habrá comenzado.
+**📌 Situación real en la entrega del 15 de diciembre:**
 
-> **Actualización (06/12/2026).** Este calendario es el del plan inicial. El equipo ha decidido concentrar todos los casos de uso pendientes en la v1.1.0, que se libera el 14/12/2026, como muy tarde, para entregar el 15/12/2026. La v1.2.0 no se liberará.
+Para esa fecha están completas las **versiones 1.0.0 y 1.1.0** y los 22 casos de uso: todos estaban integrados en `develop` el 08/12 y la transición terminó con la publicación de la v1.1.0 el 11/12.
 
-**⚠️ Riesgos y posibles soluciones:**
+> **Actualización (09/12/2026).** Este calendario es el del plan inicial. El equipo decidió el 06/12 concentrar todos los casos de uso pendientes en la v1.1.0, prevista como muy tarde el 14/12 para entregar el 15/12. La v1.1.0 se liberó finalmente el 11/12/2026 y la v1.2.0 no se liberó.
 
-El desarrollo finalizará **7 días laborables después de la entrega**, mientras que el cierre del proyecto se retrasará unas dos semanas.
+**⚠️ Riesgos y posibles soluciones (plan inicial):**
+
+En el plan inicial, el desarrollo finalizaba **7 días laborables después de la entrega** y el cierre del proyecto se retrasaba unas dos semanas. Finalmente los 22 casos de uso estuvieron integrados el 08/12 y el cierre se adelantó al 11/12, antes de la entrega.
 
 El principal cuello de botella es el **trío**, que tiene 8 casos de uso frente a los 7 de cada pareja. Otros riesgos son la entrega del documento el 13 de noviembre y las estimaciones optimistas de la IA.
 
 Por ello, se mantiene una **reserva de contingencia del 20 %** (aproximadamente 118 horas y 2.960 €), no incluida en el presupuesto.
 
-Para reducir el retraso, se propone aumentar la dedicación de **15 a 20 horas semanales por persona (4 horas diarias)**. Redistribuir el último caso de uso del trío no sería eficaz, ya que las parejas no quedan libres hasta el 18 de diciembre.
+Para reducir el retraso, se proponía aumentar la dedicación de **15 a 20 horas semanales por persona (4 horas diarias)**. Redistribuir el último caso de uso del trío no sería eficaz, ya que las parejas no quedan libres hasta el 18 de diciembre.
 
 El avance y los posibles cambios se revisarán en las reuniones del equipo y se registrarán en las actas correspondientes.
 
@@ -104,45 +105,46 @@ El avance y los posibles cambios se revisarán en las reuniones del equipo y se 
 
 ### 🏷️3.4.3. Calendario de versiones
 
-La versión 1.0.0 (MVP) se liberó el 30 de noviembre (prevista el 26) y la versión 1.1.0, que incluye todos los casos de uso pendientes (CDU16, CDU17 y CDU19 a CDU22), está prevista para el 14 de diciembre. La v1.2.0 del plan inicial (24 de diciembre) no se liberará.
+La versión 1.0.0 (MVP) se liberó el 30 de noviembre (prevista el 26) y la versión 1.1.0, que incluye todos los casos de uso pendientes (CDU16, CDU17 y CDU19 a CDU22), se liberó el 11 de diciembre (prevista inicialmente el 9 y, tras la revisión del 06/12, el 14 como muy tarde). La v1.2.0 del plan inicial (24 de diciembre) no se liberó.
 
-La iteración final (integración, pruebas de integración, despliegue y manual de usuario) estaba prevista del 28 al 31 de diciembre en el plan inicial, es decir, después de la entrega del 15 de diciembre.
+La iteración final (integración, pruebas de integración, despliegue y manual de usuario) estaba prevista del 28 al 31 de diciembre en el plan inicial, es decir, después de la entrega. Se adelantó al 10–14 de diciembre y terminó el 11/12 con la publicación de la v1.1.0, antes de la entrega del 15 de diciembre.
 
 ### 📋 3.4.4. Seguimiento y planificación de las iteraciones
 
-Para facilitar el seguimiento y control del proyecto, la siguiente tabla recoge todas las iteraciones: la fase del PUD a la que pertenecen, el caso de uso que desarrollan, la fecha de inicio, la fecha de finalización prevista, la fecha de finalización real, la versión de los módulos y la release en la que se publica cada caso de uso.
+Para facilitar el seguimiento y control del proyecto, la siguiente tabla recoge todas las iteraciones: la fase del PUD a la que pertenecen, el caso de uso que desarrollan, la fecha de inicio, la fecha de finalización prevista, la fecha de finalización real, las horas previstas y reales, la versión de los módulos y la release en la que se publica cada caso de uso.
 
-- **Inicio y fin previsto:** son los de la planificación inicial y **no se borran nunca**. La fecha real se escribe al lado, para que se vean las desviaciones.
+- **Inicio y fin previsto:** son los de la planificación inicial y **no se borran nunca**. La fecha real se escribe al lado, para que se vean las desviaciones. Cuando el plan se revisó (nota ¹⁰), la fecha inicial se conserva tachada.
+- **Horas previstas / reales:** las previstas son las del plan (esfuerzo total de la iteración) y las reales son las registradas por el equipo al cerrar cada iteración, recogidas también en la página de cada una.
 - **Fin real:** es el día en que el caso de uso queda integrado en `develop` mediante su pull request. Si una iteración se desvía, el motivo se recoge en el acta de la reunión y el cambio en `DECISIONS.md`.
 - **Versión del módulo:** es la asignada a cada caso de uso en el plan de versiones de los módulos (trabajo teórico 1, apartado 4.5.3 y Tabla 32). Los módulos `servidor` y `cliente` empiezan en 1.0.0 con el CDU1 y suben una versión menor con cada caso de uso, siguiendo el orden de integración previsto en el calendario.
 - **Release:** es la versión del producto (POM padre) en la que se publica el caso de uso, con su etiqueta en `main` y su Release en GitHub. El proceso de cada liberación se detalla en la página [Liberaciones](Liberaciones).
 
-| Iteración | Fase | Caso de uso | Inicio | Fin previsto | Fin real | Versión del módulo | Release |
-|---|---|---|---|---|---|---|---|
-| It0 | Inicio | Plan del proyecto, estructura Maven e interfaces | 02/11 | 06/11 | 06/11 | servidor y cliente 1.0.0-SNAPSHOT | — ¹ |
-| It1 | Elaboración | CDU1 · Iniciar sesión (SSO) | 09/11 | 12/11 | 06/11 ² | servidor y cliente 1.0.0 | v1.0.0 (MVP) |
-| It2 | Elaboración | CDU2 · Solicitar prueba diagnóstica | 09/11 | 13/11 | 28/11 ³ | servidor y cliente 1.1.0 | v1.0.0 (MVP) |
-| It3 | Elaboración | CDU3 · Gestionar citas | 09/11 | 13/11 | 19/11 ⁷ | servidor y cliente 1.2.0 | v1.0.0 (MVP) |
-| It4 | Construcción | CDU4 · Gestión de pacientes | 13/11 | 18/11 | 24/11 | servidor y cliente 1.3.0 | v1.0.0 (MVP) |
-| It5 | Construcción | CDU5 · Configurar parámetros | 16/11 | 19/11 | 29/11 ³ | servidor y cliente 1.4.0 | v1.0.0 (MVP) |
-| It6 | Construcción | CDU6 · Gestionar agendas | 16/11 | 20/11 | 19/11 ⁷| servidor y cliente 1.5.0 | v1.0.0 (MVP) |
-| It7 | Construcción | CDU7 · Registrar realización e incidencias | 19/11 | 24/11 | 25/11 | servidor y cliente 1.6.0 | v1.0.0 (MVP) |
-| It8 | Construcción | CDU8 · Informes e imágenes | 20/11 | 26/11 | 29/11 ³ | servidor y cliente 1.8.0 | v1.0.0 (MVP) |
-| It9 | Construcción | CDU9 · Gestionar mis citas | 23/11 | 25/11 | 21/11 ⁷| servidor y cliente 1.7.0 | v1.0.0 (MVP) |
-| It10 | Construcción | CDU10 · Roles y permisos | 25/11 | 30/11 | 28/11 ⁷| servidor y cliente 1.9.0 | v1.0.0 (MVP) ⁴ |
-| It11 | Construcción | CDU11 · Auditoría | 27/11 | 02/12 | 28/11 ³ | servidor y cliente 1.11.0 | v1.0.0 (MVP) ⁴ |
-| It12 | Construcción | CDU12 · Historial de pruebas | 26/11 | 30/11 | 25/11 | servidor y cliente 1.10.0 | v1.0.0 (MVP) ⁴ |
-| It13 | Construcción | CDU13 · Notificaciones y recordatorios | 01/12 | 04/12 | 30/11 | servidor y cliente 1.12.0 | v1.0.0 (MVP) ⁴ |
-| It14 | Construcción | CDU14 · Estado de solicitudes y agendas | 03/12 | 09/12 | 30/11 | servidor y cliente 1.14.0 | v1.0.0 (MVP) ⁴ |
-| It15 | Construcción | CDU15 · Listas de espera y huecos | 01/12 | 07/12 | 26/11 ⁷| servidor y cliente 1.13.0 | v1.0.0 (MVP) ⁴ |
-| It16 | Construcción | CDU16 · Prescribir seguimientos | 07/12 | 11/12 | 01/12 ⁷ | servidor y cliente 1.15.0 | v1.1.0 (prevista) ⁶ |
-| It17 | Construcción | CDU17 · Consultar seguimiento (paciente) | 10/12 | 11/12 | | servidor y cliente 1.16.0 | v1.1.0 (prevista) ⁶ |
-| It18 | Construcción | CDU18 · Incidencias y encuestas | 09/12 | 11/12 | 26/11 ⁷| servidor y cliente 1.17.0 ⁵ | v1.0.0 (MVP) ⁴ |
-| It19 | Construcción | CDU19 · Estadísticas del médico | 14/12 | 17/12 | 04/12 | servidor y cliente 1.18.0 | v1.1.0 (prevista)⁸ |
-| It20 | Construcción | CDU20 · Informes operativos | 14/12 | 17/12 | | servidor y cliente 1.19.0 | v1.1.0 (prevista)⁸ |
-| It21 | Construcción | CDU21 · Estadísticas globales | 14/12 | 17/12 | | servidor y cliente 1.20.0 | v1.1.0 (prevista)⁸ |
-| It22 | Construcción | CDU22 · Configurar integraciones | 18/12 | 24/12 | | servidor y cliente 1.21.0 | v1.1.0 (prevista)⁸ |
-| Final | Transición | Integración, pruebas de integración, despliegue y manual de usuario | 28/12 | 31/12 | | servidor y cliente 1.21.0 | -⁸ |
+| Iteración | Fase | Caso de uso | Inicio | Fin previsto | Fin real | Horas prev. / real | Versión del módulo | Release |
+|---|---|---|---|---|---|---|---|---|
+| It0 | Inicio | Plan del proyecto, estructura Maven e interfaces | 02/11 | 06/11 | 06/11 | 40 / XX | servidor y cliente 1.0.0-SNAPSHOT | — ¹ |
+| It1 | Elaboración | CDU1 · Iniciar sesión (SSO) | 09/11 | 12/11 | 06/11 ² | 25 / 15 | servidor y cliente 1.0.0 | v1.0.0 (MVP) |
+| It2 | Elaboración | CDU2 · Solicitar prueba diagnóstica | 09/11 | 13/11 | 28/11 ³ | 25 / 12 | servidor y cliente 1.1.0 | v1.0.0 (MVP) |
+| It3 | Elaboración | CDU3 · Gestionar citas | 09/11 | 13/11 | 19/11 ⁷ | 25 / 12 | servidor y cliente 1.2.0 | v1.0.0 (MVP) |
+| It4 | Construcción | CDU4 · Gestión de pacientes | 13/11 | 18/11 | 24/11 | 23 / 12 | servidor y cliente 1.3.0 | v1.0.0 (MVP) |
+| It5 | Construcción | CDU5 · Configurar parámetros | 16/11 | 19/11 | 29/11 ³ | 20 / 16 | servidor y cliente 1.4.0 | v1.0.0 (MVP) |
+| It6 | Construcción | CDU6 · Gestionar agendas | 16/11 | 20/11 | 19/11 ⁷ | 23 / 16 | servidor y cliente 1.5.0 | v1.0.0 (MVP) |
+| It7 | Construcción | CDU7 · Registrar realización e incidencias | 19/11 | 24/11 | 25/11 | 20 / 24 | servidor y cliente 1.6.0 | v1.0.0 (MVP) |
+| It8 | Construcción | CDU8 · Informes e imágenes | 20/11 | 26/11 | 29/11 ³ | 25 / 48 | servidor y cliente 1.8.0 | v1.0.0 (MVP) |
+| It9 | Construcción | CDU9 · Gestionar mis citas | 23/11 | 25/11 | 21/11 ⁷ | 18 / 48 | servidor y cliente 1.7.0 | v1.0.0 (MVP) |
+| It10 | Construcción | CDU10 · Roles y permisos | 25/11 | 30/11 | 28/11 ⁷ | 23 / 24 | servidor y cliente 1.9.0 | v1.0.0 (MVP) ⁴ |
+| It11 | Construcción | CDU11 · Auditoría | 27/11 | 02/12 | 28/11 ³ | 16 / 24 | servidor y cliente 1.11.0 | v1.0.0 (MVP) ⁴ |
+| It12 | Construcción | CDU12 · Historial de pruebas | 26/11 | 30/11 | 25/11 | 18 / 24 | servidor y cliente 1.10.0 | v1.0.0 (MVP) ⁴ |
+| It13 | Construcción | CDU13 · Notificaciones y recordatorios | 01/12 | 04/12 | 30/11 | 23 / 14 | servidor y cliente 1.12.0 | v1.0.0 (MVP) ⁴ |
+| It14 | Construcción | CDU14 · Estado de solicitudes y agendas | 03/12 | 09/12 | 30/11 | 19 / 23 | servidor y cliente 1.14.0 | v1.0.0 (MVP) ⁴ |
+| It15 | Construcción | CDU15 · Listas de espera y huecos | 01/12 | 07/12 | 26/11 ⁷ | 22 / 23 | servidor y cliente 1.13.0 | v1.0.0 (MVP) ⁴ |
+| It16 | Construcción | CDU16 · Prescribir seguimientos | 07/12 | 11/12 | 01/12 ⁷ | 23 / 13 | servidor y cliente 1.15.0 | v1.1.0 ⁶ |
+| It17 | Construcción | CDU17 · Consultar seguimiento (paciente) | 10/12 | 11/12 | 05/12 ⁹ | 12 / 10 | servidor y cliente 1.16.0 | v1.1.0 ⁶ |
+| It18 | Construcción | CDU18 · Incidencias y encuestas | 09/12 | 11/12 | 26/11 ⁷ | 18 / 4,5 | servidor y cliente 1.17.0 ⁵ | v1.0.0 (MVP) ⁴ |
+| It19 | Construcción | CDU19 · Estadísticas del médico | 14/12 | 17/12 | 04/12 | 23 / 22 | servidor y cliente 1.18.0 | v1.1.0 ⁸ |
+| It20 | Construcción | CDU20 · Informes operativos | 14/12 | 17/12 | 05/12 | 21 / 17 | servidor y cliente 1.19.0 | v1.1.0 ⁸ |
+| It21 | Construcción | CDU21 · Estadísticas globales | 14/12 | 17/12 | 07/12 | 21 / 10 | servidor y cliente 1.20.0 | v1.1.0 ⁸ |
+| It22 | Construcción | CDU22 · Configurar integraciones | ~~18/12~~ 05/12 | ~~24/12~~ 09/12 | 08/12 ¹⁰ | 29 / XX | servidor y cliente 1.21.0 | v1.1.0 ⁸ |
+| Final | Transición | Integración, pruebas de integración, despliegue y manual de usuario | ~~28/12~~ 10/12 | ~~31/12~~ 14/12 | 11/12 ¹⁰ | 80 / XX | servidor y cliente 1.21.0 | v1.1.0 ¹⁰ |
 
 ¹ La línea base v0.1.0 estaba prevista como hito interno de la iteración 0 (Tabla 32). No se etiquetó, porque esa etapa no produce software liberable; la decisión se recoge en la página [Liberaciones](Liberaciones).
 
@@ -164,7 +166,11 @@ La corrección y sus motivos se recogen en `DECISIONS.md` y en el acta correspon
 
 ⁷ Tras la liberación se completaron las pruebas de estas iteraciones con casos pairwise y de clases de equivalencia, en ramas de bugfix que solo añaden pruebas y no modifican el código ni la v1.0.0: `bugfix/tests-pairwise` (It3, It6, It9, It15 e It18; PR #99), `bugfix/tests-pairwise-cdu10` (It10; PR #101) y `bugfix/tests-pairwise-cdu16` (It16; PR #102). No cambian el "Fin real". El detalle está en `DECISIONS.md`.
 
-⁸ Revisión del 06/12/2026: la v1.2.0 no se liberará. Los casos de uso CDU19 a CDU22 pasan a la v1.1.0, prevista el 14/12/2026, un día antes de la entrega. Las fechas de "Fin previsto" son las del plan inicial y se conservan; la revisión se recoge en las actas y en `DECISIONS.md`.
+⁸ Revisión del 06/12/2026: la v1.2.0 no se liberó. Los casos de uso CDU19 a CDU22 pasaron a la v1.1.0, publicada el 11/12/2026, antes de la entrega. Las fechas de "Fin previsto" son las del plan inicial y se conservan; la revisión se recoge en las actas y en `DECISIONS.md`.
+
+⁹ El CDU17 se integró en dos pull requests: la PR #104 (04/12) y la PR #114 (05/12). La fecha real es la de la segunda, con la que el caso de uso queda completo.
+
+¹⁰ Revisión del 09/12/2026 tras la revisión de la profesora: la iteración 22 y la transición se adelantaron para terminar antes de la entrega del 15/12. Se conservan tachadas las fechas del plan inicial. La transición (pruebas de integración, despliegue y manual de usuario) terminó con la publicación de la v1.1.0 el 11/12, tres días antes de la fecha revisada (14/12).
 
 #### 📅 Seguimiento de las releases
 
@@ -174,12 +180,14 @@ Debido a la incorporación de las actividades adicionales del Plan de Gestión d
 |---|---|---|---|---|---|
 | v0.1.0 | Ninguno (estructura Maven e interfaces) | 1.0.0-SNAPSHOT | 06/11/2026 | — | No etiquetada ¹ |
 | v1.0.0 (MVP) | CDU1 – CDU15 y CDU18 | 1.14.0 | 26/11/2026 | 30/11/2026 | 30/11/2026 ([PR #92](https://github.com/SheilaCS/ISO2-2026-C201/pull/92), etiqueta `v1.0.0`) |
-| v1.1.0 | CDU16, CDU17 y CDU19 a CDU22 ⁶ | Desde 1.15.0 hasta 1.21.0 | 09/12/2026 | 14/12/2026 | |
-| v1.2.0 | Sin casos de uso propios: integrada en la v1.1.0 | — | 24/12/2026 | No se liberará | — |
+| v1.1.0 | CDU16, CDU17 y CDU19 a CDU22 ⁶ | Desde 1.15.0 hasta 1.21.0 | 09/12/2026 | 14/12/2026 | 11/12/2026 (etiqueta `v1.1.0`) |
+| v1.2.0 | Sin casos de uso propios: integrada en la v1.1.0 | — | 24/12/2026 | No se liberó | — |
 
 La v1.0.0 se publicó con 4 días de retraso respecto a la fecha prevista inicial (26/11), debido a las actividades del Plan de Gestión de la Calidad. Coincide con la fecha prevista revisada. El motivo queda registrado en el acta del 30/11/2026 y en la página [Liberaciones](Liberaciones).
 
-La v1.2.0 se suprime porque la entrega del proyecto es el 15/12/2026 y no hay margen para una tercera liberación. Todos los casos de uso pendientes se agrupan en la v1.1.0, que pasa a ser la última versión. La decisión se recoge en la página [Liberaciones](Liberaciones).
+La v1.1.0 se publicó el 11/12/2026, 2 días laborables después de la fecha prevista inicial (09/12) y 3 antes de la fecha prevista revisada (14/12). Se liberó antes de la entrega del 15/12.
+
+La v1.2.0 se suprimió porque la entrega del proyecto es el 15/12/2026 y no había margen para una tercera liberación. Todos los casos de uso pendientes se agruparon en la v1.1.0, que fue la última versión. La decisión se recoge en la página [Liberaciones](Liberaciones).
 
 Las fechas de la planificación inicial se conservarán durante todo el desarrollo del proyecto. Las desviaciones, los retrasos y las modificaciones de la planificación se analizarán en las reuniones semanales del equipo y quedarán registrados en las actas correspondientes.
 
@@ -231,17 +239,22 @@ gantt
     It16 · CDU16 Seguimientos (previsto) :it16, 2026-12-07, 2026-12-11
     It16 integrada :done, milestone, it16r, 2026-12-01, 0d
     It17 · CDU17 Seguimiento (paciente) (previsto) :it17, 2026-12-10, 2026-12-11
+    It17 integrada :done, milestone, it17r, 2026-12-05, 0d
     It18 · CDU18 Incidencias y encuestas (previsto) :it18, 2026-12-09, 2026-12-11
     It18 integrada :done, milestone, it18r, 2026-11-26, 0d
     It19 · CDU19 Estadísticas médico (previsto) :it19, 2026-12-14, 2026-12-17
     It19 integrada :done, milestone, it19r, 2026-12-04, 0d
     It20 · CDU20 Informes operativos (previsto) :it20, 2026-12-14, 2026-12-17
+    It20 integrada :done, milestone, it20r, 2026-12-05, 0d
     It21 · CDU21 Estadísticas globales (previsto) :it21, 2026-12-14, 2026-12-17
-    It22 · CDU22 Integraciones (previsto) :it22, 2026-12-18, 2026-12-24
+    It21 integrada :done, milestone, it21r, 2026-12-07, 0d
+    It22 · CDU22 Integraciones :it22, 2026-12-05, 2026-12-09
+    It22 integrada :done, milestone, it22r, 2026-12-08, 0d
     section Transición
-    Final · Integración y manual (previsto) :fin, 2026-12-28, 2026-12-31
+    Final · Integración y manual :fin, 2026-12-10, 2026-12-14
     section Hitos
     Release v1.0.0 (MVP) :milestone, v100, 2026-11-30, 0d
+    Release v1.1.0 :milestone, v110, 2026-12-11, 0d
     Entrega del trabajo :milestone, ent, 2026-12-15, 0d
     section Bugfix de pruebas pairwise
     It3 +5 pruebas :crit, hf3, 2026-12-01, 1d
@@ -252,8 +265,7 @@ gantt
     It10 +25 pruebas :crit, hf10, 2026-12-02, 1d
     It16 +13 pruebas :crit, hf16, 2026-12-02, 1d
 ```
-
-**Leyenda:** las barras azules son el plan inicial de cada iteración; los rombos grises, el "Fin real" de la tabla anterior; las barras rojas, las pruebas pairwise y de clases de equivalencia añadidas en las ramas de bugfix (01/12 y 02/12).
+**Leyenda:** las barras azules son el plan inicial de cada iteración; los rombos grises, el "Fin real" de la tabla anterior; las barras rojas, las pruebas pairwise y de clases de equivalencia añadidas en las ramas de bugfix (01/12 y 02/12). Las barras de la It22 y de la transición muestran las fechas revisadas el 09/12.
 
 ### ⚖️3.4.5. Comparación de escenarios
 
