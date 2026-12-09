@@ -1,5 +1,16 @@
 # 🔁 Iteración 14
 
+📅 **Inicio previsto:** 03/12 · **Fin previsto:** 09/12 · **Fin real registrado:** 30/11 (con adelanto) · **Versión:** servidor y cliente 1.14.0 · **Release:** [v1.0.0 (MVP, adelantada)](https://github.com/SheilaCS/ISO2-2026-C201/releases/tag/v1.0.0).
+
+> La iteración se completó antes de su inicio previsto: el código se integró el 30/11 ([PR #85](https://github.com/SheilaCS/ISO2-2026-C201/pull/85)) y sus pruebas el mismo día ([PR #88](https://github.com/SheilaCS/ISO2-2026-C201/pull/88)). Estaba prevista para una versión posterior, pero se publicó en la v1.0.0 por estar terminada y aprobada. Las fechas previstas se mantienen sin cambios, como indica la Planificación.
+
+### Horas y costes
+
+⏱️ **Horas previstas:** 19 h.  
+💰 **Coste previsto:** 475 € (19 h × 25 €/h).  
+**Horas reales registradas:** 23 h.  
+**Coste real registrado:** 575 € (23 h × 25 €/h).
+
 ## 📌 ¿Qué se ha realizado en la iteración 14?
 
 El requisito funcional RF08 se desarrolla mediante el caso de uso CDU14 – Consultar el estado de solicitudes y agendas, correspondiente a la consulta, por parte de los médicos, del estado de las pruebas que han solicitado y de los horarios disponibles en las agendas del Sistema Integral de Radiodiagnóstico e Imagen Médica del SESCAM.
