@@ -1,9 +1,17 @@
 # 🔁 Iteración 3 
 
-📅 **Inicio previsto:** 09/11 · **Fin previsto:** 13/11 · **Fin real:** 19/11 (con retraso) · **Versión:** servidor y cliente 1.2.0 · **Release:** [v1.0.0 (MVP)](https://github.com/SheilaCS/ISO2-2026-C201/releases/tag/v1.0.0)
+📅 **Inicio previsto:** 09/11 · **Fin previsto:** 13/11 · **Fin real registrado:** 19/11 (con retraso) · **Versión:** servidor y cliente 1.2.0 · **Release:** [v1.0.0 (MVP)](https://github.com/SheilaCS/ISO2-2026-C201/releases/tag/v1.0.0).
 
 > La iteración se completó seis días después de su fin previsto: el código se integró el 19/11 ([PR #32](https://github.com/SheilaCS/ISO2-2026-C201/pull/32) y [PR #45](https://github.com/SheilaCS/ISO2-2026-C201/pull/45)). Las fechas previstas se mantienen sin cambios, como indica la Planificación. Tras la liberación se completaron las pruebas con casos pairwise y clases de equivalencia ([PR #99](https://github.com/SheilaCS/ISO2-2026-C201/pull/99)).
 
+### Horas y costes
+
+⏱️ **Horas previstas:** 25 h (requisitos 2, análisis 4, diseño 5, implementación 9, pruebas 5).  
+💰 **Coste previsto:** 625 € (25 h × 25 €/h).  
+📅 **Duración prevista:** 5 días laborables (9–13 nov).  
+**Horas reales registradas:** 12 h (aproximadamente).  
+**Coste real registrado:** 300 € (12 h × 25 €/h).  
+**Duración real registrada:** 4 días laborables (3–6 nov).
 ## 📌 ¿Qué se ha realizado en la iteración 3?
 
 El requisito funcional **RF13** se realiza mediante el caso de uso **CDU3 – Gestionar citas**, desarrollado por la **pareja C** (Sheila Calzado y Celia Barba). Tiene parte de servidor y parte de cliente, y ambas se han implementado en esta iteración.
