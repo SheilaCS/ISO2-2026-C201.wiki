@@ -1,8 +1,17 @@
 # 🔁 Iteración 21
 
-📅 **Inicio previsto:** 14/12 · **Fin previsto:** 17/12 · **Fin real:** 07/12 (adelantado) · **Versión:** servidor y cliente 1.20.0 · **Release:** v1.1.0
+📅 **Inicio previsto:** 14/12 · **Fin previsto:** 17/12 · **Fin real registrado:** 07/12 (con adelanto) · **Versión:** servidor y cliente 1.20.0 · **Release:** [v1.1.0](https://github.com/SheilaCS/ISO2-2026-C201/releases/tag/v1.1.0).
 
-> La iteración se completó antes de su inicio previsto: el código se integró el 07/12 ([PR #123](https://github.com/SheilaCS/ISO2-2026-C201/pull/123)). Las fechas previstas se mantienen sin cambios, como indica la Planificación. La release v1.1.0 está prevista para el 11/12; cuando se publique, se enlazará aquí su página de GitHub.
+> La iteración se completó antes de su inicio previsto: el código se integró el 07/12 ([PR #123](https://github.com/SheilaCS/ISO2-2026-C201/pull/123)). Las fechas previstas se mantienen sin cambios, como indica la Planificación. Se publica en la release [v1.1.0](https://github.com/SheilaCS/ISO2-2026-C201/releases/tag/v1.1.0).
+
+### Horas y costes
+
+⏱️ **Horas previstas:** 21 h de esfuerzo total (11 h totales de disciplinas).  
+💰 **Coste previsto:** 525 € (21 h × 25 €/h).  
+📅 **Duración prevista:** 4 días.  
+**Horas reales registradas:** 10 h.  
+**Coste real registrado:** 250 € (10 h × 25 €/h).  
+**Duración real registrada:** del 04/12 al 07/12.
 
 ## 📌 ¿Qué se ha realizado en la iteración 21?
 
