@@ -65,7 +65,7 @@ La construcción termina el día 33 y la iteración final ocupa los días 34 a 3
 
 La **Tabla 27** muestra el calendario del proyecto, indicando las iteraciones de cada grupo (**T: trío, B: pareja B y C: pareja C**).
 
-La **iteración 0** se realiza del 2 al 6 de noviembre y las **iteraciones 1 a 22** comienzan el 9 de noviembre. Los tres grupos trabajan en paralelo, iniciando cada nueva iteración al finalizar la anterior. Las parejas terminan el 17 de diciembre, mientras que el trío continúa hasta el 24. La iteración final se realiza del 28 al 31 de diciembre.
+La **iteración 0** se realiza del 2 al 6 de noviembre y las **iteraciones 1 a 22** comienzan el 9 de noviembre. Los tres grupos trabajan en paralelo, iniciando cada nueva iteración al finalizar la anterior. En el plan inicial, las parejas terminan el 17 de diciembre, mientras que el trío continúa hasta el 24, y la iteración final se realiza del 28 al 31 de diciembre. Este calendario se revisó después para ajustarse a la entrega (ver 3.4.4).
 
 No se trabaja los fines de semana ni los festivos del 8 y 25 de diciembre y 1 de enero. Las estrellas (⋆) del calendario indican la entrega de cada versión.
 
@@ -95,7 +95,7 @@ El principal cuello de botella es el **trío**, que tiene 8 casos de uso frente 
 
 Por ello, se mantiene una **reserva de contingencia del 20 %** (aproximadamente 118 horas y 2.960 €), no incluida en el presupuesto.
 
-Para reducir el retraso, se proponía aumentar la dedicación de **15 a 20 horas semanales por persona (4 horas diarias)**. Redistribuir el último caso de uso del trío no sería eficaz, ya que las parejas no quedan libres hasta el 18 de diciembre.
+Para reducir el retraso, se proponía aumentar la dedicación de **15 a 20 horas semanales por persona (4 horas diarias)**. Redistribuir el último caso de uso del trío no sería eficaz, ya que, en el plan inicial, las parejas no quedan libres hasta el 18 de diciembre.
 
 El avance y los posibles cambios se revisarán en las reuniones del equipo y se registrarán en las actas correspondientes.
 
@@ -116,12 +116,12 @@ Para facilitar el seguimiento y control del proyecto, la siguiente tabla recoge 
 - **Inicio y fin previsto:** son los de la planificación inicial y **no se borran nunca**. La fecha real se escribe al lado, para que se vean las desviaciones. Cuando el plan se revisó (nota ¹⁰), la fecha inicial se conserva tachada.
 - **Horas previstas / reales:** las previstas son las del plan (esfuerzo total de la iteración) y las reales son las registradas por el equipo al cerrar cada iteración, recogidas también en la página de cada una.
 - **Fin real:** es el día en que el caso de uso queda integrado en `develop` mediante su pull request. Si una iteración se desvía, el motivo se recoge en el acta de la reunión y el cambio en `DECISIONS.md`.
-- **Versión del módulo:** es la asignada a cada caso de uso en el plan de versiones de los módulos (trabajo teórico 1, apartado 4.5.3 y Tabla 32). Los módulos `servidor` y `cliente` empiezan en 1.0.0 con el CDU1 y suben una versión menor con cada caso de uso, siguiendo el orden de integración previsto en el calendario.
+- **Versión del módulo:** es la asignada a cada caso de uso en el plan de versiones de los módulos (trabajo teórico 1, apartado 4.5.3 y Tabla 32). Los módulos `servidor` y `cliente` empiezan en 1.0.0 con el CDU1 y suben una versión menor con cada caso de uso, siguiendo el orden de integración previsto en el calendario. Desde la v1.1.0 existe además el módulo `comun`, que se versiona junto a ellos.
 - **Release:** es la versión del producto (POM padre) en la que se publica el caso de uso, con su etiqueta en `main` y su Release en GitHub. El proceso de cada liberación se detalla en la página [Liberaciones](Liberaciones).
 
 | Iteración | Fase | Caso de uso | Inicio | Fin previsto | Fin real | Horas prev. / real | Versión del módulo | Release |
 |---|---|---|---|---|---|---|---|---|
-| It0 | Inicio | Plan del proyecto, estructura Maven e interfaces | 02/11 | 06/11 | 06/11 | 40 / XX | servidor y cliente 1.0.0-SNAPSHOT | — ¹ |
+| It0 | Inicio | Plan del proyecto, estructura Maven e interfaces | 02/11 | 06/11 | 06/11 | 40 / ≈ 2 días ¹¹ | servidor y cliente 1.0.0-SNAPSHOT | — ¹ |
 | It1 | Elaboración | CDU1 · Iniciar sesión (SSO) | 09/11 | 12/11 | 06/11 ² | 25 / 15 | servidor y cliente 1.0.0 | v1.0.0 (MVP) |
 | It2 | Elaboración | CDU2 · Solicitar prueba diagnóstica | 09/11 | 13/11 | 28/11 ³ | 25 / 12 | servidor y cliente 1.1.0 | v1.0.0 (MVP) |
 | It3 | Elaboración | CDU3 · Gestionar citas | 09/11 | 13/11 | 19/11 ⁷ | 25 / 12 | servidor y cliente 1.2.0 | v1.0.0 (MVP) |
@@ -143,8 +143,8 @@ Para facilitar el seguimiento y control del proyecto, la siguiente tabla recoge 
 | It19 | Construcción | CDU19 · Estadísticas del médico | 14/12 | 17/12 | 04/12 | 23 / 22 | servidor y cliente 1.18.0 | v1.1.0 ⁸ |
 | It20 | Construcción | CDU20 · Informes operativos | 14/12 | 17/12 | 05/12 | 21 / 17 | servidor y cliente 1.19.0 | v1.1.0 ⁸ |
 | It21 | Construcción | CDU21 · Estadísticas globales | 14/12 | 17/12 | 07/12 | 21 / 10 | servidor y cliente 1.20.0 | v1.1.0 ⁸ |
-| It22 | Construcción | CDU22 · Configurar integraciones | ~~18/12~~ 05/12 | ~~24/12~~ 09/12 | 08/12 ¹⁰ | 29 / XX | servidor y cliente 1.21.0 | v1.1.0 ⁸ |
-| Final | Transición | Integración, pruebas de integración, despliegue y manual de usuario | ~~28/12~~ 10/12 | ~~31/12~~ 14/12 | 11/12 ¹⁰ | 80 / XX | servidor y cliente 1.21.0 | v1.1.0 ¹⁰ |
+| It22 | Construcción | CDU22 · Configurar integraciones | ~~18/12~~ 05/12 | ~~24/12~~ 09/12 | 08/12 ¹⁰ | 29 / 16 | servidor y cliente 1.21.0 | v1.1.0 ⁸ |
+| Final | Transición | Integración, pruebas de integración, despliegue y manual de usuario | ~~28/12~~ 10/12 | ~~31/12~~ 14/12 | 11/12 ¹⁰ | 80 / ≈ 2 días ¹¹ | servidor y cliente 1.21.0 | v1.1.0 ¹⁰ |
 
 ¹ La línea base v0.1.0 estaba prevista como hito interno de la iteración 0 (Tabla 32). No se etiquetó, porque esa etapa no produce software liberable; la decisión se recoge en la página [Liberaciones](Liberaciones).
 
@@ -172,6 +172,8 @@ La corrección y sus motivos se recogen en `DECISIONS.md` y en el acta correspon
 
 ¹⁰ Revisión del 09/12/2026 tras la revisión de la profesora: la iteración 22 y la transición se adelantaron para terminar antes de la entrega del 15/12. Se conservan tachadas las fechas del plan inicial. La transición (pruebas de integración, despliegue y manual de usuario) terminó con la publicación de la v1.1.0 el 11/12, tres días antes de la fecha revisada (14/12).
 
+¹¹ No se registraron las horas reales de esta iteración. La duración indicada es una estimación del equipo: unos dos días de trabajo.
+
 #### 📅 Seguimiento de las releases
 
 Debido a la incorporación de las actividades adicionales del Plan de Gestión de la Calidad, se ha realizado una revisión del calendario inicial del proyecto.
@@ -191,7 +193,7 @@ La v1.2.0 se suprimió porque la entrega del proyecto es el 15/12/2026 y no hab�
 
 Las fechas de la planificación inicial se conservarán durante todo el desarrollo del proyecto. Las desviaciones, los retrasos y las modificaciones de la planificación se analizarán en las reuniones semanales del equipo y quedarán registrados en las actas correspondientes.
 
-La versión de los módulos cliente y servidor se incrementará con la integración de cada nuevo caso de uso, mientras que la versión del POM padre se actualizará conforme al calendario de releases establecido en el Plan de Gestión de Configuración.
+La versión de los módulos `comun`, cliente y servidor se incrementará con la integración de cada nuevo caso de uso, mientras que la versión del POM padre se actualizará conforme al calendario de releases establecido en el Plan de Gestión de Configuración.
 
 #### 📈 Diagrama de Gantt
 
