@@ -1,5 +1,9 @@
 # 🔁 Iteración 22
 
+📅 **Inicio previsto:** 28/12 · **Fin previsto:** 05/01 · **Fin real:** 08/12 (adelantado) · **Versión:** servidor y cliente 1.2.0 · **Release:** v1.1.0 
+
+> Terminar
+
 ## 📌 ¿Qué se ha realizado en la iteración 22?
 
 El requisito funcional RF20 se realiza, dentro del alcance definido para esta entrega, mediante el caso de uso **CDU22 – Configurar integraciones**, asignado al trío formado por Juan Manuel Ferrero, Mateo Bretaño y Tomás Rodríguez. La implementación, las pruebas y los diagramas recogidos en esta página los ha realizado Mateo.
