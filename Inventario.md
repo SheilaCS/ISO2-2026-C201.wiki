@@ -3,6 +3,8 @@
 > Inventario de la línea base. Se actualiza al cerrar cada iteración y antes de cada auditoría de configuración. Estado a **23/11/2026**, rama `develop`.
 >
 > **Actualización a 30/11/2026**, con la versión **v1.0.0** liberada. Las tablas de cada apartado conservan el estado del 23/11; las altas y cambios posteriores figuran en los bloques «Altas y cambios a 30/11/2026».
+>
+> **Actualización a 11/12/2026**, con la versión **v1.1.0** liberada. Las altas y cambios posteriores al 30/11 figuran en los bloques «Altas y cambios a 11/12/2026».
 
 ## 🎯 Qué recoge
 
@@ -23,17 +25,21 @@ Cada elemento de configuración (CI) lleva un identificador, su ubicación, la i
 | CI-09 | Documento de trabajo teórico | `ISOFT2-26‑27-ET.01-C201.pdf` | – | – |
 | CI-10 | Instrucciones del proyecto | `README.md` | – | – |
 
-### Altas y cambios a 30/11/2026
 
-| ID | Elemento | Ubicación | Cambio | Versión a 30/11/2026 |
+### Altas y cambios a 11/12/2026
+
+| ID | Elemento | Ubicación | Cambio | Versión a 11/12/2026 |
 |---|---|---|---|---|
-| CI-01 | POM padre | `pom.xml` | Versión liberada | 1.0.0 |
-| CI-02 | Módulo servidor | `servidor/` | Versión liberada | 1.14.0 |
-| CI-03 | Módulo cliente | `cliente/` | Versión liberada | 1.14.0 |
-| CI-38 | Evaluación de calidad (PDF) | `Plantilla_Trabajo_Evaluación_de_Calidad_ISOii_v2_0.pdf` | Alta | – |
-| CI-39 | Auditoría de configuración v1.0.0 (PDF) | `Plantilla_Trabajo_Auditoría_ISOii_v2_0-2.pdf` | Alta | – |
+| CI-01 | POM padre | `pom.xml` | Versión liberada | 1.1.0 |
+| CI-02 | Módulo servidor | `servidor/` | Versión liberada | 1.21.0 |
+| CI-03 | Módulo cliente | `cliente/` | Versión liberada | 1.21.0 |
+| CI-58 | Módulo común (`Rol`, `Permiso`, `Prioridad` e interfaces compartidas) | `comun/` | Alta | 1.21.0 |
+| CI-59 | Guía de trabajo | `Plan.md` | Alta | – |
+| CI-60 | Manual de usuario (PDF) | `Manual_de_usuario.pdf` | Alta | – |
+| CI-61 | Diagrama de componentes (cliente, común y servidor) | `docs/diagramas/XX` | Alta | – |
 
-> Tras la liberación, `develop` pasa a `1.1.0-SNAPSHOT` (módulos `1.15.0-SNAPSHOT`) mediante la rama `chore/siguiente-version-snapshot`.
+> El cliente se comunica con el servidor solo por HTTP. Ambos dependen del módulo `comun` y el cliente conserva la dependencia del servidor únicamente en ámbito de pruebas.
+
 
 ## 🧩 Paquetes del servidor
 
@@ -63,6 +69,12 @@ Ubicación común: `servidor/src/main/java/com/sescam/radiodiagnostico/`.
 | CI-46 | `estadosolicitudes` | CDU14 Consultar el estado de solicitudes y agendas (RF08) | 14 | Integrado |
 | CI-47 | `listasespera` | CDU15 Listas de espera y huecos (RF15) | 15 | Integrado |
 | CI-48 | `encuestas` | CDU18 Comunicar incidencias y responder encuestas (RF05) | 18 | Integrado |
+| CI-62 | `seguimientos` | CDU16 Prescribir seguimientos (RF07) | 16 | Integrado |
+| CI-63 | `seguimientopaciente` | CDU17 Consultar seguimiento (paciente) (RF22) | 17 | Integrado |
+| CI-64 | `estadisticas` | CDU19 Estadísticas del médico (RF11) | 19 | Integrado |
+| CI-65 | `informesoperativos` | CDU20 Informes operativos (RF16) | 20 | Integrado |
+| CI-66 | `estadisticasglobales` | CDU21 Estadísticas globales (RF21) | 21 | Integrado |
+| CI-67 | `integraciones` | CDU22 Configurar integraciones (RF20) | 22 | Integrado 
 
 ## 🖥️ Paquetes del cliente
 
