@@ -515,3 +515,4 @@ La planificación revisada incorpora CDU22 a v1.1.0 y adelanta la iteración a l
 **Duración real:** 5 días laborables.
 
 Planificación completa: [Planificación](https://github.com/SheilaCS/ISO2-2026-C201/wiki/Planificaci%C3%B3n).
+**Seguimiento:** [Issue #31 — Entregar Iteración 22 (RF20)](https://github.com/SheilaCS/ISO2-2026-C201/issues/31).
