@@ -1,8 +1,17 @@
 # 🔁 Iteración 10
 
-📅 **Inicio previsto:** 25/11 · **Fin previsto:** 30/11 · **Fin real:** 28/11 (adelantado) · **Versión:** servidor y cliente 1.9.0 · **Release:** [v1.0.0 (MVP)](https://github.com/SheilaCS/ISO2-2026-C201/releases/tag/v1.0.0)
+📅 **Inicio previsto:** 25/11 · **Fin previsto:** 30/11 · **Fin real registrado:** 28/11 (con adelanto) · **Versión:** servidor y cliente 1.9.0 · **Release:** [v1.0.0 (MVP, adelantada)](https://github.com/SheilaCS/ISO2-2026-C201/releases/tag/v1.0.0).
 
 > La iteración se completó dos días antes de su fin previsto: el código se integró el 28/11. Las fechas previstas se mantienen sin cambios, como indica la Planificación. Tras la liberación se completaron las pruebas con casos pairwise y clases de equivalencia en la rama `bugfix/tests-pairwise-cdu10` ([PR #101](https://github.com/SheilaCS/ISO2-2026-C201/pull/101)).
+
+### Horas y costes
+
+⏱️ **Horas previstas:** 23 h.  
+💰 **Coste previsto:** 575 € (23 h × 25 €/h).  
+📅 **Duración prevista:** 4 días laborables.  
+**Horas reales registradas:** 24 h.  
+**Coste real registrado:** 600 € (24 h × 25 €/h).  
+**Duración real registrada:** 4 días laborables.
 
 ## 📌 ¿Qué se ha realizado en la iteración 10?
 
