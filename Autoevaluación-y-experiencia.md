@@ -96,6 +96,8 @@ Dentro de la pareja B me he encargado principalmente de la **implementación** d
 | It8 | CDU8 · Informes e imágenes | RF09 | Implementación (rehecha) |
 | It11 | CDU11 · Auditoría | RF19 | Implementación y corrección |
 | It14 | CDU14 · Estado de solicitudes y agendas | RF08 | Implementación completa |
+| It17 | CDU17 · Consultar seguimiento (paciente) | RF22 | Implementación completa |
+| It20 | CDU20 · Informes operativos | RF16 | Implementación completa |
 
 Además, he participado en:
 
@@ -822,3 +824,52 @@ Lo más formativo ha sido trabajar siete personas sobre el mismo repositorio: co
 - Antes de aprobar una pull request, descargadla y ejecutad `mvn clean verify`: no basta con leer el código.
 - Separad desde el principio la interfaz de la implementación en cada servicio.
 - Cuando useis la IA debeis dadle las convenciones del proyecto y comprobad todo lo que genera antes de subirlo.
+
+### 👤 Yasmine Hamzat — Pareja B
+
+#### 🌟 Valoración general
+
+Mi valoración de la asignatura es positiva. Ha sido una de las que más trabajo me ha exigido durante el cuatrimestre, pero también una de las que más me ha enseñado sobre cómo se desarrolla realmente un proyecto software.
+
+He comprendido que un caso de uso no está terminado cuando el código funciona: tiene que cumplir su requisito, estar probado, documentado, integrado en Git y ser coherente con el trabajo del resto del equipo.
+
+#### 📘 Parte teórica
+
+La parte teórica me ha resultado útil porque la hemos aplicado directamente en la práctica. El plan de gestión de la configuración, el plan de versiones y la planificación de las iteraciones no se han quedado en un documento, sino que han sido las reglas con las que hemos trabajado y con las que hemos tenido que justificar nuestras decisiones.
+
+Por ejemplo, entender cuándo corresponde una rama `feature`, una `release` o un `hotfix` me ayudó a explicar por qué las correcciones de mis iteraciones se hicieron en la rama del propio caso de uso y no en un `hotfix`. También me ha servido para comprender la importancia de la trazabilidad entre requisitos, código, pruebas y documentación.
+
+#### 🧪 Parte práctica
+
+La práctica ha sido la parte más exigente, pero también en la que más he aprendido.
+
+- **Lo que más me ha aportado:** corregir mis propias iteraciones. Al revisarlas con el enunciado descubrí que algunas no correspondían a su requisito, y rehacerlas me enseñó a leer con atención el RF, el actor y las dependencias antes de programar.
+- **La integración entre casos de uso:** en las iteraciones 14, 17 y 20 tuve que obtener los datos de los servidores de otros compañeros sin modificar su código. Esto me ha enseñado la importancia de diseñar con interfaces y de conocer bien cómo funcionan los módulos de los demás.
+- **Las herramientas:** he ganado soltura con Git y GitHub (ramas, pull requests, conflictos), Maven, JUnit, JaCoCo y Visual Paradigm. Importar los diagramas en Visual Paradigm me dio bastantes problemas al principio, pero aprendí a obtenerlos mediante ingeniería inversa del código.
+- **La carga de trabajo:** cada iteración incluye código, pruebas, diagramas, wiki, `DECISIONS.md` y pull request. Cuando hay que corregir algo, el cambio afecta a todo a la vez, y compaginarlo con el resto de asignaturas ha sido complicado.
+
+#### 🔄 Propuestas de mejora
+
+- **Reducir la extensión del laboratorio**, manteniendo las fases del proceso, para dedicar más tiempo a la calidad y a la integración de cada caso de uso.
+- **Revisar los requisitos de cada iteración al principio del curso**, por ejemplo con una revisión intermedia del profesorado, para detectar antes los errores y no tener que rehacer iteraciones ya integradas.
+- **Facilitar una plantilla común** de página de iteración, de pull request y de diagramas, para que todos los grupos documenten de la misma forma desde el principio.
+
+#### ✅ Aspectos que mantendría
+
+- El desarrollo de un proyecto común entre todo el equipo, con dependencias reales entre casos de uso.
+- El uso de herramientas profesionales como GitHub, Maven, JUnit y JaCoCo, con pull requests revisadas.
+- La norma de que quien implementa no prueba, porque obliga a revisar el trabajo con otra mirada.
+- La posibilidad de usar la inteligencia artificial como apoyo, siempre que se revise y se pruebe lo que genera.
+- El seguimiento del profesorado y sus indicaciones sobre el repositorio, porque señalan errores reales.
+
+#### 💬 Reflexión personal
+
+Al empezar la asignatura pensaba que lo más difícil sería programar, pero lo que más esfuerzo me ha supuesto ha sido todo lo que rodea al código: entender bien el requisito, coordinarme con mi compañera y con el resto del equipo, mantener la documentación y cumplir el flujo de trabajo acordado. Aunque en algunos momentos ha sido agotador, me llevo una forma de trabajar mucho más ordenada que me será útil en mi futuro profesional.
+
+#### 💡 Consejos para los próximos alumnos
+
+- **Leed bien el requisito antes de programar.** Comprobad el número de RF, el actor y las dependencias en el enunciado: corregir una iteración ya integrada cuesta mucho más.
+- **Empezad pronto y avanzad cada semana.** La práctica es larga y los cambios afectan a todo.
+- **Actualizad `develop` antes de crear cada rama** y aprended desde el principio los comandos básicos de Git.
+- **Documentad cada iteración al terminarla**, con sus fechas, horas y pull requests reales.
+- **Si usáis IA, revisad y probad todo lo que genera** antes de subirlo, y contrastadlo siempre con los requisitos y con el código del proyecto.
