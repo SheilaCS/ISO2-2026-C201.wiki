@@ -8,7 +8,7 @@ RF07: Prescribir pruebas de seguimiento periódicas, generando automáticamente 
 
 Actor principal: Médico.
 
-Esta iteración forma parte de la fase de Construcción del Proceso Unificado de Desarrollo (PUD) y pertenece a la versión 1.2.0. Se han implementado tanto la parte de servidor como la parte de cliente.
+Esta iteración forma parte de la fase de Construcción del Proceso Unificado de Desarrollo (PUD) y pertenece a la versión 1.1.0. Se han implementado tanto la parte de servidor como la parte de cliente.
 
 Implementación: el servidor expone la interfaz `ISeguimientosService`, implementada por `SeguimientosServiceImpl`, y recibe las peticiones HTTP mediante `GestionSeguimientosHttpServer`. Para crear las solicitudes de cada revisión utiliza `IGeneradorSolicitudes` y `GeneradorSolicitudesHttp`, y guarda los seguimientos mediante `RepositorioSeguimientos` y `RepositorioSeguimientosEnMemoria`.
 
