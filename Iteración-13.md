@@ -1,8 +1,17 @@
 # 🔁 Iteración 13
 
-📅 **Inicio previsto:** 16/11 · **Fin previsto:** 20/11 · **Fin real:** 19/11 (adelantado) · **Versión:** servidor y cliente 1.5.0 · **Release:** [v1.0.0 (MVP)](https://github.com/SheilaCS/ISO2-2026-C201/releases/tag/v1.0.0) · ⏱️ **Horas previstas / reales:** 23 h / 16 h
+📅 **Inicio previsto:** 01/12 · **Fin previsto:** 04/12 · **Fin real registrado:** 30/11 (con adelanto) · **Versión:** servidor y cliente 1.12.0 · **Release:** [v1.0.0 (MVP, adelantada)](https://github.com/SheilaCS/ISO2-2026-C201/releases/tag/v1.0.0).
 
 > La iteración se completó antes de su inicio previsto: el código se integró el 30/11 ([PR #89](https://github.com/SheilaCS/ISO2-2026-C201/pull/89)) y se incluyó en la v1.0.0. Las fechas previstas se mantienen sin cambios, como indica la Planificación.
+
+### Horas y costes
+
+⏱️ **Horas previstas:** 23 h.  
+💰 **Coste previsto:** 575 € (23 h × 25 €/h).  
+📅 **Duración prevista:** 4 días laborables.  
+**Horas reales registradas:** 14 h.  
+**Coste real registrado:** 350 € (14 h × 25 €/h).  
+**Duración real registrada:** 3 días laborables.
 
 ## 📌 ¿Qué se ha realizado en la iteración 13?
 
