@@ -60,7 +60,7 @@ Dependencias: esta iteración depende de la Iteración 1 (RF01, CDU1), Iniciar s
 ### Vista estática – Diagrama de clases de análisis
 
 #### Aplicación Servidor
-<img width="465" alt="cdu10-analisis-servidor" src="https://github.com/user-attachments/assets/8ba9541d-e0d2-4dfb-bf96-dc75b2ed6044" />
+<img width="849" height="480" alt="image" src="https://github.com/user-attachments/assets/bac1e44e-4fb0-4dbe-90ce-a392872db016" />
 
 #### Aplicación Cliente
 <img width="484" height="567" alt="image" src="https://github.com/user-attachments/assets/d3e6bf02-0c6c-4108-9bd7-15efaad2729f" />
