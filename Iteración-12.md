@@ -1,8 +1,16 @@
 # 🔁 Iteración 12
 
-📅 **Inicio previsto:** 26/11 · **Fin previsto:** 30/11 · **Fin real:** 25/11 (adelantado) · **Versión:** servidor y cliente 1.10.0 · **Release:** [v1.0.0 (MVP, adelantada)](https://github.com/SheilaCS/ISO2-2026-C201/releases/tag/v1.0.0)
+📅 **Inicio previsto:** 26/11 · **Fin previsto:** 30/11 · **Fin real registrado:** 25/11 (con adelanto) · **Versión:** servidor y cliente 1.10.0 · **Release:** [v1.0.0 (MVP, adelantada)](https://github.com/SheilaCS/ISO2-2026-C201/releases/tag/v1.0.0).
 
 > La iteración se completó antes de su inicio previsto: el código se integró el 25/11 ([PR #70](https://github.com/SheilaCS/ISO2-2026-C201/pull/70)). Estaba prevista para una versión posterior, pero se publicó en la v1.0.0 por estar terminada y aprobada. Las fechas previstas se mantienen sin cambios, como indica la Planificación. Tras la liberación se completaron las pruebas con casos pairwise y clases de equivalencia ([PR #99](https://github.com/SheilaCS/ISO2-2026-C201/pull/99)).
+
+### Horas y costes
+
+⏱️ **Horas previstas:** 18 h (requisitos 2, análisis 2, diseño 4, implementación 6, pruebas 4).  
+💰 **Coste previsto:** 450 € (18 h × 25 €/h).  
+📅 **Duración prevista:** 3 días laborables.  
+**Horas reales registradas:** 24 h.  
+**Coste real registrado:** 600 € (24 h × 25 €/h).
 
 ## 📌 ¿Qué se ha realizado en la iteración 12?
 
