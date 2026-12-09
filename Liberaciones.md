@@ -108,10 +108,96 @@ Las discrepancias de la preparación de la versión (cliente del CDU4, CDU7 y CD
 - [Planificación](Planificación)
 - [Inventario](Inventario)
 
+
+## Versión 1.1.0
+
+### Datos de la liberación
+
+| Dato | Valor |
+|---|---|
+| Versión | v1.1.0 |
+| Fecha prevista inicial | 09/12/2026 |
+| Fecha prevista revisada | 14/12/2026 |
+| Fecha real | 11/12/2026 |
+| Rama de liberación | `release/1.1.0` |
+| Pull Request a `main` | [release/1.1.0 a main](https://github.com/SheilaCS/ISO2-2026-C201/pulls?q=is%3Apr+release%2F1.1.0) |
+| Etiqueta | `v1.1.0` |
+| Release en GitHub | [enlace a release](https://github.com/SheilaCS/ISO2-2026-C201/releases/tag/v1.1.0) |
+| Versión del POM padre | 1.1.0 |
+| Versión de los módulos `servidor` y `cliente` | 1.21.0 |
+| Paquetes publicados | `servidor-1.21.0.jar` y `cliente-1.21.0.jar` |
+| Autorización del CCB | Acta del 08/12/2026 |
+
+### Contenido de la versión
+
+| CDU | Caso de uso | Requisito | Pull Request |
+|---|---|---|---|
+| 16 | Prescribir seguimientos | RF07 | #98, #102 |
+| 17 | Consultar seguimiento (paciente) | RF22 | #104, #114 |
+| 19 | Estadísticas del médico | RF11 | #103 |
+| 20 | Informes operativos | RF16 | #113 |
+| 21 | Estadísticas globales | RF21 | #123 |
+| 22 | Configurar integraciones | RF20 | #109, #111 |
+
+Esta versión incluye todos los casos de uso que no estaban en la v1.0.0, por lo que con ella queda completo el sistema de los 22 casos de uso.
+
+### Correcciones incluidas
+
+Además de los casos de uso, la versión recoge las correcciones y ampliaciones de pruebas posteriores a la v1.0.0, integradas en `develop` mediante ramas `bugfix`:
+
+| Pull Request | Rama | Contenido |
+|---|---|---|
+| [#99](https://github.com/SheilaCS/ISO2-2026-C201/pull/99) | `bugfix/tests-pairwise` | Pruebas de las iteraciones 3, 6, 9, 15 y 18 |
+| [#101](https://github.com/SheilaCS/ISO2-2026-C201/pull/101) | `bugfix/tests-pairwise-cdu10` | Pruebas de la iteración 10 |
+| [#102](https://github.com/SheilaCS/ISO2-2026-C201/pull/102) | `bugfix/tests-pairwise-cdu16` | Pruebas de la iteración 16 |
+| [#106](https://github.com/SheilaCS/ISO2-2026-C201/pull/106) | `bugfix/arreglar-test` | Corrección de pruebas |
+| [#107](https://github.com/SheilaCS/ISO2-2026-C201/pull/107) | `bugfix/tests-pairwise-cdu01` | Pruebas de la iteración 1 |
+| [#115](https://github.com/SheilaCS/ISO2-2026-C201/pull/115) | `bugfix/puerto-cdu19` | Puerto del CDU19 |
+| [#118](https://github.com/SheilaCS/ISO2-2026-C201/pull/118) | `bugfix/cdu13-interfaz-notificaciones` | Interfaz de notificaciones |
+| [#119](https://github.com/SheilaCS/ISO2-2026-C201/pull/119) | `bugfix/lista-espera-demo` | Datos de demostración de la lista de espera |
+| [#120](https://github.com/SheilaCS/ISO2-2026-C201/pull/120) | `bugfix/autenticacion-servidores` | Autenticación de los servidores de citas, agendas y Mis citas |
+
+Estas ramas se llamaron `hotfix/*` durante el desarrollo y se renombraron a `bugfix/*` el 07/12/2026, porque salen de `develop`. Las pull requests conservan el nombre antiguo en su historial. La explicación está en `DECISIONS.md`.
+
+### Resultado de la verificación
+
+Medido sobre la rama `release/1.1.0` con `mvn clean verify`:
+
+| Módulo | Pruebas | Fallos | Errores | Omitidas | Cobertura de instrucciones | Cobertura de ramas |
+|---|---:|---:|---:|---:|---:|---:|
+| Servidor | XX | 0 | 0 | 0 | XX % | XX % |
+| Cliente | XX | 0 | 0 | 0 | XX % | XX % |
+| **Total** | **XX** | **0** | **0** | **0** | | |
+
+El umbral de cobertura del proyecto es del 75 % y todos los paquetes lo superan.
+
+### Decisiones tomadas
+
+**1. Una sola versión para todos los casos de uso pendientes.** El plan inicial preveía tres versiones (1.0.0, 1.1.0 y 1.2.0). Como la entrega del proyecto es el 15/12/2026, no hay margen para una tercera liberación. Todos los casos de uso pendientes (CDU16, CDU17 y CDU19 a CDU22) se agrupan en la v1.1.0, que es la última versión. La v1.2.0, prevista para el 24/12/2026, no se liberó. El detalle está en [Planificación](Planificación).
+
+**2. Versionado.** Se mantiene la política de la v1.0.0: el POM padre es la versión del producto y solo cambia en las liberaciones (1.1.0). Los módulos `servidor` y `cliente` suben una versión menor por cada caso de uso integrado, y la rama de liberación los lleva en `1.21.0`, que es la versión del último caso de uso (CDU22).
+
+**3. Proceso de liberación.** Igual que en la v1.0.0: se crea la rama `release/1.1.0` desde `develop`, se quita `-SNAPSHOT` del POM padre, se ajustan las versiones de los módulos y se verifica con `mvn clean verify`. La rama se integra en `main` mediante una Pull Request con un commit de fusión. Sobre ese commit se crea la etiqueta anotada `v1.1.0` y se publica la release de GitHub con los paquetes y las notas de la versión. Después se fusiona `main` en `develop`.
+
+**4. Fecha de la liberación.** Estaba prevista para el 09/12/2026 en el plan inicial. Tras revisar el calendario (06/12/2026) se fijó el 14/12/2026 como fecha máxima, y finalmente se libera el 11/12/2026, tres días antes de esa fecha y cuatro antes de la entrega.
+
+**5. Ramas de corrección.** Las ramas que corrigen errores y salen de `develop` se llaman `bugfix/*`. El nombre `hotfix/*` queda reservado para las correcciones urgentes que salen de `main`.
+
+**6. Estructura de los módulos.** Tras la revisión de la profesora, lo que comparten el cliente y el servidor (`Rol`, `Permiso`, `Prioridad` y las interfaces) pasa a un módulo común, y el cliente se comunica con el servidor solo por HTTP. El diagrama de componentes está en [Organización del proyecto](Organización-del-proyecto).
+
+### Trazabilidad
+
+- [Pull Request release/1.1.0 a main](https://github.com/SheilaCS/ISO2-2026-C201/pulls?q=is%3Apr+release%2F1.1.0)
+- [Release v1.1.0 en GitHub](https://github.com/SheilaCS/ISO2-2026-C201/releases/tag/v1.1.0)
+- [Planificación](Planificación)
+- [Inventario](Inventario)
+
 ---
 
-## Próximas liberaciones
+## Próximas liberaciones (a día 9. Diciembre)
 
 Tras la v1.0.0, `develop` continúa con la siguiente versión de desarrollo. Los casos de uso pendientes (CDU16, CDU17 y CDU19 a CDU22) se liberarán todos en la **v1.1.0, prevista el 14/12/2026**, un día antes de la entrega del proyecto (15/12/2026). La v1.2.0 prevista inicialmente para el 24/12/2026 no se liberará: su contenido se adelanta a la v1.1.0 porque el proyecto se entrega antes de esa fecha.
 
 **Supresión de la v1.2.0.** El plan inicial preveía tres versiones (1.0.0, 1.1.0 y 1.2.0). Como la entrega del proyecto es el 15/12/2026, no hay margen para una tercera liberación. Todos los casos de uso pendientes se agrupan en la v1.1.0, que pasa a ser la última versión. Se mantiene el versionado semántico: los módulos `servidor` y `cliente` siguen subiendo una versión menor por cada caso de uso integrado. El detalle está en [Planificación](Planificación).
+
+
