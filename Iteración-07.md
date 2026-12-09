@@ -1,5 +1,18 @@
 # 🔁 Iteración 7
 
+📅 **Inicio previsto:** 19/11 · **Fin previsto:** 24/11 · **Fin real registrado:** 25/11 (con retraso) · **Versión:** servidor y cliente 1.6.0 · **Release:** [v1.0.0 (MVP)](https://github.com/SheilaCS/ISO2-2026-C201/releases/tag/v1.0.0).
+
+> La iteración se completó un día después de su fin previsto: el código se integró el 25/11 ([PR #67](https://github.com/SheilaCS/ISO2-2026-C201/pull/67)). Las fechas previstas se mantienen sin cambios, como indica la Planificación.
+
+### Horas y costes
+
+⏱️ **Horas previstas:** 20 h.  
+💰 **Coste previsto:** 500 € (20 h × 25 €/h).  
+📅 **Duración prevista:** 5 días laborables.  
+**Horas reales registradas:** 24 h.  
+**Coste real registrado:** 600 € (24 h × 25 €/h).  
+**Duración real registrada:** 5 días laborables.
+
 ## 📌 ¿Qué se ha realizado en la iteración 7?
 
 El requisito funcional **RF10** se realiza mediante el **CDU7 — Registrar la realización de la prueba e incidencias**, por parte del médico.
