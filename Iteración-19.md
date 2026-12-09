@@ -1,8 +1,17 @@
 # 🔁 Iteración 19
 
-📅 **Inicio previsto:** 14/12 · **Fin previsto:** 17/12 · **Fin real:** 04/12 (adelantado) · **Versión:** servidor y cliente 1.18.0 · **Release:** v1.1.0 
+📅 **Inicio previsto:** 14/12 · **Fin previsto:** 17/12 · **Fin real registrado:** 04/12 (con adelanto) · **Versión:** servidor y cliente 1.18.0 · **Release:** [v1.1.0](https://github.com/SheilaCS/ISO2-2026-C201/releases/tag/v1.1.0).
 
 > La iteración se completó antes de su inicio previsto: el código se integró el 04/12 ([PR #103](https://github.com/SheilaCS/ISO2-2026-C201/pull/103)). Las fechas previstas se mantienen sin cambios, como indica la Planificación.
+
+### Horas y costes
+
+⏱️ **Horas previstas:** 23 h.  
+💰 **Coste previsto:** 575 € (23 h × 25 €/h).  
+📅 **Duración prevista:** 4 días laborables.  
+**Horas reales registradas:** 22 h.  
+**Coste real registrado:** 550 € (22 h × 25 €/h).  
+**Duración real registrada:** 2 días laborables (3 y 4 de diciembre).
 
 ## 📌 ¿Qué se ha realizado en la iteración 19?
 
