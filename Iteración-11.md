@@ -1,5 +1,16 @@
 # 🔁 Iteración 11
 
+📅 **Inicio previsto:** 27/11 · **Fin previsto:** 02/12 · **Fin real registrado:** 28/11 (con adelanto) · **Versión:** servidor y cliente 1.11.0 · **Release:** [v1.0.0 (MVP, adelantada)](https://github.com/SheilaCS/ISO2-2026-C201/releases/tag/v1.0.0).
+
+> La iteración se integró el 26/11 ([PR #72](https://github.com/SheilaCS/ISO2-2026-C201/pull/72)) y se corrigió el 28/11 ([PR #81](https://github.com/SheilaCS/ISO2-2026-C201/pull/81)), antes de su fin previsto. Las fechas previstas se mantienen sin cambios, como indica la Planificación.
+
+### Horas y costes
+
+⏱️ **Horas previstas:** 16 h.  
+💰 **Coste previsto:** 400 € (16 h × 25 €/h).  
+**Horas reales registradas:** 24 h.  
+**Coste real registrado:** 600 € (24 h × 25 €/h).
+
 ## 📌 ¿Qué se ha realizado en la iteración 11?
 
 El requisito funcional RF19 se desarrolla mediante el caso de uso CDU11 – Auditoría de actividades y accesos, correspondiente al registro y la consulta de las acciones que realizan los usuarios del Sistema Integral de Radiodiagnóstico e Imagen Médica del SESCAM.
