@@ -1,5 +1,16 @@
 # 🔁 Iteración 2
 
+📅 **Inicio previsto:** 09/11 · **Fin previsto:** 13/11 · **Fin real registrado:** 28/11 (con retraso) · **Versión:** servidor y cliente 1.1.0 · **Release:** [v1.0.0 (MVP)](https://github.com/SheilaCS/ISO2-2026-C201/releases/tag/v1.0.0).
+
+> La iteración se integró el 24/11 ([PR #57](https://github.com/SheilaCS/ISO2-2026-C201/pull/57)) y se corrigió el 28/11 ([PR #82](https://github.com/SheilaCS/ISO2-2026-C201/pull/82)); la fecha real es la de la corrección. Las fechas previstas se mantienen sin cambios, como indica la Planificación.
+
+### Horas y costes
+
+⏱️ **Horas previstas:** 25 h.  
+💰 **Coste previsto:** 625 € (25 h × 25 €/h).  
+**Horas reales registradas:** 12 h.  
+**Coste real registrado:** 300 € (12 h × 25 €/h).
+
 ## 📌 ¿Qué se ha realizado en la iteración 2?
 
 El requisito funcional RF06 se realiza mediante el caso de uso **Solicitar Prueba Diagnóstica**, desarrollado por la pareja B (Miriam Gómez y Yasmine Hamzat). Tiene parte de **servidor** y parte de **cliente**, ambas implementadas en esta iteración del proyecto.
