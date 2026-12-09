@@ -7,8 +7,8 @@ Esta página recoge las versiones liberadas del sistema, su contenido, las decis
 | Versión | Fecha prevista inicial | Fecha prevista revisada | Fecha real | Contenido | Estado |
 |---|---|---|---|---|---|
 | v1.0.0 (MVP) | 26/11/2026 | 30/11/2026 | 30/11/2026 | 16 casos de uso (CDU1 a CDU15 y CDU18) | Liberada |
-| v1.1.0 | 09/12/2026 | 14/12/2026 | 11/12/2026 | CDU16, CDU17 y CDU19 a CDU22 | Liberada |
-| v1.2.0 | 24/12/2026 | — | — | Integrada en la v1.1.0 | No se liberará |
+| v1.1.0 | 09/12/2026 | 14/12/2026 | 11/12/2026 | CDU16, CDU17 y CDU19 a CDU22, módulo común e inicio de sesión por HTTP | Liberada |
+| v1.2.0 | 24/12/2026 | — | — | Integrada en la v1.1.0 | No se liberó |
 
 > La *fecha prevista inicial* es la del plan de gestión de la configuración. La *fecha prevista revisada* es la que se sigue tras incorporar las actividades de calidad y ajustar la entrega al 15/12/2026. Ver [Planificación](Planificación).
 
@@ -108,6 +108,7 @@ Las discrepancias de la preparación de la versión (cliente del CDU4, CDU7 y CD
 - [Planificación](Planificación)
 - [Inventario](Inventario)
 
+---
 
 ## Versión 1.1.0
 
@@ -124,8 +125,8 @@ Las discrepancias de la preparación de la versión (cliente del CDU4, CDU7 y CD
 | Etiqueta | `v1.1.0` |
 | Release en GitHub | [enlace a release](https://github.com/SheilaCS/ISO2-2026-C201/releases/tag/v1.1.0) |
 | Versión del POM padre | 1.1.0 |
-| Versión de los módulos `servidor` y `cliente` | 1.21.0 |
-| Paquetes publicados | `servidor-1.21.0.jar` y `cliente-1.21.0.jar` |
+| Versión de los módulos `comun`, `servidor` y `cliente` | 1.21.0 |
+| Paquetes publicados | `comun-1.21.0.jar`, `servidor-1.21.0.jar` y `cliente-1.21.0.jar` |
 | Autorización del CCB | Acta del 08/12/2026 |
 
 ### Contenido de la versión
@@ -156,8 +157,9 @@ Además de los casos de uso, la versión recoge las correcciones y ampliaciones 
 | [#118](https://github.com/SheilaCS/ISO2-2026-C201/pull/118) | `bugfix/cdu13-interfaz-notificaciones` | Interfaz de notificaciones |
 | [#119](https://github.com/SheilaCS/ISO2-2026-C201/pull/119) | `bugfix/lista-espera-demo` | Datos de demostración de la lista de espera |
 | [#120](https://github.com/SheilaCS/ISO2-2026-C201/pull/120) | `bugfix/autenticacion-servidores` | Autenticación de los servidores de citas, agendas y Mis citas |
+| [#128](https://github.com/SheilaCS/ISO2-2026-C201/pull/128) | `bugfix/modulo-comun` | Módulo común e inicio de sesión por HTTP |
 
-Estas ramas se llamaron `hotfix/*` durante el desarrollo y se renombraron a `bugfix/*` el 07/12/2026, porque salen de `develop`. Las pull requests conservan el nombre antiguo en su historial. La explicación está en `DECISIONS.md`.
+Estas ramas se llamaron `hotfix/*` durante el desarrollo y se renombraron a `bugfix/*` el 07/12/2026, porque salen de `develop`. Las pull requests conservan el nombre antiguo en su historial, salvo la #128, que ya se creó con el nombre definitivo. La explicación está en `DECISIONS.md`.
 
 ### Resultado de la verificación
 
@@ -165,17 +167,17 @@ Medido sobre la rama `release/1.1.0` con `mvn clean verify`:
 
 | Módulo | Pruebas | Fallos | Errores | Omitidas | Cobertura de instrucciones | Cobertura de ramas |
 |---|---:|---:|---:|---:|---:|---:|
-| Servidor | XX | 0 | 0 | 0 | XX % | XX % |
-| Cliente | XX | 0 | 0 | 0 | XX % | XX % |
-| **Total** | **XX** | **0** | **0** | **0** | | |
+| Servidor | 1411 | 0 | 0 | 0 | 95 % | 92 % |
+| Cliente | 957 | 0 | 0 | 0 | 97 % | 92 % |
+| **Total** | **2368** | **0** | **0** | **0** | | |
 
-El umbral de cobertura del proyecto es del 75 % y todos los paquetes lo superan.
+El módulo `comun` solo contiene tipos compartidos y no tiene pruebas propias: se prueba a través del servidor y del cliente. El umbral de cobertura del proyecto es del 75 % y todos los paquetes lo superan.
 
 ### Decisiones tomadas
 
 **1. Una sola versión para todos los casos de uso pendientes.** El plan inicial preveía tres versiones (1.0.0, 1.1.0 y 1.2.0). Como la entrega del proyecto es el 15/12/2026, no hay margen para una tercera liberación. Todos los casos de uso pendientes (CDU16, CDU17 y CDU19 a CDU22) se agrupan en la v1.1.0, que es la última versión. La v1.2.0, prevista para el 24/12/2026, no se liberó. El detalle está en [Planificación](Planificación).
 
-**2. Versionado.** Se mantiene la política de la v1.0.0: el POM padre es la versión del producto y solo cambia en las liberaciones (1.1.0). Los módulos `servidor` y `cliente` suben una versión menor por cada caso de uso integrado, y la rama de liberación los lleva en `1.21.0`, que es la versión del último caso de uso (CDU22).
+**2. Versionado.** Se mantiene la política de la v1.0.0: el POM padre es la versión del producto y solo cambia en las liberaciones (1.1.0). Los módulos `comun`, `servidor` y `cliente` suben una versión menor por cada caso de uso integrado, y la rama de liberación los lleva en `1.21.0`, que es la versión del último caso de uso (CDU22).
 
 **3. Proceso de liberación.** Igual que en la v1.0.0: se crea la rama `release/1.1.0` desde `develop`, se quita `-SNAPSHOT` del POM padre, se ajustan las versiones de los módulos y se verifica con `mvn clean verify`. La rama se integra en `main` mediante una Pull Request con un commit de fusión. Sobre ese commit se crea la etiqueta anotada `v1.1.0` y se publica la release de GitHub con los paquetes y las notas de la versión. Después se fusiona `main` en `develop`.
 
@@ -183,21 +185,18 @@ El umbral de cobertura del proyecto es del 75 % y todos los paquetes lo superan.
 
 **5. Ramas de corrección.** Las ramas que corrigen errores y salen de `develop` se llaman `bugfix/*`. El nombre `hotfix/*` queda reservado para las correcciones urgentes que salen de `main`.
 
-**6. Estructura de los módulos.** Tras la revisión de la profesora, lo que comparten el cliente y el servidor (`Rol`, `Permiso`, `Prioridad` y las interfaces) pasa a un módulo común, y el cliente se comunica con el servidor solo por HTTP. El diagrama de componentes está en [Organización del proyecto](Organización-del-proyecto).
+**6. Módulo común y separación cliente-servidor.** Tras la revisión de la profesora (09/12/2026), que detectó que el cliente usaba clases internas del servidor (por ejemplo, `AutenticacionServiceImpl` en el inicio de sesión), se creó el módulo `comun` con los tipos compartidos (`Rol`, `Sesion`, `IAutenticacionService`, `Permiso` y `Prioridad`), que mantienen su paquete original. El cliente depende solo de `comun` y se comunica con el servidor únicamente por HTTP; su dependencia del servidor queda limitada a las pruebas. El inicio de sesión (CDU1) pasa a hacerse por HTTP, en el puerto 8101. El diagrama de componentes está en [Organización del proyecto](Organización-del-proyecto).
 
 ### Trazabilidad
 
 - [Pull Request release/1.1.0 a main](https://github.com/SheilaCS/ISO2-2026-C201/pulls?q=is%3Apr+release%2F1.1.0)
+- [Pull Request #128: módulo común e inicio de sesión por HTTP](https://github.com/SheilaCS/ISO2-2026-C201/pull/128)
 - [Release v1.1.0 en GitHub](https://github.com/SheilaCS/ISO2-2026-C201/releases/tag/v1.1.0)
 - [Planificación](Planificación)
 - [Inventario](Inventario)
 
 ---
 
-## Próximas liberaciones (a día 9. Diciembre)
+## Versiones no liberadas
 
-Tras la v1.0.0, `develop` continúa con la siguiente versión de desarrollo. Los casos de uso pendientes (CDU16, CDU17 y CDU19 a CDU22) se liberarán todos en la **v1.1.0, prevista el 14/12/2026**, un día antes de la entrega del proyecto (15/12/2026). La v1.2.0 prevista inicialmente para el 24/12/2026 no se liberará: su contenido se adelanta a la v1.1.0 porque el proyecto se entrega antes de esa fecha.
-
-**Supresión de la v1.2.0.** El plan inicial preveía tres versiones (1.0.0, 1.1.0 y 1.2.0). Como la entrega del proyecto es el 15/12/2026, no hay margen para una tercera liberación. Todos los casos de uso pendientes se agrupan en la v1.1.0, que pasa a ser la última versión. Se mantiene el versionado semántico: los módulos `servidor` y `cliente` siguen subiendo una versión menor por cada caso de uso integrado. El detalle está en [Planificación](Planificación).
-
-
+**v1.2.0.** Estaba prevista para el 24/12/2026 y no se liberó: su contenido se adelantó a la v1.1.0 porque el proyecto se entrega el 15/12/2026. Todos los casos de uso pendientes se agrupan en la v1.1.0, que es la última versión. Se mantiene el versionado semántico: los módulos `comun`, `servidor` y `cliente` suben una versión menor por cada caso de uso integrado. El detalle está en [Planificación](Planificación).
