@@ -501,8 +501,8 @@ La planificación revisada incorpora CDU22 a v1.1.0. Cuando se publique la relea
 ⏱️ **Horas previstas:** 29 h.  
 💰 **Coste previsto:** 725 € (29 h × 25 €/h).  
 📅 **Duración prevista:** 5 días laborables.  
-**Horas reales:** pendientes de confirmar por el responsable.  
-**Coste real:** pendiente de calcular a partir de las horas confirmadas.  
-**Duración real:** pendiente de confirmar a partir del inicio efectivo del trabajo.
+**Horas reales:** 16 h.
+**Coste real:** 400 € (16 h x 25 €/h).
+**Duración real:** 5 días laborables.
 
 Planificación completa: [Planificación](https://github.com/SheilaCS/ISO2-2026-C201/wiki/Planificaci%C3%B3n).
