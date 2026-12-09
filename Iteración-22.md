@@ -1,21 +1,17 @@
 # 🔁 Iteración 22
 
-📅 **Inicio previsto:** 18/12 · **Fin previsto:** 24/12 · **Fin real:** 08/12 (con adelanto) · **Versión:** servidor y cliente `1.18.0-SNAPSHOT` · **Release:** v1.1.0, prevista para el 14/12/2026.
+📅 **Inicio previsto:** 18/12 · **Fin previsto:** 24/12 · **Fin real registrado:** 08/12 (con adelanto) · **Versión:** servidor y cliente 1.21.0 · **Release:** [v1.1.0](https://github.com/SheilaCS/ISO2-2026-C201/releases/tag/v1.1.0).
 
-> El código se integró el 05/12 mediante la [PR #109](https://github.com/SheilaCS/ISO2-2026-C201/pull/109), y la separación entre interfaz e implementación del servicio se incorporó ese mismo día mediante la [PR #111](https://github.com/SheilaCS/ISO2-2026-C201/pull/111). La documentación se completó el 08/12. Las fechas previstas se mantienen sin cambios para reflejar el adelanto respecto a la planificación base. Cuando se publique v1.1.0, se añadirá el enlace y se actualizará el estado de la release.
+> El código se integró el 05/12 mediante la [PR #109](https://github.com/SheilaCS/ISO2-2026-C201/pull/109), y la separación entre interfaz e implementación del servicio se incorporó ese mismo día mediante la [PR #111](https://github.com/SheilaCS/ISO2-2026-C201/pull/111). La documentación se completó el 08/12. Las fechas previstas se mantienen sin cambios para reflejar el adelanto respecto a la planificación base. Se publica en la release [v1.1.0](https://github.com/SheilaCS/ISO2-2026-C201/releases/tag/v1.1.0).
 
 ### Horas y costes
 
 ⏱️ **Horas previstas:** 29 h.  
 💰 **Coste previsto:** 725 € (29 h × 25 €/h).  
 📅 **Duración prevista:** 5 días laborables.  
-**Horas reales:** 16 h.  
-**Coste real:** 400 € (16 h × 25 €/h).  
-**Duración real:** 5 días laborables.
-
-Planificación completa: [Planificación](https://github.com/SheilaCS/ISO2-2026-C201/wiki/Planificaci%C3%B3n).
-
-> Terminar
+**Horas reales registradas:** 16 h.  
+**Coste real registrado:** 400 € (16 h × 25 €/h).  
+**Duración real registrada:** 5 días laborables.
 
 ## 📌 ¿Qué se ha realizado en la iteración 22?
 
