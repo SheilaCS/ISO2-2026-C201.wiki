@@ -47,7 +47,7 @@ Se han realizado los diagramas de análisis y diseño, la implementación del se
 - Se permite consultar por cita y listar las realizaciones registradas.
 - El almacenamiento es en memoria.
 
-**Observación de revisión:** en la versión revisada queda pendiente rechazar el registro sobre citas canceladas.
+**Observación de revisión:** en la versión revisada queda pendiente verificar el rechazo del registro sobre citas canceladas.
 
 ### Análisis textual gráfico del caso de uso
 
@@ -187,7 +187,38 @@ Los registros se guardan en memoria y se pierden al detener el servidor.
 
 Se utiliza JUnit Jupiter con nombres descriptivos mediante `@DisplayName`.
 
-La ejecución de `mvn clean verify` finalizó con **BUILD SUCCESS**.
+### Clases de equivalencia y valores límite
+
+| Campo o condición | Clase válida y valores seleccionados | Clase o condición no válida |
+|---|---|---|
+| Identificador de cita | Entero positivo de una cita existente. Se utiliza `10` en la matriz. | Identificador menor o igual que cero o cita inexistente. |
+| Identificador de solicitud | Entero positivo de la solicitud correspondiente. Se utiliza `5` en la matriz. | Identificador menor o igual que cero o solicitud que no corresponde a la cita. |
+| Fecha de realización | Hoy, último día válido, y ayer, como fecha anterior. | Fecha nula o futura. Mañana es el primer día no válido. |
+| Observaciones | Texto presente (`" Prueba completada "`) o cadena vacía (`""`) si hay incidencia. | Observaciones e incidencia vacías a la vez. |
+| Incidencia | Texto presente (`" Paciente con molestias "`) o cadena vacía (`""`) si hay observaciones. | Incidencia y observaciones vacías a la vez. |
+| Registro previo | Cita sin una realización registrada. | Cita con una realización ya registrada. |
+
+El caso en el que ambos textos están vacíos se comprueba por separado en `RealizacionServiceImplTest`.
+
+### Combinación de valores válidos mediante pairwise
+
+Los factores combinados son la fecha, la presencia de observaciones y la presencia de incidencia. Se mantienen fijos los identificadores y cada caso parte de un servicio sin registros. Los cinco casos cubren todos los pares permitidos por la regla que exige al menos uno de los dos textos.
+
+| Caso | Fecha | Observaciones | Incidencia | Estado esperado |
+|---|---|---|---|---|
+| R1 | Hoy | Presentes | Vacía | `REALIZADA` |
+| R2 | Hoy | Vacías | Presente | `REALIZADA_CON_INCIDENCIA` |
+| R3 | Hoy | Presentes | Presente | `REALIZADA_CON_INCIDENCIA` |
+| R4 | Ayer | Presentes | Vacía | `REALIZADA` |
+| R5 | Ayer | Vacías | Presente | `REALIZADA_CON_INCIDENCIA` |
+
+Cada caso comprueba que se genera un UUID, se conservan los identificadores y la fecha, se recortan los espacios exteriores de los textos y se asigna el estado esperado. También se comprueba que el mismo registro puede recuperarse mediante la consulta por cita y el listado de realizaciones.
+
+| Clase de pruebas | Pruebas | Fallos | Errores | Omitidas |
+|---|---:|---:|---:|---:|
+| `RealizacionServiceImplPairwiseTest` | 5 | 0 | 0 | 0 |
+
+Las tablas y capturas de servidor y cliente que siguen corresponden a la ejecución original de la iteración.
 
 ### Aplicación Servidor
 
@@ -282,8 +313,6 @@ Se ha revisado la PR #67 y comprobado el proveedor contra el servidor real de ci
 - Reconoce la solicitud correspondiente.
 - Rechaza una solicitud que no corresponde a la cita.
 
-En la versión revisada se detectó que una cita cancelada todavía puede registrarse como realizada. Queda pendiente validar su corrección y añadir una prueba de rechazo sin guardar datos.
-
 ---
 
 ## Resumen
@@ -297,11 +326,12 @@ En la versión revisada se detectó que una cita cancelada todavía puede regist
 | Pruebas del servidor | Tomás; ejecución de Mateo | Superadas | 14 pruebas; cobertura de líneas del 88,73 %. |
 | Pruebas del cliente | Tomás; ejecución de Mateo | Superadas | 6 pruebas; cobertura de líneas del 92,19 %. |
 | Pruebas automáticas de acceso | Tomás; ejecución de Mateo | Superadas | 7 casos de rechazo incluidos en las pruebas del servidor. |
-| Revisión | Mateo y Juanma | Realizada | Validada la corrección del registro sobre citas canceladas. |
+| Ampliación pairwise | Juan Manuel | Superada | 5 combinaciones válidas de fecha, observaciones e incidencia. |
+| Revisión | Mateo y Juanma | Realizada | Queda pendiente verificar el rechazo de citas canceladas sin guardar datos. |
 
 ⏱️ **Horas previstas — planificación base:** 20 h.  
-💰 **Coste previsto — planificación base:** 500 €.  
-📅 **Duración prevista — planificación base:** 5 días laborables.
+💰 **Coste previsto — planificación base:** 500 € (20 h × 25 €/h).  
+📅 **Duración prevista — planificación base:** 5 días laborables.  
 ⏱️ **Horas reales:** 24 h.  
 📅 **Duración real:** 5 días laborables.
 
