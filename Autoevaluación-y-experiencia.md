@@ -66,7 +66,10 @@ Resumen cronológico del proyecto, desde la creación del repositorio hasta la e
 | 07/12 | **Repositorios del segundo trabajo teórico.** Se detecta que las ramas con las pruebas se habían creado desde `develop` en lugar de `main`. Se rehace el flujo en los tres repositorios: la release lleva solo el código y las pruebas llegan a `main` mediante un hotfix. |
 | 07/12 | **Corrección en el repositorio principal.** Las nueve ramas `hotfix/` que salían de `develop` se renombran a `bugfix/`. Se documenta en `DECISIONS.md`. |
 | 07 y 08/12 | Se redacta `Plan.md`, la guía común de trabajo, y se actualizan las cabeceras de las iteraciones y los informes de cobertura. |
-| 14/12 *(prevista)* | Release v1.1.0, con los casos de uso 16, 17 y 19 a 22. |
+| 08/12 | **Acta 7.** Se revisan el renombrado de las ramas `bugfix`, `Plan.md`, las autoevaluaciones, el diario y los informes de cobertura, y se fija la release para el 11/12 si todo está correcto. Se completa la documentación de la Iteración 22 y los 22 casos de uso quedan integrados en `develop`. |
+| 09/12 | **Revisión de la profesora.** Pide actualizar la tabla de iteraciones y ajustar el plan a la entrega, completar las autoevaluaciones, cerrar las issues, añadir las horas reales y separar el cliente del servidor con un módulo común. También pide que las ramas que salen de `develop` sean `bugfix` y que no se creen ramas desde la web. |
+| 09/12 | **Módulo común.** El cliente deja de usar clases internas del servidor: se crea el módulo `comun` y el inicio de sesión pasa a hacerse por HTTP ([PR #128](https://github.com/SheilaCS/ISO2-2026-C201/pull/128)). Se actualizan la wiki y el manual. |
+| 11/12 | **Release v1.1.0.** Se publica con los casos de uso 16, 17 y 19 a 22, el módulo común y las correcciones posteriores a la v1.0.0. Con ella el sistema queda completo, con los 22 casos de uso. |
 | 15/12 *(prevista)* | Fecha de entrega. |
 
 ### 📌 Lo que muestra el diario
@@ -74,7 +77,10 @@ Resumen cronológico del proyecto, desde la creación del repositorio hasta la e
 - El ritmo del proyecto se aceleró desde el 24/11. Parte de las iteraciones previstas para diciembre ya estaban terminadas antes de la v1.0.0.
 - Los mayores esfuerzos de corrección fueron los errores de requisitos (28 al 30/11) y la seguridad de los servidores (23/11 y 06/12).
 - Varios problemas de organización, como el flujo de ramas, la documentación tardía o el uso de la IA, se detectaron al cerrar y están recogidos como lecciones en `Plan.md`.
+- La revisión de la profesora del 09/12 detectó que el cliente dependía de clases internas del servidor. Corregirlo exigió crear un módulo común y cambiar el inicio de sesión, y por eso conviene revisar la arquitectura antes del cierre y no al final.
+
 ---
+
 ## 📋 Evaluación individual
 
 ### 👤 Yasmine Hamzat — Pareja B 
