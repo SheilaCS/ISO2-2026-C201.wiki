@@ -1,8 +1,17 @@
 # 🔁 Iteración 18
 
-📅 **Inicio previsto:** 09/12 · **Fin previsto:** 11/12 · **Fin real:** 26/11 (adelantado) · **Versión:** servidor y cliente 1.17.0 (publicada con los módulos en 1.14.0) · **Release:** [v1.0.0 (MVP, adelantada)](https://github.com/SheilaCS/ISO2-2026-C201/releases/tag/v1.0.0)
+📅 **Inicio previsto:** 09/12 · **Fin previsto:** 11/12 · **Fin real registrado:** 26/11 (con adelanto) · **Versión:** servidor y cliente 1.17.0 (publicada con los módulos en 1.14.0) · **Release:** [v1.0.0 (MVP, adelantada)](https://github.com/SheilaCS/ISO2-2026-C201/releases/tag/v1.0.0).
 
 > La iteración se completó antes de su inicio previsto: el código se integró el 26/11 ([PR #78](https://github.com/SheilaCS/ISO2-2026-C201/pull/78)). Estaba prevista para una versión posterior, pero se publicó en la v1.0.0 por estar terminada y aprobada. Las fechas previstas se mantienen sin cambios, como indica la Planificación. Tras la liberación se completaron las pruebas con casos pairwise y clases de equivalencia ([PR #99](https://github.com/SheilaCS/ISO2-2026-C201/pull/99)).
+
+### Horas y costes
+
+⏱️ **Horas previstas:** 18 h de esfuerzo total (9 h por persona; 3 días a 3 h/día).  
+💰 **Coste previsto:** 450 € (18 h × 25 €/h).  
+📅 **Duración prevista:** 3 días.  
+**Horas reales registradas:** 4,5 h.  
+**Coste real registrado:** 112,50 € (4,5 h × 25 €/h).  
+**Duración real registrada:** 2 días.
 
 ## 📌 ¿Qué se ha realizado en la iteración 18?
 
