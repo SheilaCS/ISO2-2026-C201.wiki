@@ -1,6 +1,6 @@
 # 🔁 Iteración 19
 
-📅 **Inicio previsto:** 14/12 · **Fin previsto:** 17/12 · **Fin real:** 04/12 (adelantado) · **Versión:** servidor y cliente 1.18.0 · **Release:** v1.2.0 (prevista)
+📅 **Inicio previsto:** 14/12 · **Fin previsto:** 17/12 · **Fin real:** 04/12 (adelantado) · **Versión:** servidor y cliente 1.18.0 · **Release:** v1.1.0 
 
 > La iteración se completó antes de su inicio previsto: el código se integró el 04/12 ([PR #103](https://github.com/SheilaCS/ISO2-2026-C201/pull/103)). Las fechas previstas se mantienen sin cambios, como indica la Planificación.
 
