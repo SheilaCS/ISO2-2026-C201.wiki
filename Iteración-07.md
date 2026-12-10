@@ -322,7 +322,7 @@ En la revisión quedó pendiente comprobar el rechazo de las citas canceladas. S
 - El servicio rechaza el registro sobre una cita cancelada, el servidor responde `409` y no se guarda ningún dato.
 - La pantalla del cliente tiene método `main` y se puede abrir directamente.
 
-Se añadieron las pruebas `rechazaCitaCanceladaSinGuardarDatos` en `RealizacionServiceImplTest` y `mainAbreLaPantalla` en `RealizacionGUITest`. También se ampliaron `ProveedorRealizacionHttpTest` con una cita cancelada y el caso de servidor caído. Las tablas de pruebas de arriba corresponden a la ejecución original y no incluyen estas pruebas.
+Se añadieron las pruebas `rechazaCitaCanceladaSinGuardarDatos` en `RealizacionServiceImplTest` y `mainAbreLaPantalla` en `RealizacionGUITest`. También se amplió `ProveedorRealizacionHttpTest` con una cita cancelada y el caso de servidor caído. Las tablas de pruebas de arriba corresponden a la ejecución original y no incluyen estas pruebas.
 
 ---
 
