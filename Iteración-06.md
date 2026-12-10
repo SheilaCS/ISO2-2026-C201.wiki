@@ -359,8 +359,6 @@ Tras la PR #120 se repitió la comprobación con `administrativo.demo` / `demo`,
 
 _[La ejecución de GitHub Actions del commit integrado finalizó correctamente la semana del 20 de noviembre
 
-**Revisión independiente:** queda pendiente registrar quién revisó cada parte y la fecha, conforme al plan del equipo.
-
 
 
 
