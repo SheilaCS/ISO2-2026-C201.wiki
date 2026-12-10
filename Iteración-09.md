@@ -458,9 +458,9 @@ Los módulos servidor y cliente se han compilado correctamente.
 
 | Fase | Responsables | Estado | Observaciones |
 |---|---|---|---|
-| Requisitos | Sheila,Celia | Pendiente de documentar | Análisis textual |
-| Análisis | Sheila,Celia | Pendiente de documentar | Diagramas de análisis |
-| Diseño | Sheila,Celia | Pendiente de documentar | Diagramas de diseño y secuencia |
+| Requisitos | Sheila,Celia | Hecho| Análisis textual |
+| Análisis | Sheila,Celia | Hecho | Diagramas de análisis |
+| Diseño | Sheila,Celia | Hecho | Diagramas de diseño y secuencia |
 | Implementación | Sheila,Celia | Implementada | Cliente y servidor HTTP |
 | Pruebas | Sheila,Celia | Correctas | 164 pruebas JUnit superadas |
 
