@@ -404,7 +404,7 @@ La integración continua se comprueba mediante GitHub Actions:
 mvn -B verify
 ~~~
 
-**Revisión independiente:** queda pendiente registrar quién revisó cada parte y la fecha, conforme al plan del equipo.
+
 
 ---
 
