@@ -40,6 +40,7 @@ Se han realizado los diagramas de análisis y diseño, la implementación del se
 - Cada realización contiene un UUID, los identificadores de cita y solicitud, la fecha, las observaciones, la incidencia y el estado.
 - Los identificadores de cita y solicitud deben ser positivos.
 - La cita debe existir y corresponder a la solicitud indicada.
+- La cita no puede estar cancelada.
 - La fecha es obligatoria y no puede ser futura.
 - Debe indicarse al menos una observación o una incidencia.
 - Solo se permite una realización por cita.
@@ -47,7 +48,7 @@ Se han realizado los diagramas de análisis y diseño, la implementación del se
 - Se permite consultar por cita y listar las realizaciones registradas.
 - El almacenamiento es en memoria.
 
-**Observación de revisión:** en la versión revisada queda pendiente verificar el rechazo del registro sobre citas canceladas.
+**Observación de revisión:** resuelta el 10/12/2026. El servidor rechaza con `409` el registro sobre una cita cancelada y no guarda ningún dato ([PR #137](https://github.com/SheilaCS/ISO2-2026-C201/pull/137)).
 
 ### Análisis textual gráfico del caso de uso
 
@@ -313,6 +314,16 @@ Se ha revisado la PR #67 y comprobado el proveedor contra el servidor real de ci
 - Reconoce la solicitud correspondiente.
 - Rechaza una solicitud que no corresponde a la cita.
 
+### Corrección posterior (10/12/2026)
+
+En la revisión quedó pendiente comprobar el rechazo de las citas canceladas. Se corrigió en la [PR #137](https://github.com/SheilaCS/ISO2-2026-C201/pull/137):
+
+- El proveedor consulta el estado de la cita en el servidor de citas y detecta si está `CANCELADA`.
+- El servicio rechaza el registro sobre una cita cancelada, el servidor responde `409` y no se guarda ningún dato.
+- La pantalla del cliente tiene método `main` y se puede abrir directamente.
+
+Se añadieron las pruebas `rechazaCitaCanceladaSinGuardarDatos` en `RealizacionServiceImplTest` y `mainAbreLaPantalla` en `RealizacionGUITest`. También se ampliaron `ProveedorRealizacionHttpTest` con una cita cancelada y el caso de servidor caído. Las tablas de pruebas de arriba corresponden a la ejecución original y no incluyen estas pruebas.
+
 ---
 
 ## Resumen
@@ -327,7 +338,7 @@ Se ha revisado la PR #67 y comprobado el proveedor contra el servidor real de ci
 | Pruebas del cliente | Tomás; ejecución de Mateo | Superadas | 6 pruebas; cobertura de líneas del 92,19 %. |
 | Pruebas automáticas de acceso | Tomás; ejecución de Mateo | Superadas | 7 casos de rechazo incluidos en las pruebas del servidor. |
 | Ampliación pairwise | Juan Manuel | Superada | 5 combinaciones válidas de fecha, observaciones e incidencia. |
-| Revisión | Mateo y Juanma | Realizada | Queda pendiente verificar el rechazo de citas canceladas sin guardar datos. |
+| Revisión | Mateo y Juanma | Realizada | Rechazo de citas canceladas corregido en la PR #137 (10/12/2026). |
 
 ⏱️ **Horas previstas — planificación base:** 20 h.  
 💰 **Coste previsto — planificación base:** 500 € (20 h × 25 €/h).  
