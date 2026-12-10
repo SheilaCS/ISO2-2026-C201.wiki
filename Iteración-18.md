@@ -417,4 +417,4 @@ La construcción y verificación del proyecto se realiza mediante Maven y la int
 | Implementación | Sheila, Celia | Hecho | Código generado e integrado en develop (PR 78) |
 | Pruebas | Sheila, Celia | Hecho | 88 pruebas JUnit (48 servidor, 40 cliente) |
 
-⏱️ **Horas previstas:** 18 h de esfuerzo total (9 h por persona; 3 días a 3 h/día). 💰 **Coste previsto:** 450 €. 🗓️ **Duración prevista:** 3 días. **Horas reales:** 4,5 h. **Duración real:** 2 día. Planificación completa: [Planificación](Planificación).
+⏱️ **Horas previstas:** 18 h de esfuerzo total (9 h por persona; 3 días a 3 h/día). 💰 **Coste previsto:** 450 €. 🗓️ **Duración prevista:** 3 días. **Horas reales:** 4,5 h. **Duración real:** 2 días. Planificación completa: [Planificación](Planificación).
