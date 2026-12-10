@@ -434,7 +434,7 @@ Las pruebas validan la interfaz gráfica de configuración de parámetros, la co
 | Análisis | Miriam, Yasmine | Hecho | Clases de análisis servidor y cliente |
 | Diseño | Miriam, Yasmine | Hecho | Clases y secuencia de diseño |
 | Implementación | Yasmine | Hecho | Código generado y revisado |
-| Pruebas | Miriam | Pendiente | JUnit (en proceso) |
+| Pruebas | Miriam | Hecho | Pruebas con JUnit |
 
 **⏱️ Horas previstas:** 20 h. **💰 Coste previsto:** 500 €. **📅 Inicio:** 16/11. **📅 Fin previsto:** 19/11. **📅 Fin real:** 29/11 (integrada el 24/11, PR #60, y corregida el 29/11, PR #83). **🏷️ Versión del módulo:** 1.4.0.
 **⏱️ Horas reales:** 16 h. **🔗 Planificación completa:** [Planificación](https://github.com/SheilaCS/ISO2-2026-C201/wiki/Planificaci%C3%B3n).
