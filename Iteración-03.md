@@ -332,7 +332,6 @@ El equipo ha descrito comprobaciones con los dos servidores y la ventana: asigna
 
 _[La ejecución de GitHub Actions del commit integrado finalizó correctamente la semana del 16 de noviembre mediante `mvn -B verify`.]_
 
-**Revisión independiente:** queda pendiente registrar quién revisó cada parte y la fecha, conforme al plan del equipo.
 
 * * *
 
