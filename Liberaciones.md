@@ -194,10 +194,9 @@ El módulo `comun` solo contiene tipos compartidos y no tiene pruebas propias: s
 
 ### Trazabilidad
 
-- [Pull Request release/1.1.0 a main](https://github.com/SheilaCS/ISO2-2026-C201/pulls?q=is%3Apr+release%2F1.1.0)
+- [Pull Request #141: release/1.1.0 a main](https://github.com/SheilaCS/ISO2-2026-C201/pull/141)
 - [Pull Request #128: módulo común e inicio de sesión por HTTP](https://github.com/SheilaCS/ISO2-2026-C201/pull/128)
 - [Release v1.1.0 en GitHub](https://github.com/SheilaCS/ISO2-2026-C201/releases/tag/v1.1.0)
-- [Pull Request #141: release/1.1.0 a main](https://github.com/SheilaCS/ISO2-2026-C201/pull/141)
 - [Planificación](Planificación)
 - [Inventario](Inventario)
 
