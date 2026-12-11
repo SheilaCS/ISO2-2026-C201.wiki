@@ -158,8 +158,8 @@ Resultado de `mvn clean verify` sobre `release/1.1.0`:
 
 | ID | Elemento | Pruebas | Fallos | Errores | Omitidas | Cobertura (instrucciones / ramas) |
 |---|---|---:|---:|---:|---:|---|
-| CI-25 | Pruebas del servidor | 1411 | 0 | 0 | 0 | 95 % / 92 % |
-| CI-26 | Pruebas del cliente | 957 | 0 | 0 | 0 | 97 % / 92 % |
+| CI-25 | Pruebas del servidor | 1438 | 0 | 0 | 0 | 95 % / 91 % |
+| CI-26 | Pruebas del cliente | 958 | 0 | 0 | 0 | 97 % / 92 % |
 
 > El módulo `comun` solo contiene tipos compartidos y no tiene pruebas propias: se prueba a través del servidor y del cliente.
 
