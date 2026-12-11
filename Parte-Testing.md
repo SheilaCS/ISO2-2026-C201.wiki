@@ -20,5 +20,5 @@ Segunda parte del trabajo de teoría y de las prácticas. Cada problema tiene su
 
 ## 📄 Enunciado
 
-[Enunciado](https://github.com/SheilaCS/ISO2-2026-GrupoC201-Testing-P1/blob/develop/docs/T2_ESP_2026-27v1.1.pdf)
+[Enunciado del trabajo teórico parte 2](https://github.com/SheilaCS/ISO2-2026-GrupoC201-Testing-P1/blob/develop/docs/T2_ESP_2026-27v1.1.pdf)
 
