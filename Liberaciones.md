@@ -62,9 +62,9 @@ Medido sobre la rama `release/1.0.0` con `mvn clean verify`:
 
 | Módulo | Pruebas | Fallos | Errores | Omitidas | Cobertura de instrucciones | Cobertura de ramas |
 |---|---:|---:|---:|---:|---:|---:|
-| Servidor | 827 | 0 | 0 | 0 | 97 % | 93 % |
-| Cliente | 641 | 0 | 0 | 0 | 98 % | 94 % |
-| **Total** | **1468** | **0** | **0** | **0** | | |
+| Servidor | 1438 | 0 | 0 | 0 | 95 % | 91 % |
+| Cliente | 958 | 0 | 0 | 0 | 98 % | 94 % |
+| **Total** | **2396** | **0** | **0** | **0** | | |
 
 El umbral de cobertura del proyecto es del 75 % y todos los paquetes lo superan.
 
@@ -121,7 +121,7 @@ Las discrepancias de la preparación de la versión (cliente del CDU4, CDU7 y CD
 | Fecha prevista revisada | 14/12/2026 |
 | Fecha real | 11/12/2026 |
 | Rama de liberación | `release/1.1.0` |
-| Pull Request a `main` | [release/1.1.0 a main](https://github.com/SheilaCS/ISO2-2026-C201/pulls?q=is%3Apr+release%2F1.1.0) |
+| Pull Request a `main` | [#141](https://github.com/SheilaCS/ISO2-2026-C201/pull/141) |
 | Etiqueta | `v1.1.0` |
 | Release en GitHub | [enlace a release](https://github.com/SheilaCS/ISO2-2026-C201/releases/tag/v1.1.0) |
 | Versión del POM padre | 1.1.0 |
@@ -158,8 +158,13 @@ Además de los casos de uso, la versión recoge las correcciones y ampliaciones 
 | [#119](https://github.com/SheilaCS/ISO2-2026-C201/pull/119) | `bugfix/lista-espera-demo` | Datos de demostración de la lista de espera |
 | [#120](https://github.com/SheilaCS/ISO2-2026-C201/pull/120) | `bugfix/autenticacion-servidores` | Autenticación de los servidores de citas, agendas y Mis citas |
 | [#128](https://github.com/SheilaCS/ISO2-2026-C201/pull/128) | `bugfix/modulo-comun` | Módulo común e inicio de sesión por HTTP |
+| [#132](https://github.com/SheilaCS/ISO2-2026-C201/pull/132) | `bugfix/cdu21-sin-medicos` | El CDU21 genera el informe aunque no haya médicos configurados |
+| [#133](https://github.com/SheilaCS/ISO2-2026-C201/pull/133) | `bugfix/tests-pairwise-cdu04` | Pruebas de la iteración 4 |
+| [#134](https://github.com/SheilaCS/ISO2-2026-C201/pull/134) | `bugfix/tests-pairwise-cdu07` | Pruebas de la iteración 7 |
+| [#137](https://github.com/SheilaCS/ISO2-2026-C201/pull/137) | `bugfix/cdu07-cita-cancelada` | El CDU7 rechaza las citas canceladas |
+| [#138](https://github.com/SheilaCS/ISO2-2026-C201/pull/138) | `bugfix/tests-pairwise-cdu13` | Pruebas de la iteración 13 |
 
-Estas ramas se llamaron `hotfix/*` durante el desarrollo y se renombraron a `bugfix/*` el 07/12/2026, porque salen de `develop`. Las pull requests conservan el nombre antiguo en su historial, salvo la #128, que ya se creó con el nombre definitivo. La explicación está en `DECISIONS.md`.
+Estas ramas se llamaron `hotfix/*` durante el desarrollo y se renombraron a `bugfix/*` el 07/12/2026, porque salen de `develop`. Las pull requests conservan el nombre antiguo en su historial, salvo la #128 y las posteriores, que ya se crearon con el nombre definitivo. La explicación está en `DECISIONS.md`.
 
 ### Resultado de la verificación
 
@@ -192,6 +197,7 @@ El módulo `comun` solo contiene tipos compartidos y no tiene pruebas propias: s
 - [Pull Request release/1.1.0 a main](https://github.com/SheilaCS/ISO2-2026-C201/pulls?q=is%3Apr+release%2F1.1.0)
 - [Pull Request #128: módulo común e inicio de sesión por HTTP](https://github.com/SheilaCS/ISO2-2026-C201/pull/128)
 - [Release v1.1.0 en GitHub](https://github.com/SheilaCS/ISO2-2026-C201/releases/tag/v1.1.0)
+- [Pull Request #141: release/1.1.0 a main](https://github.com/SheilaCS/ISO2-2026-C201/pull/141)
 - [Planificación](Planificación)
 - [Inventario](Inventario)
 
