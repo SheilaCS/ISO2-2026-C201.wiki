@@ -8,7 +8,7 @@ Segunda parte del trabajo de teoría y de las prácticas. Cada problema tiene su
 |---|---|---|
 | 1. Coste del aparcamiento | [ISO2-2026-GrupoC201-Testing-P1](https://github.com/SheilaCS/ISO2-2026-GrupoC201-Testing-P1) | [Problema 1](https://github.com/SheilaCS/ISO2-2026-GrupoC201-Testing-P1/blob/develop/docs/ISO2_2026_GrupoC201_Testing_P1.pdf) |
 | 2. Becas universitarias | [ISO2-2026-GrupoC201-Testing-P2](https://github.com/SheilaCS/ISO2-2026-GrupoC201-Testing-P2) | [Problema 2](https://github.com/SheilaCS/ISO2-2026-GrupoC201-Testing-P2/blob/800b1423575770f91e1c84d6505c4c46e107f2ed/docs/ISO2_2026_GrupoC201_Testing_P2.pdf) |
-| 3. Riego de invernaderos | [ISO2-2026-GrupoC201-Testing-P3](https://github.com/SheilaCS/ISO2-2026-GrupoC201-Testing-P3) | [Problema 3](https://github.com/SheilaCS/ISO2-2026-GrupoC201-Testing-P3/blob/245341d0a834ef9e74c7e74b27332183cfe6ed84/docs/ISO2_2026_GrupoC201_Testing_P3.pdf) |
+| 3. Riego de invernaderos | [ISO2-2026-GrupoC201-Testing-P3](https://github.com/SheilaCS/ISO2-2026-GrupoC201-Testing-P3) | [Problema 3](https://github.com/SheilaCS/ISO2-2026-GrupoC201-Testing-P3/blob/0b9edba81ab547423a9939b5e189fac16003375b/docs/ISO2_2026_GrupoC201_Testing_P3.pdf) |
 
 ## 👥 Reparto por pasos
 
