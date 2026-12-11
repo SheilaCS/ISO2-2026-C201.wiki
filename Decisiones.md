@@ -208,7 +208,8 @@ Con la v1.0.0 ya liberada se corrigieron estos puntos:
 - **Línea base v0.1.0:** no se etiquetó, porque la iteración 0 no produce software liberable.
 - **Versión de Java:** se mantiene **Java 17**, que es la que usan el POM y la integración continua, aunque el plan de calidad mencionaba Java 21.
 - **Siguiente versión:** tras la liberación, `develop` trabaja en `1.1.0-SNAPSHOT` (POM padre) y `1.15.0-SNAPSHOT` (módulos).
-- **Liberación v1.1.0:** prevista para el **11/12/2026**, con los CDU16, CDU17 y CDU19 a CDU22 y el módulo `comun`. Se prepara en la rama `release/1.1.0`, con el POM padre en `1.1.0` y los módulos `comun`, `servidor` y `cliente` en `1.21.0`, se integra en `main` mediante pull request y se publica con la etiqueta `v1.1.0` y una GitHub Release con los tres archivos `.jar`. Después se fusiona `main` en `develop`.
+- **Liberación v1.1.0:** se publicó el **11/12/2026**, mediante la rama `release/1.1.0`, la PR #141, con los CDU16, CDU17 y CDU19 a CDU22 y el módulo `comun`. Se prepara en la rama `release/1.1.0`, con el POM padre en `1.1.0` y los módulos `comun`, `servidor` y `cliente` en `1.21.0`, se integra en `main` mediante pull request y se publica con la etiqueta `v1.1.0` y una GitHub Release con los tres archivos `.jar`. Después se fusiona `main` en `develop`.
+- **Siguiente versión:** develop trabaja en 1.1.1-SNAPSHOT (POM padre) y 1.21.1-SNAPSHOT (módulos)
 
 El detalle está en las páginas [Gestión de configuración](Gestión-de-configuración), [Liberaciones](Liberaciones) y [Planificación](Planificación).
 
